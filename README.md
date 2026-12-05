@@ -5,7 +5,7 @@ Unofficial PS Vita port of **Burnout 3: Takedown** (Xbox PAL), built from a deco
 
 > ⚠️ **No incluye datos del juego.** Necesitas tu propia **ISO PAL de Xbox**. Proyecto no afiliado a Electronic Arts ni a Criterion Games.
 
-Descarga: [Releases](../../releases) — versión **0.8.0**.
+Descarga: [Releases](../../releases) — versión **0.8.1**.
 
 ## Español
 
