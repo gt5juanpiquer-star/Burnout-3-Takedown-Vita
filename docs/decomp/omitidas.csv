@@ -1,0 +1,231 @@
+direccion,motivo
+0x00011000,ayudante del compilador MSVC (iterador de constructores de arrays, eh vector constructor iterator)
+0x00157600,el bucle sin límite encuentra el par buscado en la pila x86 (donde están los argumentos) y en ARM no: pendiente de prueba manual con memoria acotada
+0x00157930,como 0x00157600: el bucle sin límite encuentra el par en la pila x86; pendiente de prueba manual
+0x001B4590,llama al método 0 de obj + desplazamiento leído de una tabla: con memoria aleatoria casi nunca cae en un objeto falso; pendiente de prueba manual
+0x000173D0,lee obj+0x2E1D0 (a ~190 KB del objeto, fuera de la memoria generada): pendiente de prueba manual
+0x001B74A0,el receptor se busca por un id de un byte en una tabla de n aleatorio: casi ningún caso válido; pendiente de prueba manual
+0x000FF430,usa rsqrtss (aproximación de 1/√x que depende del procesador): no se puede igualar bit a bit sin la tabla del Pentium III de la Xbox
+0x000FF3D0,usa fpatan de la x87 (transcendental): pendiente de decidir tolerancia
+0x001B3740,encadena llamadas virtuales sobre objetos devueltos por otras llamadas: pendiente de prueba manual
+0x000488F0,usa fsin/fcos de la x87 (transcendentales): mismo grupo que 0x000FF3D0, pendiente de decidir tolerancia
+0x001B4510,como 0x001B4590: método del subobjeto obj + desplazamiento de tabla; pendiente de prueba manual
+0x00168150,lee un participante a través de la tabla global D_0064B73C (BSS): necesita una prueba con la tabla rellenada
+0x00011D90,escribe en out[3] un float sin inicializar de su pila (basura): no comparable por ejecución diferencial; componentes 0..2 análogos a 0x00011E50
+0x0010B5E0,índices de plano de la tabla de aristas sin acotar a n: con datos aleatorios el original lee su array local sin inicializar; C escrito, falta prueba con datos coherentes
+0x00111540,objeto de ~0,9 MB con ~190 objetos incrustados con vtable: no generable al azar; C escrito, falta prueba con un objeto construido
+0x00175D40,pasa un float en ST0 (fld) a 0x00257860, fuera del código del juego (CRT/biblioteca): el banco no simula argumentos en la pila x87; C pendiente de fijar la función de destino
+0x00018390,recorre como array cuatro punteros locales que rellena fn_00017CC0 (dirección de pila implícita): pendiente de decompilar junto a fn_00017CC0
+0x00058BE0,usa _sprintf del CRT (0x%d) y fn_001B3000/fn_001B3390 de texto: pendiente de las capas de biblioteca
+0x0003D830,XPhysicalAlloc (XAPI) y 0x00360E1F (D3D/XGraphics): código de biblioteca, lo sustituye la capa de plataforma
+0x001049F0,copia un texto y llama a 0x00215040 y 0x002429F0 (CRT/biblioteca, fuera del código del juego)
+0x000219A0,llama a 0x0036412A (biblioteca del XDK, fuera del código del juego)
+0x000FDEC0,libera un búfer con 0x00214BD0 (free del CRT, fuera del código del juego)
+0x00020870,llama a 0x001CFCAA y 0x001CFCD3 (XAPI: tipo y ajustes de vídeo), lo sustituye la capa de plataforma; C pendiente
+0x00052820,formatea un tiempo con 0x00243BC6 (snprintf del CRT, fuera del código del juego)
+0x0003DBF0,llama a 0x0034D8D0 (D3D, fuera del código del juego)
+0x00021D20,llama a 0x001D0190 (XAPI, fuera del código del juego)
+0x00151C30,usa rsqrtss (aproximación de 1/√x que depende del procesador): no se puede igualar bit a bit sin la tabla del Pentium III de la Xbox
+0x001562B0,usa fyl2x (log10 en la x87 de 64 bits): no se puede igualar bit a bit sin una implementación exacta del logaritmo de la x87
+0x001B5B80,solo llama a XInput de la biblioteca (XGetDeviceChanges 0x00364151, XInputClose 0x0036401A, XInputOpen 0x00363FC4, XInputGetCapabilities 0x00364026): cambios de mandos; va a la capa de plataforma
+0x001B4100,llama a XAPI de la biblioteca (CreateEventA 0x001D1830, CreateThread 0x001D1C70, GetThreadPriority 0x001D1A72, SetThreadPriority 0x001D1A20): crea el hilo de red; va a la capa de plataforma
+0x001B41C0,llama a SetEvent (0x001D1891, XAPI de la biblioteca): arranca una tarea del hilo de red; va a la capa de plataforma
+0x0017F630,usa fsin (seno de la x87): no se puede igualar bit a bit sin una implementación exacta del fsin de la x87
+0x001AAF70,llama a D3DResource_Release (0x0034CC40, D3D de la biblioteca): reinicio de la partida que libera texturas; va a la capa de plataforma
+0x00031220,reubica desplazamientos de un bloque cargado de disco: con memoria aleatoria ningún caso es coherente; C escrito, falta prueba con un bloque construido
+0x00017170,llama a 0x001F5BD0 y 0x001F5C00 (biblioteca de audio, fuera del código del juego)
+0x00016EC0,llama a 0x001F5BD0 y 0x001F5C00 (biblioteca de audio, fuera del código del juego)
+0x0002F480,llama a 0x001DEBD0 (biblioteca, fuera del código del juego)
+0x000FF560,usa RSQRTSS (aproximación de la CPU, no se puede igualar bit a bit) y FPATAN de la x87
+0x001B6800,abre el socket UDP de la red solo con XNet de la biblioteca (htons, htonl, socket, bind, ioctlsocket); estuvo verificada con dobles en nube-2 y se retira para la capa de plataforma
+0x00021890,llama a 0x001B4100 (XAPI), 0x001F5A60/0x001F5A70 y 0x00242790 (bibliotecas)
+0x0003D710,XPhysicalAlloc (0x001D02CA) y D3D (0x00360E1F, 0x00351B10, 0x00356C65, 0x0034E480): lo sustituye la capa de plataforma
+0x0003C1C0,D3D (0x0034FF60, 0x00351C80, 0x00351B10) y 0x001DBF30 (biblioteca): lo sustituye la capa de plataforma
+0x0002EF70,libera recursos con 0x001DEAD0, 0x001DD760, 0x001E0CC0 y 0x001D9890 (biblioteca de audio/streams)
+0x0003DAA0,llama a bibliotecas D3D/XAPI (0x00352900, 0x001D2C39, 0x001D2CD9, 0x00352630, 0x0034FE20) y a 3D710/3D830 (auto_decomp)
+0x00040DA0,llama a bibliotecas D3D/XAPI (0x001CF711, 0x00352900, 0x0034FE90, 0x00351EF0...) (auto_decomp)
+0x0001BF70,llama a 0x0024524C (pow del CRT con ST0/ST1) (auto_decomp)
+0x00156150,usa fyl2x (log10 de la x87, como 0x001562B0): no se puede igualar bit a bit
+0x000FC9D0,llama a 0x00215D60 (red del middleware, por encima de 0x1CC000: temporizadores del CRT 0x002435C0 y retrollamadas): arranque de la conexión en línea; va a la capa de plataforma
+0x000FCDF0,llama a biblioteca (0x00242980 del CRT, 0x00214BD0/0x00211F70/0x00212CC0/0x00211F90 de la red del middleware y la importación XAPI de 0x0036BC8C): cierre de la sesión en línea; va a la capa de plataforma
+0x0010C780,usa rsqrtss y fpatan (ángulo entre dos vectores): no se pueden igualar bit a bit
+0x001033D0,usa fsin y fcos (matriz de giro a partir de tres ángulos): no se pueden igualar bit a bit
+0x00102210,llama a 0x00243723 (CRT, redondeo de un double) con un cálculo x87 en doble: control de flujo de red; no se iguala sin la función del CRT
+0x000FFA50,usa fpatan (ángulo de la cámara a partir de la matriz) y llama a 0x00040CF0: no se puede igualar bit a bit
+0x000F6CE0,llama a 0x002451A0 (CRT _ftol) seis veces para cuantizar los límites de la caja: no se iguala sin la función del CRT
+0x00111C50,llama a 0x00246290 (CRT _allshl) para las máscaras de 64 bits de las ranuras: no se iguala sin la función del CRT
+0x000FCB10,llama a middleware de audio/red (0x00242AF0, 0x00242B20, 0x00215D60, 0x00212CC0, 0x00211A40, 0x00211B00): no se iguala sin esas bibliotecas
+0x000FDC30,llama a middleware de red (0x00214B50, 0x00214CC0, 0x00214BF0): no se iguala sin esas bibliotecas
+0x001030A0,usa fpatan (cuatro veces) y llama a 0x002451A0 (CRT _ftol): no se puede igualar bit a bit
+0x0003DAA0,llama a bibliotecas D3D/XAPI (0x00352900, 0x001D2C39, 0x001D2CD9, 0x00352630, 0x0034FE20) y a 3D710/3D830 (auto_decomp)
+0x00040DA0,llama a bibliotecas D3D/XAPI (0x001CF711, 0x00352900, 0x0034FE90, 0x00351EF0...) (auto_decomp)
+0x0001BF70,llama a 0x0024524C (pow del CRT con ST0/ST1) (auto_decomp)
+0x00156150,usa fyl2x (log10 de la x87, como 0x001562B0): no se puede igualar bit a bit
+0x0018EC30,llama a 0x00243870 (CRT qsort) para ordenar la clasificación: no se iguala sin la función del CRT
+0x001B5C80,llama a 0x001D246C (XAPI QueryPerformanceCounter) y a 0x00244B00/0x00244990 (CRT _allmul/_alldiv): no se iguala sin esas bibliotecas
+0x001A0AF0,llama a 0x002451A0 (CRT _ftol): no se iguala sin la función del CRT
+0x00198330,usa fpatan (ángulo de la cámara de repetición): no se puede igualar bit a bit
+0x001AEE40,llama a 0x00244B00 (CRT _allmul): no se iguala sin la función del CRT
+0x001B71B0,llama a 0x00243BC6 (CRT): no se iguala sin la función del CRT
+0x0019B580,llama a 0x00243DF1 (CRT): no se iguala sin la función del CRT
+0x0018CF60,llama a 0x001E11C0 (biblioteca): no se iguala sin ella
+0x001A9FF0,llama a 0x001D2C39 y 0x001D2CD9 (XAPI): no se iguala sin esas bibliotecas
+0x0002EDC0,llama a funciones de biblioteca (fn_001D9810; fn_001D9660; fn_001D9720; direcciones 0x1D9810/0x1D9660/0x1D9720 ≥ 0x001CC000) y usa fptan (transcendental x87). (auto_decomp)
+0x00040870,la función llama a fn_001CF513 (0x001CF513); código de biblioteca (dirección ≥ 0x001CC000). (auto_decomp)
+0x00011900,usa fsin y fcos (x87) (auto_decomp)
+0x0003D8A0,llama a funciones de biblioteca (XAPI/D3D; direcciones ≥ 0x001CC000) (auto_decomp)
+0x001A34B0,llama a 0x002451A0 (CRT _ftol): no se iguala sin la función del CRT
+0x001B6280,llama a middleware de red/audio (0x00210CF0..0x00215D60) y al CRT: no se iguala sin esas bibliotecas
+0x00182470,llama a 0x002451A0 (CRT _ftol): no se iguala sin la función del CRT
+0x00182860,llama a 0x002451A0 (CRT _ftol): no se iguala sin la función del CRT
+0x00181E20,llama a 0x002451A0 (CRT _ftol): no se iguala sin la función del CRT
+0x0018A510,usa fsin y fcos: no se puede igualar bit a bit
+0x001BFB20,llama a 0x001DAF60 y 0x001DAF90 (D3D): no se iguala sin la biblioteca
+0x00135380,llama directamente a funciones de biblioteca (fn_001F74E0; fn_001F7B50; fn_001F7BA0; fn_001F7B90; todas ≥ 0x001CC000). (auto_decomp)
+0x000215B0,llama directamente a funciones de biblioteca (fn_001CFD39; fn_0034C680; fn_001D9640; fn_001D97E0; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x00023060,llama directamente a funciones de biblioteca (fn_001D02CA; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0002F090,llama directamente a funciones de biblioteca (fn_0034F7E0; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0002F750,llama directamente a funciones de biblioteca (fn_0034C680; fn_001D9640; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x00032230,llama directamente a funciones de biblioteca (fn_00351C80; fn_00351B10; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0003CAB0,llama directamente a funciones de biblioteca (fn_001CFCD3; fn_0034F7E0; fn_001D2C39; fn_001DEC30; fn_0024524C; fn_002451A0; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x00040A30,llama directamente a funciones de biblioteca (fn_00243BC6; fn_00352900; fn_001D2C39; fn_001D2CD9; fn_00352590; fn_00351EF0; fn_00352630; fn_00361780; fn_00243C22; fn_003617F4; fn_00243C1D; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0004DF10,llama directamente a funciones de biblioteca (fn_002435C5; fn_00245001; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0005A840,llama directamente a funciones de biblioteca (fn_00243BC6; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x00103550,llama directamente a funciones de biblioteca (fn_002451A0; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x00103D50,llama directamente a funciones de biblioteca (fn_002451A0; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0010C9C0,llama directamente a funciones de biblioteca (fn_002435C5; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x00110EF0,llama directamente a funciones de biblioteca (fn_00243870; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x00115530,llama directamente a funciones de biblioteca (fn_00246290; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0012A610,usa fpatan (resultado no reproducible exactamente) (sin modelo) (auto_decomp)
+0x00134E00,llama directamente a funciones de biblioteca (fn_002435C5; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x00138290,llama directamente a funciones de biblioteca (fn_002435C5; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0013B7C0,llama directamente a funciones de biblioteca (fn_002435C5; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0013ED60,llama directamente a funciones de biblioteca (fn_00244010; fn_002435C5; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0013F280,llama directamente a funciones de biblioteca (fn_0020A5B0; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x00140530,llama directamente a funciones de biblioteca (fn_001CC7A0; fn_001CD160; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001431B0,llama directamente a funciones de biblioteca (fn_001CC7A0; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x00143820,llama directamente a funciones de biblioteca (fn_002435C5; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x00146870,llama directamente a funciones de biblioteca (fn_001CD190; fn_001CD540; fn_001CC7A0; fn_00244145; fn_002435C5; fn_001CDC90; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001472E0,llama directamente a funciones de biblioteca (fn_001CD160; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x00147B40,llama directamente a funciones de biblioteca (fn_00244145; fn_002435C5; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001484E0,llama directamente a funciones de biblioteca (fn_001CC7A0; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0014B940,llama directamente a funciones de biblioteca (fn_001CC620; fn_002435C5; fn_001FB490; fn_001FB4D0; fn_001CD190; fn_001CD160; fn_001CC2F0; fn_001F9750; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0014CBC0,llama directamente a funciones de biblioteca (fn_001FB490; fn_001FB4D0; fn_001CD190; fn_001CC7A0; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0014D200,llama directamente a funciones de biblioteca (fn_001FB490; fn_001FB4D0; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0014D600,llama directamente a funciones de biblioteca (fn_001CD540; fn_001CDC90; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0014D930,llama directamente a funciones de biblioteca (fn_001CDC90; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0014DBE0,llama directamente a funciones de biblioteca (fn_001CDC90; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0014DE90,llama directamente a funciones de biblioteca (fn_001CDC90; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0014E130,llama directamente a funciones de biblioteca (fn_001CDC90; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0014E850,llama directamente a funciones de biblioteca (fn_001CDC90; fn_001CD490; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0014EFF0,llama directamente a funciones de biblioteca (fn_001CD540; fn_001CDC90; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0014F1E0,llama directamente a funciones de biblioteca (fn_001CDC90; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0014F470,llama directamente a funciones de biblioteca (fn_001CD160; fn_001CDC90; fn_001CD490; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0014F720,llama directamente a funciones de biblioteca (fn_001CDC90; fn_001CD490; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0014F9D0,llama directamente a funciones de biblioteca (fn_001CDC90; fn_001CD490; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x00150380,llama directamente a funciones de biblioteca (fn_001CD540; fn_001CDC90; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001505A0,llama directamente a funciones de biblioteca (fn_001CD540; fn_001CDC90; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001509B0,llama directamente a funciones de biblioteca (fn_001CDC90; fn_001CC7A0; fn_001FB490; fn_001FB4D0; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001511C0,llama directamente a funciones de biblioteca (fn_001F96A0; fn_001F9750; fn_002435C5; fn_001CC4D0; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001517D0,llama directamente a funciones de biblioteca (fn_001CDC90; fn_001CC7A0; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x00151A00,llama directamente a funciones de biblioteca (fn_001CDC90; fn_001CC7A0; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x00151CD0,llama directamente a funciones de biblioteca (fn_001FB490; fn_001FB4D0; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x00152740,llama directamente a funciones de biblioteca (fn_001CD540; fn_001CC7A0; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x00152B40,llama directamente a funciones de biblioteca (fn_0020A560; fn_0020B800; fn_0020C010; fn_0020BFF0; fn_0020C060; fn_001F6730; fn_001F6770; fn_001F5E60; fn_0020C680; fn_001F5DD0; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x00154800,llama directamente a funciones de biblioteca (fn_001CE500; fn_001CE8C0; fn_001CEA60; fn_001CF170; fn_001CEDB0; fn_001CF150; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x00154B40,llama directamente a funciones de biblioteca (fn_001CE500; fn_001CC4D0; fn_001CE8C0; fn_001CEA60; fn_001CF170; fn_001CEDB0; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x00154DB0,llama directamente a funciones de biblioteca (fn_001CE500; fn_001CF130; fn_001CC4D0; fn_001CE8C0; fn_001CEA60; fn_001CF170; fn_001CEDB0; fn_001CF150; fn_001CECE0; fn_001CE540; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x00155A60,llama directamente a funciones de biblioteca (fn_002F7819; fn_002F64B0; fn_002F5AF1; fn_001D0635; fn_001D0616; fn_001D11A6; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x00162120,llama directamente a funciones de biblioteca (fn_002435C5; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x00016FB0,llama directamente a funciones de biblioteca (fn_002F5AFB; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0005A210,llama a fn_001C1EE0; que está en la zona de biblioteca (≥ 0x001CC000 no; pero su código usa registros ocultos como ESI y no tiene prototipo ni fichero decompilado); y la función es demasiado grande e incierta para decompilarla 1:1 sin inventar sus argumentos ocultos. (auto_decomp)
+0x0010D0E0,llama a fn_000FF560; que usa rsqrtss (normalización de vectores); y la regla del método prohíbe decompilar funciones que dependan de rsqrtss; además llama a código de biblioteca desde fn_0012B790 (rutina de gran tamaño con SSE no verificable aquí). (auto_decomp)
+0x001814D0,la función es demasiado ambigua para decompilar 1:1 con fiabilidad. Llama a fn_00182860 y fn_001834E0; que no tienen prototipo conocido y usan una convención con registros ocultos (EAX; ECX) más 7-9 argumentos en la pila. Además; mezcla operaciones SSE empaquetadas (shufps; mulps; addps) con copias  (auto_decomp)
+0x001A2490,el desensamblado está cortado en 0x1A2AD7; en mitad del bucle final con la llamada a fn_001A5C20. Faltan el resto de esa llamada; el bucle posterior y el epílogo de la función; y no se pueden inventar sin romper la equivalencia bit a bit. (auto_decomp)
+0x0012E8D0,la función llama a fn_000FF560; que usa rsqrtss (regla: no decompilar); y además depende de muchos registros ocultos (EBX/ESI) y de una gran cantidad de código SSE de pila de 0x124 bytes. (auto_decomp)
+0x00180B60,la función es demasiado grande e intrincada para decompilarla con fiabilidad bit a bit (SSE empaquetado con sqrtss; pila con argumentos ocultos en registros hacia fn_00181E20 cuyo prototipo completo no se ha dado; y flujo con tabla de saltos); y no puedo garantizar una equivalencia exacta sin invent (auto_decomp)
+0x0005E1D0,la firma obligatoria `fn_0005E1D0(uint32_t s)` no puede ser fiel al original porque la función recibe un argumento oculto en EAX (puntero a dos floats; leído en `[eax]` y `[eax+4]` sin que nada lo asigne antes). Además; el desensamblado llega cortado en 0x5E8B7; así que el epílogo de la rama de sali (auto_decomp)
+0x001125F0,la función llama a fn_000FF560; que usa rsqrtss (normalización con raíz inversa aproximada); y las instrucciones rsqrtss no se pueden reproducir bit a bit en ARM. (auto_decomp)
+0x0012DA40,la función es demasiado grande y compleja (3392 bytes; ~60 llamadas con dobles a matrices en pila y unos 20 locales con dirección tomada) y depende de fn_00129140; que no tiene prototipo ni decompilación. No puedo verificar su convención (argumentos ocultos en EAX/ECX/pila) a partir del desensamblad (auto_decomp)
+0x001243D0,la función es demasiado grande (4382 bytes) y con muchos locales SSE en la pila; salidas parciales del desensamblado (el listado termina en 0x1254ED sin el epílogo) y varios llamados con convenciones de registros ocultos. No se puede garantizar una decompilación 1:1 fiable. (auto_decomp)
+0x00031300,el banco no genera datos coherentes (el original falla con datos al azar); C escrito por el modelo; falta prueba con datos construidos (auto_decomp)
+0x00051B70,el banco no genera datos coherentes (el original falla con datos al azar); C escrito por el modelo; falta prueba con datos construidos (auto_decomp)
+0x00056FB0,el banco no genera datos coherentes (el original falla con datos al azar); C escrito por el modelo; falta prueba con datos construidos (auto_decomp)
+0x0010A860,el banco no genera datos coherentes (el original falla con datos al azar); C escrito por el modelo; falta prueba con datos construidos (auto_decomp)
+0x00110820,el banco no genera datos coherentes (el original falla con datos al azar); C escrito por el modelo; falta prueba con datos construidos (auto_decomp)
+0x00113D60,el banco no genera datos coherentes (el original falla con datos al azar); C escrito por el modelo; falta prueba con datos construidos (auto_decomp)
+0x00146DB0,el banco no genera datos coherentes (el original falla con datos al azar); C escrito por el modelo; falta prueba con datos construidos (auto_decomp)
+0x00148CF0,el banco no genera datos coherentes (el original falla con datos al azar); C escrito por el modelo; falta prueba con datos construidos (auto_decomp)
+0x00160B80,el banco no genera datos coherentes (el original falla con datos al azar); C escrito por el modelo; falta prueba con datos construidos (auto_decomp)
+0x00160ED0,el banco no genera datos coherentes (el original falla con datos al azar); C escrito por el modelo; falta prueba con datos construidos (auto_decomp)
+0x001677F0,el banco no genera datos coherentes (el original falla con datos al azar); C escrito por el modelo; falta prueba con datos construidos (auto_decomp)
+0x0017A430,el banco no genera datos coherentes (el original falla con datos al azar); C escrito por el modelo; falta prueba con datos construidos (auto_decomp)
+0x00184290,el banco no genera datos coherentes (el original falla con datos al azar); C escrito por el modelo; falta prueba con datos construidos (auto_decomp)
+0x00187210,el banco no genera datos coherentes (el original falla con datos al azar); C escrito por el modelo; falta prueba con datos construidos (auto_decomp)
+0x0018AEF0,el banco no genera datos coherentes (el original falla con datos al azar); C escrito por el modelo; falta prueba con datos construidos (auto_decomp)
+0x001907D0,el banco no genera datos coherentes (el original falla con datos al azar); C escrito por el modelo; falta prueba con datos construidos (auto_decomp)
+0x00198730,el banco no genera datos coherentes (el original falla con datos al azar); C escrito por el modelo; falta prueba con datos construidos (auto_decomp)
+0x00199870,el banco no genera datos coherentes (el original falla con datos al azar); C escrito por el modelo; falta prueba con datos construidos (auto_decomp)
+0x001A3810,el banco no genera datos coherentes (el original falla con datos al azar); C escrito por el modelo; falta prueba con datos construidos (auto_decomp)
+0x001A5CB0,el banco no genera datos coherentes (el original falla con datos al azar); C escrito por el modelo; falta prueba con datos construidos (auto_decomp)
+0x001A6EE0,el banco no genera datos coherentes (el original falla con datos al azar); C escrito por el modelo; falta prueba con datos construidos (auto_decomp)
+0x001AAD30,el banco no genera datos coherentes (el original falla con datos al azar); C escrito por el modelo; falta prueba con datos construidos (auto_decomp)
+0x001BF4F0,el banco no genera datos coherentes (el original falla con datos al azar); C escrito por el modelo; falta prueba con datos construidos (auto_decomp)
+0x001B0310,casi verificada: pasa 2946 de 3000 casos del banco antes del primer fallo; la diferencia aparece con un eje fuera de rango que lee pila sin inicializar del original; C escrito; falta cerrar la diferencia (auto_decomp)
+0x0010AFF0,casi verificada: pasa 2562 de 3000 casos del banco antes del primer fallo; un argumento de una llamada del final (float frente a puntero) difiere en un caso raro; C escrito; falta cerrar la diferencia (auto_decomp)
+0x00184930,casi verificada: pasa 2323 de 3000 casos del banco antes del primer fallo; los argumentos 6 y 7 de una llamada de una rama rara difieren; C escrito; falta cerrar la diferencia (auto_decomp)
+0x001A2EC0,casi verificada: pasa 2484 de 3000 casos del banco antes del primer fallo; el tercer argumento de una llamada difiere en una rama rara; C escrito; falta cerrar la diferencia (auto_decomp)
+0x001B13F0,casi verificada: pasa 1481 de 3000 casos del banco antes del primer fallo; un campo de 16 bytes difiere en una rama rara; C escrito; falta cerrar la diferencia (auto_decomp)
+0x00128580,casi verificada: pasa 821 de 3000 casos del banco; falla en un caso con tablas de índices y normales solapadas en memoria (datos al azar); C escrito; falta cerrar la diferencia (auto_decomp)
+0x00123DC0,casi verificada: revisada línea a línea contra el desensamblado (todas las ramas) y pasa los casos hasta un caso con operandos float minúsculos (punteros leídos como float) donde el emulador x86 e ARM difieren inf/NaN; C escrito; falta cerrar con datos float acotados (a mano)
+0x00016DC0,C escrito sin prueba: el método 1 de la vtable se llama con convenciones distintas (stdcall en un objeto, thiscall en otros); revisado contra el desensamblado
+0x0001A7B0,llama directamente a funciones de biblioteca (fn_001D9640; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0003A950,llama directamente a funciones de biblioteca (fn_0034F150; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x00015560,llama directamente a funciones de biblioteca (fn_002CCCF1; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001C6D80,llama directamente a funciones de biblioteca (fn_0034FD40; fn_001D8110; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001C9790,llama directamente a funciones de biblioteca (fn_002451A0; fn_002CCEBC; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001C1E20,llama directamente a funciones de biblioteca (fn_0034E200; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001AD3F0,llama directamente a funciones de biblioteca (fn_0034F150; fn_001D80D0; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001AD8B0,llama directamente a funciones de biblioteca (fn_001D80D0; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001AD980,llama directamente a funciones de biblioteca (fn_001D80D0; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x000395D0,llama directamente a funciones de biblioteca (fn_001DAF60; fn_001DAF90; fn_0034FBE0; fn_0034ED40; fn_00243AF3; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001AE6E0,llama directamente a funciones de biblioteca (fn_0034CF90; fn_0034D8D0; fn_0034CC40; fn_0034C680; fn_001D9640; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x000C6AC0,llama directamente a funciones de biblioteca (fn_002451A0; fn_002435C5; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x000F35E0,llama directamente a funciones de biblioteca (fn_0034FC90; fn_001D8110; fn_0034FD40; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x00015290,llama directamente a funciones de biblioteca (fn_002435C5; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001CB0D0,llama directamente a funciones de biblioteca (fn_0020C030; fn_0020C060; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0003AA50,llama directamente a funciones de biblioteca (fn_0034ED40; fn_0034FC90; fn_001D80D0; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001B3A60,llama directamente a funciones de biblioteca (fn_001D1DBD; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001B3D30,llama directamente a funciones de biblioteca (fn_001D11FC; fn_001D17F5; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001B4040,llama directamente a funciones de biblioteca (fn_001D19C8; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001B3E20,llama directamente a funciones de biblioteca (fn_002461A0; fn_001D16C8; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001B3A80,llama directamente a funciones de biblioteca (fn_001D1891; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001B39D0,llama directamente a funciones de biblioteca (fn_001D1891; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001B3D90,llama directamente a funciones de biblioteca (fn_001D1387; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001B35B0,llama directamente a funciones de biblioteca (fn_00243C30; fn_00244F61; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001C90B0,llama directamente a funciones de biblioteca (fn_001D98D0; fn_001DD520; fn_001E0CC0; fn_001D9660; fn_001D9720; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001C8FD0,llama directamente a funciones de biblioteca (fn_001D98D0; fn_001DD520; fn_001E0CC0; fn_001DEC30; fn_001D9660; fn_001D9720; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001C9A20,llama directamente a funciones de biblioteca (fn_001F70D0; fn_001F7450; fn_001F6C20; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001C9EF0,llama directamente a funciones de biblioteca (fn_001F6FD0; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001CB840,llama directamente a funciones de biblioteca (fn_001F93E0; fn_001F6730; fn_001F6770; fn_001F5E60; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001C76B0,llama directamente a funciones de biblioteca (fn_0034CC00; fn_00352590; fn_0034CC40; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001B3EE0,llama directamente a funciones de biblioteca (fn_001D1891; fn_001D06EC; fn_001D0914; fn_001D17F5; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001CA710,llama directamente a funciones de biblioteca (fn_001F7E20; fn_0020A5A0; fn_001F7B90; fn_001CD5C0; fn_001CC1C0; fn_001CE410; fn_001D2594; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001CABE0,llama directamente a funciones de biblioteca (fn_001F8EA0; fn_001F8910; fn_0020B800; fn_001F6730; fn_001F6770; fn_001F5E60; fn_001F5DD0; fn_0020C680; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001C7510,llama directamente a funciones de biblioteca (fn_0034F7E0; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x000B5360,llama directamente a funciones de biblioteca (fn_001D0348; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0006E940,llama directamente a funciones de biblioteca (fn_00211A80; fn_00211A90; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0006D320,llama directamente a funciones de biblioteca (fn_00216810; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001C72F0,llama directamente a funciones de biblioteca (fn_0034E550; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001C6EF0,llama directamente a funciones de biblioteca (fn_001DAF60; fn_001DAF90; fn_0034CAF0; fn_0034FD40; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0006D6E0,llama directamente a funciones de biblioteca (fn_00245001; fn_00211A80; fn_00211A90; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001B3BA0,llama directamente a funciones de biblioteca (fn_001D19C8; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001B3B10,llama directamente a funciones de biblioteca (fn_001D1891; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001B37B0,llama directamente a funciones de biblioteca (fn_00243F80; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x0014A820,llama directamente a funciones de biblioteca (fn_001F5D50; fn_001F5C40; fn_0020B780; fn_001D04B2; fn_0020A3A0; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001686C0,llama directamente a funciones de biblioteca (fn_00246290; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x00069AE0,llama directamente a funciones de biblioteca (fn_0F5CF09C; ≥ 0x001CC000) (sin modelo) (auto_decomp)
+0x001C1610,llama a D3DDevice_SetPalette (fn_0034E200, biblioteca D3D): sustituir por la capa de dibujo nativa
+0x0024361D,función incompleta de 1 byte sin retorno (0x0024361D: push esi; caída a la siguiente instrucción) (auto_decomp)
+0x002000F0,usa fyl2x (resultado no reproducible exactamente) (sin modelo) (auto_decomp)
+0x0024B9D6,usa SEH (__SEH_prolog 0x00244B34 / __SEH_epilog 0x0024BA2D; cambia EBP y la disposición de la pila tras el call) (auto_decomp)

@@ -1,0 +1,170 @@
+direccion,tamano,llamadas,llamadores,constantes,nombre
+0x001CDC90,282,40,33,,
+0x001D2C39,160,39,5,,
+0x001C9D90,348,35,24,,
+0x001FB490,62,33,17,,audio: audio_voz_set_param (voz+0x28; +0x74 = D_0041BC40)
+0x001FB4D0,87,33,17,0xB,audio: audio_voz_set_onda (voz+0x64; +0x78 = frecuencia; mensaje 0xB)
+0x001C6C10,102,31,14,0x8,
+0x001CC7A0,797,18,15,0x4 0x5 0x6 0x7 0x9,
+0x001CA210,55,15,8,,
+0x001CD540,121,12,11,,
+0x001CA1A0,108,11,6,,
+0x001F5BD0,36,9,7,,audio: audio_bloquear (inicio de bloque de órdenes)
+0x001CA040,348,9,6,0x2F 0x100,
+0x0020A560,50,9,2,,audio: audio_efecto_set_datos (IDirectSound_SetEffectData)
+0x001CFD39,19,8,1,,
+0x001CD160,46,8,7,,
+0x001F5C00,38,7,5,,audio: audio_desbloquear (fin de bloque; contador D_0041B7D8)
+0x001CD190,100,7,7,0x3,
+0x001C1310,142,6,2,,
+0x001C1610,560,6,2,,
+0x001C8280,765,6,1,0x5 0x100,
+0x001DEAD0,56,6,1,,
+0x001C91E0,101,6,4,,
+0x001CB5D0,47,6,5,0x3,
+0x001CBCC0,112,6,3,,
+0x001CD490,163,6,4,,
+0x001CA8F0,109,5,4,,
+0x001D02CA,67,5,3,0x8,
+0x00215950,483,5,1,0x4 0x6 0x8 0xC,dirtysock: NetConnStatus (selectores de 4 letras)
+0x001F9750,53,5,4,,audio: audio_orden_con_semaforo_A (semáforo D_007644DC)
+0x001CDB20,150,4,4,0x10,
+0x001CC480,68,4,4,0x4 0x5,
+0x001CE5B0,110,4,4,0x7 0xA 0xB 0xE,
+0x001D2CD9,26,4,4,,
+0x00215D60,86,4,3,,dirtysock: NetConnIdle (llama a los clientes cada 5 ms)
+0x001CFCD3,73,4,3,0x3 0x4 0x8,
+0x00210DA0,142,4,1,0x3 0x4 0x5,dirtysock: lobby_campos_usuario (NUMUSR/USRPTR/VOCBAN/GAMERTAG)
+0x001CB580,67,4,4,,
+0x001CE500,53,4,4,,
+0x001CEA60,583,4,4,0x5 0x6 0x8 0x9 0xA 0x10,
+0x001CF170,343,4,4,,
+0x001CEDB0,143,4,4,0x8 0x9 0xA 0xB,
+0x001C1D60,182,4,3,,
+0x001D97E0,35,3,3,,
+0x001D033A,0,3,1,,
+0x001C6AB0,222,3,3,,
+0x001C6A20,141,3,3,0x10,
+0x001D9640,11,3,3,,
+0x001DD760,40,3,1,,
+0x001E0CC0,76,3,1,,renderware: RpAtomicSetFrame (engancha a la lista del frame +0x90 y lo marca con 0x001DD5E0)
+0x001D9890,51,3,1,,
+0x001CECE0,89,3,3,0x7 0xE 0xF 0x10,
+0x001CE540,47,3,3,,
+0x00213860,200,3,1,0x20 0x3A 0x3D,dirtysock: TagFieldFind (buscar "clave=" o "clave:")
+0x001C1840,171,3,1,0x30 0x39,
+0x001C99C0,91,3,1,,
+0x0020C060,24,3,2,,audio: audio_voz3d_set (+0x54; bandera 0x100)
+0x001C8FD0,210,3,1,,
+0x001D9660,180,3,1,,
+0x001D9720,180,3,1,,
+0x001C6C80,86,3,2,,
+0x001CE8C0,366,3,3,0x3 0x4 0x10 0x11,
+0x001CC4D0,32,3,3,,
+0x001CA630,214,3,3,,
+0x00214BD0,29,2,2,,dirtysock: xnet_tarea_cerrar (XOnlineTaskClose)
+0x00212CC0,212,2,2,0x5,dirtysock: proto_idle
+0x001C76B0,310,2,2,0xA,
+0x001C7980,326,2,1,0x100,
+0x001C6D80,95,2,2,0x8 0x18,
+0x001C72F0,544,2,2,0x3 0x4 0x5 0x3E 0x3F,
+0x001C6B90,127,2,2,,
+0x001F74E0,36,2,1,,audio: audio_enviar_mensaje (cola D_0041B890)
+0x001F7B50,50,2,1,,audio: audio_lista_insertar (lista D_0041B910)
+0x001D247D,20,2,1,,
+0x001CFCAA,41,2,2,0x4 0x103,
+0x001DEC30,143,2,1,,
+0x001CEE40,78,2,2,0x7 0xA 0xB 0xE,
+0x001D1830,97,2,1,,
+0x00211060,11,2,1,,dirtysock: lobby_estado
+0x00211010,29,2,1,0x4,dirtysock: lobby_estado_si
+0x00214150,75,2,1,0x2B 0x2D 0x30 0x39,dirtysock: TagFieldGetNumber (atoi)
+0x001E11C0,6,2,1,,renderware: RwEngineInstance (devuelve &D_00759794)
+0x001DEBD0,91,2,1,,
+0x0020BFB0,28,2,1,,audio: audio_voz3d_set_posicion (+0x2C..+0x34)
+0x0021C5E0,8,2,1,,dirtysock: lista_get (+0x14)
+0x001CC3D0,174,2,1,,
+0x001CC2F0,212,2,1,,
+0x001CBA80,281,2,2,0x3,
+0x001CDDB0,378,2,2,,
+0x001CF150,19,2,2,0xA 0xB,
+0x001F96A0,53,2,2,,audio: audio_orden_con_semaforo_B (semáforo D_007644DC)
+0x001CBE20,230,2,2,0x5 0x6,
+0x001C1960,101,2,2,,
+0x001D0635,183,2,2,0x10,
+0x001D0616,31,2,2,,
+0x001D11A6,86,2,2,,
+0x001C1EE0,200,2,1,,
+0x001CA9E0,93,1,1,,
+0x00211F70,32,1,1,,dirtysock: proto_cerrar
+0x00211F90,63,1,1,,dirtysock: proto_destruir
+0x001D1CDE,13,1,1,,
+0x001D1DDB,38,1,1,,
+0x001CA960,123,1,1,0x18,
+0x001CA710,334,1,1,0x3 0x4,
+0x001F7BA0,40,1,1,,audio: audio_lista_seleccionar (D_0041B91C)
+0x001F7B90,10,1,1,,audio: audio_set_global (D_003C1620)
+0x001F5A60,10,1,1,,audio: audio_set_global (D_0041B7C4)
+0x001F5A70,10,1,1,,audio: audio_set_global (D_0041B7C8)
+0x001CA860,101,1,1,0x17,
+0x001D0190,159,1,1,0x3 0x18,
+0x001C90B0,175,1,1,,
+0x001D246C,17,1,1,,
+0x00211A40,52,1,1,,dirtysock: proto_actualizar
+0x00211B00,71,1,1,,dirtysock: proto_enviar
+0x001CAA40,137,1,1,0x3 0x6 0x8,
+0x001D1C70,110,1,1,,
+0x001D1A72,84,1,1,0xF 0x10,
+0x001D1A20,82,1,1,0xF 0x10,
+0x001DF270,6,1,1,,
+0x001D2AFE,45,1,1,0x4 0x7 0x9,
+0x001D2B2B,40,1,1,0x4 0x104,
+0x001C86A0,228,1,1,0x3E 0x3F,
+0x00215580,204,1,1,,dirtysock: NetConnStartup (-nosecure/-coop; XOnlineStartup)
+0x00210CF0,104,1,1,,dirtysock: lobby_crear (0x17C4 bytes; tiempo límite 15 s)
+0x002143F0,396,1,1,0x20 0x22 0x25,dirtysock: TagFieldGetString
+0x00215000,58,1,1,0x14,dirtysock: SocketInetAddrToStr
+0x00211130,92,1,1,,dirtysock: lobby_invitacion_aceptada (XOnlineFriendsGetAcceptedGameInvite)
+0x001CF711,147,1,1,,
+0x001C7510,404,1,1,0x3 0xA,
+0x001DAF60,24,1,1,,
+0x001DAF90,34,1,1,,
+0x001DB5C0,192,1,1,,
+0x001DD6D0,25,1,1,,
+0x001ED5C0,235,1,1,0x4 0x8 0xC 0x30,renderware: registro_plugins_juego (8 plugins 0x501..0x50B con 0x001DB000 = Rp*RegisterPlugin)
+0x001DD850,89,1,1,0x11 0x2A,
+0x001D0340,8,1,1,,
+0x001DB510,170,1,1,,
+0x001DB0B0,195,1,1,0x3 0x11 0x18,
+0x001DB180,91,1,1,0x18,
+0x001DB1E0,49,1,1,,
+0x001D9650,11,1,1,,
+0x001CF513,254,1,1,,
+0x001C9330,642,1,1,,
+0x0020A5B0,32,1,1,0xC,audio: audio_efecto_set_params (12 dwords; ¿reverb I3DL2?)
+0x00214B50,117,1,1,0x8 0x31,dirtysock: xnet_sesion_crear
+0x00214CC0,278,1,1,,dirtysock: xnet_sesion_continuar (XOnlineTaskContinue)
+0x00214BF0,200,1,1,0x8 0xC,dirtysock: xnet_sesion_buscar
+0x001CA5A0,63,1,1,0x3,
+0x0020B800,39,1,1,,audio: audio_enviar_mensaje_2 (cola D_0041CE68)
+0x0020C010,24,1,1,,audio: audio_voz3d_set (+0xF8; bandera 0x10)
+0x0020BFF0,24,1,1,,audio: audio_voz3d_set (+0xF4; bandera 0x10)
+0x001F6730,53,1,1,,audio: audio_crear_objeto (tipo 0x10812)
+0x001F6770,55,1,1,0x5,audio: audio_tabla_añadir (entradas de 12 bytes)
+0x001F5E60,45,1,1,,audio: audio_crear_objeto_2 (tipo 0x10812)
+0x0020C680,22,1,1,,audio: audio_voz3d_set (+0xB4; bandera 0x800000)
+0x001F5DD0,19,1,1,,audio: audio_tabla_set
+0x001DBF30,94,1,1,,
+0x001D9810,71,1,1,,
+0x001CAD60,867,1,1,0x7,
+0x001C1B00,83,1,1,,
+0x0021C6C0,207,1,1,0x4,dirtysock: lista_filtrar
+0x0021C5F0,33,1,1,,dirtysock: lista_get_indice
+0x00215040,57,1,1,,dirtysock: SocketInetStrToAddr
+0x001C2B50,331,1,1,,
+0x001CC620,85,1,1,,
+0x001D1891,32,1,1,,
+0x001CF130,18,1,1,0x9,
+0x001CBDA0,42,1,1,,
+0x001CDC40,67,1,1,,
+0x001CC060,174,1,1,,

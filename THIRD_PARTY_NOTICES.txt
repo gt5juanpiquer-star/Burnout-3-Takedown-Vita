@@ -1,0 +1,34 @@
+Burnout 3: Takedown Vita - third-party software notices
+=========================================================
+
+This application includes the following third-party libraries, statically linked
+into eboot.bin. Many thanks to their authors.
+
+1. vitaGL - by Rinnegatamante and contributors
+   https://github.com/Rinnegatamante/vitaGL
+   License: GNU Lesser General Public License v3.0 (LGPL-3.0), see LGPL-3.0.txt and GPL-3.0.txt.
+   This build uses a MODIFIED vitaGL (base commit 464876a). The modifications are published in
+   patches/vitaGL-burnout3.patch in the source repository, together with the build script
+   scripts/compilar_vitagl.sh (flags: HAVE_SHADER_CACHE=1 NO_DEBUG=1 HAVE_VERTEX_LAYOUT_CACHE=1).
+
+2. vitaShaRK - by Rinnegatamante
+   https://github.com/Rinnegatamante/vitaShaRK
+   License: GNU Lesser General Public License v3.0 (LGPL-3.0), see LGPL-3.0.txt and GPL-3.0.txt.
+   Used unmodified, as distributed by VitaSDK.
+
+3. FFmpeg 9.0.2 (libavcodec, libavformat, libavutil; WMA v2 decoder only)
+   https://ffmpeg.org
+   License: GNU Lesser General Public License v2.1 or later (LGPL-2.1+), see LGPL-2.1.txt.
+   Used unmodified; configure options are in scripts/compilar_ffmpeg_wma.sh in the source repository.
+
+4. math-neon (libmathneon, as distributed by VitaSDK) - MIT license.
+
+Source code and relinking
+-------------------------
+The complete source code of this port, the vitaGL patch and the build scripts needed to rebuild
+eboot.bin and relink it against a modified version of any of the LGPL libraries above are
+available at:
+    https://github.com/gt5juanpiquer-star/Burnout-3-Takedown-Vita
+
+Burnout 3: Takedown is (c) Criterion Games / Electronic Arts. This is an unofficial, non-commercial
+fan port; no game data is included. You need your own copy of the game.

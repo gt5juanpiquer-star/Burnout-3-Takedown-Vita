@@ -1,0 +1,8 @@
+settings set auto-confirm true
+process launch --stop-at-entry -o /tmp/host_out.log -e /tmp/host_err.log
+watchpoint set expression -w write -s 4 -- (char *)&xb_espacio + 0x759794
+watchpoint modify -c '(*(unsigned *)((char *)&xb_espacio + 0x759794)) >= 0x400000' 1
+continue
+bt 40
+register read pc
+quit

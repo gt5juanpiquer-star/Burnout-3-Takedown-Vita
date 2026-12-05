@@ -1,0 +1,112 @@
+diff --git a/source/custom_shaders.c b/source/custom_shaders.c
+index 3b91d11..e68b653 100644
+--- a/source/custom_shaders.c
++++ b/source/custom_shaders.c
+@@ -129,6 +129,7 @@ char vgl_file_cache_path[256];
+ 		disable_draw_attrib(i) \
+ 	}	
+ 
++
+ #define handle_packed_attrib() \
+ 	if (cur_vao->vertex_attrib_state & (1 << attr_idx)) { \
+ 		attributes[i].offset = cur_vao->vertex_attrib_offsets[attr_idx] - cur_vao->vertex_attrib_offsets[p->attr_map[0]]; \
+@@ -374,6 +375,22 @@ typedef struct {
+ #endif
+ } program;
+ 
++/* Burnout 3 (29-nov): vitaGL decidía «intercalado» mirando solo los atributos 0 y 1; si otro atributo venía de otro bloque (arrays de
++ * cliente separados) lo leía a (puntero - puntero del 0) dentro de la copia de (máx+1)·paso bytes: lecturas fuera de la memoria copiada y
++ * «GPU Driver detects GPU Crash». Ahora todos los atributos activos deben caer dentro del primer paso y tener el mismo paso. */
++static inline __attribute__((always_inline)) GLboolean vgl_b3_packed_ok(program *p, SceGxmVertexStream *streams) {
++	uint32_t o0 = cur_vao->vertex_attrib_offsets[p->attr_map[0]];
++	for (int i = 1; i < p->attr_num; i++) {
++		uint8_t a = p->attr_map[i];
++		if (!(cur_vao->vertex_attrib_state & (1 << a)))
++			continue;
++		uint32_t o = cur_vao->vertex_attrib_offsets[a];
++		if (o < o0 || o >= o0 + streams[0].stride || streams[i].stride != streams[0].stride)
++			return GL_FALSE;
++	}
++	return GL_TRUE;
++}
++
+ #if defined(HAVE_VERTEX_LAYOUT_CACHE) && !defined(STRICT_DRAW_COMPLIANCE) && !defined(DRAW_SPEEDHACK)
+ enum {
+ 	VERTEX_LAYOUT_MULTI_DRAW,
+@@ -962,7 +979,7 @@ void _glMultiDrawArrays_CustomShadersIMPL(SceGxmPrimitiveType gxm_p, uint16_t *i
+ 			}
+ 		}
+ #ifndef STRICT_DRAW_COMPLIANCE
+-		if (is_packed && (!(cur_vao->vertex_attrib_offsets[p->attr_map[0]] + streams[0].stride > cur_vao->vertex_attrib_offsets[p->attr_map[1]] && cur_vao->vertex_attrib_offsets[p->attr_map[1]] > cur_vao->vertex_attrib_offsets[p->attr_map[0]])))
++		if (is_packed && (!(cur_vao->vertex_attrib_offsets[p->attr_map[0]] + streams[0].stride > cur_vao->vertex_attrib_offsets[p->attr_map[1]] && cur_vao->vertex_attrib_offsets[p->attr_map[1]] > cur_vao->vertex_attrib_offsets[p->attr_map[0]]) || !vgl_b3_packed_ok(p, streams)))
+ 			is_packed = GL_FALSE;
+ 	}
+ #endif
+@@ -1219,7 +1236,7 @@ GLboolean _glDrawArrays_CustomShadersIMPL(GLint first, GLsizei count, GLboolean
+ 			}
+ 		}
+ #ifndef STRICT_DRAW_COMPLIANCE
+-		if (is_packed && (!(cur_vao->vertex_attrib_offsets[p->attr_map[0]] + streams[0].stride > cur_vao->vertex_attrib_offsets[p->attr_map[1]] && cur_vao->vertex_attrib_offsets[p->attr_map[1]] > cur_vao->vertex_attrib_offsets[p->attr_map[0]])))
++		if (is_packed && (!(cur_vao->vertex_attrib_offsets[p->attr_map[0]] + streams[0].stride > cur_vao->vertex_attrib_offsets[p->attr_map[1]] && cur_vao->vertex_attrib_offsets[p->attr_map[1]] > cur_vao->vertex_attrib_offsets[p->attr_map[0]]) || !vgl_b3_packed_ok(p, streams)))
+ 			is_packed = GL_FALSE;
+ 	}
+ #endif
+@@ -1527,7 +1544,7 @@ GLboolean _glDrawElements_CustomShadersIMPL(uint16_t *idx_buf, GLsizei count, ui
+ 			}
+ 		}
+ #ifndef STRICT_DRAW_COMPLIANCE
+-		if (is_packed && (!(cur_vao->vertex_attrib_offsets[p->attr_map[0]] + streams[0].stride > cur_vao->vertex_attrib_offsets[p->attr_map[1]] && cur_vao->vertex_attrib_offsets[p->attr_map[1]] > cur_vao->vertex_attrib_offsets[p->attr_map[0]])))
++		if (is_packed && (!(cur_vao->vertex_attrib_offsets[p->attr_map[0]] + streams[0].stride > cur_vao->vertex_attrib_offsets[p->attr_map[1]] && cur_vao->vertex_attrib_offsets[p->attr_map[1]] > cur_vao->vertex_attrib_offsets[p->attr_map[0]]) || !vgl_b3_packed_ok(p, streams)))
+ 			is_packed = GL_FALSE;
+ 	} else if (!target_vbo)
+ 		is_full_vbo = GL_FALSE;
+diff --git a/source/gxm.c b/source/gxm.c
+index 4cbb40b..cd2e9c7 100644
+--- a/source/gxm.c
++++ b/source/gxm.c
+@@ -763,19 +763,19 @@ void vglSwapBuffers(GLboolean has_commondialog) {
+ 	static uint32_t frame_start_profiler_cnt = 0;
+ 	frame_profiler_cnt += tick - frame_start_profiler_cnt;
+ 	if ((vgl_framecount % 30) == 0) {
+-		vgl_log("-----------------------------------------\n");
+-		vgl_log("Last 30 frames took %ums to be processed.\n", frame_profiler_cnt / 1000);
+-		vgl_log("%ums spent processing %u fixed-function pipeline non-immediate draw calls.\n", ffp_draw_profiler_cnt / 1000, ffp_draw_cnt);
+-		vgl_log("%ums spent setting up fixed-function pipeline states.\n", ffp_reload_profiler_cnt / 1000);
+-		vgl_log("%ums spent processing %u shaders pipeline draw calls.\n", shaders_draw_profiler_cnt / 1000, shaders_draw_cnt);
+-		vgl_log("%ums spent waiting for GPU to process frames.\n", gpu_stall_cnt / 1000);
+-		vgl_log("-----------------------------------------\n");
++		vgl_prof("-----------------------------------------\n");
++		vgl_prof("Last 30 frames took %ums to be processed.\n", frame_profiler_cnt / 1000);
++		vgl_prof("%ums spent processing %u fixed-function pipeline non-immediate draw calls.\n", ffp_draw_profiler_cnt / 1000, ffp_draw_cnt);
++		vgl_prof("%ums spent setting up fixed-function pipeline states.\n", ffp_reload_profiler_cnt / 1000);
++		vgl_prof("%ums spent processing %u shaders pipeline draw calls.\n", shaders_draw_profiler_cnt / 1000, shaders_draw_cnt);
++		vgl_prof("%ums spent waiting for GPU to process frames.\n", gpu_stall_cnt / 1000);
++		vgl_prof("-----------------------------------------\n");
+ #if defined(HAVE_VERTEX_LAYOUT_CACHE) && !defined(STRICT_DRAW_COMPLIANCE) && !defined(DRAW_SPEEDHACK)
+-		vgl_log("Vertex layout cache stats: %u hits, %u misses.\n", vgl_vcache_stats.layout_hits, vgl_vcache_stats.layout_misses);
++		vgl_prof("Vertex layout cache stats: %u hits, %u misses.\n", vgl_vcache_stats.layout_hits, vgl_vcache_stats.layout_misses);
+ #endif
+-		vgl_log("Vertex shaders cache stats: %u calls, %u cache hits (%u MRU, %u table), %u cache misses, %u cache evictions.\n", vgl_vcache_stats.calls_num, vgl_vcache_stats.hits, vgl_vcache_stats.mru_hits, vgl_vcache_stats.table_hits, vgl_vcache_stats.gen_calls, vgl_vcache_stats.evictions);
+-		vgl_log("%uus spent inside vertex shaders patching (%uus MRU, %uus table, %uus cache gens).\n", vgl_vcache_stats.total_us, vgl_vcache_stats.mru_us, vgl_vcache_stats.table_us, vgl_vcache_stats.gen_us);
+-		vgl_log("-----------------------------------------\n");
++		vgl_prof("Vertex shaders cache stats: %u calls, %u cache hits (%u MRU, %u table), %u cache misses, %u cache evictions.\n", vgl_vcache_stats.calls_num, vgl_vcache_stats.hits, vgl_vcache_stats.mru_hits, vgl_vcache_stats.table_hits, vgl_vcache_stats.gen_calls, vgl_vcache_stats.evictions);
++		vgl_prof("%uus spent inside vertex shaders patching (%uus MRU, %uus table, %uus cache gens).\n", vgl_vcache_stats.total_us, vgl_vcache_stats.mru_us, vgl_vcache_stats.table_us, vgl_vcache_stats.gen_us);
++		vgl_prof("-----------------------------------------\n");
+ 		frame_profiler_cnt = 0;
+ 		ffp_draw_profiler_cnt = 0;
+ 		ffp_reload_profiler_cnt = 0;
+diff --git a/source/utils/debug_utils.h b/source/utils/debug_utils.h
+index d289d2c..0752efd 100644
+--- a/source/utils/debug_utils.h
++++ b/source/utils/debug_utils.h
+@@ -35,6 +35,10 @@ char *get_gxm_error_literal(uint32_t code);
+ #else
+ #define vgl_log(...)
+ #endif
++#ifdef HAVE_PROFILING
++extern void boot_log(const char *fmt, ...);      /* burnout3-vita: el perfilador de vitaGL escribe en nuestro registro (UDP) */
++#define vgl_prof boot_log
++#endif
+ 
+ #ifdef __cplusplus
+ }

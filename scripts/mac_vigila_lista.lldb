@@ -1,0 +1,5 @@
+settings set auto-confirm true
+process launch --stop-at-entry -o /tmp/host_out.log -e /tmp/host_err.log
+watchpoint set expression -w write -s 4 -- (char *)&xb_espacio + 0x54FD28
+watchpoint command add -o "bt 10" -o "process continue" 1
+process continue

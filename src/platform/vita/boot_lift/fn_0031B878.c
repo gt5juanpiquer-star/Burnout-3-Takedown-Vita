@@ -1,0 +1,55 @@
+/* 0x0031B878 — elevado automáticamente de 21 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
+#include "decomp/decomp.h"
+#include "decomp/lift.h"
+typedef uint32_t (*lfn1)(uint32_t);
+
+uint32_t fn_0031B878(uint32_t ecx, uint32_t a_s0)
+{
+    XB_COV(7616);
+    uint32_t sp0 = xb_pila_sp;
+    uint32_t lf_base = xb_local(80), esp;
+    uint32_t eax = 0;
+    uint32_t edx = 0;
+    uint32_t ebx = 0;
+    uint32_t ebp = 0;
+    uint32_t esi = 0;
+    uint32_t edi = 0;
+    XMM xm0 = {{0}};
+    XMM xm1 = {{0}};
+    XMM xm2 = {{0}};
+    XMM xm3 = {{0}};
+    XMM xm4 = {{0}};
+    XMM xm5 = {{0}};
+    XMM xm6 = {{0}};
+    XMM xm7 = {{0}};
+    LF fl = {0, 0, 0, 0, 0};
+    int lf_df = 0; (void)lf_df;
+    esp = lf_base + 80 - 8;
+    P_U32(esp, 0) = 0;
+    P_U32(esp, 4) = a_s0;
+L_31B878: ;
+    /* 31B878: test ecx, ecx */
+    (void)lf_logic(&fl, ecx & ecx, 0xFFFFFFFFu, 0x80000000u);
+    /* 31B87A: jne 0x31b883 */
+    if (CC_NE(fl)) goto L_31B883;
+    /* 31B87C: mov eax, 0x80150005 */
+    eax = 0x80150005u;
+    /* 31B881: jmp 0x31b88a */
+    goto L_31B88A;
+L_31B883: ;
+    /* 31B883: mov eax, dword ptr [esp + 4] */
+    eax = P_U32((esp + 0x4u), 0);
+    /* 31B887: push eax */
+    { uint32_t lf_v = eax; esp -= 4; P_U32(esp, 0) = lf_v; }
+    /* 31B888: call dword ptr [eax] */
+    xb_pila_sp = esp - 16;
+    eax = XFN(lfn1, U32((eax), 0))(P_U32(esp, 0));
+    esp += 4;
+L_31B88A: ;
+    /* 31B88A: ret 4 */
+    goto Lret;
+Lret:
+    xb_local_fin(sp0);
+    (void)esp;
+    return eax;
+}

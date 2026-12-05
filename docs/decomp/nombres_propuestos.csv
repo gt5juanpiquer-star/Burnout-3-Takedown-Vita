@@ -1,0 +1,286 @@
+dir,nombre_propuesto,descripcion,capa,confianza
+0x00011000,crt_call_vector_callbacks,Itera sobre un array ejecutando un callback o constructor/destructor por cada elemento con paso configurable.,crt,alta
+0x00011030,CB3TrackSegmentManager__ResetSlotStates,Limpia las cabeceras y el estado activo de 24 slots de seguimiento/segmentos de pista de 0x50 bytes.,juego,media
+0x00012760,CB3GameState__ResetSubsystemState,Reinicia los flags del subsistema e invoca el método de reinicio de la interfaz interna en +0x1D0.,juego,media
+0x00013BE0,table_clear_entries_30,Invalida a -1 las ranuras de una tabla de descriptores o IDs de 31 elementos preservando el índice 2.,juego,media
+0x00013F70,CB3Game__ResetRoundFlags,Inicializa las variables globales y banderas de estado de carrera/ronda reseteando el subobjeto en +0x710.,juego,media
+0x000147F0,CB3ResourceGroup__ProcessEntries,Verifica la cabecera del contenedor y procesa secuencialmente cada uno de sus elementos asociados de 16 bytes.,juego,media
+0x00015630,CB3ActionDelegate__DispatchEvent,Despacha un evento de comando al manejador virtual del subobjeto pasando el código de evento y parámetro.,juego,media
+0x00015850,CB3VehicleManager__InitVtables,Asigna tablas virtuales de componentes y construye los subsistemas de ruedas y dinámicas del vehículo.,juego,alta
+0x000110E0,CB3AsyncDataLoader__Update,Procesa y avanza el estado de la cola circular asíncrona de carga de archivos y recursos.,juego,alta
+0x00011240,CB3AsyncDataLoader__QueueLoadRequest,Encola una nueva petición de lectura asíncrona en el buffer circular y dispara el despachador.,juego,alta
+0x00013FD0,CB3DebugManager__UpdateStartOfFrame,Consume y aplica las peticiones globales pendientes de pausa y navegación de menús al inicio del frame.,juego,alta
+0x000147A0,CGtFSM__ChangeState,Transiciona la máquina de estados finita al estado destino notificando mediante callbacks al estado saliente y entrante.,juego,alta
+0x000159C0,CB3Game__InitSubsystemVTables,Inicializa los punteros a tablas virtuales (vtables) de todos los subsistemas y componentes internos de CB3Game.,juego,alta
+0x00015B20,CB3Game__Construct,"Constructor principal de CB3Game: inicializa hilos, RNG, temporizadores y subsistemas esenciales del motor de juego.",juego,alta
+0x00015FD0,CB3Game__Prepare,"Máquina de estados de arranque y precarga secuencial de catálogos, tablas de datos, sonido y red.",juego,alta
+0x000166B0,CB3Game__Update,"Bucle principal de actualización por frame del juego que coordina entrada, streaming, simulación y renderizado.",juego,alta
+0x000173D0,CB3Vehicle__IsInSpecialMode,Comprueba si el vehículo activo se encuentra en un modo de juego o estado especial consultando su controlador.,juego,alta
+0x00017470,CB3System__CheckDiskStatus,Verifica el estado del lector de disco/medio y configura los mensajes de error correspondientes si la lectura falla.,juego,alta
+0x000174C0,format_set_number_locale,Configura los caracteres separadores decimales y de miles según el identificador de idioma del sistema.,juego,alta
+0x00017860,CB3PlayerManager__AreResourceSlotsReady,Verifica si las ranuras de jugador activas tienen sus recursos asignados y listos.,juego,media
+0x00018160,CB3RaceManager__InitSlots,Inicializa los bloques de datos de los 4 vehículos participantes y las estructuras de los 2 jugadores locales.,juego,alta
+0x00018220,CB3RaceManager__ResetVehicleTrackers,Reinicia los buffers de historial/telemetría de 31 entradas y contadores asociados para los 4 vehículos.,juego,alta
+0x00018280,CB3RaceManager__UpdateVehicles,Actualiza el estado general de la carrera y sincroniza la simulación y controles de los 4 vehículos.,juego,alta
+0x00018760,CB3StateManager__InitStateMachine,"Inicializa las máquinas de estados jerárquicas del juego, buffers de memoria y variables de control de transición.",juego,alta
+0x00018CC0,CB3MemoryPool__AcquireSlot,Reserva un slot o bloque libre en un grupo de memoria si coincide el dueño y devuelve su puntero asociado.,juego,media
+0x00018CE0,CB3InputManager__UpdateTimers,Decrementa los contadores de tiempo y debounce de los botones y entradas analógicas del gestor de entrada.,juego,alta
+0x00019A10,CB3InputButton__UpdateRepeatTimer,Actualiza la repetición automática y temporización analógica/digital de un botón con umbrales de zona muerta.,juego,alta
+0x00019B20,CB3InputDevice__UpdateAxesAndButtons,Procesa las lecturas de los sticks con zona muerta y actualiza el estado y temporizadores de botones y direcciones.,juego,alta
+0x0001A0F0,CB3InputPad__ResetState,Reinicia los contadores internos y activa la bandera de validez de estado de un mando.,juego,media
+0x0001AA00,CB3InputPad__ResetAndEnable,Inicializa los acumuladores y habilita el estado activo de un pad de entrada.,juego,media
+0x0001B080,CB3ProfileRecord__InitDefaults,Inicializa un registro de perfil o jugador copiando nombres UTF-16 por defecto y marcando máscaras en 0xFF.,juego,media
+0x0001B3C0,CB3SaveSlotHeader__Clear,Pone a cero la cabecera o bloque de estado de 0x162 bytes y retorna éxito.,juego,media
+0x0001B4B0,CProfile__ResetSessionState,Reinicia los campos temporales y estadísticas de sesión en el bloque de perfil del jugador.,juego,alta
+0x0001B6D0,CProfileManager__ResetAll,Reinicia los búferes y estados globales de los perfiles activos e incrementa el contador de revisión.,juego,alta
+0x0001B750,CTrackData__FindResourceIdByKey,Busca en la jerarquía de grupos y listas de la pista el identificador de recurso de 64 bits por su clave.,juego,alta
+0x0001BCF0,CProfile__CommitPendingSelection,Aplica la selección pendiente de vehículo o evento en el perfil y almacena el estado anterior para deshacer.,juego,alta
+0x0001C450,CUnlockManager__UpdateAvailableUnlocks,Evalúa los requisitos de la pista y actualiza los indicadores de desbloqueo de vehículos y eventos en el perfil.,juego,alta
+0x0001CAE0,CUnlockManager__UpdateSpecialFeatures,Comprueba los circuitos completados para desbloquear y contabilizar los extras y características especiales del juego.,juego,alta
+0x0001CCD0,CUnlockManager__IsRewardConditionMet,Evalúa si un perfil cumple la condición de logro o umbral estadístico requerida para una recompensa.,juego,alta
+0x0001CF80,CUnlockManager__RefreshUnlockedRewards,Actualiza la tabla global de recompensas desbloqueadas según el perfil y calcula el total activo.,juego,alta
+0x0001CFE0,CProfileManager__UpdateUnlockedVehicleTypes,Comprueba los 73 coches desbloqueados del perfil y marca los tipos o clases de vehículos disponibles en las banderas globales.,juego,alta
+0x0001D060,CProfileManager__CheckSpecialCompletionAwards,Verifica el estado de completado al 100% (eventos y coches con medalla de oro) y desbloqueos especiales en el perfil.,juego,alta
+0x0001D1A0,CProfileManager__UpdateSignatureTakedowns,Copia las 10 banderas de Signature Takedowns del perfil a variables de estado del juego y calcula el recuento total activo.,juego,alta
+0x0001D2E0,CProfileManager__IsAwardObjectiveMet,Evalúa si una estadística de juego del perfil del jugador alcanza el umbral mínimo exigido para un hito o trofeo determinado.,juego,alta
+0x0001D5A0,CProfileManager__EvaluateAllAwardObjectives,Evalúa los 20 objetivos o hitos del perfil guardando el estado de cada uno y sumando el total de objetivos completados.,juego,alta
+0x0001D5D0,CProfileManager__UpdateWorldTourStats,"Recorre el árbol de eventos del World Tour agrupando por región (USA, Europa, Asia) y calcula las estadísticas de progreso y medallas.",juego,alta
+0x0001DCC0,CProfileManager__FindTopRecords,"Busca los valores máximos y sus índices en las tablas de récords de tiempo, velocidad y puntuación de eventos del perfil.",juego,alta
+0x0001DF60,CProfileManager__CalculatePlayerRatios,"Calcula porcentajes de victorias/derrotas, ratios de eventos completados y cuenta hitos desbloqueados a partir del perfil del jugador.",juego,alta
+0x0001EF60,CB3RaceManager__PrepareRaceState,Prepara el estado inicial de la carrera y resetea las tablas de estadísticas y marcas temporales.,juego,alta
+0x0001F0F0,CB3RecordsManager__InitLapTimes,Inicializa las ranuras de nombres y tiempos de récords por vuelta en formato UTF-16 para 100 registros.,juego,alta
+0x0001F560,CB3RecordsManager__InitBestSplitEntries,Inicializa los bloques de tiempos de sección o splits por defecto asignando valores de punto flotante iniciales.,juego,alta
+0x0001F8D0,CB3RumbleAttribs__RegisterStaticVariables,Registra los parámetros estáticos y mensajes de vibración de los vehículos en el sistema de atributos.,juego,alta
+0x00020870,CB3ProfileOptions__InitDefaults,"Inicializa las opciones por defecto del perfil de usuario, configurando vídeo, controles y audio.",juego,alta
+0x00020900,CB3ProfileOptions__ApplyControls,Aplica las opciones de control y sensibilidad del mando del perfil del jugador.,juego,alta
+0x00020960,CB3ProfileOptions__ApplyAudioAndRumble,"Aplica la configuración de volumen de música, efectos de sonido y estado de vibración del perfil.",juego,alta
+0x00020A30,relocate_pointer_table,Reubica los offsets relativos de una tabla en memoria a punteros absolutos tras su carga.,juego,alta
+0x00020A70,CB3Vehicle__ResetState,Inicializa y pone a cero contadores y temporizadores del estado del objeto activando el flag de estado.,juego,media
+0x00020DD0,rwFileSystemClose,Cierre stub o no-op del sistema de archivos de RenderWare / plataforma.,renderware,alta
+0x00020DE0,CB3InputManager__CheckAnyAxisThreshold,Comprueba si alguno de los 28 ejes analógicos o entradas supera el umbral configurado.,juego,media
+0x00021890,CB3ScreenManager__UpdateLoadingState,"Avanza la máquina de estados de carga reiniciando entradas, registrando callbacks y preparando tablas internas.",juego,alta
+0x000219A0,CB3InputManager__ResetAllPads,"Reinicia los buffers de entrada, llamadas a XAPI y los estados de los cuatro mandos conectados.",juego,alta
+0x00021B50,CB3InputManager__Update,Sondea la conexión de mandos en los cuatro puertos y despacha los eventos de activación y desactivación.,juego,alta
+0x00021C40,CB3InputManager__UpdateVibration,Calcula y envía los valores de vibración a los motores grande y pequeño de los mandos activos.,juego,alta
+0x00021D20,CB3SaveManager__InitDiskBuffers,Inicializa los buffers y calcula el alineamiento por sectores/clusters en disco mediante XGetDiskClusterSize.,juego,alta
+0x00021E50,nullsub_stdcall4,Función stub vacía con convención stdcall que descarta 4 argumentos de la pila.,juego,alta
+0x00021E60,CB3EventManager__DispatchGlobalEvent,Despacha eventos de ciclo o estado consultando el gestor global y notificando callbacks o la máquina de estados.,juego,media
+0x00022620,CB3SessionState__HandleEvent,Procesa eventos y actualiza la máquina de estados interna (+0x18) según respuestas del gestor de sistema.,juego,media
+0x00022760,CB3StateManager__TransitionToState_0x93D12267,Configura y ejecuta la transición al estado identificado por 0x889D607F/0x93D12267 sincronizando tiempos.,juego,alta
+0x00022FF0,CB3StateManager__TransitionToState_0x93CB4D00,Configura y ejecuta la transición al estado identificado por 0xAA95607F/0x93CB4D00 sincronizando tiempos.,juego,alta
+0x00023060,CB3MemoryManager__InitHeaps,Inicializa y reserva mediante el asignador de memoria bloques de heap de tamaños fijos predeterminados.,juego,media
+0x00023900,CB3ProfileTimers__Update,Actualiza los temporizadores del perfil activo decrementando los contadores por frame hasta cero.,juego,alta
+0x00024850,CB3ControllerState__Reset,Restablece a sus valores predeterminados las banderas y variables de estado del objeto de control.,juego,media
+0x00024DB0,noop_stdcall_u32,Función stub o callback no-op de 1 parámetro de 32 bits.,juego,media
+0x000264B0,CB3PadData__ClearState,Limpia la bandera de actividad y el contador/estado de entrada del mando.,juego,media
+0x00027190,CB3InputDevice__Reset,"Restablece el estado de conexión, contadores y modo de un dispositivo de entrada.",juego,media
+0x00029C60,CB3InputManager__ResetPorts,Inicializa los valores analógicos y tablas de asignación de puertos para 8 mandos.,juego,alta
+0x0002B700,CB3InputManager__Init,Inicializa el subsistema de mandos e invoca la configuración de puertos.,juego,alta
+0x0002D480,CB3ControllerVibration__Reset,"Reinicia los temporizadores, identificador de motor y parámetros de vibración.",juego,media
+0x0002D880,CB3VibrationChannel__Disable,Desactiva el estado de vibración o canal háptico activo.,juego,media
+0x0002D8B0,CB3VibrationManager__Init,"Inicializa las colas, intensidades y mapas de ranura para los motores de vibración de 8 mandos.",juego,alta
+0x0002DEF0,catalog_find_resource_by_name,Busca secuencialmente en un catálogo de recursos por nombre de cadena y devuelve el puntero al recurso.,juego,alta
+0x0002DF40,CB3TextStyle__InitDefaults,"Inicializa los valores por defecto de estilo de texto (márgenes, color blanco, fuente base y tamaño de búfer).",juego,alta
+0x0002ECE0,CB3RadialBlur__Init,"Inicializa los parámetros del efecto de desenfoque radial en pantalla (máscara de textura, escala y reloj base).",juego,alta
+0x0002EDC0,CB3ScreenRenderer__InitViewports,"Configura e inicializa las matrices, capas de vista y sub-cámaras de renderizado para la pantalla actual.",juego,media
+0x0002F360,CB3ScreenRenderer__Init,"Inicializa los recursos del renderizador de pantalla, paneles de blur, fuentes HUD y estados de dibujado globales.",juego,alta
+0x0002F430,CB3ScreenRenderer__SelectCameraMode,Selecciona el par de cámaras activas según el modo de pantalla dividida o visualización y activa la cámara principal.,juego,alta
+0x0002F480,CB3ScreenRenderer__SetupViewportAudio,Calcula y posiciona los emisores espaciales de audio 2D/3D asociados a la vista del jugador actual.,juego,media
+0x00030360,CB3DrawContext__ResetState,Sanea las opciones del contexto gráfico y restablece los valores y tablas de estados de dibujado por defecto.,juego,alta
+0x00032EB0,CB3ScreenOverlay__ResetQuadCoords,Inicializa las coordenadas de pantalla y UVs normalizadas (0.0 a 1.0) para los vértices de un quad de overlay.,juego,alta
+0x00035950,CB3ParticleEmitter__InitFromTemplate,Inicializa un emisor de partículas reservando sus búferes de vértices y configurando propiedades y colores desde una plantilla.,juego,alta
+0x00036460,CB3ParticleSystem__AllocateSubBuffers,Reparte y alinea la memoria del almacén global de partículas entre cuatro subtipos según pesos configurados.,juego,alta
+0x00036660,CB3ParticleSystem__InitTypeBlock,Inicializa los bloques de partículas para un tipo de emisor asociando su descriptor y escalando su matriz de transformación.,juego,alta
+0x000382E0,CB3ParticleManager__AllocateMasterBuffer,Calcula la capacidad total requerida para todas las entradas de partículas y asigna el búfer maestro en el heap del motor.,juego,alta
+0x0003D6B0,d3d_get_format_bpp,Devuelve la cantidad de bits por píxel según el formato de superficie o textura de Direct3D (Xbox).,d3d,alta
+0x0003D830,CB3Texture__CreatePhysical,Reserva memoria física contigua mediante XPhysicalAlloc y rellena la cabecera XG de textura Direct3D.,juego,alta
+0x0003DBF0,CB3GraphicsManager__SetViewportState,Aplica la configuración de viewport en Direct3D y sincroniza las dimensiones y márgenes activos del viewport en el gestor.,juego,alta
+0x00040520,CB3ShadowMap__BuildProjectionMatrix,Calcula y compone la matriz de proyección y mapeo UV para proyectar sombras/texturas desde una fuente de luz.,juego,alta
+0x00044E00,CB3ParticleSystem__ResetConfig,"Inicializa los parámetros globales por defecto, la semilla aleatoria y la cola circular del gestor de partículas.",juego,media
+0x0004DBA0,calc_quad_uv_coords,"Calcula y normaliza las coordenadas UV de los 4 vértices de un quad a partir de la posición, tamaño y dimensiones de textura.",juego,alta
+0x0004DCA0,CB3Hud__ResetTables,"Pone a cero e inicializa las tablas de datos, offsets y vectores de estado estáticos del HUD de carrera.",juego,alta
+0x0004DF10,CB3Hud__LoadTextures,Formatea nombres de texturas (iconos y estrellas) y obtiene sus manejadores en la tabla global del HUD.,juego,alta
+0x000528C0,CB3Hud__Init,"Inicializa el objeto gestor del HUD vinculando punteros globales, subcomponentes de display y vectores escalados.",juego,alta
+0x00060770,CB3Vehicle__InitComponents,Registra e inicializa la jerarquía de subcomponentes y subsistemas del vehículo en la lista de actualización.,juego,alta
+0x00061D20,CB3VehicleConfig__SetDefaults,Establece los valores y límites por defecto para los modos y flags de configuración del vehículo/cámara.,juego,media
+0x00062D40,CB3ResultsScreen__ResetState,Reinicia las variables internas de estado y descriptores de carga del menú de resultados.,juego,alta
+0x00062DD0,CB3ResultsScreen__UpdateLoading,"Máquina de estados para abrir, leer y cargar de forma asíncrona los recursos del menú de resultados.",juego,alta
+0x00062FA0,resolve_string_table_entries,Resuelve y almacena un array de 30 identificadores de cadenas localizadas desde el catálogo global.,juego,alta
+0x00063250,CB3ResultsScreen__Init,"Inicializa los pools de memoria, parámetros de diseño 2D/layout y vectores de visualización de resultados.",juego,alta
+0x00063790,CB3ResultsScreen__Reset,"Limpia la lista de sprites, reconfigura el fondo a pantalla completa, recarga textos y reinicia la tabla de estadísticas.",juego,alta
+0x000638D0,CB3ResultsScreen__Update,"Actualiza por fotograma las transiciones, animaciones, temporizadores e interacción de la pantalla de resultados.",juego,alta
+0x00064BE0,CB3ResultsScreen__HandleFSMEvent,Manejador de eventos de la máquina de estados de la pantalla de resultados para transiciones y guardado de datos.,juego,alta
+0x00066510,CB3MenuManager__HandleStateEvent,Despachador de eventos de entrada y control de flujo de la FSM global de menús y diálogo de guardado.,juego,alta
+0x00066D70,CB3Screen__EventHandler,"Manejador de eventos de pantalla/interfaz que procesa transiciones, visibilidad y llamadas virtuales del gestor de UI.",juego,alta
+0x00066E00,CB3Menu__EventHandler,Despacha eventos de interfaz para cargar recursos de menú o invocar el método de acción virtual del subsistema de UI.,juego,alta
+0x000674C0,CB3UIWidget__OnCommand,Manejador de comandos de widget o diálogo que notifica una confirmación/evento de UI al cumplirse el código de acción.,juego,media
+0x000675E0,CB3StateTransition__CheckAndTrigger,Verifica condiciones de estado pendientes e inicia la transición en la máquina de estados CGtFSM global.,juego,alta
+0x00067620,CB3StateTransition__EventHandler,"Manejador polimórfico de eventos de estado que alterna flags, cambia estados FSM o delega en el método virtual.",juego,alta
+0x00067960,CB3BootFlow__OnEvent,Controla el flujo de presentación o secuencias iniciales y dispara la transición a la siguiente pantalla en CGtFSM.,juego,alta
+0x000679B0,CB3AttractMode__UpdateOrTrigger,Controla el temporizador o entrada del modo demostración/attract y realiza la transición tras timeout o botón presionado.,juego,alta
+0x00067A40,CB3ScreenCleanup__OnExit,Libera subsistemas gráficos/UI activos y marca flags de salida o inicialización para la siguiente escena.,juego,media
+0x00067C90,CB3FsmState_CrashModeSelect__HandleEvent,Manejador de eventos y transición de estados para el modo de selección de eventos de Crash.,juego,alta
+0x00067F10,CB3FsmState_CustomCarMenu__HandleEvent,Despacha eventos de entrada y transiciones FSM en el menú de personalización/selección de coches.,juego,alta
+0x00067F80,CB3FsmState_LapSelectMenu__HandleEvent,Manejador de selección de vueltas y eventos del menú previo a carrera hacia la FSM principal.,juego,alta
+0x00068050,CB3FsmState_DriverDetailsMenu__HandleEvent,Procesa eventos y transiciones de estado para la pantalla de detalles de conductor/perfil.,juego,alta
+0x000680B0,CB3FsmState_WorldTourStageSelect__HandleEvent,Controlador de selección de etapa del World Tour y montaje de subsistemas/nodos del mapa.,juego,alta
+0x00068820,CB3FsmState_OptionsMenu__HandleEvent,"Despachador de mensajes de menú/opciones que gestiona audio, visualización y transiciones de FSM.",juego,alta
+0x00068E50,CB3FsmState_ReplayMenu__HandleEvent,Gestiona eventos de reproducción de repeticiones y transiciones de estado de repetición/FSM.,juego,alta
+0x00069260,CB3FsmState_OnlineLobbyMenu__HandleEvent,Procesa confirmaciones y navegación entre salas y modos multijugador online en la FSM.,juego,alta
+0x00069360,CGtFSM__EventDispatcher_00069360,Manejador de eventos de pantalla/estado del FSM que limpia flags y transiciona de estado con fn_000147A0.,juego,alta
+0x000693D0,CGtFSM__EventDispatcher_000693D0,Manejador de eventos de UI/FSM que invoca un callback al entrar o conmuta al estado de menú/juego.,juego,alta
+0x00069410,CGtStatePrompt__HandleEvent,Gestor de eventos de un cuadro de diálogo/prompt con estado interno para transicionar o ejecutar callbacks.,juego,alta
+0x000694B0,CGtFSMStateSubHandler__DispatchEvent,Despachador de ciclo de vida y eventos de entrada según el sub-estado interno hacia manejadores específicos.,juego,alta
+0x00069860,CGtFSM__ResetAndTransition_00069860,Reinicia variables de configuración/estado globales en activación e inicia la transición a la siguiente fase de FSM.,juego,alta
+0x000698D0,CGtFSM__SelectStateAndTransition_000698D0,Despacha eventos de navegación ramificando el estado destino en el FSM según un índice selector global.,juego,alta
+0x0006A040,CGtProfileSelect__HandleEvent,"Maneja eventos de confirmación y selección de perfil o ranura de guardado, derivando claves y transicionando el FSM.",juego,alta
+0x0006A9C0,CGtMenuScreen__HandleEvent,"Controlador de ciclo de vida (init, exit, update, input) para una pantalla de menú con lista de elementos.",juego,alta
+0x000BFFE0,CB3AnimNode__Register,"Registra el nodo de animación en la lista global, asigna ID incremental y reinicia su subobjeto vtable en +0x20.",juego,media
+0x000C2700,CB3LightContext__Init,Registra un contexto de luces en la lista global reservando 2 IDs e inicializa sus vectores de color RGBA e índices.,juego,media
+0x000C3130,CB3AudioChannelGroup__Init,Registra un nodo de audio/canales en la lista global con 2 IDs y resetea los descriptores de sus 2 canales.,juego,media
+0x000C49C0,CB3ParticleEmitter__InitChannels,Registra el emisor de partículas reservando 3 IDs y limpia sus 3 canales de emisión de 20 bytes y parámetros.,juego,media
+0x000D4290,CB3TrackSegmentNode__Register,Registra un nodo de segmento o tramo de circuito y limpia sus dos tablas de 11 dwords y parámetros auxiliares.,juego,media
+0x000D8300,CB3SceneEnvironment__Init,"Registra el entorno de escena reservando 21 IDs (0x15) y limpia su estado, matrices y 12 pares de descriptores.",juego,media
+0x000E3130,CB3DynamicBufferNode__Init,Registra el nodo de buffer dinámico en la lista global con 2 IDs y limpia sus n elementos indicados en +0x58.,juego,media
+0x000E4290,CB3VoiceCluster__Init,"Registra un clúster de voces/efectos de sonido asignando 5 IDs e inicializa 8 canales de 36 bytes (tipo 0xC, estado 5).",juego,media
+0x000EA120,b3_sound_voice_alloc_node,"Asigna un nuevo nodo de voz/sonido con ID secuencial, lo enlaza en la lista global y limpia sus campos.",audio,media
+0x000EF460,b3_sound_channel_alloc_node,Registra un nodo en la lista global de canales de audio asignándole un ID incremental y limpiando su bloque de parámetros.,audio,media
+0x000F11F0,b3_sound_track_alloc_node,"Da de alta un nodo de pista/secuencia en la lista global de audio, asigna identificador y configura su valor por defecto.",audio,media
+0x000F2410,b3_hud_scale_rects_to_screen,Escala dos tablas de 11 rectángulos de interfaz (HUD/menú) a coordenadas de pantalla absolutas usando factores de aspecto.,juego,alta
+0x000FC7D0,CB3WorldState__ConstructSlots,Inicializa las vtables del gestor de carrera y construye el array de 8 slots de participantes/cámaras con sus buffers.,juego,alta
+0x000FC820,CB3WorldState__InitRace,"Inicializa el estado completo de carrera del mundo: subsistema de red/replay, 8 cámaras/coches, marcadores y eventos.",juego,alta
+0x000FC9D0,CB3WorldState__UpdateNetworkSession,Máquina de estados para la sincronización y arranque de la sesión multijugador en red invocando NetConnIdle.,juego,alta
+0x00100300,CB3CarSlot__Reset,"Reinicia el estado de un slot de participante/cámara, vaciando sus marcadores de evento y trayectorias.",juego,alta
+0x00103C60,CB3AABB__SetExtents,Recalcula y expande los vectores mín/máx de una caja envolvente (AABB) e inicializa su descriptor de nodos.,juego,alta
+0x00106C70,CB3PropDynamic__Reset,Inicializa y resetea las propiedades físicas y buffers de colisión de un objeto dinámico o panel destructible (clase 7).,juego,alta
+0x00109410,mat3x4_mul,Multiplica dos matrices 3x4 afines/de transformación utilizando filas de 4 floats alineadas.,juego,alta
+0x00109640,CB3RigidBody__Init,"Inicializa un cuerpo rígido reseteando sus tensores de inercia, matriz identidad de orientación, fuerzas y contactos.",juego,alta
+0x00110680,CB3World__ResetEntities,"Reinicia todas las entidades del mundo: corredores, vehículos de tráfico en ambos sentidos, props dinámicos e instancias de colisión.",juego,alta
+0x00116480,CB3Camera__Reset,"Restablece el estado, parámetros y flags de configuración de la cámara a sus valores iniciales por defecto.",juego,alta
+0x00117B30,CB3PlayerCar__Reset,"Reinicia el estado físico, caja de cambios y variables de carrera específicas del coche del jugador.",juego,alta
+0x0011A340,CB3AICar__Reset,"Inicializa un vehículo rival controlado por IA reseteando su física base, buffers de colisión y la pila de toma de decisiones.",juego,alta
+0x00122900,CB3VehiclePhysics__Reset,"Reinicia el estado físico del vehículo, sus 6 ruedas, amortiguadores y tabla de rutas de colisión.",juego,alta
+0x00132C90,CB3VehicleHandling__LoadDefaults,"Carga los valores flotantes predeterminados de manejo, rigidez y suspensión en el objeto de configuración física.",juego,alta
+0x001352C0,CB3SoundManager__InitSubObjects,Asigna las tablas virtuales de los gestores auxiliares y subsistemas de sonido internos.,audio,alta
+0x00135320,CB3SoundSubsystem__SetupVtables,Inicializa las tablas virtuales de las etapas de procesamiento y canales de audio del gestor.,audio,alta
+0x00135380,CB3SoundManager__Startup,"Arranca el motor de sonido y música, configurando canales, flujos interactivos y perfiles de audio.",audio,alta
+0x00135580,CB3SoundManager__PrepareGameAudio,"Carga los bancos genéricos (sound/generic.awd), inicializa perfiles de jugador y vacía colas de sonido para la partida.",audio,alta
+0x00135690,CB3SoundManager__ApplyAudioSettings,"Aplica los volúmenes de efectos, música y modo mono/estéreo al mezclador desde la configuración de usuario.",audio,alta
+0x00135A80,CB3SoundManager__SetSfxVolume,"Limita entre [0, 1] y actualiza los factores de ganancia y volumen maestro de efectos de sonido.",audio,alta
+0x001370E0,CMenuAudio__Reset,Reinicia el estado del menú de interfaz y precarga en el gestor de audio los nueve efectos de sonido del menú.,audio,alta
+0x0013ECC0,CB3Game__ResetSubsystems,"Reinicia los subsistemas principales de la sesión/partida incluyendo gestores de audio, HUD y contadores de carrera.",juego,alta
+0x0013FDA0,CB3PlayerScore__InitPlayer,Inicializa los paneles y vectores del marcador para un jugador y vincula perfil y equipo en partidas de red.,juego,alta
+0x00140150,CModeAudio__Init,Inicializa los parámetros de audio del modo de juego y registra catorce eventos/cues sonoros en el gestor de sonido.,audio,alta
+0x00146DB0,CSfxManager__RegisterParams,Registra una única vez los parámetros de configuración y los mensajes polimórficos de efectos de sonido en el gestor de audio.,audio,alta
+0x00148F50,CVehicleAudioWheel__Reset,Reinicia el estado y acumuladores de audio de una rueda/sección de vehículo y registra sus cues de sonido.,audio,alta
+0x0014A7D0,CVehicleAudio__ResetWheels,Reinicia los subsistemas de audio de las seis ruedas o partes del vehículo asociadas a la entidad.,audio,alta
+0x0014AA50,CRaceCarAudio__InitParams,Inicializa las tablas completas de parámetros de física/curvas de sonido de los coches de carrera y registra sus 32 cues de audio.,audio,alta
+0x0014B710,CB3AudioStreamManager__Reset,Reinicia el estado y volúmenes por defecto de los canales y streams de audio del gestor.,audio,alta
+0x001529E0,CB3SoundFxManager__InitChannels,Inicializa los dos canales estéreo de efectos de sonido con el dispositivo DirectSound.,audio,alta
+0x00152B40,CB3SoundVoice__ConfigureEffect,"Configura los parámetros, frecuencia y buffer de hardware para una voz de efectos de audio.",audio,media
+0x00153000,CB3SoundVoice__UpdateEffectParams,Actualiza periódicamente los parámetros de modulación/efecto de la voz mediante IDirectSound_SetEffectData.,audio,alta
+0x00153140,CB3ProfileSave__Reset,"Reinicia los metadatos, estado y buffers de la partida guardada y perfil de usuario.",juego,alta
+0x00153650,CB3ProfileSave__CloseFile,Cierra el archivo del perfil guardado en la tarjeta de memoria y libera sus recursos de E/S.,juego,alta
+0x00153E40,CB3ProfileSave__Construct,Constructor que inicializa el subsistema de guardado de perfil y particiona la tabla de ranuras.,juego,alta
+0x00156740,B3Main,"Punto de entrada principal del juego que inicializa subsistemas, ejecuta el bucle de render/carga y finaliza.",juego,alta
+0x001579C0,CTrackStreamPool__ValidateEntries,Verifica la coherencia de los tramos y recursos de streaming contra la tabla global de hashes del circuito.,juego,media
+0x00157E80,CResourceId__EncodeBase40ShortKey,"Obtiene la cadena del identificador de recurso de 64 bits, reordena sus caracteres y la codifica en clave corta en Base40.",juego,alta
+0x00158090,CTrackManager__CountTracksByRegion,"Calcula el desglose y número de circuitos disponibles agrupándolos según su código de región ('U', 'E', 'A').",juego,alta
+0x00158210,CTrackManager__FindTrackIndexById,Busca el índice (0..72) de un circuito o variante por su ID de 64 bits navegando grupos y listas enlazadas.,juego,alta
+0x001584D0,CTrackManager__GetTrackSubIndexInGroup,Obtiene el subíndice de un circuito dentro de un grupo regional comprobando su hash Base40 truncado.,juego,alta
+0x00158610,CResource__GetTypeFromId,Devuelve el tipo numérico de un recurso según coincida con hashes conocidos de 64 bits o 8 por defecto.,juego,alta
+0x001599F0,relocate_stream_group_block,Ajusta las direcciones de memoria de una tabla de grupos de streaming sumando el desplazamiento base tras cargarse.,juego,alta
+0x00159A50,relocate_stream_table,Reubica los punteros de una tabla contenedora de bloques de streaming sumando el offset en memoria indicado.,juego,alta
+0x001641B0,CB3SoundBank__InitNodes,"Inicializa los parámetros acústicos, listas internas y nodos de acumulación del gestor de sonido.",audio,media
+0x001657A0,CB3AudioRNG__Init,Inicializa el generador aleatorio de audio vinculando semillas y buffers de los participantes.,audio,alta
+0x00167720,CB3AudioManager__Init,"Inicializa el subsistema de audio para el modo indicado, limpiando estado y enlazando el banco de sonido.",audio,alta
+0x001684B0,CB3AudioFSM__HandleEvent,Despacha eventos de la máquina de estados de audio actualizando identificadores o transicionando de estado.,audio,alta
+0x001685A0,CB3AudioEventListener__OnMessage,Procesa mensajes de eventos de audio copiando identificadores de estado o disparando efectos según el modo global.,audio,alta
+0x001685E0,CB3AudioStateTracker__HandleEvent,Manejador de eventos que actualiza identificadores de estado de sonido y realiza transiciones FSM.,audio,alta
+0x00168D80,audio_event_dispatcher,Despachador auxiliar de eventos de audio que activa efectos o transiciona la FSM según el subtipo recibido.,audio,alta
+0x00168F30,audio_channel_event_handler,Maneja eventos de canal de audio configurando buffers de reproducción y ejecutando cambios de estado en la FSM.,audio,alta
+0x00169030,CGtFSM__DispatchEvent,Despacha eventos de control de estado actualizando curvas o forzando transiciones en la máquina de estados.,juego,alta
+0x0016AD30,CB3GameRandom__InitDefaults,Restablece flags de configuración a 0 e inicializa las semillas del generador pseudoaleatorio del juego.,juego,alta
+0x0016B310,CB3AIAttribs__Register,Registra los parámetros y atributos de ajuste de la IA en el despachador de mensajes de configuración.,juego,alta
+0x00170930,CB3Navigator__Reset,"Inicializa contadores de navegación, restablece listas enlazadas centinela y configura el estado base del navegador.",juego,alta
+0x00175D40,b3_acosf,Función auxiliar matemática que calcula el arcocoseno en coma flotante mediante llamada CRT (_CIacos).,crt,alta
+0x0017A430,CB3Burn__RegisterStaticVariables,Registra los parámetros estáticos configurables de la barra de turbo (Boost Bar) en el sistema de tweaks.,juego,alta
+0x0017EC40,CB3WorldFX__Reset,"Inicializa los sistemas de efectos del entorno: partículas, emisores, luces direccionales y matrices de cielo.",juego,alta
+0x0018B4F0,CB3Vehicle__ResetState,"Pone a cero los flags, registros de daño/deformación y ranuras de estado de un vehículo para su reinicio.",juego,alta
+0x0018D3C0,CB3Racer__ResetRaceState,Reinicia el estado de carrera y la semilla de números aleatorios de un participante/corredor.,juego,alta
+0x001907D0,CB3Score__RegisterStaticVariables,Registra los parámetros estáticos y coeficientes de puntuación/boost en el gestor de configuración Score.cfg.,juego,alta
+0x0019CA80,CB3PathFollower__Reset,Reinicia el estado de navegación por ruta e invalida los identificadores de tramo y punto de control.,juego,alta
+0x001A1480,CB3TrafficManager__Reset,"Reinicia por completo el gestor de tráfico, vaciando vehículos, tramos de ruta, nodos y parámetros de dificultad.",juego,alta
+0x001A9030,CB3TrafficVehicle__Reset,"Reinicia el estado cinemático, temporizadores, banderas y vectores de transformación de un vehículo de tráfico.",juego,alta
+0x001A9CD0,CB3VehicleSimulation__InitSubobjects,Inicializa las tablas de métodos virtuales de los subsistemas y componentes de la simulación del vehículo.,juego,alta
+0x001A9D90,CB3VehicleParts__InitVTables,Construye e inicializa las vtables y subarrays de componentes/partes dinámicas del vehículo.,juego,alta
+0x001A9FE0,identity_func,Función identidad utilizada como callback constructor/inicializador por defecto passthrough.,juego,alta
+0x001A9FF0,CB3Game__ResetState,Inicializa y pone a cero variables de estado y subsistemas de la instancia principal del juego.,juego,media
+0x001AEE40,encode_base40,Codifica una cadena de texto en un entero empaquetado de 64 bits en base 40 (utilizado para IDs de vehículos en vlist.bin).,juego,alta
+0x001AF060,decode_base40,Decodifica un entero de 64 bits en base 40 a una cadena de 12 caracteres terminada en null.,juego,alta
+0x001AF110,CB3MessageQueue__FindFreeSlot,Avanza circularmente por el búfer de entradas de 32 bytes hasta encontrar una ranura no ocupada.,juego,alta
+0x001AF150,CB3MessageQueue__AllocateEntry,"Reserva una ranura en la tabla de mensajes, calcula el hash de clave e inicializa sus campos base.",juego,alta
+0x001AF1C0,CB3MessageQueue__PostMessage,"Construye y encola un mensaje con coordenadas y tipo, despachándolo de inmediato si el gestor lo acepta.",juego,alta
+0x001AF250,path_compose_hash,Concatena subrutas asegurando el separador '/' y devuelve el hash/CRC del resultado.,juego,alta
+0x001AF380,CB3Registry__FindEntryByKey,Realiza una búsqueda binaria por clave en una tabla interna ordenada de elementos de 8 bytes.,juego,alta
+0x001AF3E0,CGtCommsPropertySheet__GetProperty,Obtiene una propiedad por clave hash desde el búfer de configuración/estado y la formatea según su tipo.,juego,media
+0x001AF490,CGtSoundManager__UpdateActiveVoices,Actualiza el estado de las ranuras de sonido activas y desasigna los canales finalizados.,audio,alta
+0x001AF520,CGtSymbolTable__FindByStringCRC,Realiza una búsqueda binaria por CRC en una tabla ordenada de símbolos/claves.,juego,alta
+0x001AF5A0,CGtSoundBankLoader__LoadBank,Abre y lee un banco de sonido desde el sistema de archivos a memoria y actualiza el gestor de voces.,audio,alta
+0x001AF5F0,calc_crc32_criterion,Calcula el CRC-32 de un búfer de datos usando la tabla de lookup interna de Criterion.,juego,alta
+0x001B3000,CGtUnicode__ConvertUTF8toUTF16Fast,Convierte una cadena de caracteres codificada en UTF-8 a formato UTF-16 con terminación nula.,juego,alta
+0x001B3530,CGtFileSystem__HookFileOperations,Reemplaza la tabla de llamadas a operaciones de archivo por los controladores propios del juego.,juego,alta
+0x001B36C0,CGtResourcePool__InitNamedPool,Inicializa un grupo o pool de recursos con nombre opcional y restablece las ranuras de sus elementos.,juego,media
+0x001B3740,CAsyncFileManager__OpenFile,"Busca una ranura de archivo libre en la cola asíncrona, inicializa la petición de apertura y la marca como ocupada.",juego,alta
+0x001B3990,CAsyncFile__GetSize,Devuelve el tamaño del archivo o longitud del búfer almacenado en el offset +0x18 del objeto.,juego,media
+0x001B39C0,CAsyncFile__GetMode,Devuelve el modo de acceso o estado del archivo almacenado en el offset +0x20 del objeto.,juego,media
+0x001B3CF0,CAsyncFile__SetupPath,"Limpia prefijos de unidad ('X:'), establece el modo en +0x20 y formatea la ruta completa con prefijo base en +0x38.",juego,alta
+0x001B4070,CAsyncFileManager__GetNextActiveRequest,Recorre circularmente la tabla de peticiones (slots de 0x160 bytes) buscando la siguiente petición activa (+0x140 != 0).,juego,alta
+0x001B40F0,CAsyncFile__GetStatus,Devuelve el código de estado o error almacenado en el campo +0x4 del descriptor de archivo.,juego,media
+0x001B4100,CAsyncFileManager__Init,Inicializa el hilo de E/S de fondo con eventos de sincronización y prepara el pool circular de descriptores de 0x160 bytes.,juego,alta
+0x001B41A0,CAsyncFileManager__GetRequestSlot,Devuelve el puntero al descriptor de petición en el índice indicado multiplicando por el tamaño de slot (0x160 bytes).,juego,alta
+0x001B4260,CB3Array__GetElementAt,Calcula y devuelve el puntero al elemento en la posición dada dentro del búfer indexado del objeto.,juego,alta
+0x001B4510,CB3EventManager__RegisterSubObjects,Inicializa y registra una tabla de subobjetos enlazándolos al despachador e invocando su callback virtual inicial.,juego,media
+0x001B4600,CB3EventManager__FindSubObject,Busca un par de claves en la tabla de descriptores y devuelve el puntero al subobjeto asociado si existe.,juego,alta
+0x001B4680,CB3EventForwarder__DispatchEvent,Envía una notificación o evento a un objeto objetivo invocando su método virtual con los argumentos dados.,juego,media
+0x001B46B0,CB3NetManager__Reset,Inicializa el estado y las estructuras internas de las 8 ranuras de conexión del gestor de red.,juego,alta
+0x001B53A0,CB3SoundVoicePool__Reset,Reinicia los 28 canales de reproducción de audio y restaura los parámetros y volúmenes por defecto.,audio,alta
+0x001B5A40,CB3ResourceManager__SetSlotResource,Asigna un puntero a recurso en una de las 4 ranuras disponibles si el puntero y el índice son válidos.,juego,alta
+0x001B5AA0,CB3InputManager__ApplyDeadzone,Aplica saturación y filtro de zona muerta al valor de un eje analógico normalizándolo en el rango efectivo.,juego,alta
+0x001B5B80,CB3InputManager__UpdatePorts,Detecta inserción y extracción de mandos en los 4 puertos Xbox y actualiza su estado y manejadores.,juego,alta
+0x001B5C20,CGtTimer__SetPeriodsMs,Configura los intervalos de dos plazos del temporizador en ciclos de CPU a partir de valores en milisegundos.,juego,alta
+0x001B5E60,CGtTimer__Update,Avanza los contadores de ticks y tiempo escalado de un temporizador según el reloj maestro global.,juego,alta
+0x001B6000,sys_get_language,Obtiene el código de idioma activo de la Xbox ajustándolo según la región de la consola.,xapi,alta
+0x001B6210,CB3NetPlayer__Init,"Inicializa los campos de estado, índices y nombre por defecto de un descriptor de jugador de red.",juego,media
+0x001B6280,CB3NetSession__UpdateState,"Máquina de estados principal para la sincronización, conexión y negociación de la sesión multijugador.",juego,media
+0x001B6BE0,CB3NetChannel__Init,"Inicializa un canal de comunicación de red, reseteando temporizadores y sus tres subcanales/colas de paquetes.",juego,alta
+0x001B6CA0,CB3NetManager__Reset,"Reinicia completamente el gestor de red, vaciando las colas de los 8 canales de transmisión.",juego,alta
+0x001B7150,CB3SoundBank__Init,Inicializa una estructura o tabla de banco de sonido/canales asignando identificadores por defecto y copiando su nombre.,audio,media
+0x001B7800,CB3AudioChannelManager__Init,"Configura y reparte bloques de búferes de streaming/audio, restablece avisos y reinicia el mezclador de canales.",audio,media
+0x001B8E50,CB3AudioCueTable__Init,"Inicializa un vector de entradas de eventos/avisos sonoros reseteando identificadores, marcas y marcas de tiempo.",audio,media
+0x001B93F0,mem_alloc,Reserva memoria llamando al asignador dinámico del motor instalado globalmente.,juego,alta
+0x001B9430,mem_free,Libera un bloque de memoria invocando la rutina liberadora del motor registrada globalmente.,juego,alta
+0x001B9440,CB3SoundEmitter__Reset,Reinicia los estados y asigna la vtable por defecto a una instancia de emisor o manejador de audio.,audio,media
+0x001BC0C0,CB3AudioSource__SetRange,Guarda un par de parámetros de configuración (rangos o límites) en la instancia y confirma la operación.,audio,media
+0x001BF2B0,relocate_resource_header,Convierte los desplazamientos relativos de una cabecera binaria de recurso y sus entradas en punteros absolutos.,juego,alta
+0x001BF2F0,b3_pool_init,Inicializa un pool de bloques de memoria de tamaño fijo con cabecera de enlace doble y copia opcional de plantilla.,juego,alta
+0x001BF3B0,b3_pool_rebuild_freelist,Reconstruye y reordena la lista de bloques libres de un pool contiguo en memoria.,juego,alta
+0x001BF400,b3_list_pool_init,Inicializa las listas circulares de un gestor de nodos y enlaza todos sus elementos iniciales a la lista libre.,juego,alta
+0x001C1310,CB3Font__GetCharWidth,Obtiene la anchura o avance horizontal de un glifo buscando su código de carácter en la tabla/mapa de la fuente.,juego,alta
+0x001C1BB0,CB3FontRenderer__InitGlyphVertexData,Inicializa los atributos de color RGBA y coordenadas iniciales para los vértices de renderizado de texto/glifos.,juego,media
+0x001C6A20,CB3TextLayout__InitPools,Configura los pools de memoria y buffers de nodos empleados en el diseño/maquetación de cadenas de texto.,juego,media
+0x001C6AB0,CB3TextLayout__Reset,Devuelve todos los nodos y elementos asignados de las líneas/palabras a sus pools de libres y reinicia las listas.,juego,media
+0x001C6C10,CB3TextLayout__AllocNode,"Extrae un nodo del pool libre por índice de categoría, lo inserta en la lista activa e inicializa su carga útil.",juego,alta
+0x001C6CE0,RwV4dToScreenOrPackedColor,Multiplica un vector SIMD de 4 floats por una escala global y convierte sus 4 componentes a enteros de 32 bits.,renderware,media
+0x001C6DE0,RwD3D8SetRenderStateCached,Aplica una entrada de estado de renderizado desde tabla previa sincronizando buffers sucios y actualizando el índice activo.,d3d,alta
+0x001C8AE0,CB3TextureTracker__Reset,"Pone a cero los campos de estado y punteros en las posiciones +0x40, +0x48 y +0x4C de un descriptor de texturas.",juego,media
+0x001C91E0,CB3TextureDictionary__RelocateOffsets,Reubica punteros relativos y offsets de memoria física/virtual para las cabeceras de texturas contenidas en un bloque cargado.,renderware,alta
+0x001C9330,CB3Matrix__Copy4x4,Copia los componentes flotantes de una matriz 4x4 o estructura de transformación desde la fuente al destino.,juego,alta
+0x001C9C00,CB3StreamingList__SortEntries,Itera sobre una colección de recursos referenciada en +0x398 y precalcula claves o pesos ordenables de 64 bits.,juego,media
+0x001C9CC0,bubble_sort_64bit_keys,Ordena mediante algoritmo de burbuja una tabla de elementos comparando sus claves de 64 bits en orden descendente.,juego,alta
+0x001C9FF0,CB3MemoryBuffer__SubdivideChunks,Asigna y calcula las direcciones base sucesivas de fragmentos contiguos en memoria según sus tamaños individuales.,juego,alta
+0x001CA040,wave_dict_normalize_and_load,Normaliza los separadores de ruta de archivo a barra invertida y carga un diccionario de ondas sonoras.,audio,alta
+0x001CA250,wave_dict_find_and_lock_slot,Busca una entrada libre por ID en la tabla de ondas del diccionario y la marca como ocupada.,audio,alta
+0x001CA860,CB3SoundBank__ProcessState,"Máquina de estados para la carga, verificación y streaming asíncrono de un banco de sonido.",audio,alta
+0x001CAB50,CB3AudioVoice__Init,"Inicializa los parámetros básicos de reproducción, volumen y envolvente de una voz o canal de audio.",audio,alta
+0x001CB690,CB3AudioVoice__Update,"Actualiza el estado de reproducción, desvanecimiento y parada de una voz de audio activa.",audio,alta

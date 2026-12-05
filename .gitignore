@@ -1,0 +1,40 @@
+# Nunca versionar el binario/assets del juego original
+assets_extracted/
+*.xbe
+*.iso
+*.dff
+*.txd
+*.bin
+*.elf
+
+# Build output
+build/
+*.self
+*.vpk
+*.velf
+
+# Ghidra
+*.gpr
+*.rep/
+
+# macOS
+.DS_Store
+
+# Proyecto de Ghidra (contiene el binario importado)
+ghidra/
+
+# Dependencias de terceros (clones de sus repositorios; versiones en docs/dependencias.md)
+third_party/
+
+# Registros locales
+*.log
+.claude/
+
+# Caché de Python
+__pycache__/
+
+# build en carpeta .nosync (iCloud no la sincroniza) con enlace simbolico build
+/build
+build.nosync/
+
+vitadb_issue.md

@@ -1,0 +1,225 @@
+// @difftest args=eax:idx12,ecx:ptr,edi:ptr,s0:u32,s1:u32,s2:idx64 ret=void calls=fn_001B6CA0:esi zonas=16 cases=500 min=200
+/* 0x001B7800 — prepara el gestor de canales o con los n búferes de v (hasta 8: +0x2C[i], con +8[i] y
+ * +0x50[i] a 0), guarda n (+0x4C, +0x74), la base a (+0x98), b (+0x9C) y el paso p (+0x84), reparte
+ * 32 bloques (+0xA0, paso 0x14: dirección a + i·p, identificadores −1 y libre), deja vacíos sus avisos
+ * (+0x3A0 en adelante: tipo 0, identificadores −1, marca 0xFFFF) y reinicia su mezclador (+0x4E0,
+ * fn_001B6CA0); marca +0 = 1. Convención: n en EAX, v en ECX, o en EDI; a, b y p en la pila (ret 0xC). */
+/* NOMBRE: (sin nombre) — prepara el gestor de canales o con los n búferes de v (hasta 8: +0x2C[i], con +8[i] y * +0x50[i] a 0), guarda n (+0x4C, +0x74), la base a (+0x98), b (+0x9C) y el paso p (+0x84), reparte * 32 bloques (+0xA0, paso 0x14: dirección a + i·p, ide */
+#include "decomp/decomp.h"
+#include "decomp/protos.h"
+
+void fn_001B7800(uint32_t n, uint32_t v, uint32_t o, uint32_t a, uint32_t b, uint32_t p)
+{
+    XB_COV(1037);
+    XB_SIN_ENT("fn_001B7800"); /* SINENT */
+    int32_t i, k = 0;
+    uint32_t r;
+    for (i = 0; i < (int32_t)n; i++, k++) {
+        U32(o, 0x2C + i * 4) = U32(v, i * 4);
+        U32(o, 8 + i * 4) = 0;
+        U32(o, 0x50 + i * 4) = 0;
+    }
+    for (i = k; i < 8; i++) {
+        U32(o, 0x2C + i * 4) = 0;
+        U32(o, 8 + i * 4) = 0;
+        U32(o, 0x50 + i * 4) = 0;
+    }
+    U32(o, 0x84) = p;
+    U32(o, 0x74) = n;
+    U32(o, 0x4C) = n;
+    U32(o, 0x98) = a;
+    U32(o, 0x9C) = b;
+    U32(o, 0x28) = 0;
+    U32(o, 0x70) = 0;
+    U32(o, 0x7C) = 0;
+    U32(o, 0x94) = 0;
+    U32(o, 0x320) = 0;
+    for (i = 0; i < 32; i++) {
+        r = o + 0xA0 + i * 0x14;
+        if ((i & 3) != 3) {
+            U32(r, 0xC) = (uint32_t)i * U32(o, 0x84) + U32(o, 0x98);
+            U32(r, 0) = 0xFFFFFFFFu;
+            U32(r, 4) = 0;
+            U32(r, 8) = 0xFFFFFFFFu;
+        } else {
+            U32(r, 0) = 0xFFFFFFFFu;
+            U32(r, 4) = 0;
+            U32(r, 8) = 0xFFFFFFFFu;
+            U32(r, 0xC) = (uint32_t)i * U32(o, 0x84) + U32(o, 0x98);
+        }
+        U8(r, 0x10) = 1;
+    }
+    U8(o, 0x3A0) = 0;
+    U32(o, 0x3A4) = 0xFFFFFFFFu;
+    U32(o, 0x3A8) = 0xFFFFFFFFu;
+    U8(o, 0x3A3) = 0xFF;
+    U8(o, 0x3A2) = 0;
+    U8(o, 0x3B0) = 0;
+    U32(o, 0x3B4) = 0xFFFFFFFFu;
+    U32(o, 0x3B8) = 0xFFFFFFFFu;
+    U8(o, 0x3B3) = 0xFF;
+    U8(o, 0x3B2) = 0;
+    U8(o, 0x3C0) = 0;
+    U32(o, 0x3C4) = 0xFFFFFFFFu;
+    U32(o, 0x3C8) = 0xFFFFFFFFu;
+    U8(o, 0x3C3) = 0xFF;
+    U8(o, 0x3C2) = 0;
+    U8(o, 0x3A1) = 0xFF;
+    U8(o, 0x3B1) = 0xFF;
+    U8(o, 0x3C1) = 0xFF;
+    U16(o, 0x3AC) = 0xFFFF;
+    U16(o, 0x3BC) = 0xFFFF;
+    U16(o, 0x3CC) = 0xFFFF;
+    U8(o, 0x3D0) = 0;
+    U32(o, 0x3D4) = 0xFFFFFFFFu;
+    U32(o, 0x3D8) = 0xFFFFFFFFu;
+    U8(o, 0x3D1) = 0xFF;
+    U16(o, 0x3DC) = 0xFFFF;
+    U8(o, 0x3D3) = 0xFF;
+    U8(o, 0x3D2) = 0;
+    U8(o, 0x3E0) = 0;
+    U32(o, 0x3E4) = 0xFFFFFFFFu;
+    U32(o, 0x3E8) = 0xFFFFFFFFu;
+    U8(o, 0x3E1) = 0xFF;
+    U16(o, 0x3EC) = 0xFFFF;
+    U8(o, 0x3E3) = 0xFF;
+    U8(o, 0x3E2) = 0;
+    U8(o, 0x3F0) = 0;
+    U32(o, 0x3F4) = 0xFFFFFFFFu;
+    U32(o, 0x3F8) = 0xFFFFFFFFu;
+    U8(o, 0x3F1) = 0xFF;
+    U16(o, 0x3FC) = 0xFFFF;
+    U8(o, 0x3F3) = 0xFF;
+    U8(o, 0x3F2) = 0;
+    U8(o, 0x400) = 0;
+    U32(o, 0x404) = 0xFFFFFFFFu;
+    U32(o, 0x408) = 0xFFFFFFFFu;
+    U8(o, 0x401) = 0xFF;
+    U16(o, 0x40C) = 0xFFFF;
+    U8(o, 0x403) = 0xFF;
+    U8(o, 0x402) = 0;
+    U8(o, 0x410) = 0;
+    U32(o, 0x414) = 0xFFFFFFFFu;
+    U32(o, 0x418) = 0xFFFFFFFFu;
+    U8(o, 0x411) = 0xFF;
+    U16(o, 0x41C) = 0xFFFF;
+    U8(o, 0x413) = 0xFF;
+    U8(o, 0x412) = 0;
+    U8(o, 0x420) = 0;
+    U32(o, 0x424) = 0xFFFFFFFFu;
+    U32(o, 0x428) = 0xFFFFFFFFu;
+    U8(o, 0x421) = 0xFF;
+    U16(o, 0x42C) = 0xFFFF;
+    U8(o, 0x423) = 0xFF;
+    U8(o, 0x422) = 0;
+    U8(o, 0x430) = 0;
+    U32(o, 0x434) = 0xFFFFFFFFu;
+    U32(o, 0x438) = 0xFFFFFFFFu;
+    U8(o, 0x431) = 0xFF;
+    U16(o, 0x43C) = 0xFFFF;
+    U8(o, 0x433) = 0xFF;
+    U8(o, 0x432) = 0;
+    U8(o, 0x440) = 0;
+    U32(o, 0x444) = 0xFFFFFFFFu;
+    U32(o, 0x448) = 0xFFFFFFFFu;
+    U8(o, 0x441) = 0xFF;
+    U16(o, 0x44C) = 0xFFFF;
+    U8(o, 0x443) = 0xFF;
+    U8(o, 0x442) = 0;
+    U8(o, 0x450) = 0;
+    U32(o, 0x454) = 0xFFFFFFFFu;
+    U32(o, 0x458) = 0xFFFFFFFFu;
+    U8(o, 0x451) = 0xFF;
+    U16(o, 0x45C) = 0xFFFF;
+    U8(o, 0x453) = 0xFF;
+    U8(o, 0x452) = 0;
+    U8(o, 0x460) = 0;
+    U32(o, 0x464) = 0xFFFFFFFFu;
+    U32(o, 0x468) = 0xFFFFFFFFu;
+    U8(o, 0x461) = 0xFF;
+    U16(o, 0x46C) = 0xFFFF;
+    U8(o, 0x463) = 0xFF;
+    U8(o, 0x462) = 0;
+    U8(o, 0x470) = 0;
+    U32(o, 0x474) = 0xFFFFFFFFu;
+    U32(o, 0x478) = 0xFFFFFFFFu;
+    U8(o, 0x471) = 0xFF;
+    U16(o, 0x47C) = 0xFFFF;
+    U8(o, 0x473) = 0xFF;
+    U8(o, 0x472) = 0;
+    U8(o, 0x480) = 0;
+    U32(o, 0x484) = 0xFFFFFFFFu;
+    U32(o, 0x488) = 0xFFFFFFFFu;
+    U8(o, 0x481) = 0xFF;
+    U16(o, 0x48C) = 0xFFFF;
+    U8(o, 0x483) = 0xFF;
+    U8(o, 0x482) = 0;
+    U8(o, 0x490) = 0;
+    U32(o, 0x494) = 0xFFFFFFFFu;
+    U32(o, 0x498) = 0xFFFFFFFFu;
+    U8(o, 0x491) = 0xFF;
+    U16(o, 0x49C) = 0xFFFF;
+    U8(o, 0x493) = 0xFF;
+    U8(o, 0x492) = 0;
+    U8(o, 0x4A0) = 0;
+    U32(o, 0x4A4) = 0xFFFFFFFFu;
+    U32(o, 0x4A8) = 0xFFFFFFFFu;
+    U8(o, 0x4A1) = 0xFF;
+    U16(o, 0x4AC) = 0xFFFF;
+    U8(o, 0x4A3) = 0xFF;
+    U8(o, 0x4A2) = 0;
+    U8(o, 0x4B0) = 0;
+    U32(o, 0x4B4) = 0xFFFFFFFFu;
+    U32(o, 0x4B8) = 0xFFFFFFFFu;
+    U8(o, 0x4B1) = 0xFF;
+    U16(o, 0x4BC) = 0xFFFF;
+    U8(o, 0x4B3) = 0xFF;
+    U8(o, 0x4B2) = 0;
+    U8(o, 0x4C0) = 0;
+    U32(o, 0x4C4) = 0xFFFFFFFFu;
+    U32(o, 0x4C8) = 0xFFFFFFFFu;
+    U8(o, 0x4C1) = 0xFF;
+    U16(o, 0x4CC) = 0xFFFF;
+    U8(o, 0x4C3) = 0xFF;
+    U8(o, 0x4C2) = 0;
+    U8(o, 0x4D0) = 0;
+    U32(o, 0x4D4) = 0xFFFFFFFFu;
+    U32(o, 0x4D8) = 0xFFFFFFFFu;
+    U8(o, 0x4D1) = 0xFF;
+    U16(o, 0x4DC) = 0xFFFF;
+    U8(o, 0x4D3) = 0xFF;
+    U8(o, 0x4D2) = 0;
+    U32(o, 0x324) = 0xFFFFFFFFu;
+    U32(o, 0x328) = 0xFFFFFFFFu;
+    U32(o, 0x32C) = 0xFFFFFFFFu;
+    U32(o, 0x330) = 0xFFFFFFFFu;
+    U32(o, 0x334) = 0xFFFFFFFFu;
+    U32(o, 0x338) = 0xFFFFFFFFu;
+    U32(o, 0x33C) = 0xFFFFFFFFu;
+    U32(o, 0x340) = 0xFFFFFFFFu;
+    U32(o, 0x344) = 0xFFFFFFFFu;
+    U32(o, 0x348) = 0xFFFFFFFFu;
+    U32(o, 0x34C) = 0xFFFFFFFFu;
+    U32(o, 0x350) = 0xFFFFFFFFu;
+    U32(o, 0x354) = 0xFFFFFFFFu;
+    U32(o, 0x358) = 0xFFFFFFFFu;
+    U32(o, 0x35C) = 0xFFFFFFFFu;
+    U32(o, 0x360) = 0xFFFFFFFFu;
+    U32(o, 0x364) = 0xFFFFFFFFu;
+    U32(o, 0x368) = 0xFFFFFFFFu;
+    U32(o, 0x36C) = 0xFFFFFFFFu;
+    U32(o, 0x370) = 0xFFFFFFFFu;
+    U32(o, 0x374) = 0xFFFFFFFFu;
+    U32(o, 0x378) = 0xFFFFFFFFu;
+    U32(o, 0x37C) = 0xFFFFFFFFu;
+    U32(o, 0x380) = 0xFFFFFFFFu;
+    U32(o, 0x384) = 0xFFFFFFFFu;
+    U32(o, 0x388) = 0xFFFFFFFFu;
+    U32(o, 0x38C) = 0xFFFFFFFFu;
+    U32(o, 0x390) = 0xFFFFFFFFu;
+    U32(o, 0x394) = 0xFFFFFFFFu;
+    U32(o, 0x398) = 0xFFFFFFFFu;
+    U32(o, 0x39C) = 0;
+    fn_001B6CA0(o + 0x4E0);
+    U32(o, 0) = 1;
+}

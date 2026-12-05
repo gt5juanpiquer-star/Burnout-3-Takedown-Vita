@@ -5,7 +5,11 @@ Unofficial PS Vita port of **Burnout 3: Takedown** (Xbox PAL), built from a deco
 
 > ⚠️ **No incluye datos del juego.** Necesitas tu propia **ISO PAL de Xbox**. Proyecto no afiliado a Electronic Arts ni a Criterion Games.
 
-Descarga: [Releases](../../releases) — versión **0.8.1**.
+Descarga: [Releases](../../releases) — versión **0.8.2**.
+
+<p><img src="screenshots/carrera_tunel.jpg" width="32%"> <img src="screenshots/carrera_montana.jpg" width="32%"> <img src="screenshots/pausa.jpg" width="32%"></p>
+
+*Capturas de una PS Vita real (captura del sistema). / Screenshots taken on a real PS Vita (system screenshot).*
 
 ## Español
 
@@ -32,6 +36,20 @@ Descarga: [Releases](../../releases) — versión **0.8.1**.
 
 Incluye manual digital (LiveArea), vídeo de apertura y trofeos.
 
+### Código fuente y compilación
+El código completo del port está en este repositorio (`src/`, `CMakeLists.txt`, `scripts/`, `tools/`, `patches/`). Para compilar `eboot.bin`:
+1. [VitaSDK](https://vitasdk.org/) y Python 3 con `capstone`.
+2. Tu `default.xbe` PAL en `assets_extracted/xbox/default.xbe` (los datos del juego se generan desde él al compilar).
+3. vitaGL con nuestro parche: clona [vitaGL](https://github.com/Rinnegatamante/vitaGL) (commit `464876a`) en `third_party/vitaGL`, aplica `patches/vitaGL-burnout3.patch` y ejecuta `scripts/compilar_vitagl.sh`.
+4. FFmpeg 9.0.2 en `third_party/ffmpeg-9.0.2` y `scripts/compilar_ffmpeg_wma.sh`.
+5. `cmake -S . -B build/vita -DCMAKE_TOOLCHAIN_FILE=$VITASDK/share/vita.toolchain.cmake && cmake --build build/vita --target b3boot.self-self`, y `scripts/empaquetar_vpk.py` para el VPK.
+
+### Créditos y licencias
+- [vitaGL](https://github.com/Rinnegatamante/vitaGL) y [vitaShaRK](https://github.com/Rinnegatamante/vitaShaRK), de **Rinnegatamante** — LGPL-3.0. Usamos vitaGL **modificado**: los cambios están en `patches/vitaGL-burnout3.patch`.
+- [FFmpeg](https://ffmpeg.org/) 9.0.2 (solo el decodificador WMA v2) — LGPL-2.1 o posterior, sin modificar.
+- math-neon (libmathneon de VitaSDK) — MIT.
+- Avisos completos en [`THIRD_PARTY_NOTICES.txt`](THIRD_PARTY_NOTICES.txt) y textos de las licencias en [`LICENSES/`](LICENSES/) (también dentro del VPK, en `licenses/`). Puedes recompilar y volver a enlazar el juego con otra versión de estas librerías siguiendo los pasos anteriores.
+
 ### Estado
 Versión de prueba: los modos principales funcionan; el rendimiento aún no es estable en todas las pistas. Sin Xbox Live.
 
@@ -51,6 +69,20 @@ Versión de prueba: los modos principales funcionan; el rendimiento aún no es e
 4. Install the VPK with VitaShell and launch.
 
 Includes the digital manual (LiveArea), opening video and trophies.
+
+### Source code and building
+The full source of the port is in this repository (`src/`, `CMakeLists.txt`, `scripts/`, `tools/`, `patches/`). To build `eboot.bin`:
+1. [VitaSDK](https://vitasdk.org/) and Python 3 with `capstone`.
+2. Your PAL `default.xbe` at `assets_extracted/xbox/default.xbe` (game data is generated from it at build time).
+3. vitaGL with our patch: clone [vitaGL](https://github.com/Rinnegatamante/vitaGL) (commit `464876a`) into `third_party/vitaGL`, apply `patches/vitaGL-burnout3.patch` and run `scripts/compilar_vitagl.sh`.
+4. FFmpeg 9.0.2 in `third_party/ffmpeg-9.0.2` and `scripts/compilar_ffmpeg_wma.sh`.
+5. `cmake -S . -B build/vita -DCMAKE_TOOLCHAIN_FILE=$VITASDK/share/vita.toolchain.cmake && cmake --build build/vita --target b3boot.self-self`, then `scripts/empaquetar_vpk.py` for the VPK.
+
+### Credits and licenses
+- [vitaGL](https://github.com/Rinnegatamante/vitaGL) and [vitaShaRK](https://github.com/Rinnegatamante/vitaShaRK) by **Rinnegatamante** — LGPL-3.0. This port uses a **modified** vitaGL; the changes are in `patches/vitaGL-burnout3.patch`.
+- [FFmpeg](https://ffmpeg.org/) 9.0.2 (WMA v2 decoder only) — LGPL-2.1 or later, unmodified.
+- math-neon (VitaSDK's libmathneon) — MIT.
+- Full notices in [`THIRD_PARTY_NOTICES.txt`](THIRD_PARTY_NOTICES.txt) and license texts in [`LICENSES/`](LICENSES/) (also inside the VPK under `licenses/`). You can rebuild and relink the game against modified versions of these libraries with the steps above.
 
 ### Status
 Preview release: main modes work; performance is not yet stable on every track. No Xbox Live.

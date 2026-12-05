@@ -1,0 +1,197 @@
+// @difftest args=eax:ptr ret=void calls=fn_001AF1C0:s0,s1,s2,fs3,fs4,s5,edx,ecx,al:pop|fn_001AF150:edi,ebx,s0,s1,s2:pop:ptr globales=D_004A2254:vobj virtuales=t1 minv=100 cases=3000 min=100
+/* 0x0016B310 — inicializa una tabla de parámetros (floats/enteros constantes en los campos +0..+0x120
+ * de p) y registra cada campo como entrada de la cola de mensajes del objeto ([0x4A2254] + 0x10):
+ * 69 llamadas a fn_001AF1C0 (id = dirección del campo, nombre y dueño según la tabla; dos con y = 1.0 y
+ * c = 2) y cuatro altas con fn_001AF150 (campos +0xA4, +0xAC, +0xA8, +0xB0: método 2 encola, método 3
+ * pregunta; si responde 1 lo envía con el método 0, si no lo deja libre y descuenta una en +8).
+ * Los métodos virtuales (thiscall, un argumento en la pila) son los del objeto [0x4A2254] + 0x10,
+ * cuya vtable está en su +0: el banco necesita que ese objeto tenga vtable (virtuales=t1).
+ * Convención: p en EAX. */
+/* NOMBRE: CB3AIAttribs__Register [shipa-2:community] — ## 1. The AI parameter registrar — FUN_0016AFD0 [C] || `FUN_0016AFD0` is the AI config constructor + registrar. It is called from */
+#include "decomp/decomp.h"
+#include "decomp/protos.h"
+
+typedef uint32_t (*m1)(uint32_t self, uint32_t a);
+
+#define CP(off, addr) (U32(p, off) = U32(addr, 0))
+
+static void c1(uint32_t id, uint32_t str, uint32_t g, float y, uint8_t c)
+{
+    uint32_t o = U32(0x004A2254, 0) + 0x10;
+    uint32_t d = U32(0x003F768C, 0);
+    fn_001AF1C0(o, id, d, 0.0f, y, 0, str, U32(g, 0), c);
+}
+
+static void mk(uint32_t a, uint32_t g, uint32_t val)
+{
+    uint32_t o = U32(0x004A2254, 0) + 0x10;
+    uint32_t d = U32(0x003F768C, 0);
+    uint32_t s = fn_001AF150(o, d, a, U32(g, 0), 0);
+    U8(s, 0x1E) = 1;
+    U32(s, 0) = val;
+    U8(s, 0x1C) = 0;
+    U32(s, 8) = 0;
+    U32(s, 4) = 0;
+    XFNV(m1, U32(U32(o, 0), 8))(o, s);
+    if ((uint8_t)XFNV(m1, U32(U32(o, 0), 0xC))(o, d) == 1) {
+        XFNV(m1, U32(U32(o, 0), 0))(o, s);
+    } else {
+        U8(s, 0x1E) = 0;
+        U32(o, 8) = U32(o, 8) - 1;
+    }
+}
+
+void fn_0016B310(uint32_t p)
+{
+    XB_COV(733);
+    XB_SIN_ENT("fn_0016B310"); /* SINENT */
+    CP(0x14, 0x003A6D74);
+    CP(0x18, 0x003B1A74);
+    CP(0x1C, 0x003B1BE4);
+    CP(0x20, 0x003B1A50);
+    CP(0x24, 0x003B1A50);
+    CP(0x28, 0x003B1A50);
+    CP(0x2C, 0x003B1A50);
+    CP(0x30, 0x003B1A50);
+    CP(0x34, 0x003B1A50);
+    CP(0x38, 0x003B1A50);
+    CP(0x00, 0x003B1BA8);
+    CP(0x08, 0x003B1F3C);
+    CP(0x40, 0x003B1C30);
+    CP(0x0C, 0x003B1BA4);
+    CP(0x3C, 0x003A82F4);
+    CP(0x44, 0x003B1A94);
+    CP(0x74, 0x003A7D10);
+    CP(0x78, 0x003B1A44);
+    U32(p, 0x48) = 0;
+    CP(0x4C, 0x003A2CEC);
+    CP(0x04, 0x003B1A4C);
+    CP(0x10, 0x003A82F4);
+    CP(0x54, 0x003B1A54);
+    CP(0x50, 0x003B1C44);
+    CP(0x58, 0x003B1A44);
+    CP(0x60, 0x003A7D1C);
+    CP(0x5C, 0x003A82F4);
+    CP(0x64, 0x003B1C44);
+    CP(0x68, 0x003A82F4);
+    CP(0x6C, 0x003A7D24);
+    CP(0x70, 0x003B1A50);
+    CP(0x7C, 0x003B1A4C);
+    CP(0x80, 0x003A82F4);
+    CP(0x84, 0x003B1A48);
+    CP(0x88, 0x003A82F4);
+    CP(0x8C, 0x003B1F38);
+    CP(0x98, 0x003A7D24);
+    CP(0x90, 0x003B1AA8);
+    CP(0x94, 0x003A6D84);
+    CP(0x9C, 0x003B1A9C);
+    U32(p, 0xA0) = 0;
+    U32(p, 0xA4) = 0;
+    U32(p, 0xA8) = 5;
+    U32(p, 0xAC) = 0;
+    U32(p, 0xB0) = 0;
+    U32(p, 0xB4) = 0;
+    CP(0xB8, 0x003A82F4);
+    CP(0xBC, 0x003A82F4);
+    U32(p, 0xC4) = 0;
+    CP(0xC0, 0x003B1C44);
+    CP(0xCC, 0x003B1A48);
+    CP(0xD0, 0x003A7D1C);
+    CP(0xC8, 0x003B1A44);
+    CP(0xD4, 0x003B1A78);
+    CP(0xD8, 0x003B1BA8);
+    CP(0xDC, 0x003A6D78);
+    CP(0xE0, 0x003A7D24);
+    CP(0xE4, 0x003B1F34);
+    CP(0xE8, 0x003B1AC8);
+    CP(0xEC, 0x003B1A58);
+    CP(0xF0, 0x003B1A58);
+    CP(0xF4, 0x003B1A74);
+    CP(0xF8, 0x003B1A74);
+    CP(0xFC, 0x003B1A50);
+    CP(0x100, 0x003A7D24);
+    CP(0x104, 0x003B1A54);
+    CP(0x108, 0x003A82F4);
+    CP(0x10C, 0x003B1A4C);
+    CP(0x110, 0x003B1AF0);
+    CP(0x114, 0x003B1A58);
+    CP(0x118, 0x003A59C0);
+    CP(0x11C, 0x003A6D84);
+    CP(0x120, 0x003B1A4C);
+
+    c1(p + 0x00, 0x3B05E4, 0x3F7670, 0.0f, 0);
+    c1(p + 0x04, 0x3B05C8, 0x3F7670, 0.0f, 0);
+    c1(p + 0x08, 0x3B05AC, 0x3F7670, 0.0f, 0);
+    c1(p + 0x0C, 0x3B059C, 0x3F7670, 0.0f, 0);
+    c1(p + 0x10, 0x3B058C, 0x3F7670, 0.0f, 0);
+    c1(p + 0x14, 0x3B056C, 0x3F7670, 0.0f, 0);
+    c1(p + 0x18, 0x3B054C, 0x3F7670, 0.0f, 0);
+    c1(p + 0x1C, 0x3B0530, 0x3F7670, 0.0f, 0);
+    c1(p + 0x20, 0x3B0510, 0x3F7670, 0.0f, 0);
+    c1(p + 0x24, 0x3B0500, 0x3F7664, 0.0f, 0);
+    c1(p + 0x28, 0x3B04E8, 0x3F7664, 0.0f, 0);
+    c1(p + 0x2C, 0x3B04D0, 0x3F7664, 0.0f, 0);
+    c1(p + 0x30, 0x3B04B8, 0x3F7664, 0.0f, 0);
+    c1(p + 0x34, 0x3B049C, 0x3F7664, 0.0f, 0);
+    c1(p + 0x38, 0x3B047C, 0x3F7664, 0.0f, 0);
+    c1(p + 0x3C, 0x3B045C, 0x3F7668, 0.0f, 0);
+    c1(p + 0x40, 0x3B043C, 0x3F7668, 0.0f, 0);
+    c1(p + 0x44, 0x3B0418, 0x3F7668, 0.0f, 0);
+    c1(p + 0x74, 0x3B03F0, 0x3F7668, 0.0f, 0);
+    c1(p + 0x78, 0x3B03C8, 0x3F7668, 0.0f, 0);
+    c1(p + 0x48, 0x3B03B0, 0x3F7668, 0.0f, 0);
+    c1(p + 0x4C, 0x3B0394, 0x3F7668, 0.0f, 0);
+    c1(p + 0x50, 0x3B0364, 0x3F7668, 0.0f, 0);
+    c1(p + 0x54, 0x3B0338, 0x3F7668, 0.0f, 0);
+    c1(p + 0x58, 0x3B0314, 0x3F7668, 0.0f, 0);
+    c1(p + 0x5C, 0x3B02F8, 0x3F7668, 0.0f, 0);
+    c1(p + 0x60, 0x3B02DC, 0x3F7668, 0.0f, 0);
+    c1(p + 0x64, 0x3B02C0, 0x3F7668, 0.0f, 0);
+    c1(p + 0x68, 0x3B02A4, 0x3F7668, 0.0f, 0);
+    c1(p + 0x6C, 0x3B028C, 0x3F7668, 0.0f, 0);
+    c1(p + 0x70, 0x3B026C, 0x3F7668, 0.0f, 0);
+    c1(p + 0x7C, 0x3B0248, 0x3F7668, 0.0f, 0);
+    c1(p + 0x80, 0x3B0224, 0x3F7668, 0.0f, 0);
+    c1(p + 0x84, 0x3B0200, 0x3F7668, 0.0f, 0);
+    c1(p + 0x88, 0x3B01DC, 0x3F7668, 0.0f, 0);
+    c1(p + 0x8C, 0x3B01B4, 0x3F766C, 0.0f, 0);
+    c1(p + 0x98, 0x3B019C, 0x3F766C, 0.0f, 0);
+    c1(p + 0x90, 0x3B0180, 0x3F766C, 0.0f, 0);
+    c1(p + 0x94, 0x3B0160, 0x3F766C, 0.0f, 0);
+    c1(p + 0x9C, 0x3B0138, 0x3F766C, 0.0f, 0);
+    c1(p + 0xA0, 0x3B00F8, 0x3F766C, 0.0f, 0);
+
+    mk(0x3B00C0, 0x3F766C, p + 0xA4);
+    mk(0x3B0078, 0x3F766C, p + 0xAC);
+    mk(0x3B0030, 0x3F766C, p + 0xA8);
+    mk(0x3AFFD8, 0x3F766C, p + 0xB0);
+
+    c1(p + 0xB4, 0x3AFF78, 0x3F766C, 0.0f, 0);
+    c1(p + 0xB8, 0x3AFF28, 0x3F767C, 0.0f, 0);
+    c1(p + 0xBC, 0x3AFED8, 0x3F767C, 0.0f, 0);
+    c1(p + 0xC0, 0x3AFE9C, 0x3F767C, 0.0f, 0);
+    c1(p + 0xC4, 0x3AFE70, 0x3F7680, 1.0f, 2);
+    c1(p + 0xC8, 0x3AFE44, 0x3F7680, 0.0f, 0);
+    c1(p + 0xCC, 0x3AFE18, 0x3F7680, 0.0f, 0);
+    c1(p + 0xD0, 0x3AFDD0, 0x3F7680, 0.0f, 0);
+    c1(p + 0xD4, 0x3AFD88, 0x3F7680, 0.0f, 0);
+    c1(p + 0xD8, 0x3AFD54, 0x3F7680, 0.0f, 0);
+    c1(p + 0xDC, 0x3AFD00, 0x3F7680, 0.0f, 0);
+    c1(p + 0xE0, 0x3AFCC4, 0x3F7680, 0.0f, 0);
+    c1(p + 0xE4, 0x3AFC80, 0x3F7680, 0.0f, 0);
+    c1(p + 0xE8, 0x3AFC28, 0x3F7680, 0.0f, 0);
+    c1(p + 0xEC, 0x3AFBE8, 0x3F7680, 0.0f, 0);
+    c1(p + 0xF0, 0x3AFBBC, 0x3F7684, 0.0f, 0);
+    c1(p + 0xF4, 0x3AFB90, 0x3F7684, 0.0f, 0);
+    c1(p + 0xF8, 0x3AFB5C, 0x3F7684, 0.0f, 0);
+    c1(p + 0xFC, 0x3AFB18, 0x3F7684, 0.0f, 0);
+    c1(p + 0x100, 0x3AFADC, 0x3F7684, 0.0f, 0);
+    c1(p + 0x104, 0x3AFAAC, 0x3F7684, 0.0f, 0);
+    c1(p + 0x108, 0x3AFA8C, 0x3F7684, 0.0f, 0);
+    c1(p + 0x10C, 0x3AFA70, 0x3F7684, 0.0f, 0);
+    c1(p + 0x110, 0x3AFA54, 0x3F7684, 0.0f, 0);
+    c1(p + 0x114, 0x3AFA40, 0x3F7684, 0.0f, 0);
+    c1(p + 0x118, 0x3AFA18, 0x3F7684, 0.0f, 0);
+    c1(p + 0x11C, 0x3AF9D0, 0x3F7684, 1.0f, 2);
+    c1(p + 0x120, 0x3AF998, 0x3F7688, 0.0f, 0);
+}

@@ -1,0 +1,1022 @@
+escena_hsm,escena,funcion,muestras_ms,pct_escena,tam,nombre_real,estado,temperatura,capa,descripcion
+0,,fn_002444FA,2864,21.9,39,_heap_alloc,elevada automática (boot_lift),caliente,motor RenderWare (portable),
+0,,[h1] fn_001B3D90,947,7.2,131,,elevada automática (boot_lift),sin_dato,juego,
+0,,fn_001D5AC7,594,4.5,1887,RtlAllocateHeap,elevada automática (boot_lift),caliente,xbox: controlador RenderWare-Xbox (GPU NV2A),
+0,,fn_001D443C,592,4.5,29,LocalAlloc,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+0,,fn_001B3D90,415,3.2,131,,elevada automática (boot_lift),sin_dato,juego,
+0,,fn_001D5272,294,2.3,391,RtlpExtendHeap,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+0,,fn_001D6242,252,1.9,478,RtlFreeHeap,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+0,,fn_001B3D30,234,1.8,84,,elevada automática (boot_lift),sin_dato,juego,
+0,,[h2] fn_0021CB00,226,1.7,220,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+0,,[h1] fn_001B3EE0,180,1.4,318,,elevada automática (boot_lift),sin_dato,juego,
+0,,[h1] fn_001B4040,174,1.3,36,StartAddress,elevada automática (boot_lift),sin_dato,,
+0,,fn_001D441F,167,1.3,23,HeapFree,elevada automática (boot_lift),sin_dato,motor RenderWare (portable),
+0,,[h1] fn_001B3D30,104,0.8,84,,elevada automática (boot_lift),sin_dato,juego,
+0,,fn_001DEBA0,100,0.8,42,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+0,,vblank_nativa,100,0.8,,,?,,,
+0,,fn_001D2C39,98,0.8,160,XMemAlloc,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+0,,fn_001B4510,93,0.7,116,FUN_001b4170,nativa verificada (sin_modulo),sin_dato,,`+0x04` is set to 0 by its Init (`FUN_001B4170` @ `0x001B4191`) and **no || because `FUN_001B4170` zeroes `+0x04`. That 
+0,,fn_001D4459,88,0.7,30,LocalFree,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+0,,fn_001B3A80,82,0.6,117,,elevada automática (boot_lift),sin_dato,,
+0,,fn_00351830,80,0.6,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_00023060,73,0.6,2160,,nativa verificada (sin_modulo),sin_dato,juego,elevado automáticamente de 2160 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro.
+0,,fn_001B3A60,70,0.5,32,,elevada automática (boot_lift),sin_dato,juego,
+0,,fn_00021B50,69,0.5,228,CB3InputManager__Update,nativa verificada (sin_modulo),sin_dato,,"actualiza los cuatro mandos de la pantalla o: refresca los conectados (fn_001B5B80), * avisa (método 1) a los activos (+"
+0,,[h1] fn_001D1932,67,0.5,68,WaitForSingleObjectEx,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+0,,fn_0034C680,62,0.5,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_001FE5A0,58,0.4,53,,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+0,,fn_001D17F5,57,0.4,59,GetFileSize,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+0,,fn_00245001,48,0.4,67,__stricmp,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+0,,fn_001D31DA,45,0.3,85,XapiSetupPerTitleDriveLetters,elevada automática (boot_lift),fria,xbox: controlador RenderWare-Xbox (GPU NV2A),
+0,,fn_0036112E,44,0.3,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_00156640,39,0.3,251,FUN_00156300,nativa verificada (sin_modulo),sin_dato,,| `FUN_00156300` near-miss whoosh | `STATICPASS` (generic) | — | `[S]` | || FUN_00155FD0 -> FUN_00156300 near-miss whoos
+0,,fn_00021D20,37,0.3,180,,nativa verificada (sin_modulo),sin_dato,juego,"inicializa un objeto (EAX → ESI) con tres ventanas de un búfer de D_003C874C (cada una de * 0xEA00 bytes, a +0x1C, +0xEA"
+0,,fn_001B4100,37,0.3,158,,nativa verificada (sin_modulo),sin_dato,juego,"crea un grupo de hilos (objeto en EAX): dos eventos (fn_001D1830, +0x10 y +0x14), un hilo * (fn_001D1C70 con la rutina 0"
+0,,fn_0024B9D6,34,0.3,62,,elevada automática (boot_lift),sin_dato,motor RenderWare (portable),
+0,,fn_002444AD,31,0.2,77,_calloc,elevada automática (boot_lift),sin_dato,motor RenderWare (portable),
+0,,fn_0031AFEE,28,0.2,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_0020A8F0,25,0.2,2521,,elevada automática (boot_lift),fria,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+0,,fn_0020D4E0,25,0.2,,,elevada automática (boot_lift),caliente_carrera,,
+0,,fn_002049E0,24,0.2,32,RwaSemaphoreCreate,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+0,,fn_001B39D0,24,0.2,129,,elevada automática (boot_lift),sin_dato,juego,
+0,,[h1] fn_001D17F5,22,0.2,59,GetFileSize,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+0,,fn_001F5FC0,22,0.2,60,RwaObjEnum,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+0,,fn_001D3294,21,0.2,17,XapiValidateDiskPartition,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+0,,fn_0026B6D0,21,0.2,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_003398BC,21,0.2,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_00341A0D,21,0.2,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_001D0635,18,0.1,183,XFindFirstSoundtrack,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+0,,fn_00356430,17,0.1,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_003575F0,17,0.1,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_0024455F,16,0.1,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_00153140,16,0.1,207,,nativa verificada (sin_modulo),sin_dato,,"reinicia el guardado del perfil o: borra +0x554, +0x540, +0x550 y el fichero +0x53C, * pone los floats +0 y +4 a 1 (D_00"
+0,,fn_00353700,16,0.1,,,elevada automática (boot_lift),fria,,
+0,,fn_001B3E20,14,0.1,110,,elevada automática (boot_lift),sin_dato,juego,
+0,,fn_0020CE00,14,0.1,1534,,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+0,,fn_001CE770,14,0.1,335,,elevada automática (boot_lift),fria,juego,
+0,,fn_001DD8B0,12,0.1,370,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+0,,fn_001D3B37,12,0.1,386,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+0,,fn_001D6436,12,0.1,,,elevada automática (boot_lift),fria,,
+0,,fn_0003D830,11,0.1,110,,nativa verificada (sin_modulo),sin_dato,juego,"crea la cabecera de una textura (ancho w, alto h, formato f) en el objeto de EDI: reserva * la memoria física (XPhysical"
+0,,fn_0003CAB0,11,0.1,3039,CB3GraphicsManager__Construct,elevada automática (boot_lift),fria,juego,(used by `FUN_0003c8a0`): `[Off|On] + [SgRc|LpEl|BtRc|RRge|BrLp|Srvl|Crsh] || `FUN_0003C8A0` (`0x0003C8A0`) is the **car
+0,,fn_0003D710,11,0.1,276,,elevada automática (boot_lift),sin_dato,,
+0,,fn_001B6000,11,0.1,81,,nativa verificada (sin_modulo),sin_dato,juego,idioma del juego según la consola: XGetLanguage (fn_001D2AFE); el 1 (inglés) vale 1 * solo si XGetGameRegion (fn_001D2B2
+0,,fn_002469D2,11,0.1,1895,,elevada automática (boot_lift),caliente,motor RenderWare (portable),
+0,,fn_003492D5,11,0.1,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_0003DBF0,11,0.1,176,CB3GraphicsManager__OpenViewport,nativa verificada (sin_modulo),sin_dato,juego,"`FUN_0003D9E0` (`0x001AE3A9` → `0x0003D9EC`), publishes the active pair for the"
+0,,fn_00342A09,11,0.1,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_00351430,10,0.1,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_001C77F0,10,0.1,399,FUN_001c7430,elevada automática (boot_lift),sin_dato,,"The quad emitter `FUN_001C7430(EAX=verts, [esp+4]=node, count, uvs)` adds || `FUN_001C7430` (rect batch) and `FUN_001C77"
+0,,fn_001BF2F0,10,0.1,182,,nativa verificada (sin_modulo),sin_dato,,"prepara un pool de n bloques de 'tam' bytes (alineados a 'al', con enlace doble * en la cabecera de 8 bytes) en la memor"
+0,,fn_00155A60,9,0.1,479,,elevada automática (boot_lift),sin_dato,juego,
+0,,fn_003422F1,9,0.1,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_001CA710,8,0.1,334,,elevada automática (boot_lift),sin_dato,juego,
+0,,fn_00351260,7,0.1,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_001D420A,7,0.1,88,_cinit,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+0,,fn_001CE410,7,0.1,82,,elevada automática (boot_lift),sin_dato,,
+0,,fn_001D3EB1,7,0.1,357,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+0,,fn_0020C260,7,0.1,962,,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+0,,fn_001D4477,7,0.1,103,XGetSectionHandleA,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+0,,fn_001D2EA6,7,0.1,820,XapiMapLetterToDirectory,elevada automática (boot_lift),fria,xbox: controlador RenderWare-Xbox (GPU NV2A),
+0,,fn_001CA040,7,0.1,348,FUN_001c9c80,nativa verificada (sin_modulo),sin_dato,juego,"- `FUN_001c9c80(fmt, path, prio, 0x2000)` opens/loads a wave dictionary."
+0,,fn_0020B320,7,0.1,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_003565FE,6,0.0,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_0024699B,6,0.0,55,_write_string,elevada automática (boot_lift),sin_dato,motor RenderWare (portable),
+0,,fn_00015B20,6,0.0,1187,CB3Game__Construct,nativa verificada (sin_modulo),sin_dato,juego,
+0,,fn_001AF5A0,6,0.0,71,GtComms__CGtCommsToolBase__Prepare,nativa verificada (sin_modulo),sin_dato,,"carga el banco de sonidos x del gestor o en el búfer de m: abre el recurso * (fn_001B3740(o, x, 1); 0 si falla), lee su "
+0,,fn_001B39A0,6,0.0,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_00063870,6,0.0,93,,nativa verificada (sin_modulo),sin_dato,,"cierra el sistema: estado +0x1E4 = 6, libera el objeto de +0x1F0 y los activos * (byte +0xA) de la lista +0x1D8 (enlace "
+0,,fn_00011000,5,0.0,48,,elevada automática (boot_lift),sin_dato,,
+0,,fn_00040DA0,5,0.0,347,,elevada automática (boot_lift),sin_dato,juego,
+0,,fn_00040870,5,0.0,440,,elevada automática (boot_lift),sin_dato,,
+0,,[h1] fn_001D1BD8,4,0.0,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_001F6410,4,0.0,593,RwaHeapCreate,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+0,,fn_0003D8A0,4,0.0,498,CB3GraphicsManager__OpenRenderWare,elevada automática (boot_lift),sin_dato,juego,
+0,,[h1] fn_0024B99C,4,0.0,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_003579E8,4,0.0,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_000FC7D0,4,0.0,77,,elevada automática (boot_lift),sin_dato,juego,
+0,,fn_00248894,4,0.0,115,,elevada automática (boot_lift),sin_dato,,
+0,,fn_0024B853,3,0.0,280,,elevada automática (boot_lift),sin_dato,motor RenderWare (portable),
+0,,fn_0024B96B,3,0.0,9,,elevada automática (boot_lift),sin_dato,motor RenderWare (portable),
+0,,fn_0014A820,3,0.0,,,elevada automática (boot_lift),fria,,
+0,,fn_00247162,3,0.0,9,_unlockexit,elevada automática (boot_lift),sin_dato,motor RenderWare (portable),
+0,,fn_001CD5C0,3,0.0,705,,elevada automática (boot_lift),sin_dato,juego,
+0,,fn_001D5154,3,0.0,286,RtlpInitializeHeapSegment,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+0,,fn_001D32A5,3,0.0,367,XapiInitProcess,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+0,,fn_001B41C0,3,0.0,158,,nativa verificada (sin_modulo),sin_dato,,"busca en el grupo (objeto en EDI: +0xC elementos, método 2 obtiene el elemento i) el primero * libre (su método 7 devuel"
+0,,fn_0032D083,3,0.0,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_0035B8D0,3,0.0,,,elevada automática (boot_lift),caliente_carrera,,
+0,,fn_001B4590,3,0.0,52,,nativa verificada (sin_modulo),sin_dato,juego,"recorre la tabla de 16 bytes de +0xC (termina en un par (0, 0)) y, para cada * entrada, llama al método 0 del subobjeto "
+0,,fn_000199F0,3,0.0,25,,nativa verificada (sin_modulo),sin_dato,,"maxss(a, b): a si a > b; si no (o con NaN), b. Convención: cdecl, resultado en XMM0."
+0,,fn_0033C17F,3,0.0,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_00346C8D,3,0.0,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_0021CC20,3,0.0,142,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+0,,fn_00247159,2,0.0,9,_lockexit,elevada automática (boot_lift),sin_dato,,
+0,,fn_001F5E20,2,0.0,56,,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+0,,fn_001D56A3,2,0.0,1034,RtlCreateHeap,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+0,,fn_001AF150,2,0.0,107,FUN_001aedb0,nativa verificada (sin_modulo),sin_dato,juego,param-registry machinery as the physics registrars (`FUN_001AEDB0` allocates a
+0,,fn_00020870,2,0.0,144,,nativa verificada (sin_modulo),sin_dato,,inicializa el objeto de EDI/ESI de ajustes de vídeo/entrada: según el tipo de vídeo * (fn_001CFCAA = 3) pone D_0045BD80 
+0,,fn_00356A7A,2,0.0,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_001D11FC,2,0.0,395,CreateFileA,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+0,,fn_0034D8D0,2,0.0,,,elevada automática (boot_lift),sin_dato,,
+0,,[h2] fn_00220BE0,2,0.0,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_00158090,2,0.0,373,,nativa verificada (sin_modulo),sin_dato,,"cuenta los circuitos por grupo: pone a cero los 18 contadores D_0047A448 y, para cada * uno de los 0x49 circuitos, toma "
+0,,fn_001C8280,2,0.0,765,,elevada automática (boot_lift),sin_dato,,
+0,,fn_00359350,2,0.0,,,elevada automática (boot_lift),sin_dato,,
+0,,fn_001B36C0,2,0.0,118,,nativa verificada (sin_modulo),sin_dato,juego,"inicializa la colección o con n elementos: +0xC = n, +8 = 0, +4 = 1. Con nombre (ECX): * si ya hay 2 registradas (D_004A"
+0,,fn_001C1610,2,0.0,560,CGt2dFont__RenderString,elevada automática (boot_lift),sin_dato,juego,
+0,,fn_00355730,2,0.0,,,elevada automática (boot_lift),caliente,,
+567548,CARGANDO,[h1] fn_001B3D90,9684,49.9,131,,elevada automática (boot_lift),sin_dato,juego,
+567548,CARGANDO,fn_00307242,1235,6.4,,,elevada automática (boot_lift),fria,,
+567548,CARGANDO,fn_00351830,624,3.2,,,elevada automática (boot_lift),sin_dato,,
+567548,CARGANDO,fn_00301D76,290,1.5,,,elevada automática (boot_lift),sin_dato,,
+567548,CARGANDO,fn_00021B50,274,1.4,228,CB3InputManager__Update,nativa verificada (sin_modulo),sin_dato,,"actualiza los cuatro mandos de la pantalla o: refresca los conectados (fn_001B5B80), * avisa (método 1) a los activos (+"
+567548,CARGANDO,fn_001F6000,256,1.3,98,rwaObjStartExecute,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567548,CARGANDO,[h1] fn_001B3D30,241,1.2,84,,elevada automática (boot_lift),sin_dato,juego,
+567548,CARGANDO,fn_00350120,220,1.1,,,elevada automática (boot_lift),caliente,,
+567548,CARGANDO,fn_001DEBA0,157,0.8,42,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567548,CARGANDO,fn_00020A30,126,0.6,49,,nativa verificada (sin_modulo),sin_dato,,reubica un bloque cargado: *out = hdr; hdr->tabla (+0xC) y sus hdr->n (+8) * punteros no nulos pasan de desplazamientos 
+567548,CARGANDO,fn_001CEED0,102,0.5,451,,elevada automática (boot_lift),caliente,,
+567548,CARGANDO,fn_00174CA0,88,0.5,229,FUN_00174960,elevada automática (boot_lift),fria,,"`FUN_00174960` → `FUN_00175570` ribbon walk, and uses the selected A/B/C || That byte starts at `0xFF`, while `FUN_00174"
+567548,CARGANDO,fn_00193240,81,0.4,1855,,elevada automática (boot_lift),fria,,
+567548,CARGANDO,fn_001F5FC0,77,0.4,60,RwaObjEnum,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567548,CARGANDO,fn_001C7AD0,70,0.4,583,FUN_001c7710,elevada automática (boot_lift),caliente,,"`FUN_001C7430` (rect batch) and `FUN_001C7710` (strip batch) call || 0x000501C0) call the strip batcher `FUN_001C7710`, "
+567548,CARGANDO,vblank_nativa,65,0.3,,,?,,,
+567548,CARGANDO,fn_001CD9E0,60,0.3,290,,elevada automática (boot_lift),caliente,juego,
+567548,CARGANDO,fn_001B3A80,58,0.3,117,,elevada automática (boot_lift),sin_dato,,
+567548,CARGANDO,fn_00016EC0,44,0.2,235,,nativa verificada (sin_modulo),sin_dato,juego,"actualiza el audio de un fotograma (objeto en EDI): entre fn_001F5BD0 y fn_001F5C00 llama * a fn_001CA8F0(0x40B6E0, b, D"
+567548,CARGANDO,fn_001C77F0,37,0.2,399,FUN_001c7430,elevada automática (boot_lift),sin_dato,,"The quad emitter `FUN_001C7430(EAX=verts, [esp+4]=node, count, uvs)` adds || `FUN_001C7430` (rect batch) and `FUN_001C77"
+567548,CARGANDO,fn_001D9540,36,0.2,,,elevada automática (boot_lift),sin_dato,,
+567548,CARGANDO,[h2] fn_001D1976,36,0.2,82,SleepEx,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567548,CARGANDO,fn_001F6070,35,0.2,98,rwaObjFinishExecute,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567548,CARGANDO,fn_001C25D0,34,0.2,450,,elevada automática (boot_lift),fria,juego,
+567548,CARGANDO,fn_001C7D20,30,0.2,798,FUN_001c7960,elevada automática (boot_lift),caliente,,give every emitted vertex that one colour; `FUN_001C7960` takes a
+567548,CARGANDO,fn_001C6B90,28,0.1,127,,nativa verificada (sin_modulo),sin_dato,,elevado automáticamente de 127 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro.
+567548,CARGANDO,fn_0035B8D0,27,0.1,,,elevada automática (boot_lift),caliente_carrera,,
+567548,CARGANDO,fn_000F8020,25,0.1,2123,,elevada automática (boot_lift),fria,juego,
+567548,CARGANDO,[h2] fn_0021CB00,25,0.1,220,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567548,CARGANDO,fn_001CCAC0,22,0.1,521,,elevada automática (boot_lift),caliente_carrera,juego,
+567548,CARGANDO,fn_00357070,22,0.1,,,elevada automática (boot_lift),caliente,,
+567548,CARGANDO,fn_001709E0,20,0.1,383,,elevada automática (boot_lift),fria,juego,
+567548,CARGANDO,fn_0011FC90,20,0.1,875,,elevada automática (boot_lift),sin_dato,,
+567548,CARGANDO,fn_0019CF50,20,0.1,167,,nativa verificada (sin_modulo),sin_dato,,gemela de fn_0019D000 para la segunda cola de o (estado +0x40): 1 → entrada +0x54 de la * tabla de D_00739B64 (+0x58) en
+567548,CARGANDO,fn_00063870,19,0.1,93,,nativa verificada (sin_modulo),sin_dato,,"cierra el sistema: estado +0x1E4 = 6, libera el objeto de +0x1F0 y los activos * (byte +0xA) de la lista +0x1D8 (enlace "
+567548,CARGANDO,fn_001B39D0,18,0.1,129,,elevada automática (boot_lift),sin_dato,juego,
+567548,CARGANDO,fn_001B39A0,18,0.1,,,elevada automática (boot_lift),sin_dato,,
+567548,CARGANDO,fn_001C6D80,18,0.1,95,FUN_001c69c0,elevada automática (boot_lift),caliente,juego,"only `FUN_001C69C0` (flush), `D3DDevice_SetTexture` and `FUN_001C7430`"
+567548,CARGANDO,fn_0020D4E0,17,0.1,,,elevada automática (boot_lift),caliente_carrera,,
+567548,CARGANDO,fn_00111540,16,0.1,222,,nativa verificada (sin_modulo),sin_dato,,llama al método 1 de todos los objetos del mundo: las entradas activas de las tres * listas con contador (+0xE6C80: 0x4A
+567548,CARGANDO,fn_0024699B,15,0.1,55,_write_string,elevada automática (boot_lift),sin_dato,motor RenderWare (portable),
+567548,CARGANDO,fn_00053C10,14,0.1,138,FUN_00053a10,nativa verificada (sin_modulo),sin_dato,,- HUD STATE MACHINE: `FUN_00053A10` masks each element vs
+567548,CARGANDO,fn_001CB0D0,13,0.1,275,,elevada automática (boot_lift),caliente,juego,
+567548,CARGANDO,fn_00245001,12,0.1,67,__stricmp,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567548,CARGANDO,fn_00063790,12,0.1,217,,nativa verificada (sin_modulo),sin_dato,,"reinicia la pantalla de resultados: vacía su lista de sprites (+0x1A0), coloca el * fondo (+0x1B4) en (0, 0) con escalas"
+567548,CARGANDO,fn_001CEA60,11,0.1,583,FUN_001ce6a0,elevada automática (boot_lift),sin_dato,juego,6 start the decode at that index (FUN_001CE6A0) -> 7
+567548,CARGANDO,[h2] fn_00220BE0,11,0.1,,,elevada automática (boot_lift),sin_dato,,
+567548,CARGANDO,fn_001D7400,11,0.1,234,__rwXbFlushCacheBuffer,elevada automática (boot_lift),caliente,xbox: controlador RenderWare-Xbox (GPU NV2A),"`FUN_001D7040` is the state flusher, and reading it gives the whole scheme:"
+567548,CARGANDO,fn_001F7F50,11,0.1,928,,elevada automática (boot_lift),fria,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567548,CARGANDO,fn_000638D0,11,0.1,920,CB3MenuPageManager__Update,nativa verificada (sin_modulo),sin_dato,,"actualización por fotograma del sistema (ESI = objeto): escribe en +0x1B4 (+8, +0xC) * dos valores calculados a partir d"
+567548,CARGANDO,fn_001D443C,10,0.1,29,LocalAlloc,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567548,CARGANDO,fn_00359350,10,0.1,,,elevada automática (boot_lift),sin_dato,,
+567548,CARGANDO,fn_0020C260,10,0.1,962,,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567548,CARGANDO,fn_001C68C0,10,0.1,340,,elevada automática (boot_lift),caliente,,
+567548,CARGANDO,fn_001302E0,10,0.1,2068,FUN_0012fee0,nativa verificada (sin_modulo),sin_dato,,"`FUN_0012FEE0`: loose 0.05–0.10, crumple 0.085–0.17, rip 0.14–0.20. || * **FUN_0012FEE0** [S] — ctx init: states 0, pane"
+567548,CARGANDO,fn_003581B0,9,0.0,,,elevada automática (boot_lift),sin_dato,,
+567548,CARGANDO,fn_001D8110,9,0.0,31,FUN_001d7d50,elevada automática (boot_lift),caliente,xbox: controlador RenderWare-Xbox (GPU NV2A),"`0x0054F058`, drawn with `FUN_001D7D50(6, 8, 0x0054F058, 0x14)` — prim type || the `0x18` stride of the `FUN_001D7D50(8,"
+567548,CARGANDO,fn_00153210,8,0.0,80,FUN_00152ed0,nativa verificada (sin_modulo),sin_dato,,"`FUN_00152ED0` (the ""apply music options"" path) refreshes one field of"
+567548,CARGANDO,fn_00355730,8,0.0,,,elevada automática (boot_lift),caliente,,
+567548,CARGANDO,fn_000199F0,8,0.0,25,,nativa verificada (sin_modulo),sin_dato,,"maxss(a, b): a si a > b; si no (o con NaN), b. Convención: cdecl, resultado en XMM0."
+567548,CARGANDO,fn_001B4590,8,0.0,52,,nativa verificada (sin_modulo),sin_dato,juego,"recorre la tabla de 16 bytes de +0xC (termina en un par (0, 0)) y, para cada * entrada, llama al método 0 del subobjeto "
+567548,CARGANDO,fn_001D4459,8,0.0,30,LocalFree,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567548,CARGANDO,fn_001C6EF0,7,0.0,1011,,elevada automática (boot_lift),sin_dato,juego,
+567548,CARGANDO,fn_003575F0,7,0.0,,,elevada automática (boot_lift),sin_dato,,
+567548,CARGANDO,fn_00304EA7,7,0.0,,,elevada automática (boot_lift),sin_dato,,
+567548,CARGANDO,fn_00301E6C,7,0.0,,,elevada automática (boot_lift),sin_dato,,
+567548,CARGANDO,fn_00301423,7,0.0,,,elevada automática (boot_lift),sin_dato,,
+567548,CARGANDO,fn_00077DF0,7,0.0,147,,elevada automática (boot_lift),fria,,
+567548,CARGANDO,fn_001D6242,7,0.0,478,RtlFreeHeap,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567548,CARGANDO,fn_002469D2,7,0.0,1895,,elevada automática (boot_lift),caliente,motor RenderWare (portable),
+567548,CARGANDO,fn_0019A3F0,6,0.0,905,FUN_0019a050,nativa verificada (sin_modulo),sin_dato,,"dt × 30 units/s + Grinding Category BP via FUN_0019A050. || with FUN_00197F90 and FUN_0019A050 live, and src/burnout3_td"
+567548,CARGANDO,[h1] fn_001D1932,6,0.0,68,WaitForSingleObjectEx,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567548,CARGANDO,fn_001C9D90,6,0.0,348,FUN_001c99d0,nativa verificada (sin_modulo),sin_dato,juego,"- `FUN_001c99d0(dict, packed64)` resolves the wave handle in the dictionary. || `FUN_001C99D0` is a lower-bound binary s"
+567548,CARGANDO,fn_001F5C00,6,0.0,38,RwaCoreUpdateFinish,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567548,CARGANDO,fn_001F7BD0,6,0.0,368,,elevada automática (boot_lift),fria,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567548,CARGANDO,fn_001C19D0,6,0.0,84,,elevada automática (boot_lift),sin_dato,,
+567548,CARGANDO,fn_0019CAE0,6,0.0,701,,nativa verificada (sin_modulo),sin_dato,,"máquina de estados de la sesión de intercambio o (+0x10): 1 o 24 la inicia (guarda el * modo b y el dato c, colas de 10 "
+567548,CARGANDO,fn_000BAC20,6,0.0,,,elevada automática (boot_lift),sin_dato,,
+567548,CARGANDO,fn_000C9B90,6,0.0,115,,elevada automática (boot_lift),sin_dato,juego,
+567548,CARGANDO,fn_00188C20,5,0.0,97,FUN_00188880,nativa verificada (sin_modulo),sin_dato,,"FUN_00188880 (0x00188880) relocates +0x98..+0xA4 || `FUN_00188880` (`0x00188880`) does the relocation, for exactly four "
+567548,CARGANDO,fn_0034D8D0,5,0.0,,,elevada automática (boot_lift),sin_dato,,
+567548,CARGANDO,fn_00155C40,5,0.0,654,,nativa verificada (sin_modulo),sin_dato,,"máquina de estados del efecto de sonido s (estado en +0xC0, banderas en +0xC4). * Estado 1: consulta el recurso +0x9C (m"
+567548,CARGANDO,fn_001C8280,5,0.0,765,,elevada automática (boot_lift),sin_dato,,
+567548,CARGANDO,fn_001A9FF0,5,0.0,1186,FUN_001a9c50,nativa verificada (sin_modulo),sin_dato,,"Called twice from `FUN_001A9C50` (`0x001A9FEF` with arg 1, `0x001A9FF5` with || `FUN_001A9C50` @ `0x001A9FFD` creates it"
+567548,CARGANDO,fn_001AA4A0,5,0.0,1442,CB3World__Prepare,nativa verificada (sin_modulo),sin_dato,juego,"`FUN_001AA100` @0x001AA17B: state 2 opens (`FUN_001B33A0`), states 3/4/6 read"
+567548,CARGANDO,fn_00355C40,5,0.0,,,elevada automática (boot_lift),caliente_carrera,,
+567548,CARGANDO,fn_0002DEF0,4,0.0,71,FUN_0002ddf0,nativa verificada (sin_modulo),sin_dato,juego,"`FUN_0002DDF0(""blobbyshadow"")` (string at VA `0x003AAFF8`, its only xref is || font objects to their textures **by name*"
+567548,CARGANDO,fn_00040870,4,0.0,440,,elevada automática (boot_lift),sin_dato,,
+567548,CARGANDO,[h2] fn_0021CBE0,4,0.0,,,elevada automática (boot_lift),sin_dato,,
+567548,CARGANDO,fn_0034E550,4,0.0,,,elevada automática (boot_lift),caliente,,
+567548,CARGANDO,fn_001F5BD0,4,0.0,36,RwaCoreUpdateStart,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567548,CARGANDO,fn_001C6DE0,4,0.0,207,,elevada automática (boot_lift),caliente,,
+567548,CARGANDO,fn_0020E3C0,4,0.0,242,,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567548,CARGANDO,fn_00109360,4,0.0,174,,nativa verificada (sin_modulo),sin_dato,,traspone en el sitio la parte 3×3 de una matriz (filas de 16 bytes). * Convención: m en EAX.
+567548,CARGANDO,fn_000F71C0,4,0.0,2363,,elevada automática (boot_lift),fria,juego,
+567548,CARGANDO,fn_001C9A20,3,0.0,248,,elevada automática (boot_lift),fria,juego,
+567548,CARGANDO,fn_001B3850,3,0.0,,,elevada automática (boot_lift),sin_dato,,
+567548,CARGANDO,fn_001CE470,3,0.0,73,,elevada automática (boot_lift),sin_dato,,
+567548,CARGANDO,fn_00077E90,3,0.0,498,,elevada automática (boot_lift),fria,juego,
+567548,CARGANDO,fn_001B36C0,3,0.0,118,,nativa verificada (sin_modulo),sin_dato,juego,"inicializa la colección o con n elementos: +0xC = n, +8 = 0, +4 = 1. Con nombre (ECX): * si ya hay 2 registradas (D_004A"
+567548,CARGANDO,fn_0003DBF0,3,0.0,176,CB3GraphicsManager__OpenViewport,nativa verificada (sin_modulo),sin_dato,juego,"`FUN_0003D9E0` (`0x001AE3A9` → `0x0003D9EC`), publishes the active pair for the"
+567548,CARGANDO,[h1] fn_001B4040,3,0.0,36,StartAddress,elevada automática (boot_lift),sin_dato,,
+567548,CARGANDO,fn_001CA1A0,3,0.0,108,,nativa verificada (sin_modulo),sin_dato,,elevado automáticamente de 108 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro.
+567548,CARGANDO,fn_00130DF0,3,0.0,335,,nativa verificada (sin_modulo),sin_dato,,punto más cercano a q sobre los triángulos del tramo e: para cada uno de los n * (byte +0x19) triángulos (vértices: índi
+567548,CARGANDO,fn_001C1B60,3,0.0,71,,nativa verificada (sin_modulo),sin_dato,,elevado automáticamente de 71 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro.
+567548,CARGANDO,[h2] fn_0021C970,3,0.0,135,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567548,CARGANDO,fn_0004DA40,3,0.0,,,elevada automática (boot_lift),sin_dato,,
+567548,CARGANDO,fn_0019D0B0,3,0.0,443,,nativa verificada (sin_modulo),sin_dato,,"paso de la máquina de estados de intercambio de datos en red o (+0x38), solo si el * gestor D_00739F10 está en modo 1 (m"
+567548,CARGANDO,fn_00359590,3,0.0,,,elevada automática (boot_lift),caliente,,
+567548,CARGANDO,fn_000540D0,3,0.0,867,FUN_00053ed0,nativa verificada (sin_modulo),sin_dato,,"| **POS** | FUN_00053ED0 | 0x003FD4A0 | **1 top-left** | x −30 .. +95, y 0.5 .. 27.5 | s0 = 0, s1 = 19/29·H/W | || caps "
+567548,CARGANDO,fn_001AAF70,3,0.0,218,,nativa verificada (sin_modulo),sin_dato,juego,"reinicio de la partida: pone a 0 doce palabras de 0x4798F0..0x47991C, ajusta los estados del * objeto ESI (+0x126B3C = 9"
+567548,CARGANDO,fn_001C8050,3,0.0,538,FUN_001c7c90,elevada automática (boot_lift),sin_dato,,"emitted by FUN_001C7C90 (3 verts, one colour) @0x0018F757"
+567548,CARGANDO,fn_001B4600,2,0.0,74,,nativa verificada (sin_modulo),sin_dato,,"busca el par (a, b) en la tabla de 16 bytes de +0xC (termina en (0, 0)) y * devuelve obj + el desplazamiento de su +8; 0"
+567548,CARGANDO,fn_003072DA,2,0.0,,,elevada automática (boot_lift),sin_dato,,
+567548,CARGANDO,fn_00140450,2,0.0,220,FUN_00140110,nativa verificada (sin_modulo),sin_dato,,| `FUN_00140110` | frontend UI sounds | `sound\fe.awd` | string xref |
+567548,CARGANDO,fn_001B3740,2,0.0,107,CGTFileSystem__Open,nativa verificada (sin_modulo),sin_dato,,"`FUN_001AA100` @0x001AA17B: state 2 opens (`FUN_001B33A0`), states 3/4/6 read"
+567548,CARGANDO,fn_001D9650,2,0.0,11,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567548,CARGANDO,fn_00060770,2,0.0,2115,,nativa verificada (sin_modulo),sin_dato,,"inicializa un objeto grande (edi = objeto, argumento oculto): da de alta en la lista * global (D_00557E18, ids de D_0055"
+567548,CARGANDO,fn_001CF0D0,2,0.0,84,,elevada automática (boot_lift),sin_dato,,
+567548,CARGANDO,fn_00153650,2,0.0,128,FUN_00153310,nativa verificada (sin_modulo),sin_dato,,"case 0: FUN_00153310(); /* stop the music */ || | `FUN_00153310` stop (mode 4, case 0) | same call, same place |"
+567548,CARGANDO,.LC169,2,0.0,,,?,,,
+567548,CARGANDO,fn_001B3A60,2,0.0,32,,elevada automática (boot_lift),sin_dato,juego,
+567548,CARGANDO,fn_001F7D40,2,0.0,219,,elevada automática (boot_lift),fria,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567548,CARGANDO,fn_00122000,2,0.0,139,,nativa verificada (sin_modulo),sin_dato,,"base ortonormal a partir de dos vectores: en una matriz local (pila Xbox) pone * f = a, c = a × b normalizado (fn_000116"
+567548,CARGANDO,fn_001AF150,2,0.0,107,FUN_001aedb0,nativa verificada (sin_modulo),sin_dato,juego,param-registry machinery as the physics registrars (`FUN_001AEDB0` allocates a
+567548,CARGANDO,fn_000166B0,2,0.0,1752,CB3Game__Update,nativa verificada (sin_modulo),sin_dato,,"`FUN_00156400` -> `FUN_000165F0` -> `FUN_00017060` -> `FUN_001AA720` || The order is taken from the retail main loop, `F"
+567548,CARGANDO,[h2] fn_002435C0,2,0.0,5,GetTickCount,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567548,CARGANDO,fn_001D8130,2,0.0,21,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567548,CARGANDO,fn_001357E0,2,0.0,85,,nativa verificada (sin_modulo),sin_dato,juego,"actualiza el mundo o con el audio de EA bloqueado (fn_001F5BD0 … fn_001F5C00, cuyo * resultado devuelve): fn_001CA8F0(o,"
+567560,CARRERA,fn_00301D76,2321,3.5,,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,fn_00351830,1591,2.4,,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,fn_00307242,1345,2.0,,,elevada automática (boot_lift),fria,,
+567560,CARRERA,fn_001ADB40,1173,1.8,657,FUN_001ad7a0,elevada automática (boot_lift),fria,juego,0x001AE460 FUN_001AD7A0 streamed opaque + backdrop + water
+567560,CARRERA,fn_001B09F0,789,1.2,129,,nativa verificada (sin_modulo),sin_dato,,"relación entre dos esferas (centro xyz, radio w; SSE): 0 separadas, 2 si a * contiene a b, 1 si se cortan. Convención: a"
+567560,CARRERA,fn_0020D4E0,675,1.0,,,elevada automática (boot_lift),caliente_carrera,,
+567560,CARRERA,fn_00357070,627,0.9,,,elevada automática (boot_lift),caliente,,
+567560,CARRERA,fn_00011610,586,0.9,40,,nativa verificada (sin_modulo),sin_dato,,"dst = src * s (4 componentes). Convención original: dst en EAX, src en EDX, * s en XMM0 (ECX no se usa)."
+567560,CARRERA,fn_003503A0,579,0.9,,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,fn_000395D0,560,0.8,2418,FUN_000393c0,elevada automática (boot_lift),caliente_carrera,juego,`mat+0x08` (roads 7.4) via `FUN_000393C0 @0x000394A8..D1` slot 0x62 || - Material dispatch `FUN_000393C0`/`FUN_00038D10`
+567560,CARRERA,vblank_nativa,539,0.8,,,?,,,
+567560,CARRERA,fn_001F6000,418,0.6,98,rwaObjStartExecute,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_001AD8B0,388,0.6,195,,elevada automática (boot_lift),caliente_carrera,juego,
+567560,CARRERA,fn_00013CD0,356,0.5,75,FUN_00013c10,nativa verificada (sin_modulo),sin_dato,,`FUN_00013C10` is `sqrt(v.x² + v.y² + v.z²)` — MULPS + two SHUFPS(0x39) || Everything §1 lists — FUN_00013C10 (the step 
+567560,CARRERA,fn_001D80D0,350,0.5,26,FUN_001d7d10,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),"stubbed; FUN_0034EDB0 / FUN_001D7D10 captured at entry): || rec+0x0C to the indexed draw FUN_001D7D10(6, count, ptr) (ca"
+567560,CARRERA,fn_001D7400,313,0.5,234,__rwXbFlushCacheBuffer,elevada automática (boot_lift),caliente,xbox: controlador RenderWare-Xbox (GPU NV2A),"`FUN_001D7040` is the state flusher, and reading it gives the whole scheme:"
+567560,CARRERA,fn_00359350,308,0.5,,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,fn_001B2CE0,301,0.5,335,FUN_001b2940,nativa verificada (sin_modulo),sin_dato,,"prim's `u8` corner indices at `+0x00..+0x03`, and matching `FUN_001B2940`'s || Quad decomposition (FUN_001b2940, verifie"
+567560,CARRERA,fn_001CEED0,300,0.4,451,,elevada automática (boot_lift),caliente,,
+567560,CARRERA,fn_00021B50,290,0.4,228,CB3InputManager__Update,nativa verificada (sin_modulo),sin_dato,,"actualiza los cuatro mandos de la pantalla o: refresca los conectados (fn_001B5B80), * avisa (método 1) a los activos (+"
+567560,CARRERA,fn_001F7F50,286,0.4,928,,elevada automática (boot_lift),fria,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,[h1] fn_001B3D90,277,0.4,131,,elevada automática (boot_lift),sin_dato,juego,
+567560,CARRERA,fn_00350120,266,0.4,,,elevada automática (boot_lift),caliente,,
+567560,CARRERA,fn_001DEBA0,253,0.4,42,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_001F7BD0,250,0.4,368,,elevada automática (boot_lift),fria,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_001AE100,241,0.4,1166,FUN_001add60,elevada automática (boot_lift),fria,juego,
+567560,CARRERA,fn_000173D0,238,0.4,92,FUN_00017310,nativa verificada (sin_modulo),sin_dato,,"gate = racecar[0x19A8] && !(racecar[0x16D8]==2 && FUN_00017310()) || | 10 | `0x00113386` | `FUN_00017310` (game mode 6, "
+567560,CARRERA,fn_0003AA50,227,0.3,640,,elevada automática (boot_lift),caliente_carrera,juego,
+567560,CARRERA,fn_0016C790,206,0.3,84,FUN_0016c450,elevada automática (boot_lift),fria,,"+0x2419` (`FUN_00169540` family, params fully known); `FUN_0016C450` avoidance; || gets it from the nav-graph lane offse"
+567560,CARRERA,fn_0003A950,201,0.3,253,,elevada automática (boot_lift),caliente_carrera,juego,
+567560,CARRERA,fn_001DAF90,190,0.3,34,FUN_001dabd0,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),"`FUN_001DABD0 → FUN_0034E790` reads `[obj+8]`'s `+0xD8` (`PSTextureModes`),"
+567560,CARRERA,fn_001FBED0,178,0.3,34,RwaObjHandleSetParamReal,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_001ADDE0,155,0.2,336,FUN_001ada40,elevada automática (boot_lift),fria,juego,"`+0x62`, near/far `+0x64/+0x68`); reader `FUN_001ADA40"
+567560,CARRERA,fn_00359140,154,0.2,,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,fn_00243870,154,0.2,643,_qsort,shim/tope de plataforma,sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_003581B0,153,0.2,,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,fn_001CD9E0,149,0.2,290,,elevada automática (boot_lift),caliente,juego,
+567560,CARRERA,fn_001F6070,148,0.2,98,rwaObjFinishExecute,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_001068D0,143,0.2,138,FUN_00106500,nativa verificada (sin_modulo),sin_dato,,"| contact | `FUN_00113960` @0x00113B57..0x00114032 | role-2 car, −0.9 normal bend, `FUN_0010F8D0`, `FUN_00106500` | || j"
+567560,CARRERA,fn_000173B0,141,0.2,32,,nativa verificada (sin_modulo),sin_dato,,"si el juego está en el estado 5 (+0x2E218), guarda v en +0x2E1D4 y pide el estado 6 * (+0x2E214). Convención: g en EAX, "
+567560,CARRERA,qs_corto,140,0.2,,,?,,,
+567560,CARRERA,fn_0011C250,140,0.2,1576,FUN_0011be50,elevada automática (boot_lift),fria,,"`FUN_0011BE50`'s main path over substeps: force pass `FUN_0011D460`, suspension || (`FUN_0011BE50` → `FUN_00123000`) int"
+567560,CARRERA,fn_001B13F0,137,0.2,791,,nativa verificada (sin_modulo),sin_dato,,"prueba de solapamiento entre una esfera (edi: centro c y w = radio) y un triángulo * (A, B, C). Calcula la normal del tr"
+567560,CARRERA,fn_00355730,131,0.2,,,elevada automática (boot_lift),caliente,,
+567560,CARRERA,fn_000116D0,130,0.2,6,,nativa verificada (sin_modulo),sin_dato,,devuelve el float de +8. Ghidra la da por vacía (retorno en XMM0). * Convención: obj en EAX.
+567560,CARRERA,fn_00123B90,130,0.2,546,FUN_00123790,nativa verificada (sin_modulo),sin_dato,,`FUN_00123790`'s tail @0x00123952..0x0012399D turns the parametric hit into a || world-transformed; the soup query FUN_0
+567560,CARRERA,fn_00113D60,128,0.2,2311,FUN_00113960,nativa verificada (sin_modulo),sin_dato,,"| contact | `FUN_00113960` @0x00113B57..0x00114032 | role-2 car, −0.9 normal bend, `FUN_0010F8D0`, `FUN_00106500` | || T"
+567560,CARRERA,fn_00114670,123,0.2,917,FUN_00114270,nativa verificada (sin_modulo),sin_dato,,AABB refresh (`FUN_00114270`) -> sweep-and-prune + `_qsort` -> **every || ├─ FUN_00114270 [C] per-object world AABB (rec
+567560,CARRERA,fn_001B2840,118,0.2,581,FUN_001b24a0,nativa verificada (sin_modulo),sin_dato,,`FUN_001B24A0` (`0x001B26C3` / `0x001B26D7`) from `FUN_001B2230`'s
+567560,CARRERA,fn_0003A5D0,111,0.2,858,,elevada automática (boot_lift),fria,juego,
+567560,CARRERA,fn_001B12A0,110,0.2,215,FUN_001b0f00,nativa verificada (sin_modulo),sin_dato,,
+567560,CARRERA,fn_00013D20,109,0.2,58,FUN_00013c60,nativa verificada (sin_modulo),sin_dato,,"a = |r2·r1| b = |r0·r2| c = |r1·r0| FUN_00013C60 x3, abs by FUN_000FF090 || `FUN_00038BC0` and `FUN_00013C60` were check"
+567560,CARRERA,fn_0020C260,107,0.2,962,,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_001A2490,106,0.2,1614,FUN_001a20f0,elevada automática (boot_lift),fria,,**The road-agent mover is located.** `FUN_001A20F0` enumerates active || `FUN_001A20F0` initializes the branch-attempt c
+567560,CARRERA,fn_0016FA00,102,0.2,1152,FUN_0016f6c0,elevada automática (boot_lift),fria,,"| `FUN_0016F6C0` | **road / no-go edges** | walks route nodes ahead; node 0 uses `Hard No Go offset {distance,time}` (20"
+567560,CARRERA,[h2] fn_00220BE0,98,0.1,,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,[h2] fn_001D1976,97,0.1,82,SleepEx,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_00031CC0,96,0.1,860,FUN_00031ab0,elevada automática (boot_lift),sin_dato,juego,"│ └─ FUN_00031AB0 (0x00031AB0) SHADER BRANCH + constant uploads || `FUN_00031AB0`'s third parameter **[C, disasm 0x00031"
+567560,CARRERA,[h2] fn_0021CB00,94,0.1,220,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_0005AE20,93,0.1,2606,,elevada automática (boot_lift),fria,juego,
+567560,CARRERA,fn_0011B030,91,0.1,703,FUN_0011ac30,elevada automática (boot_lift),caliente_carrera,,`FUN_0011AC30`'s `n.y > 0.7` (0x3B17D8). 11.8% of the track's structure faces || ground-collision/crash response — per-p
+567560,CARRERA,fn_00159170,91,0.1,263,,elevada automática (boot_lift),fria,,
+567560,CARRERA,fn_0016FE90,91,0.1,384,FUN_0016fb50,elevada automática (boot_lift),fria,,"`FUN_0016FB50` (the arbitrator's ""risk at this world position"" query) is the || r_here = FUN_0016FB50(car position) # ri"
+567560,CARRERA,fn_00106960,90,0.1,106,FUN_00106590,nativa verificada (sin_modulo),sin_dato,,| `b3_carcol_apply_force` | `FUN_001205E0` (+`FUN_001064B0`/`FUN_00106590`) | [C] | || with r = wheel world pos - frame 
+567560,CARRERA,fn_001C7D20,89,0.1,798,FUN_001c7960,elevada automática (boot_lift),caliente,,give every emitted vertex that one colour; `FUN_001C7960` takes a
+567560,CARRERA,fn_0003B8C0,86,0.1,614,,elevada automática (boot_lift),fria,juego,
+567560,CARRERA,[h2] fn_0021C970,82,0.1,135,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_001B2A90,81,0.1,577,,elevada automática (boot_lift),fria,,
+567560,CARRERA,fn_001C7AD0,79,0.1,583,FUN_001c7710,elevada automática (boot_lift),caliente,,"`FUN_001C7430` (rect batch) and `FUN_001C7710` (strip batch) call || 0x000501C0) call the strip batcher `FUN_001C7710`, "
+567560,CARRERA,fn_001C77F0,78,0.1,399,FUN_001c7430,elevada automática (boot_lift),sin_dato,,"The quad emitter `FUN_001C7430(EAX=verts, [esp+4]=node, count, uvs)` adds || `FUN_001C7430` (rect batch) and `FUN_001C77"
+567560,CARRERA,fn_00155C40,76,0.1,654,,nativa verificada (sin_modulo),sin_dato,,"máquina de estados del efecto de sonido s (estado en +0xC0, banderas en +0xC4). * Estado 1: consulta el recurso +0x9C (m"
+567560,CARRERA,fn_001CC7A0,75,0.1,797,FUN_001cc3e0,elevada automática (boot_lift),sin_dato,juego,by `FUN_00145F60`; per-frame voice re-positioning `FUN_001CC3E0
+567560,CARRERA,fn_001D443C,69,0.1,29,LocalAlloc,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_0013E150,69,0.1,1716,FUN_0013de10,elevada automática (boot_lift),fria,,"- Tyre skid/squeal `FUN_0013DE10` ×2 (per side): three CONST01/02/03 loops || `FUN_0013DE10` / `FUN_00136C50`), and traf"
+567560,CARRERA,fn_00178EC0,64,0.1,407,,elevada automática (boot_lift),caliente_carrera,,
+567560,CARRERA,fn_00023C00,64,0.1,113,,nativa verificada (sin_modulo),sin_dato,,"valor del parámetro 'q' de un perfil, versión ampliada de fn_00019800: q = 4 depende * del modo (+0x984: 0 → +0x92C, 2 →"
+567560,CARRERA,[h1] fn_001D1932,63,0.1,68,WaitForSingleObjectEx,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_0003BC20,63,0.1,1433,,elevada automática (boot_lift),fria,juego,
+567560,CARRERA,fn_0019DB40,61,0.1,68,FUN_0019d7a0,nativa verificada (sin_modulo),sin_dato,,"by `FUN_0019D7A0 @0x0019D7D9 -> FUN_0019D760` against || `FUN_0019d7a0` is the block relinker: `+0xA0/+0xA4 += base`, th"
+567560,CARRERA,fn_0034F2F0,60,0.1,,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,fn_001FBE70,59,0.1,46,RwaObjHandleSetParamData,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_00355C40,58,0.1,,,elevada automática (boot_lift),caliente_carrera,,
+567560,CARRERA,fn_001AE6E0,57,0.1,942,FUN_001ae340,elevada automática (boot_lift),caliente_carrera,juego,FUN_001AE340 (0x001AE340) scene dispatcher || dispatcher `FUN_001AE340` calls the car draw `FUN_001A4710` first and reac
+567560,CARRERA,fn_00110EF0,54,0.1,1570,FUN_00110af0,elevada automática (boot_lift),fria,juego,"re-arms the byte every frame in `FUN_00110AF0` @0x00110E20/E46/E70/EA2, || manager `FUN_00110AF0` drives one update per "
+567560,CARRERA,fn_0019DAB0,54,0.1,66,,elevada automática (boot_lift),fria,,
+567560,CARRERA,fn_001AD4C0,53,0.1,558,,elevada automática (boot_lift),fria,juego,
+567560,CARRERA,fn_0013DFE0,53,0.1,365,,elevada automática (boot_lift),fria,,
+567560,CARRERA,fn_00017120,51,0.1,70,FUN_00017060,nativa verificada (sin_modulo),sin_dato,,`FUN_00156400` -> `FUN_000165F0` -> `FUN_00017060` -> `FUN_001AA720`
+567560,CARRERA,fn_0016C7F0,51,0.1,3378,FUN_0016c4b0,elevada automática (boot_lift),fria,,| +0x440/+0x441/+0x442 | +0x6F0.. | | the CAR'S OWN FOOTPRINT: strip count / high / low. `FUN_00170100` sets them to `12
+567560,CARRERA,fn_0003C5A0,50,0.1,1024,,elevada automática (boot_lift),fria,juego,
+567560,CARRERA,fn_001F7D40,49,0.1,219,,elevada automática (boot_lift),fria,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_00152740,48,0.1,657,,elevada automática (boot_lift),fria,,
+567560,CARRERA,fn_001AD3F0,46,0.1,193,,elevada automática (boot_lift),caliente_carrera,juego,
+567560,CARRERA,fn_003583B0,45,0.1,,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,fn_00193990,43,0.1,3008,FUN_001935f0,elevada automática (boot_lift),fria,,"`FUN_001935F0` branches on wreck/respawn state at `001939AD..001939D9`; || * Score tick `FUN_001935F0`, stage selection "
+567560,CARRERA,fn_00137630,42,0.1,354,FUN_001372f0,elevada automática (boot_lift),fria,,not the racecar. `FUN_001372F0` reads a sibling byte at `+0x10C3`. Their
+567560,CARRERA,fn_0011F0F0,42,0.1,2819,FUN_0011ecf0,elevada automática (boot_lift),fria,,"per-frame pipeline (input stage `FUN_0011ECF0` including engine, then || `tools/emulate_pipeline.py`'s real init chain, "
+567560,CARRERA,fn_00040520,37,0.1,482,,nativa verificada (sin_modulo),sin_dato,,"matriz de proyección de textura (sombra) a partir de la matriz de la luz M (filas * alineadas R0..R3): A = R0·sx + R2·½,"
+567560,CARRERA,fn_00031B30,37,0.1,398,,elevada automática (boot_lift),fria,juego,
+567560,CARRERA,fn_001CCAC0,36,0.1,521,,elevada automática (boot_lift),caliente_carrera,juego,
+567560,CARRERA,fn_00123DC0,35,0.1,1537,FUN_001239c0,nativa verificada (sin_modulo),sin_dato,,"pre-pass `FUN_001239C0`, force pass `FUN_00123FD0`, stop-check, integrator || `FUN_00126D40` @0x00122FB0 → `FUN_001239C0"
+567560,CARRERA,fn_00153210,34,0.1,80,FUN_00152ed0,nativa verificada (sin_modulo),sin_dato,,"`FUN_00152ED0` (the ""apply music options"" path) refreshes one field of"
+567560,CARRERA,fn_000369D0,34,0.1,6386,,elevada automática (boot_lift),fria,juego,
+567560,CARRERA,fn_000113F0,34,0.1,233,,nativa verificada (sin_modulo),sin_dato,,"retira el valor v de la cola circular de 24 ranuras (bloques de 0x50 con el valor en * +0x4C; inicio +0x788, fin +0x78C)"
+567560,CARRERA,fn_001AAAC0,32,0.0,506,FUN_001aa720,nativa verificada (sin_modulo),sin_dato,,`FUN_00156400` -> `FUN_000165F0` -> `FUN_00017060` -> `FUN_001AA720` || hooked at `FUN_001AA720 @0x001AA84A` before `car
+567560,CARRERA,fn_0016AE00,32,0.0,811,FUN_0016aac0,elevada automática (boot_lift),fria,,"FUN_0016AAC0 arbitrate: FUN_00175B10 (target follower, nav graph) || `FUN_0016AAC0`'s risk arbitration numerics; the sou"
+567560,CARRERA,fn_001FCA20,32,0.0,53,RwaVoiceManagerUpdateVoice,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_000166B0,31,0.0,1752,CB3Game__Update,nativa verificada (sin_modulo),sin_dato,,"`FUN_00156400` -> `FUN_000165F0` -> `FUN_00017060` -> `FUN_001AA720` || The order is taken from the retail main loop, `F"
+567560,CARRERA,[h1] fn_001B3D30,31,0.0,84,,elevada automática (boot_lift),sin_dato,juego,
+567560,CARRERA,fn_00063870,31,0.0,93,,nativa verificada (sin_modulo),sin_dato,,"cierra el sistema: estado +0x1E4 = 6, libera el objeto de +0x1F0 y los activos * (byte +0xA) de la lista +0x1D8 (enlace "
+567560,CARRERA,fn_001C6B90,30,0.0,127,,nativa verificada (sin_modulo),sin_dato,,elevado automáticamente de 127 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro.
+567560,CARRERA,fn_001D6242,30,0.0,478,RtlFreeHeap,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_0034D8D0,29,0.0,,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,fn_001A5970,27,0.0,162,,elevada automática (boot_lift),caliente_carrera,,
+567560,CARRERA,fn_001FBF40,24,0.0,50,,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_001D8110,24,0.0,31,FUN_001d7d50,elevada automática (boot_lift),caliente,xbox: controlador RenderWare-Xbox (GPU NV2A),"`0x0054F058`, drawn with `FUN_001D7D50(6, 8, 0x0054F058, 0x14)` — prim type || the `0x18` stride of the `FUN_001D7D50(8,"
+567560,CARRERA,fn_00245001,24,0.0,67,__stricmp,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_0035B8D0,23,0.0,,,elevada automática (boot_lift),caliente_carrera,,
+567560,CARRERA,fn_00180760,22,0.0,350,,nativa verificada (sin_modulo),sin_dato,,actualiza el sonido del coche o en el mundo g (gemela completa de fn_001808C0): pesos de * mezcla (fn_001809F0 con +0x5C
+567560,CARRERA,fn_0017FB80,22,0.0,802,,elevada automática (boot_lift),fria,,
+567560,CARRERA,fn_0017A7C0,22,0.0,1339,FUN_0017a480,elevada automática (boot_lift),fria,,"## 4. The level — `FUN_0017A480`'s tail [C] || * **Drain/stop** (`FUN_0017A480` head, EAX=racecar, ECX=record): while"
+567560,CARRERA,fn_001808C0,21,0.0,144,,nativa verificada (sin_modulo),sin_dato,,actualiza el sonido del motor del coche o en el mundo g: calcula los dos pesos de mezcla * (fn_001809F0 con el bloque +0
+567560,CARRERA,fn_00304EA7,19,0.0,,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,fn_0003FC30,19,0.0,994,FUN_0003fa20,elevada automática (boot_lift),fria,juego,"at renderer+0x890 (`FUN_0003FA20 @0x0003FA43`), reduced 640→320→160×120 || and `FUN_0003FA20` (`0x0003FA20`), the first "
+567560,CARRERA,fn_00167C80,18,0.0,339,FUN_00167940,nativa verificada (sin_modulo),sin_dato,,and `FUN_00167940`'s 20-mode dispatch chooses per mode || `ticks * DAT_0060EA1C` — the **dilated** per-frame dt — and `F
+567560,CARRERA,fn_000F2410,17,0.0,284,,nativa verificada (sin_modulo),sin_dato,,"escala a coordenadas de pantalla dos tablas de 11 rectángulos: de las parejas (x, y) * de D_00409020 (origen) y D_00408F"
+567560,CARRERA,fn_001C9D90,17,0.0,348,FUN_001c99d0,nativa verificada (sin_modulo),sin_dato,juego,"- `FUN_001c99d0(dict, packed64)` resolves the wave handle in the dictionary. || `FUN_001C99D0` is a lower-bound binary s"
+567560,CARRERA,fn_001C6D80,17,0.0,95,FUN_001c69c0,elevada automática (boot_lift),caliente,juego,"only `FUN_001C69C0` (flush), `D3DDevice_SetTexture` and `FUN_001C7430`"
+567560,CARRERA,fn_00032020,17,0.0,89,FUN_00031e10,elevada automática (boot_lift),sin_dato,juego,│ └─ FUN_00031E10 (0x00031E10) part draw -> per-record || `FUN_00031E10` is `RET 0x14` (five stack args); arg3 = the rec
+567560,CARRERA,fn_001B2330,16,0.0,662,,nativa verificada (sin_modulo),sin_dato,,"esfera s (centro, radio en +0xC) contra la caja b (+0x00 y +0x10): con d1 = c − b0 y * d2 = c − b1, suma por ejes d1² si"
+567560,CARRERA,fn_000F71C0,15,0.0,2363,,elevada automática (boot_lift),fria,juego,
+567560,CARRERA,fn_001AD980,14,0.0,198,,elevada automática (boot_lift),caliente_carrera,juego,
+567560,CARRERA,fn_00011570,14,0.0,75,FUN_00011570,nativa verificada (sin_modulo),sin_dato,,"(`FUN_00011570` negate), kinds 3/4 scale by √2 (0x003A34B8), kind 4 || (normalised in place by `FUN_001888F0`/`FUN_00011"
+567560,CARRERA,fn_00179630,13,0.0,1122,,elevada automática (boot_lift),fria,,
+567560,CARRERA,fn_001A4AB0,13,0.0,3744,FUN_001a4710,elevada automática (boot_lift),fria,juego,| `0x001A74C5 .. 0x001A755A` | `[ecx+0xCC .. +0xEC]` | the `FUN_001A4710` instance (`obj+0x70`) | || `FUN_001A4710` pass
+567560,CARRERA,fn_00161CD0,13,0.0,1099,FUN_00161990,nativa verificada (sin_modulo),sin_dato,,"0x001AAA64 ADD EAX, 0x2C30 ; FUN_001AA990 -> unregistrar FUN_00161990"
+567560,CARRERA,fn_00054D20,12,0.0,,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,fn_00301E6C,12,0.0,,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,fn_001B0310,12,0.0,828,FUN_001aff70,nativa verificada (sin_modulo),sin_dato,,"`FUN_001AFF70` @0x0011BD9B whose leaf test is sphere-vs-AABB. For COMPCAR1 || kd node (0x10 bytes, two planes per node -"
+567560,CARRERA,fn_000F8020,12,0.0,2123,,elevada automática (boot_lift),fria,juego,
+567560,CARRERA,fn_001B3740,11,0.0,107,CGTFileSystem__Open,nativa verificada (sin_modulo),sin_dato,,"`FUN_001AA100` @0x001AA17B: state 2 opens (`FUN_001B33A0`), states 3/4/6 read"
+567560,CARRERA,fn_00105100,11,0.0,,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,fn_00011640,11,0.0,94,FUN_00011640,nativa verificada (sin_modulo),sin_dato,,"`FUN_0003B060` @0x001211A3, normalise `FUN_00011640` @0x001211BE; || (FUN_001b0fe0 + FUN_00011640). C1_V1: 49/49 units, "
+567560,CARRERA,fn_00109360,11,0.0,174,,nativa verificada (sin_modulo),sin_dato,,traspone en el sitio la parte 3×3 de una matriz (filas de 16 bytes). * Convención: m en EAX.
+567560,CARRERA,fn_0010D590,11,0.0,708,FUN_0010d1c0,nativa verificada (sin_modulo),sin_dato,,"-> `FUN_0010D1C0(dt)` -> **car updates** (@0x00110EE7/F15/F45/F75) -> || - `FUN_0010D1C0(0x0064ACE8, dt)` @0x00110ECB: D"
+567560,CARRERA,fn_001D4459,11,0.0,30,LocalFree,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_0002DE80,11,0.0,54,,nativa verificada (sin_modulo),sin_dato,,"out = b − a en 2D. Convención: out en EAX, a en ECX, b en la pila."
+567560,CARRERA,fn_001B4590,10,0.0,52,,nativa verificada (sin_modulo),sin_dato,juego,"recorre la tabla de 16 bytes de +0xC (termina en un par (0, 0)) y, para cada * entrada, llama al método 0 del subobjeto "
+567560,CARRERA,fn_001542C0,10,0.0,373,,nativa verificada (sin_modulo),sin_dato,,apaga el gestor de guardado del perfil o: si hay una operación en curso (+0x5F0 en * 2–7 o 0x17) cierra el fichero (fn_0
+567560,CARRERA,fn_00104E90,10,0.0,477,FUN_00104a90,elevada automática (boot_lift),fria,juego,| +0x26120 | +0xE6C84 | 0x1580 | 0x003B1240 | `FUN_00104A90`->`FUN_0011BE50` | `FUN_0011BE40` | || Refreshed at the TOP 
+567560,CARRERA,fn_0034E550,10,0.0,,,elevada automática (boot_lift),caliente,,
+567560,CARRERA,fn_001677F0,10,0.0,1156,FUN_001674b0,nativa verificada (sin_modulo),sin_dato,,"The camera is a separate C++ object, built by `FUN_001674B0` and || * Immediately after `FUN_001B4170` zeroes `+0x04` in"
+567560,CARRERA,fn_0015E890,10,0.0,2480,FUN_0015e550,elevada automática (boot_lift),fria,juego,"- Chase camera = director mode 2 (`FUN_0015E550`): offset (0, 0.95, −6.8), || That is decisive, because `FUN_0015E550`'s"
+567560,CARRERA,fn_000FCB10,9,0.0,632,CB3NetworkManager__Update,nativa verificada (sin_modulo),sin_dato,juego,"un fotograma de la sesión en red (objeto ESI, solo con +0x30A84 = 0x17): consulta el estado * del canal D_0057BEE8 (fn_0"
+567560,CARRERA,fn_003593E0,9,0.0,,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,fn_001E18F0,9,0.0,162,,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_0017F700,9,0.0,780,,nativa verificada (sin_modulo),sin_dato,,
+567560,CARRERA,fn_001AFD20,8,0.0,774,,nativa verificada (sin_modulo),sin_dato,,"recorrido de un árbol (kd) de celdas de 8 bytes contra un segmento/rayo dentro de la * caja a (min +0, max +0x10): pone "
+567560,CARRERA,fn_0018EDF0,8,0.0,942,,elevada automática (boot_lift),fria,,
+567560,CARRERA,fn_001C68C0,8,0.0,340,,elevada automática (boot_lift),caliente,,
+567560,CARRERA,fn_001B3850,8,0.0,,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,fn_000638D0,8,0.0,920,CB3MenuPageManager__Update,nativa verificada (sin_modulo),sin_dato,,"actualización por fotograma del sistema (ESI = objeto): escribe en +0x1B4 (+8, +0xC) * dos valores calculados a partir d"
+567560,CARRERA,fn_0034FA70,8,0.0,,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,fn_0019B550,8,0.0,48,,elevada automática (boot_lift),fria,,
+567560,CARRERA,fn_0010C4A0,8,0.0,315,FUN_0010c0d0,nativa verificada (sin_modulo),sin_dato,,├─ FUN_0010B210 support-edge soup ├─ FUN_0010C0D0 clip+dedup || 5. `FUN_0010C0D0` clips that segment list against **all*
+567560,CARRERA,fn_001FB4D0,7,0.0,87,audio_voz_set_onda (voz+0x64; +0x78 = frecuencia; mensaje 0xB),elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_00355FD0,7,0.0,,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,fn_001C6EF0,7,0.0,1011,,elevada automática (boot_lift),sin_dato,juego,
+567560,CARRERA,fn_001B1380,7,0.0,102,FUN_001b0fe0,nativa verificada (sin_modulo),sin_dato,,"(FUN_001b0fe0 + FUN_00011640). C1_V1: 49/49 units, 67,547 triangles, bounds"
+567560,CARRERA,fn_001203A0,7,0.0,762,FUN_0011ffa0,elevada automática (boot_lift),fria,,"| 14 | FUN_0011FFA0 | skid/smoke classifier: writes wheel+0x78 state + v+0x1529, spawns effects (FUN_001202A0) | [C] STU"
+567560,CARRERA,fn_000FF490,7,0.0,73,FUN_000ff090,nativa verificada (sin_modulo),sin_dato,,"a = |r2·r1| b = |r0·r2| c = |r1·r0| FUN_00013C60 x3, abs by FUN_000FF090 || * else three `FUN_00013C60` pairwise dots ->"
+567560,CARRERA,fn_001F5C00,7,0.0,38,RwaCoreUpdateFinish,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_001DAF60,6,0.0,24,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_00197520,6,0.0,215,FUN_00197180,elevada automática (boot_lift),fria,,"(grinding), FUN_00197180 (position BP), FUN_00196940/BE0/E10 (air/oncoming/ || * **Position** (FUN_00197180) [S]: each p"
+567560,CARRERA,[h2] fn_0021CBE0,5,0.0,,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,fn_00178900,5,0.0,102,FUN_001785c0,elevada automática (boot_lift),fria,,successor admission also includes `FUN_001785C0`'s eight-node
+567560,CARRERA,fn_00053F20,5,0.0,178,FUN_00053d20,elevada automática (boot_lift),fria,,broadcast at t=2.5 via `FUN_00053D20` (0.3 s before the wheel at 2.8); || FUN_00053D20(state = 3) ; EDI = 0x54F900 + i*0
+567560,CARRERA,fn_001CF85C,5,0.0,155,,elevada automática (boot_lift),fria,,
+567560,CARRERA,fn_001E08A0,5,0.0,340,_RwMatrixOptimize,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_0011C060,5,0.0,478,FUN_0011bc60,nativa verificada (sin_modulo),sin_dato,,"`FUN_0011BC60` @0x0011BF43, **outside** the loop. The point of the position || | `FUN_0011BC60` @0x0011BF43, once per fr"
+567560,CARRERA,fn_001926C0,5,0.0,2545,FUN_00192320,nativa verificada (sin_modulo),sin_dato,,* **FUN_00192320 / FUN_0017A320** are the matching unregister walkers.
+567560,CARRERA,fn_00100050,5,0.0,33,,nativa verificada (sin_modulo),sin_dato,,"copia el vector de 4 palabras obj+0xD0 a dst. dst en EAX, obj en ECX."
+567560,CARRERA,fn_001A5C20,5,0.0,136,FUN_001a5880,nativa verificada (sin_modulo),sin_dato,,in that mode `FUN_001A5880` selects `FUN_001A5C70`. Stage 2 of || FUN_001A5880/001A5910 for window-specific entry record
+567560,CARRERA,[h2] fn_002435C0,5,0.0,5,GetTickCount,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_00017860,5,0.0,63,ResourceSlot_IsReady,nativa verificada (sin_modulo),sin_dato,,"¿están libres las dos ranuras? Para i = 0, 1: si el byte +0xB3B+i está activo, * el elemento (índice +0xB39+i, 0x188 byt"
+567560,CARRERA,fn_0020B320,4,0.0,,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,fn_001F5BD0,4,0.0,36,RwaCoreUpdateStart,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_001C25D0,4,0.0,450,,elevada automática (boot_lift),fria,juego,
+567560,CARRERA,fn_002469D2,4,0.0,1895,,elevada automática (boot_lift),caliente,motor RenderWare (portable),
+567560,CARRERA,fn_0018DB30,4,0.0,621,FUN_0018d790,elevada automática (boot_lift),fria,,"@0x0018D91E (inside `FUN_0018D790`, on the `[ebx+0x18FA] == 0` — NOT wrecked — || `FUN_0018D790` before its countdown/cr"
+567560,CARRERA,fn_00015630,4,0.0,24,,nativa verificada (sin_modulo),sin_dato,juego,"si el objeto tiene un subobjeto (+4), llama a su método 0 (thiscall, 4 argumentos de pila * que el método limpia) con (4"
+567560,CARRERA,fn_0019D7A0,4,0.0,777,FUN_0019d400,elevada automática (boot_lift),fria,,"SH coefficients are a **per-position light probe**: `FUN_0019D400` samples || > track"") is **wrong**. A fourth writer, `"
+567560,CARRERA,fn_001B06D0,4,0.0,237,,nativa verificada (sin_modulo),sin_dato,,"prueba de una ""losa"" de rayo contra caja en un eje: rayo de s a a, losa [lo, hi], * intervalo actual [*tmin, *tmax]. Si "
+567560,CARRERA,fn_00106740,4,0.0,309,FUN_00106370,elevada automática (boot_lift),fria,,### 17.1 The per-vehicle block — `FUN_00106370` `[C-disasm]` || `FUN_00105BD0` (@`0x00104AA1`) then `FUN_00106370` (@`0x
+567560,CARRERA,[h2] fn_001D19DA,4,0.0,14,Sleep,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567560,CARRERA,fn_0010AFF0,4,0.0,1514,FUN_0010ac20,nativa verificada (sin_modulo),sin_dato,,└─ FUN_0010AC20 [C] the convex-hull narrow phase || ## 3. Narrow phase — FUN_0010A9D0 / FUN_0010ABC0 / FUN_0010AC20 [C]
+567560,CARRERA,fn_0002DEF0,4,0.0,71,FUN_0002ddf0,nativa verificada (sin_modulo),sin_dato,juego,"`FUN_0002DDF0(""blobbyshadow"")` (string at VA `0x003AAFF8`, its only xref is || font objects to their textures **by name*"
+567560,CARRERA,fn_0004B050,4,0.0,896,FUN_0004ae40,elevada automática (boot_lift),fria,juego,"`FUN_0004AE40` draws, in order: the bar plate (FUN_000488A0), the two || ### 6.7.2 What FUN_0004AE40 does with them [C]"
+567560,CARRERA,fn_0019EBA0,4,0.0,87,,nativa verificada (sin_modulo),sin_dato,,libera las ranuras de un grupo (bytes desde +0x10; tantas como el byte +0x15 * de su descriptor): los nodos D_0063E070 (
+567560,CARRERA,.LC169,3,0.0,,,?,,,
+567560,CARRERA,fn_0019AD80,3,0.0,223,FUN_0019a9e0,elevada automática (boot_lift),fria,,* `FUN_0019A9E0` receives a wrapper pointing to the authored volume and
+567560,CARRERA,fn_001CE620,3,0.0,,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,fn_0004DA40,3,0.0,,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,fn_00178590,3,0.0,87,,elevada automática (boot_lift),fria,,
+567560,CARRERA,fn_003072DA,3,0.0,,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,fn_001466A0,3,0.0,286,,nativa verificada (sin_modulo),sin_dato,,"carácter siguiente de un contador cíclico. Según bl elige una clave de 64 bits * (bl≠0: 0xBEADD71A:AF0A9F27, bl=0: 0xBEC"
+567560,CARRERA,fn_00040800,3,0.0,109,FUN_000405f0,elevada automática (boot_lift),sin_dato,juego,the matching `FUN_00040500` / `FUN_000405F0` pair — so this is almost
+567560,CARRERA,fn_00175590,3,0.0,80,,elevada automática (boot_lift),fria,,
+567560,CARRERA,fn_0001A240,3,0.0,,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,fn_001CE470,3,0.0,73,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,fn_00153270,3,0.0,389,FUN_00152f30,nativa verificada (sin_modulo),sin_dato,,
+567560,CARRERA,fn_00117C70,3,0.0,,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,fn_001AD1A0,3,0.0,580,,elevada automática (boot_lift),fria,juego,
+567560,CARRERA,fn_00020A30,3,0.0,49,,nativa verificada (sin_modulo),sin_dato,,reubica un bloque cargado: *out = hdr; hdr->tabla (+0xC) y sus hdr->n (+8) * punteros no nulos pasan de desplazamientos 
+567560,CARRERA,fn_000404D0,3,0.0,75,FUN_000402c0,elevada automática (boot_lift),sin_dato,juego,"`FUN_000402C0` (`0x000402C0`), which does"
+567560,CARRERA,fn_00170B60,2,0.0,357,FUN_00170820,elevada automática (boot_lift),fria,juego,"> driver `FUN_00170820` is ported (`src/burnout3_ai.c`, section 16, transcribed || `FUN_00170820`, released by `FUN_0018"
+567560,CARRERA,fn_00175E50,2,0.0,1404,FUN_00175b10,elevada automática (boot_lift),fria,,* `FUN_00175B10` reconciles occupied and target ownership after `00176290`. || FUN_0016AAC0 arbitrate: FUN_00175B10 (tar
+567560,CARRERA,fn_001D9540,2,0.0,,,elevada automática (boot_lift),sin_dato,,
+567560,CARRERA,fn_0013B5B0,2,0.0,518,,nativa verificada (sin_modulo),sin_dato,,"actualiza el ""wear""/daño visual de las ruedas de todos los coches activos: primero * (bucle 1) llama al método 1 del ges"
+567560,CARRERA,fn_00183880,2,0.0,1267,,nativa verificada (sin_modulo),sin_dato,,lanza chispas: primero cuatro llamadas a fn_00182470 (tipos 0xE..0x11; las dos primeras * con f·D_003B1A50 y las otras d
+567560,CARRERA,fn_0034EB30,2,0.0,,,elevada automática (boot_lift),sin_dato,,
+5675F0,5675F0,fn_00351830,333,5.3,,,elevada automática (boot_lift),sin_dato,,
+5675F0,5675F0,fn_00301D76,273,4.3,,,elevada automática (boot_lift),sin_dato,,
+5675F0,5675F0,fn_00357070,205,3.2,,,elevada automática (boot_lift),caliente,,
+5675F0,5675F0,fn_001F6000,180,2.8,98,rwaObjStartExecute,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+5675F0,5675F0,fn_00350120,151,2.4,,,elevada automática (boot_lift),caliente,,
+5675F0,5675F0,fn_001CEED0,103,1.6,451,,elevada automática (boot_lift),caliente,,
+5675F0,5675F0,fn_001C7AD0,83,1.3,583,FUN_001c7710,elevada automática (boot_lift),caliente,,"`FUN_001C7430` (rect batch) and `FUN_001C7710` (strip batch) call || 0x000501C0) call the strip batcher `FUN_001C7710`, "
+5675F0,5675F0,fn_001DEBA0,73,1.2,42,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+5675F0,5675F0,[h2] fn_00220BE0,54,0.9,,,elevada automática (boot_lift),sin_dato,,
+5675F0,5675F0,[h2] fn_001D1976,52,0.8,82,SleepEx,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+5675F0,5675F0,fn_00021B50,49,0.8,228,CB3InputManager__Update,nativa verificada (sin_modulo),sin_dato,,"actualiza los cuatro mandos de la pantalla o: refresca los conectados (fn_001B5B80), * avisa (método 1) a los activos (+"
+5675F0,5675F0,[h2] fn_0021CB00,36,0.6,220,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+5675F0,5675F0,[h1] fn_001D1932,35,0.6,68,WaitForSingleObjectEx,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+5675F0,5675F0,fn_001F6070,35,0.6,98,rwaObjFinishExecute,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+5675F0,5675F0,fn_001CD9E0,34,0.5,290,,elevada automática (boot_lift),caliente,juego,
+5675F0,5675F0,fn_001C77F0,29,0.5,399,FUN_001c7430,elevada automática (boot_lift),sin_dato,,"The quad emitter `FUN_001C7430(EAX=verts, [esp+4]=node, count, uvs)` adds || `FUN_001C7430` (rect batch) and `FUN_001C77"
+5675F0,5675F0,vblank_nativa,28,0.4,,,?,,,
+5675F0,5675F0,fn_000F2DB0,27,0.4,1193,,elevada automática (boot_lift),fria,juego,
+5675F0,5675F0,fn_000C9D30,24,0.4,358,,elevada automática (boot_lift),fria,juego,
+5675F0,5675F0,fn_002CC6AD,24,0.4,,,elevada automática (boot_lift),sin_dato,,
+5675F0,5675F0,fn_001D7400,23,0.4,234,__rwXbFlushCacheBuffer,elevada automática (boot_lift),caliente,xbox: controlador RenderWare-Xbox (GPU NV2A),"`FUN_001D7040` is the state flusher, and reading it gives the whole scheme:"
+5675F0,5675F0,fn_001C6B90,19,0.3,127,,nativa verificada (sin_modulo),sin_dato,,elevado automáticamente de 127 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro.
+5675F0,5675F0,[h2] fn_0021C970,18,0.3,135,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+5675F0,5675F0,fn_0020D4E0,18,0.3,,,elevada automática (boot_lift),caliente_carrera,,
+5675F0,5675F0,fn_0034D8D0,14,0.2,,,elevada automática (boot_lift),sin_dato,,
+5675F0,5675F0,fn_001C68C0,12,0.2,340,,elevada automática (boot_lift),caliente,,
+5675F0,5675F0,fn_001D8110,12,0.2,31,FUN_001d7d50,elevada automática (boot_lift),caliente,xbox: controlador RenderWare-Xbox (GPU NV2A),"`0x0054F058`, drawn with `FUN_001D7D50(6, 8, 0x0054F058, 0x14)` — prim type || the `0x18` stride of the `FUN_001D7D50(8,"
+5675F0,5675F0,fn_001C6D80,11,0.2,95,FUN_001c69c0,elevada automática (boot_lift),caliente,juego,"only `FUN_001C69C0` (flush), `D3DDevice_SetTexture` and `FUN_001C7430`"
+5675F0,5675F0,fn_0035B8D0,11,0.2,,,elevada automática (boot_lift),caliente_carrera,,
+5675F0,5675F0,fn_003581B0,9,0.1,,,elevada automática (boot_lift),sin_dato,,
+5675F0,5675F0,fn_001F7F50,9,0.1,928,,elevada automática (boot_lift),fria,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+5675F0,5675F0,fn_000F8020,7,0.1,2123,,elevada automática (boot_lift),fria,juego,
+5675F0,5675F0,fn_001C7D20,7,0.1,798,FUN_001c7960,elevada automática (boot_lift),caliente,,give every emitted vertex that one colour; `FUN_001C7960` takes a
+5675F0,5675F0,fn_001F5C00,7,0.1,38,RwaCoreUpdateFinish,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+5675F0,5675F0,fn_001CCAC0,7,0.1,521,,elevada automática (boot_lift),caliente_carrera,juego,
+5675F0,5675F0,[h2] fn_0021CBE0,6,0.1,,,elevada automática (boot_lift),sin_dato,,
+5675F0,5675F0,fn_001CE470,5,0.1,73,,elevada automática (boot_lift),sin_dato,,
+5675F0,5675F0,fn_00355730,5,0.1,,,elevada automática (boot_lift),caliente,,
+5675F0,5675F0,fn_0020C260,5,0.1,962,,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+5675F0,5675F0,fn_001CB0D0,5,0.1,275,,elevada automática (boot_lift),caliente,juego,
+5675F0,5675F0,fn_001C6760,5,0.1,338,,elevada automática (boot_lift),caliente,juego,
+5675F0,5675F0,[h2] fn_001D19DA,4,0.1,14,Sleep,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+5675F0,5675F0,fn_001C9680,4,0.1,267,,elevada automática (boot_lift),sin_dato,juego,
+5675F0,5675F0,fn_001C72F0,4,0.1,544,,elevada automática (boot_lift),sin_dato,juego,
+5675F0,5675F0,fn_000638D0,4,0.1,920,CB3MenuPageManager__Update,nativa verificada (sin_modulo),sin_dato,,"actualización por fotograma del sistema (ESI = objeto): escribe en +0x1B4 (+8, +0xC) * dos valores calculados a partir d"
+5675F0,5675F0,fn_001F7BD0,3,0.0,368,,elevada automática (boot_lift),fria,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+5675F0,5675F0,fn_0002E000,3,0.0,2205,,elevada automática (boot_lift),fria,juego,
+5675F0,5675F0,fn_0034E550,3,0.0,,,elevada automática (boot_lift),caliente,,
+5675F0,5675F0,fn_00153210,3,0.0,80,FUN_00152ed0,nativa verificada (sin_modulo),sin_dato,,"`FUN_00152ED0` (the ""apply music options"" path) refreshes one field of"
+5675F0,5675F0,fn_0034D7B0,3,0.0,,,elevada automática (boot_lift),sin_dato,,
+5675F0,5675F0,fn_001F5BD0,3,0.0,36,RwaCoreUpdateStart,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+5675F0,5675F0,fn_001CA8F0,2,0.0,109,,elevada automática (boot_lift),sin_dato,,
+5675F0,5675F0,fn_001D443C,2,0.0,29,LocalAlloc,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+5675F0,5675F0,fn_001DDCD0,2,0.0,454,,elevada automática (boot_lift),fria,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+5675F0,5675F0,fn_001C6EF0,2,0.0,1011,,elevada automática (boot_lift),sin_dato,juego,
+5675F0,5675F0,fn_00019A10,2,0.0,268,,nativa verificada (sin_modulo),sin_dato,,"temporizador de un estado con umbral (s: u16 +0 disparado, u16 +2 activo, f32 +4 * último valor, f32 +8 tiempo restante)"
+5675F0,5675F0,fn_001EFC50,2,0.0,,,elevada automática (boot_lift),sin_dato,,
+5675F0,5675F0,fn_001FC180,2,0.0,101,rwaVoiceManagerUpdateTimeStamp,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+5675F0,5675F0,fn_001D6242,2,0.0,478,RtlFreeHeap,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+5675F0,5675F0,fn_001C6DE0,2,0.0,207,,elevada automática (boot_lift),caliente,,
+5675F0,5675F0,fn_00355C40,2,0.0,,,elevada automática (boot_lift),caliente_carrera,,
+5675F0,5675F0,fn_00351430,2,0.0,,,elevada automática (boot_lift),sin_dato,,
+5675F0,5675F0,fn_000199F0,2,0.0,25,,nativa verificada (sin_modulo),sin_dato,,"maxss(a, b): a si a > b; si no (o con NaN), b. Convención: cdecl, resultado en XMM0."
+5675F0,5675F0,fn_001C1B60,2,0.0,71,,nativa verificada (sin_modulo),sin_dato,,elevado automáticamente de 71 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro.
+567650,,fn_00301D76,542,8.3,,,elevada automática (boot_lift),sin_dato,,
+567650,,fn_000174C0,192,2.9,123,,nativa verificada (sin_modulo),sin_dato,,"separadores de números según el idioma (D_0045BD7C): decimal (D_003F7ED0) y de * miles (D_003F7ED4) entre '.', ',' y esp"
+567650,,[h1] fn_001B3D90,161,2.5,131,,elevada automática (boot_lift),sin_dato,juego,
+567650,,fn_001DEBA0,146,2.2,42,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567650,,fn_00017860,123,1.9,63,ResourceSlot_IsReady,nativa verificada (sin_modulo),sin_dato,,"¿están libres las dos ranuras? Para i = 0, 1: si el byte +0xB3B+i está activo, * el elemento (índice +0xB39+i, 0x188 byt"
+567650,,fn_00351830,108,1.6,,,elevada automática (boot_lift),sin_dato,,
+567650,,fn_001C6D80,96,1.5,95,FUN_001c69c0,elevada automática (boot_lift),caliente,juego,"only `FUN_001C69C0` (flush), `D3DDevice_SetTexture` and `FUN_001C7430`"
+567650,,fn_00357070,78,1.2,,,elevada automática (boot_lift),caliente,,
+567650,,fn_00021B50,74,1.1,228,CB3InputManager__Update,nativa verificada (sin_modulo),sin_dato,,"actualiza los cuatro mandos de la pantalla o: refresca los conectados (fn_001B5B80), * avisa (método 1) a los activos (+"
+567650,,fn_001C77F0,68,1.0,399,FUN_001c7430,elevada automática (boot_lift),sin_dato,,"The quad emitter `FUN_001C7430(EAX=verts, [esp+4]=node, count, uvs)` adds || `FUN_001C7430` (rect batch) and `FUN_001C77"
+567650,,fn_003581B0,68,1.0,,,elevada automática (boot_lift),sin_dato,,
+567650,,fn_001CEED0,50,0.8,451,,elevada automática (boot_lift),caliente,,
+567650,,fn_0003A5D0,46,0.7,858,,elevada automática (boot_lift),fria,juego,
+567650,,fn_001D7400,35,0.5,234,__rwXbFlushCacheBuffer,elevada automática (boot_lift),caliente,xbox: controlador RenderWare-Xbox (GPU NV2A),"`FUN_001D7040` is the state flusher, and reading it gives the whole scheme:"
+567650,,fn_003503A0,32,0.5,,,elevada automática (boot_lift),sin_dato,,
+567650,,fn_001F6000,26,0.4,98,rwaObjStartExecute,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567650,,fn_001AD6F0,22,0.3,336,,elevada automática (boot_lift),sin_dato,,
+567650,,fn_00359350,19,0.3,,,elevada automática (boot_lift),sin_dato,,
+567650,,fn_00034130,18,0.3,438,FUN_00033f20,elevada automática (boot_lift),sin_dato,juego,"runs `FUN_00032DC0(12.0, env+0x90)` + `FUN_00033F20`, gated on `env+0x13C`."
+567650,,fn_001DAF90,18,0.3,34,FUN_001dabd0,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),"`FUN_001DABD0 → FUN_0034E790` reads `[obj+8]`'s `+0xD8` (`PSTextureModes`),"
+567650,,fn_001D80D0,17,0.3,26,FUN_001d7d10,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),"stubbed; FUN_0034EDB0 / FUN_001D7D10 captured at entry): || rec+0x0C to the indexed draw FUN_001D7D10(6, count, ptr) (ca"
+567650,,[h2] fn_00220BE0,17,0.3,,,elevada automática (boot_lift),sin_dato,,
+567650,,fn_0020D4E0,16,0.2,,,elevada automática (boot_lift),caliente_carrera,,
+567650,,fn_00063870,15,0.2,93,,nativa verificada (sin_modulo),sin_dato,,"cierra el sistema: estado +0x1E4 = 6, libera el objeto de +0x1F0 y los activos * (byte +0xA) de la lista +0x1D8 (enlace "
+567650,,fn_000C0B80,14,0.2,382,,elevada automática (boot_lift),fria,,
+567650,,vblank_nativa,14,0.2,,,?,,,
+567650,,fn_000D4320,11,0.2,330,,elevada automática (boot_lift),sin_dato,,
+567650,,fn_001C8E20,11,0.2,426,,elevada automática (boot_lift),fria,juego,
+567650,,fn_00355730,11,0.2,,,elevada automática (boot_lift),caliente,,
+567650,,[h2] fn_001D1976,10,0.2,82,SleepEx,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567650,,fn_001C7D20,10,0.2,798,FUN_001c7960,elevada automática (boot_lift),caliente,,give every emitted vertex that one colour; `FUN_001C7960` takes a
+567650,,fn_001D9570,10,0.2,52,,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567650,,fn_001709E0,9,0.1,383,,elevada automática (boot_lift),fria,juego,
+567650,,fn_000D4AF0,8,0.1,1405,__rwXbGetRasterFormat,elevada automática (boot_lift),sin_dato,,
+567650,,fn_00350120,8,0.1,,,elevada automática (boot_lift),caliente,,
+567650,,[h2] fn_0021CB00,8,0.1,220,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567650,,[h1] fn_001B3D30,7,0.1,84,,elevada automática (boot_lift),sin_dato,juego,
+567650,,fn_00244F61,7,0.1,85,__strnicmp,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567650,,fn_00245001,7,0.1,67,__stricmp,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567650,,fn_001C68C0,7,0.1,340,,elevada automática (boot_lift),caliente,,
+567650,,fn_001CE620,7,0.1,,,elevada automática (boot_lift),sin_dato,,
+567650,,fn_0034D8D0,7,0.1,,,elevada automática (boot_lift),sin_dato,,
+567650,,.LC169,6,0.1,,,?,,,
+567650,,fn_001CE470,6,0.1,73,,elevada automática (boot_lift),sin_dato,,
+567650,,fn_00038F20,5,0.1,1060,FUN_00038d10,elevada automática (boot_lift),sin_dato,,- Steering constants `c[96..99]` upload near `FUN_00038D10`; spec power = || - Material dispatch `FUN_000393C0`/`FUN_000
+567650,,fn_0020C260,5,0.1,962,,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567650,,fn_000199F0,5,0.1,25,,nativa verificada (sin_modulo),sin_dato,,"maxss(a, b): a si a > b; si no (o con NaN), b. Convención: cdecl, resultado en XMM0."
+567650,,fn_00011610,5,0.1,40,,nativa verificada (sin_modulo),sin_dato,,"dst = src * s (4 componentes). Convención original: dst en EAX, src en EDX, * s en XMM0 (ECX no se usa)."
+567650,,fn_001CD9E0,5,0.1,290,,elevada automática (boot_lift),caliente,juego,
+567650,,fn_0035B8D0,5,0.1,,,elevada automática (boot_lift),caliente_carrera,,
+567650,,fn_001C6B90,5,0.1,127,,nativa verificada (sin_modulo),sin_dato,,elevado automáticamente de 127 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro.
+567650,,[h1] fn_001D1932,4,0.1,68,WaitForSingleObjectEx,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567650,,fn_000F8F90,4,0.1,1493,,elevada automática (boot_lift),fria,juego,
+567650,,fn_001D443C,4,0.1,29,LocalAlloc,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567650,,fn_000719C0,3,0.0,832,,elevada automática (boot_lift),sin_dato,,
+567650,,fn_001C1EE0,3,0.0,200,,elevada automática (boot_lift),sin_dato,,
+567650,,fn_000FCB10,3,0.0,632,CB3NetworkManager__Update,nativa verificada (sin_modulo),sin_dato,juego,"un fotograma de la sesión en red (objeto ESI, solo con +0x30A84 = 0x17): consulta el estado * del canal D_0057BEE8 (fn_0"
+567650,,fn_000C1870,3,0.0,,,elevada automática (boot_lift),sin_dato,,
+567650,,fn_00066CC0,3,0.0,173,,elevada automática (boot_lift),sin_dato,,
+567650,,fn_000BD520,3,0.0,1017,WorldMgr_SetMode,elevada automática (boot_lift),sin_dato,,
+567650,,fn_000722C0,3,0.0,480,CarSelScreen_RenderSetup3D,elevada automática (boot_lift),fria,,
+567650,,fn_001F6070,3,0.0,98,rwaObjFinishExecute,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567650,,fn_000638D0,3,0.0,920,CB3MenuPageManager__Update,nativa verificada (sin_modulo),sin_dato,,"actualización por fotograma del sistema (ESI = objeto): escribe en +0x1B4 (+8, +0xC) * dos valores calculados a partir d"
+567650,,fn_00031CC0,3,0.0,860,FUN_00031ab0,elevada automática (boot_lift),sin_dato,juego,"│ └─ FUN_00031AB0 (0x00031AB0) SHADER BRANCH + constant uploads || `FUN_00031AB0`'s third parameter **[C, disasm 0x00031"
+567650,,fn_001B3740,2,0.0,107,CGTFileSystem__Open,nativa verificada (sin_modulo),sin_dato,,"`FUN_001AA100` @0x001AA17B: state 2 opens (`FUN_001B33A0`), states 3/4/6 read"
+567650,,fn_0034C680,2,0.0,,,elevada automática (boot_lift),sin_dato,,
+567650,,fn_001CCAC0,2,0.0,521,,elevada automática (boot_lift),caliente_carrera,juego,
+567650,,fn_001C7AD0,2,0.0,583,FUN_001c7710,elevada automática (boot_lift),caliente,,"`FUN_001C7430` (rect batch) and `FUN_001C7710` (strip batch) call || 0x000501C0) call the strip batcher `FUN_001C7710`, "
+567650,,fn_000305E0,2,0.0,3118,FUN_000303d0,elevada automática (boot_lift),fria,juego,"├─ FUN_000303D0 (0x000303D0) per-model draw EAX = LOD index || `FUN_000303D0`'s arguments, from the disassembly at `0x00"
+567650,,fn_00015630,2,0.0,24,,nativa verificada (sin_modulo),sin_dato,juego,"si el objeto tiene un subobjeto (+4), llama a su método 0 (thiscall, 4 argumentos de pila * que el método limpia) con (4"
+567650,,fn_000C16F0,2,0.0,362,,elevada automática (boot_lift),fria,,
+567650,,fn_00032790,2,0.0,644,FUN_00032580,elevada automática (boot_lift),fria,juego,0x001AE3EA FUN_00189040 SKY PASS -> FUN_00032580 with mode 6 <-- before the world || 0x001AE46A FUN_00188E10 SKY PASS ->
+567650,,fn_0034CF90,2,0.0,,,elevada automática (boot_lift),sin_dato,,
+567650,,fn_001D94F0,2,0.0,65,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_00301D76,1032,7.2,,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_00351830,504,3.5,,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_00350120,411,2.9,,,elevada automática (boot_lift),caliente,,
+5676D8,5676D8,fn_00021B50,289,2.0,228,CB3InputManager__Update,nativa verificada (sin_modulo),sin_dato,,"actualiza los cuatro mandos de la pantalla o: refresca los conectados (fn_001B5B80), * avisa (método 1) a los activos (+"
+5676D8,5676D8,fn_001F6000,266,1.8,98,rwaObjStartExecute,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+5676D8,5676D8,fn_001AEE40,174,1.2,536,FUN_001aeaa0,nativa verificada (sin_modulo),sin_dato,,"encoding as vlist.bin car IDs; encoder `FUN_001aeaa0`, decoder || them at runtime with `FUN_001AEAA0` before the usual `"
+5676D8,5676D8,fn_00357070,166,1.2,,,elevada automática (boot_lift),caliente,,
+5676D8,5676D8,fn_00063870,152,1.1,93,,nativa verificada (sin_modulo),sin_dato,,"cierra el sistema: estado +0x1E4 = 6, libera el objeto de +0x1F0 y los activos * (byte +0xA) de la lista +0x1D8 (enlace "
+5676D8,5676D8,fn_0020D4E0,126,0.9,,,elevada automática (boot_lift),caliente_carrera,,
+5676D8,5676D8,fn_001CEED0,125,0.9,451,,elevada automática (boot_lift),caliente,,
+5676D8,5676D8,fn_001C7AD0,125,0.9,583,FUN_001c7710,elevada automática (boot_lift),caliente,,"`FUN_001C7430` (rect batch) and `FUN_001C7710` (strip batch) call || 0x000501C0) call the strip batcher `FUN_001C7710`, "
+5676D8,5676D8,fn_000638D0,114,0.8,920,CB3MenuPageManager__Update,nativa verificada (sin_modulo),sin_dato,,"actualización por fotograma del sistema (ESI = objeto): escribe en +0x1B4 (+8, +0xC) * dos valores calculados a partir d"
+5676D8,5676D8,fn_00307242,112,0.8,,,elevada automática (boot_lift),fria,,
+5676D8,5676D8,fn_001C77F0,110,0.8,399,FUN_001c7430,elevada automática (boot_lift),sin_dato,,"The quad emitter `FUN_001C7430(EAX=verts, [esp+4]=node, count, uvs)` adds || `FUN_001C7430` (rect batch) and `FUN_001C77"
+5676D8,5676D8,fn_00017860,105,0.7,63,ResourceSlot_IsReady,nativa verificada (sin_modulo),sin_dato,,"¿están libres las dos ranuras? Para i = 0, 1: si el byte +0xB3B+i está activo, * el elemento (índice +0xB39+i, 0x188 byt"
+5676D8,5676D8,fn_001C6B90,98,0.7,127,,nativa verificada (sin_modulo),sin_dato,,elevado automáticamente de 127 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro.
+5676D8,5676D8,fn_001CD9E0,84,0.6,290,,elevada automática (boot_lift),caliente,juego,
+5676D8,5676D8,fn_001DEBA0,79,0.5,42,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+5676D8,5676D8,fn_001C1EE0,72,0.5,200,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_001C0BB0,71,0.5,147,,elevada automática (boot_lift),fria,,
+5676D8,5676D8,[h2] fn_001D1976,62,0.4,82,SleepEx,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+5676D8,5676D8,fn_001F6070,55,0.4,98,rwaObjFinishExecute,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+5676D8,5676D8,fn_001C0F90,50,0.3,894,,elevada automática (boot_lift),fria,,
+5676D8,5676D8,fn_001C0DA0,48,0.3,481,,elevada automática (boot_lift),fria,,
+5676D8,5676D8,fn_000C5EC0,45,0.3,2907,,elevada automática (boot_lift),fria,,
+5676D8,5676D8,vblank_nativa,44,0.3,,,?,,,
+5676D8,5676D8,[h2] fn_00220BE0,44,0.3,,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_000D9B30,41,0.3,273,,elevada automática (boot_lift),fria,juego,
+5676D8,5676D8,[h2] fn_0021CB00,40,0.3,220,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+5676D8,5676D8,[h2] fn_0021C970,39,0.3,135,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+5676D8,5676D8,fn_000D4AF0,36,0.3,1405,__rwXbGetRasterFormat,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_0020C260,36,0.3,962,,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+5676D8,5676D8,fn_001C68C0,34,0.2,340,,elevada automática (boot_lift),caliente,,
+5676D8,5676D8,fn_001C19D0,32,0.2,84,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_00158090,27,0.2,373,,nativa verificada (sin_modulo),sin_dato,,"cuenta los circuitos por grupo: pone a cero los 18 contadores D_0047A448 y, para cada * uno de los 0x49 circuitos, toma "
+5676D8,5676D8,fn_003581B0,26,0.2,,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_001D8110,25,0.2,31,FUN_001d7d50,elevada automática (boot_lift),caliente,xbox: controlador RenderWare-Xbox (GPU NV2A),"`0x0054F058`, drawn with `FUN_001D7D50(6, 8, 0x0054F058, 0x14)` — prim type || the `0x18` stride of the `FUN_001D7D50(8,"
+5676D8,5676D8,fn_0035B8D0,24,0.2,,,elevada automática (boot_lift),caliente_carrera,,
+5676D8,5676D8,fn_001D7400,23,0.2,234,__rwXbFlushCacheBuffer,elevada automática (boot_lift),caliente,xbox: controlador RenderWare-Xbox (GPU NV2A),"`FUN_001D7040` is the state flusher, and reading it gives the whole scheme:"
+5676D8,5676D8,fn_000C9D30,22,0.2,358,,elevada automática (boot_lift),fria,juego,
+5676D8,5676D8,fn_00074E60,22,0.2,2364,,elevada automática (boot_lift),fria,juego,
+5676D8,5676D8,fn_00074B40,21,0.1,772,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_00011610,20,0.1,40,,nativa verificada (sin_modulo),sin_dato,,"dst = src * s (4 componentes). Convención original: dst en EAX, src en EDX, * s en XMM0 (ECX no se usa)."
+5676D8,5676D8,fn_000199F0,20,0.1,25,,nativa verificada (sin_modulo),sin_dato,,"maxss(a, b): a si a > b; si no (o con NaN), b. Convención: cdecl, resultado en XMM0."
+5676D8,5676D8,fn_001CCAC0,20,0.1,521,,elevada automática (boot_lift),caliente_carrera,juego,
+5676D8,5676D8,fn_000D4320,19,0.1,330,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_001C6D80,19,0.1,95,FUN_001c69c0,elevada automática (boot_lift),caliente,juego,"only `FUN_001C69C0` (flush), `D3DDevice_SetTexture` and `FUN_001C7430`"
+5676D8,5676D8,fn_0005AE20,19,0.1,2606,,elevada automática (boot_lift),fria,juego,
+5676D8,5676D8,fn_000D49D0,18,0.1,281,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_001C7D20,18,0.1,798,FUN_001c7960,elevada automática (boot_lift),caliente,,give every emitted vertex that one colour; `FUN_001C7960` takes a
+5676D8,5676D8,fn_000F2DB0,16,0.1,1193,,elevada automática (boot_lift),fria,juego,
+5676D8,5676D8,[h1] fn_001D1932,15,0.1,68,WaitForSingleObjectEx,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+5676D8,5676D8,fn_001C08E0,15,0.1,341,,elevada automática (boot_lift),fria,,
+5676D8,5676D8,fn_000D61A0,14,0.1,37,,elevada automática (boot_lift),fria,,
+5676D8,5676D8,fn_000B98C0,13,0.1,1495,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_0034E550,13,0.1,,,elevada automática (boot_lift),caliente,,
+5676D8,5676D8,fn_000BAC20,12,0.1,,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_001D4459,11,0.1,30,LocalFree,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+5676D8,5676D8,fn_000F21B0,11,0.1,479,,elevada automática (boot_lift),sin_dato,juego,
+5676D8,5676D8,fn_000C9B90,11,0.1,115,,elevada automática (boot_lift),sin_dato,juego,
+5676D8,5676D8,fn_001CE470,11,0.1,73,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_001F7F50,10,0.1,928,,elevada automática (boot_lift),fria,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+5676D8,5676D8,fn_000D9C60,10,0.1,2117,,elevada automática (boot_lift),fria,juego,
+5676D8,5676D8,fn_000DC7E0,9,0.1,3693,FUN_000dc3e0,elevada automática (boot_lift),fria,,"`StartFlag`, `CarArrow` (the cursor — `FUN_000DC3E0` binds it by name at"
+5676D8,5676D8,fn_000F35E0,9,0.1,10138,,elevada automática (boot_lift),caliente,,
+5676D8,5676D8,fn_00304EA7,9,0.1,,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_001B5E20,9,0.1,60,,nativa verificada (sin_modulo),sin_dato,,inicializa un estado de 0x2C bytes; +0x14 y +0x1C vienen de D_004A2274 y * D_0049C4E0. Convención: p en ECX.
+5676D8,5676D8,fn_001F5BD0,9,0.1,36,RwaCoreUpdateStart,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+5676D8,5676D8,fn_0005AC60,8,0.1,420,,nativa verificada (sin_modulo),sin_dato,,"inicializa un ""efecto"" en o+0x20..o+0x3C: guarda p_a/p_b crudos, dos flags, un modo * (0..3, +0x31) y el valor de la tab"
+5676D8,5676D8,fn_000DFD60,8,0.1,1787,FUN_000df960,elevada automática (boot_lift),fria,,### 7.4 The region-map LOCATION list (flow A) — FUN_000DF960 [C]
+5676D8,5676D8,fn_00359350,8,0.1,,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_00355730,8,0.1,,,elevada automática (boot_lift),caliente,,
+5676D8,5676D8,fn_000D3EE0,7,0.0,441,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_000CB0A0,7,0.0,141,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_000F12A0,7,0.0,695,FUN_000f0ea0,elevada automática (boot_lift),sin_dato,,"`FUN_000F0EA0(84.0f, 240.0f, 30.0f, 40.0f, ...)` after resolving"
+5676D8,5676D8,fn_00063790,7,0.0,217,,nativa verificada (sin_modulo),sin_dato,,"reinicia la pantalla de resultados: vacía su lista de sprites (+0x1A0), coloca el * fondo (+0x1B4) en (0, 0) con escalas"
+5676D8,5676D8,fn_000FCB10,6,0.0,632,CB3NetworkManager__Update,nativa verificada (sin_modulo),sin_dato,juego,"un fotograma de la sesión en red (objeto ESI, solo con +0x30A84 = 0x17): consulta el estado * del canal D_0057BEE8 (fn_0"
+5676D8,5676D8,fn_001D443C,6,0.0,29,LocalAlloc,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+5676D8,5676D8,fn_000F8020,6,0.0,2123,,elevada automática (boot_lift),fria,juego,
+5676D8,5676D8,fn_000E1EF0,6,0.0,417,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_001F7BD0,6,0.0,368,,elevada automática (boot_lift),fria,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+5676D8,5676D8,fn_00154800,6,0.0,797,FUN_001544c0,nativa verificada (sin_modulo),sin_dato,,"| 1, 2 | `FUN_001544C0` | — | frontend / menus | || The sub-event field `+0x5FC`, which `FUN_001544C0` switches on (case"
+5676D8,5676D8,fn_00301E6C,6,0.0,,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,.LC169,5,0.0,,,?,,,
+5676D8,5676D8,fn_000C6AC0,5,0.0,5025,,elevada automática (boot_lift),caliente,juego,
+5676D8,5676D8,fn_00066E40,5,0.0,,,elevada automática (boot_lift),fria,,
+5676D8,5676D8,fn_00013D20,4,0.0,58,FUN_00013c60,nativa verificada (sin_modulo),sin_dato,,"a = |r2·r1| b = |r0·r2| c = |r1·r0| FUN_00013C60 x3, abs by FUN_000FF090 || `FUN_00038BC0` and `FUN_00013C60` were check"
+5676D8,5676D8,fn_000F1720,4,0.0,225,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_001553F0,4,0.0,295,FUN_001550b0,nativa verificada (sin_modulo),sin_dato,juego,"- **Per-track race banks**: built by `FUN_001550B0` (§2.1) as || > three ranges that sum to exactly 38 (`FUN_001550B0`, "
+5676D8,5676D8,fn_0003DBF0,4,0.0,176,CB3GraphicsManager__OpenViewport,nativa verificada (sin_modulo),sin_dato,juego,"`FUN_0003D9E0` (`0x001AE3A9` → `0x0003D9EC`), publishes the active pair for the"
+5676D8,5676D8,fn_001C8280,4,0.0,765,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_001AAAC0,4,0.0,506,FUN_001aa720,nativa verificada (sin_modulo),sin_dato,,`FUN_00156400` -> `FUN_000165F0` -> `FUN_00017060` -> `FUN_001AA720` || hooked at `FUN_001AA720 @0x001AA84A` before `car
+5676D8,5676D8,fn_001C6DE0,4,0.0,207,,elevada automática (boot_lift),caliente,,
+5676D8,5676D8,fn_00019A10,4,0.0,268,,nativa verificada (sin_modulo),sin_dato,,"temporizador de un estado con umbral (s: u16 +0 disparado, u16 +2 activo, f32 +4 * último valor, f32 +8 tiempo restante)"
+5676D8,5676D8,fn_00301423,4,0.0,,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_001C66E0,4,0.0,120,,nativa verificada (sin_modulo),sin_dato,,elevado automáticamente de 120 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro.
+5676D8,5676D8,fn_000F6CE0,3,0.0,597,,nativa verificada (sin_modulo),sin_dato,,elevado automáticamente de 597 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro.
+5676D8,5676D8,fn_0001E4E0,3,0.0,231,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_00355C40,3,0.0,,,elevada automática (boot_lift),caliente_carrera,,
+5676D8,5676D8,fn_00014DE0,3,0.0,,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_00018390,3,0.0,86,,nativa verificada (sin_modulo),sin_dato,,"consulta los cuatro vehículos que devuelve fn_00017CC0 (j = 0): devuelve 1 si alguno, ya * encontrado el primero con +4 "
+5676D8,5676D8,fn_001F5C00,3,0.0,38,RwaCoreUpdateFinish,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+5676D8,5676D8,fn_001CB0D0,3,0.0,275,,elevada automática (boot_lift),caliente,juego,
+5676D8,5676D8,fn_001B3740,3,0.0,107,CGTFileSystem__Open,nativa verificada (sin_modulo),sin_dato,,"`FUN_001AA100` @0x001AA17B: state 2 opens (`FUN_001B33A0`), states 3/4/6 read"
+5676D8,5676D8,fn_001C9D90,3,0.0,348,FUN_001c99d0,nativa verificada (sin_modulo),sin_dato,juego,"- `FUN_001c99d0(dict, packed64)` resolves the wave handle in the dictionary. || `FUN_001C99D0` is a lower-bound binary s"
+5676D8,5676D8,fn_0034D8D0,3,0.0,,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_001F7D40,3,0.0,219,,elevada automática (boot_lift),fria,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+5676D8,5676D8,fn_00014D40,3,0.0,,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_001B4590,3,0.0,52,,nativa verificada (sin_modulo),sin_dato,juego,"recorre la tabla de 16 bytes de +0xC (termina en un par (0, 0)) y, para cada * entrada, llama al método 0 del subobjeto "
+5676D8,5676D8,fn_000D7120,3,0.0,2272,,elevada automática (boot_lift),fria,,
+5676D8,5676D8,fn_000F3270,2,0.0,379,,elevada automática (boot_lift),fria,,
+5676D8,5676D8,fn_001D9540,2,0.0,,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,[h2] fn_0021CBE0,2,0.0,,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_000113F0,2,0.0,233,,nativa verificada (sin_modulo),sin_dato,,"retira el valor v de la cola circular de 24 ranuras (bloques de 0x50 con el valor en * +0x4C; inicio +0x788, fin +0x78C)"
+5676D8,5676D8,fn_001C1E20,2,0.0,179,,elevada automática (boot_lift),caliente,juego,
+5676D8,5676D8,fn_001D5AC7,2,0.0,1887,RtlAllocateHeap,elevada automática (boot_lift),caliente,xbox: controlador RenderWare-Xbox (GPU NV2A),
+5676D8,5676D8,fn_000DE620,2,0.0,5249,,elevada automática (boot_lift),fria,,
+5676D8,5676D8,fn_000DE0F0,2,0.0,1314,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_003562F0,2,0.0,,,elevada automática (boot_lift),fria,,
+5676D8,5676D8,fn_003072DA,2,0.0,,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_001C6760,2,0.0,338,,elevada automática (boot_lift),caliente,juego,
+5676D8,5676D8,fn_000DDB40,2,0.0,258,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_00351C80,2,0.0,,,elevada automática (boot_lift),sin_dato,,
+5676D8,5676D8,fn_000174C0,2,0.0,123,,nativa verificada (sin_modulo),sin_dato,,"separadores de números según el idioma (D_0045BD7C): decimal (D_003F7ED0) y de * miles (D_003F7ED4) entre '.', ',' y esp"
+5676D8,5676D8,fn_000E2310,2,0.0,665,,elevada automática (boot_lift),fria,,
+5676F8,,fn_000C4A30,3,17.6,1062,,elevada automática (boot_lift),sin_dato,,
+5676F8,,fn_000D4AF0,3,17.6,1405,__rwXbGetRasterFormat,elevada automática (boot_lift),sin_dato,,
+5679E8,,fn_00307242,1294,32.2,,,elevada automática (boot_lift),fria,,
+5679E8,,vblank_nativa,719,17.9,,,?,,,
+5679E8,,[h1] fn_001B3D90,174,4.3,131,,elevada automática (boot_lift),sin_dato,juego,
+5679E8,,fn_00301D76,151,3.8,,,elevada automática (boot_lift),sin_dato,,
+5679E8,,fn_00351830,78,1.9,,,elevada automática (boot_lift),sin_dato,,
+5679E8,,fn_001F6000,62,1.5,98,rwaObjStartExecute,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+5679E8,,fn_002CC6AD,49,1.2,,,elevada automática (boot_lift),sin_dato,,
+5679E8,,fn_00021B50,41,1.0,228,CB3InputManager__Update,nativa verificada (sin_modulo),sin_dato,,"actualiza los cuatro mandos de la pantalla o: refresca los conectados (fn_001B5B80), * avisa (método 1) a los activos (+"
+5679E8,,fn_001DEBA0,35,0.9,42,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+5679E8,,fn_00153210,24,0.6,80,FUN_00152ed0,nativa verificada (sin_modulo),sin_dato,,"`FUN_00152ED0` (the ""apply music options"" path) refreshes one field of"
+5679E8,,fn_00304EA7,18,0.4,,,elevada automática (boot_lift),sin_dato,,
+5679E8,,fn_00063870,16,0.4,93,,nativa verificada (sin_modulo),sin_dato,,"cierra el sistema: estado +0x1E4 = 6, libera el objeto de +0x1F0 y los activos * (byte +0xA) de la lista +0x1D8 (enlace "
+5679E8,,fn_001CEED0,15,0.4,451,,elevada automática (boot_lift),caliente,,
+5679E8,,[h1] fn_001B3D30,14,0.3,84,,elevada automática (boot_lift),sin_dato,juego,
+5679E8,,fn_000874C0,13,0.3,1031,,elevada automática (boot_lift),sin_dato,juego,
+5679E8,,fn_00301E6C,12,0.3,,,elevada automática (boot_lift),sin_dato,,
+5679E8,,fn_001F5BD0,12,0.3,36,RwaCoreUpdateStart,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+5679E8,,fn_0020C260,10,0.2,962,,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+5679E8,,fn_001CD9E0,9,0.2,290,,elevada automática (boot_lift),caliente,juego,
+5679E8,,fn_00301423,8,0.2,,,elevada automática (boot_lift),sin_dato,,
+5679E8,,fn_001C9680,7,0.2,267,,elevada automática (boot_lift),sin_dato,juego,
+5679E8,,fn_000BA3A0,7,0.2,177,,elevada automática (boot_lift),sin_dato,,
+5679E8,,[h2] fn_00220BE0,7,0.2,,,elevada automática (boot_lift),sin_dato,,
+5679E8,,fn_001F6070,5,0.1,98,rwaObjFinishExecute,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+5679E8,,fn_001CE470,5,0.1,73,,elevada automática (boot_lift),sin_dato,,
+5679E8,,fn_001CCAC0,4,0.1,521,,elevada automática (boot_lift),caliente_carrera,juego,
+5679E8,,fn_001D441F,4,0.1,23,HeapFree,elevada automática (boot_lift),sin_dato,motor RenderWare (portable),
+5679E8,,fn_001B3740,4,0.1,107,CGTFileSystem__Open,nativa verificada (sin_modulo),sin_dato,,"`FUN_001AA100` @0x001AA17B: state 2 opens (`FUN_001B33A0`), states 3/4/6 read"
+5679E8,,fn_003072DA,4,0.1,,,elevada automática (boot_lift),sin_dato,,
+5679E8,,fn_00350120,3,0.1,,,elevada automática (boot_lift),caliente,,
+5679E8,,fn_00357070,3,0.1,,,elevada automática (boot_lift),caliente,,
+5679E8,,fn_0035B8D0,3,0.1,,,elevada automática (boot_lift),caliente_carrera,,
+5679E8,,fn_001C6B90,3,0.1,127,,nativa verificada (sin_modulo),sin_dato,,elevado automáticamente de 127 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro.
+5679E8,,[h2] fn_001D19DA,3,0.1,14,Sleep,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+5679E8,,fn_001CF0D0,3,0.1,84,,elevada automática (boot_lift),sin_dato,,
+5679E8,,fn_000638D0,3,0.1,920,CB3MenuPageManager__Update,nativa verificada (sin_modulo),sin_dato,,"actualización por fotograma del sistema (ESI = objeto): escribe en +0x1B4 (+8, +0xC) * dos valores calculados a partir d"
+5679E8,,.LC169,3,0.1,,,?,,,
+5679E8,,fn_0005EE40,2,0.0,1100,,elevada automática (boot_lift),sin_dato,,
+5679E8,,fn_001F7BD0,2,0.0,368,,elevada automática (boot_lift),fria,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+5679E8,,fn_001D5AC7,2,0.0,1887,RtlAllocateHeap,elevada automática (boot_lift),caliente,xbox: controlador RenderWare-Xbox (GPU NV2A),
+5679E8,,fn_00359350,2,0.0,,,elevada automática (boot_lift),sin_dato,,
+5679E8,,fn_00014D40,2,0.0,,,elevada automática (boot_lift),sin_dato,,
+5679E8,,fn_001CECE0,2,0.0,89,FUN_001ce920,elevada automática (boot_lift),sin_dato,,"stop (FUN_001CE920), free the voice (FUN_001CE180) -> 9"
+5679E8,,fn_00019A10,2,0.0,268,,nativa verificada (sin_modulo),sin_dato,,"temporizador de un estado con umbral (s: u16 +0 disparado, u16 +2 activo, f32 +4 * último valor, f32 +8 tiempo restante)"
+5679E8,,fn_001F7F50,2,0.0,928,,elevada automática (boot_lift),fria,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+5679E8,,[h2] fn_001D1976,2,0.0,82,SleepEx,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A38,selección,fn_00357070,397,6.1,,,elevada automática (boot_lift),caliente,,
+567A38,selección,fn_00351830,309,4.7,,,elevada automática (boot_lift),sin_dato,,
+567A38,selección,fn_00301D76,214,3.3,,,elevada automática (boot_lift),sin_dato,,
+567A38,selección,fn_00307242,108,1.6,,,elevada automática (boot_lift),fria,,
+567A38,selección,[h2] fn_00220BE0,91,1.4,,,elevada automática (boot_lift),sin_dato,,
+567A38,selección,fn_001F6000,89,1.4,98,rwaObjStartExecute,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567A38,selección,[h1] fn_001B3D90,84,1.3,131,,elevada automática (boot_lift),sin_dato,juego,
+567A38,selección,[h2] fn_001D1976,79,1.2,82,SleepEx,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A38,selección,[h2] fn_0021CB00,71,1.1,220,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A38,selección,fn_001DEBA0,68,1.0,42,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A38,selección,[h2] fn_0021C970,66,1.0,135,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A38,selección,fn_001C9680,65,1.0,267,,elevada automática (boot_lift),sin_dato,juego,
+567A38,selección,fn_001CD9E0,47,0.7,290,,elevada automática (boot_lift),caliente,juego,
+567A38,selección,fn_00021B50,42,0.6,228,CB3InputManager__Update,nativa verificada (sin_modulo),sin_dato,,"actualiza los cuatro mandos de la pantalla o: refresca los conectados (fn_001B5B80), * avisa (método 1) a los activos (+"
+567A38,selección,[h1] fn_001D1932,42,0.6,68,WaitForSingleObjectEx,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A38,selección,fn_000CB990,36,0.5,978,,elevada automática (boot_lift),sin_dato,,
+567A38,selección,vblank_nativa,32,0.5,,,?,,,
+567A38,selección,fn_000874C0,32,0.5,1031,,elevada automática (boot_lift),sin_dato,juego,
+567A38,selección,fn_001CEED0,30,0.5,451,,elevada automática (boot_lift),caliente,,
+567A38,selección,fn_001C6B90,24,0.4,127,,nativa verificada (sin_modulo),sin_dato,,elevado automáticamente de 127 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro.
+567A38,selección,fn_002CC6AD,23,0.4,,,elevada automática (boot_lift),sin_dato,,
+567A38,selección,fn_001F5BD0,23,0.4,36,RwaCoreUpdateStart,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567A38,selección,fn_001CCAC0,21,0.3,521,,elevada automática (boot_lift),caliente_carrera,juego,
+567A38,selección,fn_001CE470,19,0.3,73,,elevada automática (boot_lift),sin_dato,,
+567A38,selección,fn_001C68C0,15,0.2,340,,elevada automática (boot_lift),caliente,,
+567A38,selección,fn_001F6070,13,0.2,98,rwaObjFinishExecute,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567A38,selección,fn_00011640,12,0.2,94,FUN_00011640,nativa verificada (sin_modulo),sin_dato,,"`FUN_0003B060` @0x001211A3, normalise `FUN_00011640` @0x001211BE; || (FUN_001b0fe0 + FUN_00011640). C1_V1: 49/49 units, "
+567A38,selección,fn_001CEA60,11,0.2,583,FUN_001ce6a0,elevada automática (boot_lift),sin_dato,juego,6 start the decode at that index (FUN_001CE6A0) -> 7
+567A38,selección,fn_00063870,9,0.1,93,,nativa verificada (sin_modulo),sin_dato,,"cierra el sistema: estado +0x1E4 = 6, libera el objeto de +0x1F0 y los activos * (byte +0xA) de la lista +0x1D8 (enlace "
+567A38,selección,fn_001D9650,9,0.1,11,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A38,selección,fn_00067A80,8,0.1,,,elevada automática (boot_lift),sin_dato,,
+567A38,selección,fn_00304EA7,8,0.1,,,elevada automática (boot_lift),sin_dato,,
+567A38,selección,fn_0020B320,8,0.1,,,elevada automática (boot_lift),sin_dato,,
+567A38,selección,fn_00301423,7,0.1,,,elevada automática (boot_lift),sin_dato,,
+567A38,selección,fn_00087260,7,0.1,606,,elevada automática (boot_lift),sin_dato,,
+567A38,selección,fn_0020D4E0,7,0.1,,,elevada automática (boot_lift),caliente_carrera,,
+567A38,selección,[h1] fn_001B3D30,6,0.1,84,,elevada automática (boot_lift),sin_dato,juego,
+567A38,selección,fn_001C77F0,5,0.1,399,FUN_001c7430,elevada automática (boot_lift),sin_dato,,"The quad emitter `FUN_001C7430(EAX=verts, [esp+4]=node, count, uvs)` adds || `FUN_001C7430` (rect batch) and `FUN_001C77"
+567A38,selección,fn_001D7400,5,0.1,234,__rwXbFlushCacheBuffer,elevada automática (boot_lift),caliente,xbox: controlador RenderWare-Xbox (GPU NV2A),"`FUN_001D7040` is the state flusher, and reading it gives the whole scheme:"
+567A38,selección,fn_001F7F50,5,0.1,928,,elevada automática (boot_lift),fria,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567A38,selección,fn_00017860,5,0.1,63,ResourceSlot_IsReady,nativa verificada (sin_modulo),sin_dato,,"¿están libres las dos ranuras? Para i = 0, 1: si el byte +0xB3B+i está activo, * el elemento (índice +0xB39+i, 0x188 byt"
+567A38,selección,fn_001D443C,5,0.1,29,LocalAlloc,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A38,selección,fn_0020C260,5,0.1,962,,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567A38,selección,fn_001C6EF0,4,0.1,1011,,elevada automática (boot_lift),sin_dato,juego,
+567A38,selección,fn_001F5C00,4,0.1,38,RwaCoreUpdateFinish,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567A38,selección,fn_001C1B60,3,0.0,71,,nativa verificada (sin_modulo),sin_dato,,elevado automáticamente de 71 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro.
+567A38,selección,fn_00153210,3,0.0,80,FUN_00152ed0,nativa verificada (sin_modulo),sin_dato,,"`FUN_00152ED0` (the ""apply music options"" path) refreshes one field of"
+567A38,selección,fn_0034D8D0,3,0.0,,,elevada automática (boot_lift),sin_dato,,
+567A38,selección,fn_001D6242,3,0.0,478,RtlFreeHeap,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A38,selección,.LC169,3,0.0,,,?,,,
+567A38,selección,fn_001CF0D0,3,0.0,84,,elevada automática (boot_lift),sin_dato,,
+567A38,selección,fn_0002DEF0,3,0.0,71,FUN_0002ddf0,nativa verificada (sin_modulo),sin_dato,juego,"`FUN_0002DDF0(""blobbyshadow"")` (string at VA `0x003AAFF8`, its only xref is || font objects to their textures **by name*"
+567A38,selección,fn_001AAAC0,3,0.0,506,FUN_001aa720,nativa verificada (sin_modulo),sin_dato,,`FUN_00156400` -> `FUN_000165F0` -> `FUN_00017060` -> `FUN_001AA720` || hooked at `FUN_001AA720 @0x001AA84A` before `car
+567A38,selección,fn_000199F0,3,0.0,25,,nativa verificada (sin_modulo),sin_dato,,"maxss(a, b): a si a > b; si no (o con NaN), b. Convención: cdecl, resultado en XMM0."
+567A38,selección,[h2] fn_0021CBE0,3,0.0,,,elevada automática (boot_lift),sin_dato,,
+567A38,selección,fn_00359350,3,0.0,,,elevada automática (boot_lift),sin_dato,,
+567A38,selección,[h2] fn_001D19DA,3,0.0,14,Sleep,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A38,selección,fn_00355730,3,0.0,,,elevada automática (boot_lift),caliente,,
+567A38,selección,fn_003072DA,2,0.0,,,elevada automática (boot_lift),sin_dato,,
+567A38,selección,fn_00350120,2,0.0,,,elevada automática (boot_lift),caliente,,
+567A38,selección,fn_001C7D20,2,0.0,798,FUN_001c7960,elevada automática (boot_lift),caliente,,give every emitted vertex that one colour; `FUN_001C7960` takes a
+567A38,selección,fn_001F7BD0,2,0.0,368,,elevada automática (boot_lift),fria,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567A38,selección,fn_00355C40,2,0.0,,,elevada automática (boot_lift),caliente_carrera,,
+567A38,selección,fn_001D5AC7,2,0.0,1887,RtlAllocateHeap,elevada automática (boot_lift),caliente,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A38,selección,fn_000153A0,2,0.0,417,,elevada automática (boot_lift),sin_dato,juego,
+567A38,selección,fn_003573A0,2,0.0,,,elevada automática (boot_lift),caliente,,
+567A58,selección 2,fn_00357070,310,7.1,,,elevada automática (boot_lift),caliente,,
+567A58,selección 2,fn_00351830,238,5.4,,,elevada automática (boot_lift),sin_dato,,
+567A58,selección 2,fn_00350120,89,2.0,,,elevada automática (boot_lift),caliente,,
+567A58,selección 2,fn_001F6000,67,1.5,98,rwaObjStartExecute,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567A58,selección 2,[h2] fn_00220BE0,61,1.4,,,elevada automática (boot_lift),sin_dato,,
+567A58,selección 2,[h2] fn_001D1976,60,1.4,82,SleepEx,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A58,selección 2,[h2] fn_0021CB00,54,1.2,220,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A58,selección 2,fn_000EEB10,42,1.0,1553,,elevada automática (boot_lift),sin_dato,,
+567A58,selección 2,fn_0020D4E0,41,0.9,,,elevada automática (boot_lift),caliente_carrera,,
+567A58,selección 2,fn_001DEBA0,38,0.9,42,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A58,selección 2,[h1] fn_001D1932,37,0.8,68,WaitForSingleObjectEx,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A58,selección 2,fn_00021B50,34,0.8,228,CB3InputManager__Update,nativa verificada (sin_modulo),sin_dato,,"actualiza los cuatro mandos de la pantalla o: refresca los conectados (fn_001B5B80), * avisa (método 1) a los activos (+"
+567A58,selección 2,fn_001C2440,29,0.7,132,,elevada automática (boot_lift),sin_dato,juego,
+567A58,selección 2,[h2] fn_0021C970,27,0.6,135,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A58,selección 2,fn_000B9FB0,23,0.5,1001,,elevada automática (boot_lift),sin_dato,,
+567A58,selección 2,vblank_nativa,22,0.5,,,?,,,
+567A58,selección 2,fn_001CD9E0,21,0.5,290,,elevada automática (boot_lift),caliente,juego,
+567A58,selección 2,fn_0008DA80,20,0.5,638,,elevada automática (boot_lift),sin_dato,,
+567A58,selección 2,fn_001F6070,18,0.4,98,rwaObjFinishExecute,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567A58,selección 2,fn_00359350,17,0.4,,,elevada automática (boot_lift),sin_dato,,
+567A58,selección 2,[h2] fn_0021CBE0,16,0.4,,,elevada automática (boot_lift),sin_dato,,
+567A58,selección 2,fn_003581B0,13,0.3,,,elevada automática (boot_lift),sin_dato,,
+567A58,selección 2,fn_001C7AD0,13,0.3,583,FUN_001c7710,elevada automática (boot_lift),caliente,,"`FUN_001C7430` (rect batch) and `FUN_001C7710` (strip batch) call || 0x000501C0) call the strip batcher `FUN_001C7710`, "
+567A58,selección 2,fn_001C6B90,12,0.3,127,,nativa verificada (sin_modulo),sin_dato,,elevado automáticamente de 127 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro.
+567A58,selección 2,fn_000B98C0,12,0.3,1495,,elevada automática (boot_lift),sin_dato,,
+567A58,selección 2,fn_001F5BD0,11,0.3,36,RwaCoreUpdateStart,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567A58,selección 2,fn_001CCAC0,10,0.2,521,,elevada automática (boot_lift),caliente_carrera,juego,
+567A58,selección 2,fn_001CEED0,9,0.2,451,,elevada automática (boot_lift),caliente,,
+567A58,selección 2,fn_000BA940,8,0.2,699,,elevada automática (boot_lift),fria,,
+567A58,selección 2,fn_0006C410,8,0.2,,,elevada automática (boot_lift),sin_dato,,
+567A58,selección 2,fn_000D3EE0,7,0.2,441,,elevada automática (boot_lift),sin_dato,,
+567A58,selección 2,fn_001C68C0,7,0.2,340,,elevada automática (boot_lift),caliente,,
+567A58,selección 2,fn_001CB970,6,0.1,264,,nativa verificada (sin_modulo),sin_dato,juego,elevado automáticamente de 264 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro.
+567A58,selección 2,fn_0020C260,5,0.1,962,,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567A58,selección 2,fn_001D7400,5,0.1,234,__rwXbFlushCacheBuffer,elevada automática (boot_lift),caliente,xbox: controlador RenderWare-Xbox (GPU NV2A),"`FUN_001D7040` is the state flusher, and reading it gives the whole scheme:"
+567A58,selección 2,fn_0034CF90,4,0.1,,,elevada automática (boot_lift),sin_dato,,
+567A58,selección 2,fn_001C77F0,4,0.1,399,FUN_001c7430,elevada automática (boot_lift),sin_dato,,"The quad emitter `FUN_001C7430(EAX=verts, [esp+4]=node, count, uvs)` adds || `FUN_001C7430` (rect batch) and `FUN_001C77"
+567A58,selección 2,[h2] fn_002435C0,3,0.1,5,GetTickCount,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567A58,selección 2,fn_00355C40,3,0.1,,,elevada automática (boot_lift),caliente_carrera,,
+567A58,selección 2,fn_001B4600,3,0.1,74,,nativa verificada (sin_modulo),sin_dato,,"busca el par (a, b) en la tabla de 16 bytes de +0xC (termina en (0, 0)) y * devuelve obj + el desplazamiento de su +8; 0"
+567A58,selección 2,fn_000F6CE0,3,0.1,597,,nativa verificada (sin_modulo),sin_dato,,elevado automáticamente de 597 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro.
+567A58,selección 2,.LC169,3,0.1,,,?,,,
+567A58,selección 2,fn_00017860,3,0.1,63,ResourceSlot_IsReady,nativa verificada (sin_modulo),sin_dato,,"¿están libres las dos ranuras? Para i = 0, 1: si el byte +0xB3B+i está activo, * el elemento (índice +0xB39+i, 0x188 byt"
+567A58,selección 2,fn_000199F0,3,0.1,25,,nativa verificada (sin_modulo),sin_dato,,"maxss(a, b): a si a > b; si no (o con NaN), b. Convención: cdecl, resultado en XMM0."
+567A58,selección 2,fn_0035B8D0,3,0.1,,,elevada automática (boot_lift),caliente_carrera,,
+567A58,selección 2,fn_001D443C,3,0.1,29,LocalAlloc,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A58,selección 2,fn_001D8110,3,0.1,31,FUN_001d7d50,elevada automática (boot_lift),caliente,xbox: controlador RenderWare-Xbox (GPU NV2A),"`0x0054F058`, drawn with `FUN_001D7D50(6, 8, 0x0054F058, 0x14)` — prim type || the `0x18` stride of the `FUN_001D7D50(8,"
+567A58,selección 2,fn_001F7BD0,3,0.1,368,,elevada automática (boot_lift),fria,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567A58,selección 2,fn_0034D7B0,2,0.0,,,elevada automática (boot_lift),sin_dato,,
+567A58,selección 2,fn_001C1A30,2,0.0,202,FUN_001c1670,elevada automática (boot_lift),fria,,"`FUN_001c1670`). The gold, the white, the menu blue are all runtime tints"
+567A58,selección 2,fn_0020B320,2,0.0,,,elevada automática (boot_lift),sin_dato,,
+567A58,selección 2,fn_000638D0,2,0.0,920,CB3MenuPageManager__Update,nativa verificada (sin_modulo),sin_dato,,"actualización por fotograma del sistema (ESI = objeto): escribe en +0x1B4 (+8, +0xC) * dos valores calculados a partir d"
+567A58,selección 2,fn_001F7F50,2,0.0,928,,elevada automática (boot_lift),fria,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567A58,selección 2,fn_001F5C00,2,0.0,38,RwaCoreUpdateFinish,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567A58,selección 2,fn_001CB0D0,2,0.0,275,,elevada automática (boot_lift),caliente,juego,
+567A58,selección 2,fn_00355730,2,0.0,,,elevada automática (boot_lift),caliente,,
+567A78,selección 3,fn_00357070,379,7.7,,,elevada automática (boot_lift),caliente,,
+567A78,selección 3,fn_00351830,254,5.2,,,elevada automática (boot_lift),sin_dato,,
+567A78,selección 3,[h2] fn_00220BE0,118,2.4,,,elevada automática (boot_lift),sin_dato,,
+567A78,selección 3,[h2] fn_001D1976,89,1.8,82,SleepEx,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A78,selección 3,fn_001F6000,84,1.7,98,rwaObjStartExecute,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567A78,selección 3,[h2] fn_0021CB00,71,1.4,220,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A78,selección 3,[h1] fn_001B3D90,63,1.3,131,,elevada automática (boot_lift),sin_dato,juego,
+567A78,selección 3,[h2] fn_0021C970,49,1.0,135,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A78,selección 3,[h1] fn_001D1932,41,0.8,68,WaitForSingleObjectEx,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A78,selección 3,fn_00021B50,40,0.8,228,CB3InputManager__Update,nativa verificada (sin_modulo),sin_dato,,"actualiza los cuatro mandos de la pantalla o: refresca los conectados (fn_001B5B80), * avisa (método 1) a los activos (+"
+567A78,selección 3,fn_0020D4E0,38,0.8,,,elevada automática (boot_lift),caliente_carrera,,
+567A78,selección 3,fn_001DEBA0,36,0.7,42,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A78,selección 3,vblank_nativa,32,0.7,,,?,,,
+567A78,selección 3,fn_001CD9E0,32,0.7,290,,elevada automática (boot_lift),caliente,juego,
+567A78,selección 3,fn_001C77F0,27,0.6,399,FUN_001c7430,elevada automática (boot_lift),sin_dato,,"The quad emitter `FUN_001C7430(EAX=verts, [esp+4]=node, count, uvs)` adds || `FUN_001C7430` (rect batch) and `FUN_001C77"
+567A78,selección 3,fn_001F6070,22,0.4,98,rwaObjFinishExecute,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567A78,selección 3,fn_000CD3E0,21,0.4,174,,elevada automática (boot_lift),sin_dato,,
+567A78,selección 3,fn_000D4AF0,21,0.4,1405,__rwXbGetRasterFormat,elevada automática (boot_lift),sin_dato,,
+567A78,selección 3,fn_001F5BD0,18,0.4,36,RwaCoreUpdateStart,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567A78,selección 3,fn_001C1EE0,15,0.3,200,,elevada automática (boot_lift),sin_dato,,
+567A78,selección 3,fn_00350120,10,0.2,,,elevada automática (boot_lift),caliente,,
+567A78,selección 3,[h1] fn_001B3D30,10,0.2,84,,elevada automática (boot_lift),sin_dato,juego,
+567A78,selección 3,fn_001D443C,8,0.2,29,LocalAlloc,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A78,selección 3,fn_0035B8D0,8,0.2,,,elevada automática (boot_lift),caliente_carrera,,
+567A78,selección 3,fn_001F7F50,7,0.1,928,,elevada automática (boot_lift),fria,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567A78,selección 3,fn_00063870,7,0.1,93,,nativa verificada (sin_modulo),sin_dato,,"cierra el sistema: estado +0x1E4 = 6, libera el objeto de +0x1F0 y los activos * (byte +0xA) de la lista +0x1D8 (enlace "
+567A78,selección 3,fn_001CCAC0,7,0.1,521,,elevada automática (boot_lift),caliente_carrera,juego,
+567A78,selección 3,fn_000CC420,6,0.1,959,,elevada automática (boot_lift),sin_dato,,
+567A78,selección 3,fn_00063790,6,0.1,217,,nativa verificada (sin_modulo),sin_dato,,"reinicia la pantalla de resultados: vacía su lista de sprites (+0x1A0), coloca el * fondo (+0x1B4) en (0, 0) con escalas"
+567A78,selección 3,fn_001CEED0,5,0.1,451,,elevada automática (boot_lift),caliente,,
+567A78,selección 3,fn_001D7400,4,0.1,234,__rwXbFlushCacheBuffer,elevada automática (boot_lift),caliente,xbox: controlador RenderWare-Xbox (GPU NV2A),"`FUN_001D7040` is the state flusher, and reading it gives the whole scheme:"
+567A78,selección 3,fn_001F5C00,4,0.1,38,RwaCoreUpdateFinish,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567A78,selección 3,[h2] fn_0021CBE0,4,0.1,,,elevada automática (boot_lift),sin_dato,,
+567A78,selección 3,fn_0034CF90,4,0.1,,,elevada automática (boot_lift),sin_dato,,
+567A78,selección 3,fn_000110E0,3,0.1,342,CB3AsyncDataLoader__Update,nativa verificada (sin_modulo),sin_dato,,"actualiza el ""registro"" activo de un objeto o (idx en +0x788, límite en +0x78C, * 24 registros de 0x50 bytes desde o, co"
+567A78,selección 3,fn_003581B0,3,0.1,,,elevada automática (boot_lift),sin_dato,,
+567A78,selección 3,fn_001D8110,3,0.1,31,FUN_001d7d50,elevada automática (boot_lift),caliente,xbox: controlador RenderWare-Xbox (GPU NV2A),"`0x0054F058`, drawn with `FUN_001D7D50(6, 8, 0x0054F058, 0x14)` — prim type || the `0x18` stride of the `FUN_001D7D50(8,"
+567A78,selección 3,fn_001C68C0,3,0.1,340,,elevada automática (boot_lift),caliente,,
+567A78,selección 3,fn_000CC1E0,3,0.1,564,,elevada automática (boot_lift),sin_dato,,
+567A78,selección 3,fn_00355730,3,0.1,,,elevada automática (boot_lift),caliente,,
+567A78,selección 3,fn_00017860,3,0.1,63,ResourceSlot_IsReady,nativa verificada (sin_modulo),sin_dato,,"¿están libres las dos ranuras? Para i = 0, 1: si el byte +0xB3B+i está activo, * el elemento (índice +0xB39+i, 0x188 byt"
+567A78,selección 3,fn_00077720,3,0.1,502,,elevada automática (boot_lift),sin_dato,juego,
+567A78,selección 3,fn_00355C40,3,0.1,,,elevada automática (boot_lift),caliente_carrera,,
+567A78,selección 3,fn_000199F0,3,0.1,25,,nativa verificada (sin_modulo),sin_dato,,"maxss(a, b): a si a > b; si no (o con NaN), b. Convención: cdecl, resultado en XMM0."
+567A78,selección 3,.LC169,3,0.1,,,?,,,
+567A78,selección 3,fn_001C8280,3,0.1,765,,elevada automática (boot_lift),sin_dato,,
+567A78,selección 3,fn_001C5560,2,0.0,131,,elevada automática (boot_lift),sin_dato,juego,
+567A78,selección 3,fn_001C1E20,2,0.0,179,,elevada automática (boot_lift),caliente,juego,
+567A78,selección 3,fn_001CB0D0,2,0.0,275,,elevada automática (boot_lift),caliente,juego,
+567A78,selección 3,fn_001C6B90,2,0.0,127,,nativa verificada (sin_modulo),sin_dato,,elevado automáticamente de 127 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro.
+567A78,selección 3,fn_00359350,2,0.0,,,elevada automática (boot_lift),sin_dato,,
+567A78,selección 3,fn_001C7980,2,0.0,326,,elevada automática (boot_lift),sin_dato,,
+567A98,selección 4,fn_00307242,344,9.1,,,elevada automática (boot_lift),fria,,
+567A98,selección 4,fn_00357070,255,6.7,,,elevada automática (boot_lift),caliente,,
+567A98,selección 4,fn_00301D76,173,4.6,,,elevada automática (boot_lift),sin_dato,,
+567A98,selección 4,fn_00351830,169,4.5,,,elevada automática (boot_lift),sin_dato,,
+567A98,selección 4,fn_00020A30,153,4.0,49,,nativa verificada (sin_modulo),sin_dato,,reubica un bloque cargado: *out = hdr; hdr->tabla (+0xC) y sus hdr->n (+8) * punteros no nulos pasan de desplazamientos 
+567A98,selección 4,[h1] fn_001B3D90,80,2.1,131,,elevada automática (boot_lift),sin_dato,juego,
+567A98,selección 4,fn_001F6000,63,1.7,98,rwaObjStartExecute,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567A98,selección 4,fn_002CC6AD,50,1.3,,,elevada automática (boot_lift),sin_dato,,
+567A98,selección 4,[h2] fn_001D1976,46,1.2,82,SleepEx,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A98,selección 4,[h2] fn_0021CB00,42,1.1,220,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A98,selección 4,[h2] fn_00220BE0,37,1.0,,,elevada automática (boot_lift),sin_dato,,
+567A98,selección 4,fn_001DEBA0,34,0.9,42,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A98,selección 4,fn_001CD9E0,30,0.8,290,,elevada automática (boot_lift),caliente,juego,
+567A98,selección 4,fn_00021B50,28,0.7,228,CB3InputManager__Update,nativa verificada (sin_modulo),sin_dato,,"actualiza los cuatro mandos de la pantalla o: refresca los conectados (fn_001B5B80), * avisa (método 1) a los activos (+"
+567A98,selección 4,fn_001CEED0,24,0.6,451,,elevada automática (boot_lift),caliente,,
+567A98,selección 4,vblank_nativa,21,0.6,,,?,,,
+567A98,selección 4,[h1] fn_001D1932,20,0.5,68,WaitForSingleObjectEx,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A98,selección 4,fn_001F6070,16,0.4,98,rwaObjFinishExecute,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567A98,selección 4,fn_001CCAC0,16,0.4,521,,elevada automática (boot_lift),caliente_carrera,juego,
+567A98,selección 4,fn_000874C0,14,0.4,1031,,elevada automática (boot_lift),sin_dato,juego,
+567A98,selección 4,fn_000BAC20,12,0.3,,,elevada automática (boot_lift),sin_dato,,
+567A98,selección 4,[h2] fn_0021C970,11,0.3,135,,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A98,selección 4,fn_00304EA7,11,0.3,,,elevada automática (boot_lift),sin_dato,,
+567A98,selección 4,fn_00063870,9,0.2,93,,nativa verificada (sin_modulo),sin_dato,,"cierra el sistema: estado +0x1E4 = 6, libera el objeto de +0x1F0 y los activos * (byte +0xA) de la lista +0x1D8 (enlace "
+567A98,selección 4,fn_000B98C0,7,0.2,1495,,elevada automática (boot_lift),sin_dato,,
+567A98,selección 4,fn_00063790,6,0.2,217,,nativa verificada (sin_modulo),sin_dato,,"reinicia la pantalla de resultados: vacía su lista de sprites (+0x1A0), coloca el * fondo (+0x1B4) en (0, 0) con escalas"
+567A98,selección 4,[h2] fn_001D19DA,6,0.2,14,Sleep,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A98,selección 4,fn_001C9680,5,0.1,267,,elevada automática (boot_lift),sin_dato,juego,
+567A98,selección 4,fn_00301423,5,0.1,,,elevada automática (boot_lift),sin_dato,,
+567A98,selección 4,fn_001D7400,5,0.1,234,__rwXbFlushCacheBuffer,elevada automática (boot_lift),caliente,xbox: controlador RenderWare-Xbox (GPU NV2A),"`FUN_001D7040` is the state flusher, and reading it gives the whole scheme:"
+567A98,selección 4,fn_001F5BD0,5,0.1,36,RwaCoreUpdateStart,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567A98,selección 4,fn_001F5C00,4,0.1,38,RwaCoreUpdateFinish,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567A98,selección 4,fn_001CECE0,4,0.1,89,FUN_001ce920,elevada automática (boot_lift),sin_dato,,"stop (FUN_001CE920), free the voice (FUN_001CE180) -> 9"
+567A98,selección 4,[h1] fn_001B3D30,4,0.1,84,,elevada automática (boot_lift),sin_dato,juego,
+567A98,selección 4,fn_001CEA60,4,0.1,583,FUN_001ce6a0,elevada automática (boot_lift),sin_dato,juego,6 start the decode at that index (FUN_001CE6A0) -> 7
+567A98,selección 4,fn_001F7F50,4,0.1,928,,elevada automática (boot_lift),fria,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567A98,selección 4,fn_003072DA,3,0.1,,,elevada automática (boot_lift),sin_dato,,
+567A98,selección 4,fn_001B4590,3,0.1,52,,nativa verificada (sin_modulo),sin_dato,juego,"recorre la tabla de 16 bytes de +0xC (termina en un par (0, 0)) y, para cada * entrada, llama al método 0 del subobjeto "
+567A98,selección 4,.LC169,3,0.1,,,?,,,
+567A98,selección 4,fn_001C19D0,3,0.1,84,,elevada automática (boot_lift),sin_dato,,
+567A98,selección 4,fn_00017860,3,0.1,63,ResourceSlot_IsReady,nativa verificada (sin_modulo),sin_dato,,"¿están libres las dos ranuras? Para i = 0, 1: si el byte +0xB3B+i está activo, * el elemento (índice +0xB39+i, 0x188 byt"
+567A98,selección 4,fn_000153A0,3,0.1,417,,elevada automática (boot_lift),sin_dato,juego,
+567A98,selección 4,fn_001CF0D0,3,0.1,84,,elevada automática (boot_lift),sin_dato,,
+567A98,selección 4,fn_001CE470,2,0.1,73,,elevada automática (boot_lift),sin_dato,,
+567A98,selección 4,fn_0034E550,2,0.1,,,elevada automática (boot_lift),caliente,,
+567A98,selección 4,fn_001B3740,2,0.1,107,CGTFileSystem__Open,nativa verificada (sin_modulo),sin_dato,,"`FUN_001AA100` @0x001AA17B: state 2 opens (`FUN_001B33A0`), states 3/4/6 read"
+567A98,selección 4,fn_001C77F0,2,0.1,399,FUN_001c7430,elevada automática (boot_lift),sin_dato,,"The quad emitter `FUN_001C7430(EAX=verts, [esp+4]=node, count, uvs)` adds || `FUN_001C7430` (rect batch) and `FUN_001C77"
+567A98,selección 4,fn_0020D4E0,2,0.1,,,elevada automática (boot_lift),caliente_carrera,,
+567A98,selección 4,fn_001D5272,2,0.1,391,RtlpExtendHeap,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A98,selección 4,fn_00014D40,2,0.1,,,elevada automática (boot_lift),sin_dato,,
+567A98,selección 4,fn_000166B0,2,0.1,1752,CB3Game__Update,nativa verificada (sin_modulo),sin_dato,,"`FUN_00156400` -> `FUN_000165F0` -> `FUN_00017060` -> `FUN_001AA720` || The order is taken from the retail main loop, `F"
+567A98,selección 4,[h1] fn_001D17F5,2,0.1,59,GetFileSize,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A98,selección 4,fn_00244455,2,0.1,77,_free,elevada automática (boot_lift),sin_dato,motor RenderWare (portable),
+567A98,selección 4,fn_00359350,2,0.1,,,elevada automática (boot_lift),sin_dato,,
+567A98,selección 4,fn_00355730,2,0.1,,,elevada automática (boot_lift),caliente,,
+567A98,selección 4,[h2] fn_002435C0,2,0.1,5,GetTickCount,elevada automática (boot_lift),sin_dato,xbox: tuberías RenderWare-Xbox (GPU NV2A),
+567A98,selección 4,fn_0034D7B0,2,0.1,,,elevada automática (boot_lift),sin_dato,,
+567A98,selección 4,fn_001D443C,2,0.1,29,LocalAlloc,elevada automática (boot_lift),sin_dato,xbox: controlador RenderWare-Xbox (GPU NV2A),
+567A98,selección 4,fn_0020C260,2,0.1,962,,elevada automática (boot_lift),caliente,xbox: tuberías RenderWare-Xbox (GPU NV2A),

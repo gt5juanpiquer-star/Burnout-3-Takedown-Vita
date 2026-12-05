@@ -1,0 +1,797 @@
+nuestra_dir,dir_ntsc,nombre_shipa,categoria,confianza_alineacion,menciones,primera_mencion,descripcion_reb3
+0x00011240,0x00011240,CB3AsyncDataLoader__QueueLoadRequest,,alta,2,RE_BGD.md:363,loads it via the async loader `FUN_00011240` into an arena buffer and
+0x000114E0,0x000114E0,FUN_000114e0,,alta,1,RE_CARCOL.md:97,(`FUN_00011510`/`FUN_000114E0` = max/min index).
+0x00011510,0x00011510,FUN_00011510,,alta,3,RE_CARCOL.md:97,"(`FUN_00011510`/`FUN_000114E0` = max/min index). || score+0x260 = tier ; score+0x258 = FUN_00011510(BP, score+0x258)"
+0x00011570,0x00011570,FUN_00011570,,alta,2,RE_MASTER.md:355,"(`FUN_00011570` negate), kinds 3/4 scale by √2 (0x003A34B8), kind 4 || (normalised in place by `FUN_001888F0`/`FUN_00011570`), y = −sin(round"
+0x00011640,0x00011640,FUN_00011640,,alta,3,PHYSICS_GLUE_LEDGER.md:1041,"`FUN_0003B060` @0x001211A3, normalise `FUN_00011640` @0x001211BE; || (FUN_001b0fe0 + FUN_00011640). C1_V1: 49/49 units, 67,547 triangles, bounds"
+0x000116A0,0x000116A0,FUN_000116a0,,alta,1,RE_PROPS.md:425,"`FUN_000116A0` is a bare 16-byte **copy**, not a normalise (@0x000116A4), so"
+0x000116E0,0x000116E0,FUN_000116e0,,alta,6,RE_CARCOL.md:53,"├─ FUN_000116E0 matrix multiply ├─ FUN_00013CA0 point xform || 1. `M_A2B = frameA · invB`, `M_B2A = frameB · invA` (FUN_000116E0, row-vector)."
+0x00011900,0x00011900,FUN_00011900,,alta,5,PHYSICS_GLUE_LEDGER.md:1167,"@0x0011DD04 (in `FUN_0011D460`, from `FUN_00011900(axis-angle, veh+0x1164)` || about `DAT_0040A8C0 = (0,1,0)` via `FUN_00011900`;"
+0x00011B10,0x00011B10,FUN_00011b10,,alta,1,RE_TAKEDOWN_FX.md:1003,without moving the eye. `FUN_00011B10` is matrix → quaternion.
+0x00012170,0x00012170,FUN_00012170,,alta,1,RE_NOTES.md:500,
+0x00013CD0,0x00013C10,FUN_00013c10,,alta,4,RE_SCORE_EVENTS.md:53,"`FUN_00013C10` is `sqrt(v.x² + v.y² + v.z²)` — MULPS + two SHUFPS(0x39) || Everything §1 lists — FUN_00013C10 (the step and `score+0x288`), FUN_00194A80"
+0x00013D20,0x00013C60,FUN_00013c60,,alta,11,PHYSICS_GLUE_LEDGER.md:124,"a = |r2·r1| b = |r0·r2| c = |r1·r0| FUN_00013C60 x3, abs by FUN_000FF090 || `FUN_00038BC0` and `FUN_00013C60` were checked instruction by instruction:"
+0x00013D60,0x00013CA0,FUN_00013ca0,,alta,5,PHYSICS_GLUE_LEDGER.md:1037,* both local anchors -> world through `FUN_00013CA0` and each body's `+0x204` || ├─ FUN_000116E0 matrix multiply ├─ FUN_00013CA0 point xform
+0x00015FD0,0x00015F10,CB3Game__Prepare,,alta,2,RE_AI.md:270,the boot state machine `FUN_00015F10` with **EAX = 0x0047A140** (the static || | `pveh/vlist.bin` | `0x003AA390` | `FUN_00015F10` |
+0x000166B0,0x000165F0,CB3Game__Update,,alta,3,PHYSICS_GLUE_LEDGER.md:1301,"`FUN_00156400` -> `FUN_000165F0` -> `FUN_00017060` -> `FUN_001AA720` || The order is taken from the retail main loop, `FUN_000165F0`"
+0x00017120,0x00017060,FUN_00017060,,alta,1,PHYSICS_GLUE_LEDGER.md:1301,`FUN_00156400` -> `FUN_000165F0` -> `FUN_00017060` -> `FUN_001AA720`
+0x00017170,0x000170B0,FUN_000170b0,game_engine,alta,3,RE_NOTES.md:2810,"0x00016C10 MOV EDI,EBP ; CALL FUN_000170B0 ; camera + render, ONCE || `FUN_000170B0` @`0x00017147`..`0x0001717A` composes the camera's delta:"
+0x000173D0,0x00017310,FUN_00017310,,alta,16,RE_AI.md:372,"gate = racecar[0x19A8] && !(racecar[0x16D8]==2 && FUN_00017310()) || | 10 | `0x00113386` | `FUN_00017310` (game mode 6, or sub-mode 3/4/5) picks `abs(vrel) vs authority*20` [`0x003EBE48`] over `vn vs authority*75` [`0x003EBE44`]; over the bar the RUB flag is cleared @0x001133E4 |"
+0x00017560,0x00017450,FUN_00017450,game_engine,alta,1,RE_BGD.md:80,* `FUN_00017450` (record pump) publishes the request to a global block:
+0x00017A20,0x00017910,ResourceSlot_CheckLoadUp,,alta,1,RE_FRONTEND.md:1434,`FUN_00017910`. Row labels come from the 685‑708 Globalus block —
+0x00017FD0,0x00017EC0,FUN_00017ec0,,alta,1,RE_SCORE_EVENTS.md:127,"Air additionally fires a sound at 0x00196A9F via `FUN_00017EC0`, gated on"
+0x00018CA0,0x00018B90,FUN_00018b90,,alta,4,RE_TAKEDOWN_FX.md:581,"| 11 crash director | **the whole `FUN_0015E550` executed** + image bytes | the camera law over 7 seeded wreck attitudes (eye / quat / FOV / pitch / yaw per frame), the ""messages 4 and 5 are the dispatcher's default"" negative, `FUN_00018B90`'s and `FUN_0018E05 || over the wreck. The sender is `FUN_00018B90` (section 9.1b) and no site"
+0x00018CC0,0x00018BB0,CB3MemoryManagerPS2__AcquireBlock,,alta,3,RE_BGD.md:357,- state 1: grabs arena buffers (`FUN_00018bb0`) for slots iterated over || guessing: it does `in_ECX[0x14] = FUN_00018BB0()` and later reads
+0x0001BDD0,0x0001BCC0,FUN_0001bcc0,crt,alta,3,RE_FRONTEND.md:1410,"0x000797A6 CALL FUN_0001BCC0 / JZ skip ; the UNLOCK predicate (7.5) || * **Read** — `FUN_0001BCC0(id_lo, id_hi)`: `FUN_001575F0(id) < 0 → 0`,"
+0x0001CAE0,0x0001C9D0,FUN_0001c9d0,,alta,1,RE_FRONTEND.md:1540,"* **Write** — `FUN_0001C9D0(profile)` clears all 36 bytes, then walks the"
+0x00023EE0,0x00023DE0,FUN_00023de0,,alta,1,RE_NOTES.md:1478,* **FUN_00023DE0** [C] — per-frame health-driven distributor over all cars
+0x000242A0,0x000241A0,FUN_000241a0,,alta,2,RE_NOTES.md:1502,1.0 = pristine. Writers: **FUN_000241A0** reset to 1.0 (respawn); || detached → gone). Respawn restores the intact body (FUN_000241A0 resets
+0x000244D0,0x000243D0,FUN_000243d0,,alta,1,RE_TAKEDOWN_FX.md:1106,(`FUN_00025040` / `FUN_000243D0`) at event start. Normally on.
+0x00025310,0x00024F10,FUN_00024f10,,alta,6,RE_NOTES.md:2084,"| `0x00024F94` | 0x0A | **0.40** | `FUN_00024F10`, the crash-record handler — a car wrecked mid-race | || `FUN_0011BE50`'s rollover and `FUN_00024F10` pass) takes the branch at"
+0x00025900,0x00025500,FUN_00025500,game_vtable,alta,1,RE_MASTER.md:184,`FUN_00025500` → `FUN_001714F0` place ~3 nodes back + `FUN_001204C0`
+0x00025C50,0x00025850,FUN_00025850,game_vtable,alta,8,RE_MASTER.md:187,"event reset `FUN_00025AB0 @0x00025AE5`; gate `FUN_00025850 @0x00025890` || | `0x000258BF` | `FUN_00025850` ""OnVehicleWrecked"" (`vtbl+0x0A4`) | a car wrecks |"
+0x00025F20,0x00025A30,FUN_00025a30,,alta,6,RE_MASTER.md:189,"Takedown credit spend: OnTakedown `FUN_00025A30 @0x00025A7E/@0x00025AA3` || | `0x00025A7E` / `0x00025AA3` | `FUN_00025A30` ""OnTakedown"" (`vtbl+0x0B4`) | after `FUN_000273F0` (the cinematic chain, §2.1) |"
+0x000261B0,0x00025CC0,FUN_00025cc0,,alta,19,RE_MASTER.md:188,"→ `FUN_00025CC0` decrements, requests divisor 5 @0x00025D5C). || → `FUN_00025CC0` charged to the ATTACKER; divisor-5 only for human"
+0x00026540,0x00026050,FUN_00026050,game_vtable,alta,5,RE_POSTFX.md:663,the impact machine `FUN_00026050` and the aftertouch shaper `FUN_00118410` || | `0x0002655B` | **6** | `FUN_00026050` | 0.35 s impact hit (below) [S] |
+0x00026F60,0x00026A70,XUnmountAlternateTitleA,game_vtable,alta,12,RE_MASTER.md:170,"divisor-6 impact window (`FUN_00026A70`); cancels the ordinary wreck || exactly one place, `0x00026B2D`/`0x00026B28` inside `FUN_00026A70`, and its"
+0x000277E0,0x00027700,FUN_00027700,,alta,3,RE_TAKEDOWN_FX.md:169,"director, calls `FUN_00027700`) carries a second, much shorter dilation on || per frame: FUN_00026D30 -> FUN_00027700 -> FUN_00027AD0 x2 records"
+0x00027990,0x000278B0,FUN_000278b0,,alta,2,RE_TAKEDOWN_FX.md:196,"-> FUN_000278B0 (thiscall, ECX = race director, || `FUN_000273F0` nor `FUN_000278B0` reaches it — the commit chain's only"
+0x00027A00,0x00027920,FUN_00027920,,alta,8,RE_SFX.md:543,`FUN_00027920 @0x00027989` on takedown camera entry; plays **`TAKE`** || | `0x00027959` | **5** | `FUN_00027920` | takedown cinematic entry [C] |
+0x00027AA0,0x000279C0,FUN_000279c0,,alta,9,RE_TAKEDOWN_FX.md:113,| `0x000279FD` | 1 | `FUN_000279C0` | cinematic exit [C] | || if (me+0x134C == 3 || me+0x18FA) -> FUN_000279C0 (abort)
+0x00027B40,0x00027A60,FUN_00027a60,,alta,4,RE_TAKEDOWN_FX.md:203,"### 2.3 The trigger gate — `FUN_00027A60` (EDX = record) [C, 8 cases] || * `b3_td_cam_gate` / `_enter` / `_update` / `_exit` — `FUN_00027A60` /"
+0x00027BB0,0x00027AD0,FUN_00027ad0,,alta,8,RE_MASTER.md:49,- `DAT_004AE1FC` — raw (undilated) frame period; `FUN_00027AD0 @0x00027ADA` || bit 3 (re-trigger block) + bit 4 by FUN_00027AD0 (OR 0x18) and
+0x00027DA0,0x00027CC0,FUN_00027cc0,game_vtable,alta,2,RE_TD_RULES.md:89,└─ game-context vtable +0x48 = FUN_00027CC0 / FUN_00024940 / FUN_0002BFE0 || (`FUN_00027CC0` / `FUN_00024940` / `FUN_0002BFE0`) call
+0x00029F30,0x00029DF0,FUN_00029df0,game_vtable,alta,1,RE_GAMEPLAY.md:291,* **Full-bar special [S]** (`FUN_00029DF0` variant): at tier 3 it sets record
+0x0002B170,0x0002B030,FUN_0002b030,,alta,1,RE_TAKEDOWN_FX.md:922,"`FUN_0002B030`, `FUN_0005E8C0`, `FUN_00067330`, …) and ticked from the"
+0x0002C1D0,0x0002C0D0,FUN_0002c0d0,,alta,4,PHYSICS_GLUE_LEDGER.md:123,"L0,L1,L2 = normalize(r0),(r1),(r2) FUN_0002C0D0 returns the old length || len = |d.xyz| ; AI+0x770 = d * (1/len) (FUN_0002C0D0)"
+0x0002DEF0,0x0002DDF0,FUN_0002ddf0,game_engine,alta,5,RE_CARFX.md:445,"`FUN_0002DDF0(""blobbyshadow"")` (string at VA `0x003AAFF8`, its only xref is || font objects to their textures **by name** through `FUN_0002ddf0` — a"
+0x0002DF40,0x0002DE40,FUN_0002de40,,alta,1,RE_FRONTEND.md:294,"element records like `FUN_0002de40`'s EATrax carry {26,400,330} in the"
+0x0002ECE0,0x0002EBE0,FUN_0002ebe0,,alta,4,RE_POSTFX.md:51,"| The speed blur is a **per-screen radial zoom** object built by `FUN_0002EBE0`, holding the `radialblurmask` texture, centred at (0.5, 0.5), with zoom layers 0.99 and 0.9999 | [C] | || (string at `0x003AAFE8`, one reference, from `FUN_0002EBE0` @ `0x0002EC3C`)."
+0x0002EDC0,0x0002ECC0,FUN_0002ecc0,game_engine,alta,1,RE_POSTFX.md:190,"**[C]**: `FUN_0002ECC0` — the renderer init, reached from `FUN_0002EF90` —"
+0x0002F090,0x0002EF90,FUN_0002ef90,game_engine,alta,6,RE_CARFX.md:234,`FUN_0002EF90` writes two float4s into the global draw context || car's and not the world's is `[C]`: it calls `FUN_0002EF90` at `0x0003CB60` —
+0x0002F360,0x0002F260,FUN_0002f260,game_vehicle,alta,3,RE_CARFX.md:223,"from `FUN_0002F260` (`MOV EAX,0x4D6C90` @`0x0002F2CF`), the vehicle-renderer || The renderer object is `0x004D6170` (`FUN_0002F260`'s argument, whose"
+0x0002F430,0x0002F330,FUN_0002f330,game_engine,alta,2,RE_POSTFX.md:375,"`FUN_0002F330` (`0x0002F330`), reached from the world draw via || `FUN_0002EF90` (the field's zero-init) and `FUN_0002F330` (the write) touch"
+0x000302B0,0x000300A0,FUN_000300a0,,alta,5,RE_CARFX.md:66,"│ ├─ FUN_000300A0 (0x000300A0) glass tier dressing (RE_NOTES §13) || `""SmashedGlass""` and `""VehicleUnderside""` — the slots `FUN_000300A0` retargets"
+0x00030360,0x00030150,FUN_00030150,,alta,2,RE_CARFX.md:210,`FUN_00030150(EAX = draw ctx)` writes it. **Executed** under Unicorn; the || and the retail defaults ship all eight identical. `FUN_00030150` is called
+0x000305E0,0x000303D0,FUN_000303d0,game_engine,alta,9,RE_CARFX.md:62,"├─ FUN_000303D0 (0x000303D0) per-model draw EAX = LOD index || `FUN_000303D0`'s arguments, from the disassembly at `0x000303DC`–`0x000303E8`"
+0x00031220,0x00031010,FUN_00031010,,alta,2,RE_MASTER.md:558,"- `.bgv`/`.btv` (shared relinker `FUN_000310F0`/`FUN_00031010`): sections || FUN_00031010): slot 0 aux object, slots 1..numBodyParts damage panels"
+0x00031300,0x000310F0,FUN_000310f0,,alta,6,HANDOFF.md:162,- `.bgv` car geometry decoded from the game's own relinker `FUN_000310f0` || relinks it with `FUN_000310f0` (same relinker as .bgv). [C]
+0x00031540,0x00031330,FUN_00031330,,alta,2,PHYSICS_GLUE_LEDGER.md:580,if (+0x2BA == 1) pinned-pose fix-up via FUN_00031330 @0x00106E73 || ├─ FUN_00031330 rotate vector └─ FUN_0010BE70 ray exit plane
+0x000315F0,0x000313E0,FUN_000313e0,,alta,5,RE_CARFX.md:64,"│ │ └─ FUN_000313E0 (0x000313E0) SH coefficients -> irradiance matrix || `FUN_000313E0(EAX = out float[16], ECX = in float[9])` builds exactly the"
+0x00031700,0x000314F0,FUN_000314f0,,alta,1,RE_NOTES.md:1455,"| +0x1022 | ""any part detached"" draw gate (FUN_000314F0) |"
+0x000317D0,0x000315C0,FUN_000315c0,game_engine,alta,10,RE_CARFX.md:63,│ ├─ FUN_000315C0 (0x000315C0) SH upload + stream binds || `FUN_000315C0` then multiplies **all four rows** by a scalar and uploads them
+0x000318A0,0x00031690,FUN_00031690,game_engine,alta,4,RE_CARFX.md:911,"| 12 | `add r5.xyz, c[108], -r4` | **`c108` is the eye position** — `FUN_00031690` uploads `0x004D67D0..` to hw slot `0x6C` | || `+0x38..+0x44` are the glass rasters `FUN_00031690` republishes into the draw"
+0x00031A10,0x00031800,FUN_00031800,game_engine,alta,1,RE_NOTES.md:2280,FUN_00031800 unbinds streams 0 and 1 after the vehicle pass.
+0x00031CC0,0x00031AB0,FUN_00031ab0,game_engine,alta,7,RE_CARFX.md:68,"│ └─ FUN_00031AB0 (0x00031AB0) SHADER BRANCH + constant uploads || `FUN_00031AB0`'s third parameter **[C, disasm 0x00031E11 / 0x00031E48]**."
+0x00032020,0x00031E10,FUN_00031e10,game_engine,alta,5,RE_CARFX.md:67,│ └─ FUN_00031E10 (0x00031E10) part draw -> per-record || `FUN_00031E10` is `RET 0x14` (five stack args); arg3 = the record-mask filter
+0x00032080,0x00031E70,FUN_00031e70,game_engine,alta,3,RE_NOTES.md:1449,| +0x500 | per-panel deformation matrices (FUN_00031E70 path) [S] | || * The per-panel deformation renderer FUN_00031E70 (ctx+0x500 matrices) and
+0x00032230,0x00032020,FUN_00032020,,alta,4,RE_MASTER.md:413,"- Sky: dome `FUN_00032020` (264 verts/1344 idx); PS 0x003E9B08: || | The sky is a **procedurally generated two-hemisphere dome**, built once at race init by `FUN_00032020` | [C] |"
+0x000325E0,0x000323D0,FUN_000323d0,,alta,1,RE_POSTFX.md:215,"Render state around the draw, from `FUN_000323D0` / `FUN_000324A0`"
+0x000326B0,0x000324A0,FUN_000324a0,,alta,1,RE_POSTFX.md:215,"Render state around the draw, from `FUN_000323D0` / `FUN_000324A0`"
+0x00032790,0x00032580,FUN_00032580,game_engine,alta,4,RE_POSTFX.md:141,"0x001AE3EA FUN_00189040 SKY PASS -> FUN_00032580 with mode 6 <-- before the world || 0x001AE46A FUN_00188E10 SKY PASS -> FUN_00032580 with modes 0, 1 <-- after opaque"
+0x00032B00,0x000328F0,FUN_000328f0,,alta,2,RE_NOTES.md:2239,**two rows of the least-orthogonal pair** (`FUN_000328F0` crosses) || FUN_000328F0 builds. ANY separating axis -> no contact.
+0x00032F90,0x00032D80,FUN_00032d80,,alta,1,RE_POSTFX.md:931,"`FUN_00188BBA` registers it as `""sunblob""` and `FUN_00032D80` consumes it."
+0x00032FD0,0x00032DC0,FUN_00032dc0,,alta,1,RE_POSTFX.md:937,"runs `FUN_00032DC0(12.0, env+0x90)` + `FUN_00033F20`, gated on `env+0x13C`."
+0x00034130,0x00033F20,FUN_00033f20,game_engine,alta,1,RE_POSTFX.md:937,"runs `FUN_00032DC0(12.0, env+0x90)` + `FUN_00033F20`, gated on `env+0x13C`."
+0x00034340,0x00034130,FUN_00034130,game_engine,alta,1,RE_MASTER.md:357,(`FUN_00035740`/`FUN_00035C00`); particle vertex path `FUN_00034130`
+0x00035950,0x00035740,FUN_00035740,,alta,2,RE_MASTER.md:353,"`FUN_00035740 @0x000357BE`, red lane @0x0003547E); screen clamps apply to || (`FUN_00035740`/`FUN_00035C00`); particle vertex path `FUN_00034130`"
+0x00035E10,0x00035C00,FUN_00035c00,,alta,1,RE_MASTER.md:357,(`FUN_00035740`/`FUN_00035C00`); particle vertex path `FUN_00034130`
+0x00038DD0,0x00038BC0,FUN_00038bc0,,alta,1,PHYSICS_GLUE_LEDGER.md:214,`FUN_00038BC0` and `FUN_00013C60` were checked instruction by instruction:
+0x00038E10,0x00038C00,FUN_00038c00,,alta,2,RE_CARCOL.md:55,│ └─ FUN_0010C220 half-space clip ├─ FUN_00038C00 batch xform
+0x00038F20,0x00038D10,FUN_00038d10,,alta,2,RE_MASTER.md:93,- Steering constants `c[96..99]` upload near `FUN_00038D10`; spec power = || - Material dispatch `FUN_000393C0`/`FUN_00038D10`. Flags: 0x001 alpha test
+0x000395D0,0x000393C0,FUN_000393c0,game_engine,alta,4,RE_MASTER.md:94,`mat+0x08` (roads 7.4) via `FUN_000393C0 @0x000394A8..D1` slot 0x62 || - Material dispatch `FUN_000393C0`/`FUN_00038D10`. Flags: 0x001 alpha test
+0x0003B270,0x0003B060,FUN_0003b060,,alta,3,PHYSICS_GLUE_LEDGER.md:1041,"`FUN_0003B060` @0x001211A3, normalise `FUN_00011640` @0x001211BE; || degenerate crosses skipped by FUN_0003B060 @0x00108B32)"
+0x0003CA20,0x0003C810,FUN_0003c810,game_engine,alta,1,RE_POSTFX.md:918,1c. **`FUN_0003C810`** saves the current render target and re-points it at
+0x0003CAB0,0x0003C8A0,CB3GraphicsManager__Construct,game_engine,alta,8,RE_BGD.md:102,(used by `FUN_0003c8a0`): `[Off|On] + [SgRc|LpEl|BtRc|RRge|BrLp|Srvl|Crsh] || `FUN_0003C8A0` (`0x0003C8A0`) is the **car** shader factory. That it is the
+0x0003DAA0,0x0003D890,FUN_0003d890,game_engine,alta,2,RE_POSTFX.md:450,"`FUN_0003D890` (`0x0003D890`), called from the renderer constructor, creates || the same `FUN_0003D890` loop, and the sky call `FUN_00189040` sits between"
+0x0003DBF0,0x0003D9E0,CB3GraphicsManager__OpenViewport,game_engine,alta,1,RE_POSTFX.md:376,"`FUN_0003D9E0` (`0x001AE3A9` → `0x0003D9EC`), publishes the active pair for the"
+0x0003DCA0,0x0003DA90,FUN_0003da90,,alta,6,RE_MASTER.md:408,"(`FUN_0003E520`, 2×2 box), presented by `FUN_0003DA90` via || | The present pass `FUN_0003DA90` composites **`out = 2 × (scene + C0.a × blur)`** into the back buffer, one full-screen quad, blending OFF | **[C] — the present is OVER-UNITY** |"
+0x0003E730,0x0003E520,FUN_0003e520,game_engine,alta,6,RE_MASTER.md:408,"(`FUN_0003E520`, 2×2 box), presented by `FUN_0003DA90` via || | It is reduced 640×480 → 320×240 → 160×120 → 160×120 (`LIN_R5G6B5`) by `FUN_0003E520`, the radial zoom applied in the last pass | [C] |"
+0x0003FC30,0x0003FA20,FUN_0003fa20,game_engine,alta,3,RE_MASTER.md:407,"at renderer+0x890 (`FUN_0003FA20 @0x0003FA43`), reduced 640→320→160×120 || and `FUN_0003FA20` (`0x0003FA20`), the first thing the in-race screen render"
+0x000404D0,0x000402C0,FUN_000402c0,game_engine,alta,3,RE_MASTER.md:409,"`FUN_000402C0` (`0x000402C0`), which does"
+0x00040710,0x00040500,FUN_00040500,game_engine,alta,1,RE_POSTFX.md:922,the matching `FUN_00040500` / `FUN_000405F0` pair — so this is almost
+0x00040800,0x000405F0,FUN_000405f0,game_engine,alta,1,RE_POSTFX.md:922,the matching `FUN_00040500` / `FUN_000405F0` pair — so this is almost
+0x00040CF0,0x00040AE0,FUN_00040ae0,,alta,3,PHYSICS_GLUE_LEDGER.md:817,"via `FUN_00040AE0` (`b3_mat_invert_rigid`), computes COM height from || | 3 | `0x00113005` | `FUN_00040AE0` inverts B's frame on the stack; `FUN_0010FB70` supplies B's hull |"
+0x00042D10,0x00042B00,FUN_00042b00,,alta,6,RE_BOOSTFX.md:115,"Per record, three calls to the pool push `FUN_00042B00`: || `FUN_00042B00` stores `arg3 * 0.5` (`MULSS 0x003B1684` @`0x00042B64`) as the"
+0x00042DD0,0x00042BC0,FUN_00042bc0,game_engine,alta,3,RE_BOOSTFX.md:264,"## 5. The quad — `FUN_00042B00` / `FUN_00042BC0` [C] || `FUN_00042BC0` culls each sprite on camera distance against `+0x0C`, then"
+0x00043560,0x00043350,FUN_00043350,game_engine,alta,1,RE_CARFX.md:443,
+0x00043780,0x00043570,FUN_00043570,game_engine,alta,3,RE_CARFX.md:461,"`ECX` pair passed to `FUN_00043570`, while the overwritten memory becomes the || (`FUN_000303D0`); blobbyshadow `FUN_0019A7C0`/`FUN_00043570` (airFade ="
+0x000463D0,0x000461C0,FUN_000461c0,game_engine,alta,2,RE_FRONTEND.md:288,"drawn via `FUN_000461c0`/`FUN_000474d0` (dispatcher `FUN_001ae340`), || (`FUN_000461c0` multiplies obj+0x10/+0x14 by the screen dims"
+0x000476E0,0x000474D0,FUN_000474d0,game_engine,alta,1,RE_FRONTEND.md:288,"drawn via `FUN_000461c0`/`FUN_000474d0` (dispatcher `FUN_001ae340`),"
+0x00048640,0x00048430,FUN_00048430,game_engine,alta,3,RE_FRONTEND.md:1143,### 6.10.2 FUN_00048430 is not a generic sprite builder — it is a 3-slice plate [C] || An `E8` scan of FUN_00048430's whole body (`0x00048430..0x000485E1`) finds
+0x00048970,0x00048760,FUN_00048760,,alta,5,RE_AI.md:1225,"`FUN_00048760` against 0.5 / 0.1 thresholds) is read but not ported; only || | the RNG | `FUN_00048760` @0x00048760 | `s' = (s<<16) + (int16)(s>>16) + c; c' = c + s'`; uniform = `(float)(uint32)s' * 1/2^32`. The traffic manager's own pair is `0x00649B28/0x00649B2C` (= manager `+0x36348/+0x3634C`, manager base `0x006137E0`) and `FUN_001"
+0x00048A10,0x00048800,FUN_00048800,,alta,2,RE_FRONTEND.md:382,"`FUN_00048800` (the boost bar's own layout builder, reached from || (`node+0x10`, `{1,1,1,1}` from `FUN_00048800`):"
+0x00048AB0,0x000488A0,FUN_000488a0,,alta,5,RE_FRONTEND.md:450,"`FUN_0004AE40` draws, in order: the bar plate (FUN_000488A0), the two || **[S] :** the plate silhouette FUN_000488A0 emits (its two quad strips were"
+0x00048E10,0x00048C00,FUN_00048c00,,alta,1,RE_FRONTEND.md:651,... tier-change flash FUN_00048C00 + sparks table 0x003FCB60 ...
+0x000498F0,0x000496E0,FUN_000496e0,,alta,4,RE_FRONTEND.md:458,"| tread | FUN_000496E0 | `boostbits` 0x00460938 | — | 9 wobbling segments, amber->white | || `FUN_000496E0` tread geometry (box-local, x right / y down from the box"
+0x00049CE0,0x00049AD0,FUN_00049ad0,game_engine,alta,3,RE_FRONTEND.md:459,"| core | FUN_00049AD0 | `boostfirecore%02d` 0x004607C8[30] | `(int)(30.0*clock) % 30` | magenta blobs, rate *= 0.95 per pass | || | core | FUN_00049AD0 | boostfirecoreNN | SRC_ALPHA, ONE | CLAMP | `#AAFFFF00`, tail fades to `#AA000000` |"
+0x0004A050,0x00049E40,FUN_00049e40,game_engine,alta,3,RE_FRONTEND.md:457,"| earn | FUN_00049E40 | `boostearnflame` 0x004607C4 | single quad | blue comet at the fill head; the **earn indicator** | || | earn | FUN_00049E40 | boostearnflame | SRC_ALPHA, ONE | CLAMP | `(0.94k, 0.94k, 0.94k, 0.5)` |"
+0x0004A1E0,0x00049FD0,FUN_00049fd0,,alta,5,RE_FRONTEND.md:460,"| edge | FUN_00049FD0 | `boostfireedge%02d` 0x00460848[41] | `(int)(24.0*clock) % 41` | the orange plume, rate *= 0.95 per layer | || through the `flame` level (0..1) that feeds FUN_00049FD0's curve term."
+0x0004A680,0x0004A470,FUN_0004a470,,alta,3,RE_FRONTEND.md:461,"| over | FUN_0004A470 | `boostfireover%02d` 0x00460770[20] | `(int)(25.0*clock) % 20` | magenta streak band | || | over | FUN_0004A470 | boostfireoverNN | SRC_ALPHA, ONE | CLAMP | `#CCFFFF00`, both ends `#00000000` |"
+0x0004A950,0x0004A740,FUN_0004a740,,alta,4,RE_FRONTEND.md:451,"20-slot spark tables (FUN_0004A740), then — **only if the earn flash is || records at state+0x10 and state+0x290, drawn by FUN_0004A740 with the"
+0x0004B050,0x0004AE40,FUN_0004ae40,game_engine,alta,4,RE_FRONTEND.md:450,"`FUN_0004AE40` draws, in order: the bar plate (FUN_000488A0), the two || ### 6.7.2 What FUN_0004AE40 does with them [C]"
+0x0004B3D0,0x0004B1C0,FUN_0004b1c0,,alta,4,RE_FRONTEND.md:560,"`FUN_0004B1C0`, a second custom-drawn HUD box (**210 x 26**, 0x003FCBE0/ || > `FUN_0004B1C0`, a second custom-drawn HUD box (**210 x 26**, 0x003FCBE0/"
+0x0004B490,0x0004B280,FUN_0004b280,,alta,1,RE_FRONTEND.md:958,"1. **The label**, laid out by `FUN_0004B280` over GlobalFont's charmap"
+0x0004B6E0,0x0004B4D0,FUN_0004b4d0,game_engine,alta,3,RE_FRONTEND.md:948,### 6.8.5 One row's draw — FUN_0004B4D0 [C] || python3 tools/emulate_hud_ticker.py # FUN_0004D310 + FUN_0004B4D0 for real
+0x0004C1D0,0x0004BFC0,FUN_0004bfc0,,alta,5,RE_FRONTEND.md:324,Ghidra reports **no xrefs** to the element inits (FUN_0004BFC0 etc.) because || | **0x003FD550** | **FUN_0004BFC0** | **3** | **bottom-left — the BOOST BAR (player 1)** |
+0x0004C5A0,0x0004C390,FUN_0004c390,,alta,5,RE_FRONTEND.md:351,"### 6.6.4 The boost HUD state machine — FUN_0004C390 [C] || FUN_0004C390(obj, dt) @0x0004D80E the bar"
+0x0004D340,0x0004D130,FUN_0004d130,,alta,4,RE_FRONTEND.md:855,"records, in this order, each through `FUN_0004D130(EAX=row, EDX=&rec, || in the shipped build. (Negative result, but a firm one: FUN_0004D130 has"
+0x0004D520,0x0004D310,FUN_0004d310,,alta,8,RE_FRONTEND.md:813,"if (obj+0x56A) FUN_0004D310(obj=EAX, dt) @0x0004D820 the ticker || ### 6.8.3 What opens a row — FUN_0004D310's six probes [C]"
+0x0004DA10,0x0004D800,FUN_0004d800,game_vtable,alta,4,RE_FRONTEND.md:350,"`{FUN_0004D800 update, FUN_0004D830, FUN_0004E2F0}` and FUN_0004D800 calls || `FUN_0004D800` — the element's update slot in the shared method table"
+0x0004DCA0,0x0004DA90,FUN_0004da90,,alta,3,RE_FRONTEND.md:968,"(0x0054F510..C, filled by the HUD init FUN_0004DA90). *The second || `FUN_0004DA90` fills at `0x0004DBE2/E9/F0`."
+0x0004DF10,0x0004DD00,FUN_0004dd00,game_engine,alta,4,RE_FRONTEND.md:281,"* `FUN_0004dd00` binds the in-race HUD art by name into handle globals: || FUN_0004DD00, 6.5) — a 64x32 sheet, **solid star left / outline star"
+0x0004EFC0,0x0004EDC0,FUN_0004edc0,,alta,1,RE_FRONTEND.md:346,| — | FUN_0004EDC0 | 8 | viewport origin |
+0x0004F220,0x0004F020,FUN_0004f020,game_ui,alta,1,RE_FRONTEND.md:344,
+0x0004FB90,0x0004F990,FUN_0004f990,,alta,1,RE_FRONTEND.md:342,| 0x003FDF70 | FUN_0004F990 | 0 | top-centre |
+0x0004FEA0,0x0004FCA0,FUN_0004fca0,game_engine,alta,1,RE_MASTER.md:485,"aftertouch cursor (54×36, callback `FUN_0004FCA0`) when boost held:"
+0x00050BB0,0x000509B0,FUN_000509b0,,alta,2,RE_FRONTEND.md:341,"| 0x003FF2C8 | FUN_000509B0 | 0 | top-centre | || the crash letterbox ""blades"" element 0x003FF2C8 (ctor `FUN_000509B0`,"
+0x00050C70,0x00050A70,FUN_00050a70,,alta,1,RE_MASTER.md:477,"builder `FUN_00050A70(elem,2)`) carries mask 6 and appears in state 2 —"
+0x000513C0,0x000511C0,FUN_000511c0,game_ui,alta,2,RE_FRONTEND.md:345,"- IMPACT TIME element: ctor `FUN_000511C0` (loads ""A_Button"" glyph by"
+0x00051850,0x00051650,FUN_00051650,,alta,2,RE_FRONTEND.md:1174,"| **LAP** | FUN_00051650 | 0x003FD4F8 | **7 top-right** | x −95 .. +30, same y | s0 = 38/29·H/W, s1 = 0 | || caps swapped, exactly as FUN_00051650 mirrors FUN_00053ED0."
+0x00053C10,0x00053A10,FUN_00053a10,,alta,1,RE_MASTER.md:474,- HUD STATE MACHINE: `FUN_00053A10` masks each element vs
+0x00053DE0,0x00053BE0,FUN_00053be0,,alta,1,RE_FRONTEND.md:355,"`FUN_00053BE0(EAX=&out, EDX=slot, [esp+4]=viewport)`:"
+0x00053F20,0x00053D20,FUN_00053d20,,alta,7,RE_MASTER.md:510,broadcast at t=2.5 via `FUN_00053D20` (0.3 s before the wheel at 2.8); || FUN_00053D20(state = 3) ; EDI = 0x54F900 + i*0x70
+0x000540D0,0x00053ED0,FUN_00053ed0,,alta,2,RE_FRONTEND.md:1173,"| **POS** | FUN_00053ED0 | 0x003FD4A0 | **1 top-left** | x −30 .. +95, y 0.5 .. 27.5 | s0 = 0, s1 = 19/29·H/W | || caps swapped, exactly as FUN_00051650 mirrors FUN_00053ED0."
+0x00054830,0x00054630,FUN_00054630,,alta,1,RE_FRONTEND.md:343,| 0x003FE268 / 0x003FEFE8 | FUN_00054630 | 8 | viewport origin |
+0x00054900,0x00054700,FUN_00054700,,alta,2,RE_TAKEDOWN_FX.md:390,`FUN_00054700` @ `0x0005494C`: `ecx = kind - 3; if (ecx > 0x14) desc = 0;
+0x00054DF0,0x00054BF0,FUN_00054bf0,,alta,1,RE_TAKEDOWN_FX.md:414,"(searched linearly by `FUN_00054BF0`: `movzx edx,[eax*4+0x0038915C]`)."
+0x00055E90,0x00055C90,FUN_00055c90,,alta,2,RE_TAKEDOWN_FX.md:391,"-> FUN_00055C90 (element build, phase functions) || `FUN_00055C90` builds the element with three phase functions at"
+0x00056320,0x00056120,FUN_00056120,,alta,2,RE_TAKEDOWN_FX.md:392,"-> FUN_00056120 (3-phase animation, per frame) || accumulator at `[el+0x150]`; `FUN_00056120` walks them."
+0x00056500,0x00056300,FUN_00056300,,alta,1,RE_TAKEDOWN_FX.md:476,"[el+0x158] = FUN_00056300 ; slam-in, ends at elapsed >= DAT_0054FB90"
+0x00056770,0x00056570,FUN_00056570,,alta,1,RE_TAKEDOWN_FX.md:478,"[el+0x160] = FUN_00056570 ; fly-out, ends at elapsed-[el+0x154] >= DAT_0054FB84"
+0x00056FB0,0x00056DB0,FUN_00056db0,,alta,2,RE_FRONTEND.md:338,| 0x003FDC00 | FUN_00056DB0 | 0 | top-centre | || | 0x003FED50 | FUN_00056DB0 | 0 | top-centre (player 2) |
+0x00059A50,0x00059850,FUN_00059850,,alta,3,RE_FRONTEND.md:335,| 0x003FDD48 | FUN_00059850 | 5 | bottom-right (speed cluster region) | || | 0x003FEE98 | FUN_00059850 | 5 | bottom-right (player 2) |
+0x0005A590,0x0005A390,FUN_0005a390,,alta,1,RE_FRONTEND.md:340,| 0x003FE460 | FUN_0005A390 | 5 | bottom-right |
+0x0005A5F0,0x0005A3F0,FUN_0005a3f0,,alta,1,RE_FRONTEND.md:337,| 0x003FDFA8 | FUN_0005A3F0 | 7 | top-right |
+0x0005EAC0,0x0005E8C0,FUN_0005e8c0,,alta,2,RE_BGD.md:59,"* Path builders (one per mode family), selected by `FUN_0005e8c0` (itself || `FUN_0002B030`, `FUN_0005E8C0`, `FUN_00067330`, …) and ticked from the"
+0x0005F2A0,0x0005F0A0,FUN_0005f0a0,,alta,1,RE_BGD.md:60,"called from `FUN_0006dac0`): `FUN_0005f0a0`, `FUN_0005f4a0`,"
+0x0005F6A0,0x0005F4A0,FUN_0005f4a0,,alta,1,RE_BGD.md:60,"called from `FUN_0006dac0`): `FUN_0005f0a0`, `FUN_0005f4a0`,"
+0x0005F9B0,0x0005F7B0,FUN_0005f7b0,,alta,3,RE_BGD.md:61,"`FUN_0005f7b0`, `FUN_0005fb20`, `FUN_0005fd30`. Each fills a static || `4D4E54/4D4EA0/4D4CF4/4D4DFC` (FUN_0005f7b0 modes 0-3, vtables"
+0x0005FD20,0x0005FB20,FUN_0005fb20,,alta,1,RE_BGD.md:61,"`FUN_0005f7b0`, `FUN_0005fb20`, `FUN_0005fd30`. Each fills a static"
+0x0005FF30,0x0005FD30,FUN_0005fd30,,alta,4,RE_BGD.md:61,"`FUN_0005f7b0`, `FUN_0005fb20`, `FUN_0005fd30`. Each fills a static || - record `DAT_004d4968` (the Gamedata.bgd record built by FUN_0005fd30)"
+0x00067530,0x00067330,FUN_00067330,,alta,1,RE_TAKEDOWN_FX.md:922,"`FUN_0002B030`, `FUN_0005E8C0`, `FUN_00067330`, …) and ticked from the"
+0x0006DCD0,0x0006DAC0,FUN_0006dac0,game_engine,alta,1,RE_BGD.md:60,"called from `FUN_0006dac0`): `FUN_0005f0a0`, `FUN_0005f4a0`,"
+0x00079880,0x00079590,FUN_00079590,,alta,1,RE_FRONTEND.md:1397,### 7.2 The list flow B builds — FUN_00079590 (offline) / FUN_0008D020 (online) [C]
+0x00082BE0,0x000828F0,FUN_000828f0,,alta,1,RE_SFX.md:277,
+0x0008D310,0x0008D020,FUN_0008d020,,alta,1,RE_FRONTEND.md:1397,### 7.2 The list flow B builds — FUN_00079590 (offline) / FUN_0008D020 (online) [C]
+0x000B48F0,0x000B4650,FUN_000b4650,,alta,2,RE_FRONTEND.md:1502,"records* screen `FUN_000B4650`, which does || * Every FE **pixel coordinate** except `FUN_000B4650`'s"
+0x000BFEB0,0x000BFB10,FUN_000bfb10,,alta,1,PHYSICS_GLUE_LEDGER.md:578,else if (0.1 > d) FUN_00106630 + FUN_00013C60 + FUN_000BFB10 @0x00106E17
+0x000DC7E0,0x000DC3E0,FUN_000dc3e0,,alta,1,RE_FRONTEND.md:1469,"`StartFlag`, `CarArrow` (the cursor — `FUN_000DC3E0` binds it by name at"
+0x000DFD60,0x000DF960,FUN_000df960,,alta,1,RE_FRONTEND.md:1512,### 7.4 The region-map LOCATION list (flow A) — FUN_000DF960 [C]
+0x000F12A0,0x000F0EA0,FUN_000f0ea0,,alta,1,RE_FRONTEND.md:1503,"`FUN_000F0EA0(84.0f, 240.0f, 30.0f, 40.0f, ...)` after resolving"
+0x000FF490,0x000FF090,FUN_000ff090,,alta,2,PHYSICS_GLUE_LEDGER.md:124,"a = |r2·r1| b = |r0·r2| c = |r1·r0| FUN_00013C60 x3, abs by FUN_000FF090 || * else three `FUN_00013C60` pairwise dots -> `FUN_000FF090` -> rebuild the"
+0x000FF560,0x000FF160,FUN_000ff160,,alta,2,RE_CARCOL.md:309,"forward axes (`FUN_000FF160`, degrees, computed with `rsqrtss` so it is || * `FUN_000FF160`'s exact `rsqrtss` result: the side-impact angle is computed"
+0x000FF670,0x000FF270,FUN_000ff270,,alta,9,PHYSICS_GLUE_LEDGER.md:112,"### PH-02 — `b3_mat_orthonormalize` implements `FUN_000FF270` *(src/burnout3_vehicle_sim.c — DONE)* || The real `FUN_000FF270` @0x000FF27D..0x000FF544 **normalises all three rows,"
+0x00100080,0x000FFC80,FUN_000ffc80,,alta,4,RE_AI.md:473,magnitude; +0xC0 the unit travel direction (written by FUN_000FFC80). || FUN_000FFC80 refreshes speed=|vel| and dir=vel/|vel| (at-row when stopped).
+0x00101520,0x00101120,FUN_00101120,,alta,2,RE_NOTES.md:1509,Net-sync writers FUN_00101120/FUN_001012B0 (byte/255 from packets) [S]. || FUN_00101120/FUN_001012B0; the local producer writes through derived
+0x001016B0,0x001012B0,FUN_001012b0,,alta,2,RE_NOTES.md:1509,Net-sync writers FUN_00101120/FUN_001012B0 (byte/255 from packets) [S]. || FUN_00101120/FUN_001012B0; the local producer writes through derived
+0x00104C40,0x00104840,FUN_00104840,,alta,4,PHYSICS_GLUE_LEDGER.md:756,"-> [esi+0x1353] |= 3, [esi+0x242C] = 0, FUN_00104840(esi) || accumulator clearing (`FUN_001213C0`), off-unit park/reset (`FUN_00104840`), and"
+0x00104DA0,0x001049A0,FUN_001049a0,game_vtable,alta,2,RE_NOTES.md:629,`FUN_001049A0` (physics setup) is a virtual method; its function pointer sits at || Call chain: `FUN_001049A0` → `FUN_0011A8F0` → `FUN_0011A810`
+0x00104E90,0x00104A90,FUN_00104a90,game_vtable,alta,7,PHYSICS_GLUE_LEDGER.md:1309,| +0x26120 | +0xE6C84 | 0x1580 | 0x003B1240 | `FUN_00104A90`->`FUN_0011BE50` | `FUN_0011BE40` | || Refreshed at the TOP of every car's update: `FUN_00104A90` calls
+0x00105070,0x00104CA0,FUN_00104ca0,,alta,5,RE_AI.md:399,→ full brake via FUN_00104CA0(1.0); otherwise coast (all inputs zero). || * **FUN_00104CA0** (brake helper): with v+0x14C8 = -1 (reverse gear) the
+0x001051F0,0x00104E20,FUN_00104e20,,alta,5,RE_AI.md:375,driver); else → **FUN_00104E20** (per-grid-slot attract/fallback driver || * FUN_00104E20's per-slot tables at DAT_00478934.. (attract driver).
+0x00105520,0x00105150,FUN_00105150,,alta,17,PHYSICS_GLUE_LEDGER.md:922,drift-gate fix in the same session: `FUN_00105150` reads || * route: `racecar+0x134C == 0` → **FUN_00105150** (the reduced driver —
+0x00105710,0x00105340,FUN_00105340,,alta,42,PHYSICS_GLUE_LEDGER.md:1139,* **The 5 mph stuck rule — RECOVERED [C].** Retail driver `FUN_00105340 @0x001054AF`: || verified by seeding FUN_00105340's environment and asserting its input writes
+0x00105FA0,0x00105BD0,FUN_00105bd0,,alta,11,PHYSICS_GLUE_LEDGER.md:427,pile-up.** `FUN_00105BD0` writes `veh+0x1534` AND `veh+0x1353` from the || (`FUN_00105BD0` @0x00105F95 → `FUN_0011AEF0` @0x0011B94D). Without it every
+0x00106390,0x00105FC0,FUN_00105fc0,,alta,6,PHYSICS_GLUE_LEDGER.md:428,"same `FUN_00105FC0` result: `@0x00105F95 OR byte [ESI+0x1353],0x18` when || - AUTHORITY `veh+0x1534`: view-distance ladder `FUN_00105BD0`/`FUN_00105FC0`"
+0x00106740,0x00106370,FUN_00106370,,alta,3,RE_AI.md:1768,### 17.1 The per-vehicle block — `FUN_00106370` `[C-disasm]` || `FUN_00105BD0` (@`0x00104AA1`) then `FUN_00106370` (@`0x00104AA6`).
+0x00106880,0x001064B0,FUN_001064b0,,alta,8,PHYSICS_GLUE_LEDGER.md:189,"+0x215 in {1,2,3}: |F|^2 > [0x003B168C]=1.0 -> FUN_001064B0(F) @0x0010A110 || otherwise: |F|^2 > [0x005A538C]=1440000.0 -> FUN_001064B0(F) @0x0010A1A5"
+0x001068D0,0x00106500,FUN_00106500,,alta,11,PHYSICS_GLUE_LEDGER.md:92,"| contact | `FUN_00113960` @0x00113B57..0x00114032 | role-2 car, −0.9 normal bend, `FUN_0010F8D0`, `FUN_00106500` | || j > 0 -> FUN_00106500(n*|j| at pt); +0x194 = j; +0x213 = 1 @0x0010A023"
+0x00106960,0x00106590,FUN_00106590,,alta,3,RE_CARCOL.md:444,| `b3_carcol_apply_force` | `FUN_001205E0` (+`FUN_001064B0`/`FUN_00106590`) | [C] | || with r = wheel world pos - frame origin (FUN_00106590). Wheel world pos =
+0x00106A00,0x00106630,FUN_00106630,,alta,2,PHYSICS_GLUE_LEDGER.md:267,0.1 > d -> L -= row2*(row2.L) FUN_00106630 @0x00106E19 || else if (0.1 > d) FUN_00106630 + FUN_00013C60 + FUN_000BFB10 @0x00106E17
+0x00106A70,0x001066A0,FUN_001066a0,,alta,11,PHYSICS_GLUE_LEDGER.md:184,"* point velocities `FUN_001066A0` (@0x001210FA self, @0x00121115 other); || 6. **Relative velocity** `vrel = vp(B, cp) − vp(A, cp)` (`FUN_001066A0` ="
+0x00106AF0,0x00106720,FUN_00106720,,alta,23,PHYSICS_GLUE_LEDGER.md:37,"at its own call site), the signed FUN_00106720 return it exposed, the || j = FUN_00106720(n = +0x170, pt, vpt, e = +0x1F8) @0x0010A010"
+0x00106C70,0x001068A0,FUN_001068a0,,alta,3,PHYSICS_GLUE_LEDGER.md:564,"panel is a **class-7 rigid body**: constructor `FUN_001068A0` @0x001068DA sets || `FUN_001068A0` is a defaults-only pool ctor and seeds nothing. The mass,"
+0x00106D90,0x001069C0,FUN_001069c0,,alta,5,PHYSICS_GLUE_LEDGER.md:606,"`FUN_001069C0` — the call `FUN_00111340` makes the instant it takes a free || FUN_00111340 take a slot, then -> FUN_001069C0"
+0x001070D0,0x00106D00,FUN_00106d00,game_vtable,alta,7,PHYSICS_GLUE_LEDGER.md:255,"`FUN_00106D00` @0x00106D00..0x00106EE8, vtable 0x003B1108 slot +0, ported as || the class-7 vtable at **0x003B1108**, slot +0 = **`FUN_00106D00`**:"
+0x001072F0,0x00106F20,FUN_00106f20,,alta,5,PHYSICS_GLUE_LEDGER.md:607,slot — and the flight seeding by `FUN_00106F20`. All addresses [C]: || FUN_00106F20 @0x00107173 ratio = piece+0x1F0 / veh+0x1F0 = 260 / m_car
+0x00107670,0x001072A0,FUN_001072a0,game_vtable,alta,5,PHYSICS_GLUE_LEDGER.md:176,"| 7 — panel/debris | 0x003B1108 | `FUN_001072A0` | @0x001073CF | || runs anyway, and `FUN_001072A0` @0x001072AC then takes its attached-pose arm)."
+0x00107D20,0x00107950,FUN_00107950,,alta,7,PHYSICS_GLUE_LEDGER.md:182,"narrow phase (+0x20C == 1 ? FUN_00107950 : FUN_0010AAD0) -> +0x212 @0x00109EE6 || `FUN_00107950` @0x00107950..0x00107E82, the arm every body with `+0x20C == 1`"
+0x00108260,0x00107E90,FUN_00107e90,,alta,1,RE_PROPS.md:408,"00107E9A FUN_00107E90: interval [c-r, c+r], c = axis . centre,"
+0x001083A0,0x00107FD0,FUN_00107fd0,,alta,2,RE_PROPS.md:403,"0010869C..00108AFA FIFTEEN x FUN_00107FD0, each TEST AL,AL / JNE 0x00108DEE: || 00107FD0 FUN_00107FD0: AL=1 @0x00108076 when a.lo > b.hi @0x0010800F or"
+0x00108450,0x00108080,FUN_00108080,,alta,2,RE_PROPS.md:418,"00108BE3 contact point = FUN_00108080's support point of the opposing box || anywhere in `FUN_001084E0` is the 0.5 at 0x003B1684, and `FUN_00108080` reads"
+0x00108610,0x00108240,FUN_00108240,,alta,3,RE_PROPS.md:592,"| @0x00108D00 | `bi >= 6`, an edge cross | edge-edge closest point `FUN_00108240` @0x00108D3D, axis pair decoded through the byte table at 0x0039A99C | wrong box | || Arms 1 and 2 are retail's; the edge arm `FUN_00108240` @0x00108D3D is now ported"
+0x001088B0,0x001084E0,FUN_001084e0,,alta,7,RE_PROPS.md:164,"00113901 CALL FUN_001084E0 the ""may I knock it"" gate -- purely GEOMETRIC || ## 11. The knock GATE — `FUN_001084E0` read in full [C], 2026-08-27"
+0x001092C0,0x00108EF0,FUN_00108ef0,,alta,2,RE_CARCOL.md:353,"(`FUN_00108EF0`); with 0 the code takes `FUN_0010A9D0(..., mode = 1)` — || (`FUN_00108EF0`) is ever taken. Retail default 0."
+0x00109410,0x00109040,FUN_00109040,,alta,1,RE_NOTES.md:1321,(rebuilt each step as Rᵀ·I₀·R via FUN_00109040 ×2); +0x70 = inverse frame
+0x00109560,0x00109190,FUN_00109190,,alta,4,PHYSICS_GLUE_LEDGER.md:91,"| inertia | `FUN_00109BB0`→`FUN_00109190` | `1/((e_j²+e_k²)·m·0.5)` per axis | || per axis (`FUN_00109BB0`→`FUN_00109190`), com `(bbmax.y+bbmin.y)·0.5`,"
+0x00109640,0x00109270,FUN_00109270,,alta,1,RE_NOTES.md:2480,"FUN_00109270 zero/identity rigid body; FUN_00109190(x,y,z diag) body"
+0x00109930,0x00109560,FUN_00109560,,alta,40,HANDOFF.md:141,"`FUN_00109560`), on a fixed 60 Hz tick accumulator, in GAME coordinate space. || | update | `FUN_0011A330` (vtable 0x003B1120 +0) | `F += dir·−speed²`, `T += ω·(−2|ω|)`, `FUN_00109560` |"
+0x00109F80,0x00109BB0,FUN_00109bb0,,alta,10,HANDOFF.md:266,`FUN_00109BB0` silently drops two of three axes. When a claim rests on || | inertia | `FUN_00109BB0`→`FUN_00109190` | `1/((e_j²+e_k²)·m·0.5)` per axis |
+0x0010A0F0,0x00109D20,FUN_00109d20,,alta,10,PHYSICS_GLUE_LEDGER.md:169,"polygon soup is gathered (`FUN_00109D20`) and **BEFORE** the class's own || (gated `veh+0x210 != 0`, `(veh+0x1353 & 5) == 0`) → `FUN_00109D20` @0x00122D4A"
+0x0010A270,0x00109EA0,FUN_00109ea0,,alta,12,PHYSICS_GLUE_LEDGER.md:163,"`FUN_00109EA0` @0x00109EA0..0x0010A43A, **ported verbatim** as || | class | vtable | slot +0x10 | reaches FUN_00109EA0 at |"
+0x0010ACB0,0x0010A8E0,FUN_0010a8e0,,alta,4,PHYSICS_GLUE_LEDGER.md:1668,"[C] `FUN_0010A8E0` @0x0010A8E0 `cmp dword ptr [soup],0x60`; on the 97th poly || geometry). Appender FUN_0010A8E0 copies the expanded prim into the soup:"
+0x0010AD30,0x0010A960,FUN_0010a960,,alta,2,RE_AI.md:704,"`FUN_0010A960`. `[S]` read in full, not ported. || | 42 | The reset itself | teleport to the nearest route point | `FUN_001714F0`: set node `+0x18D0` (wrapped by `DAT_0073A188`), re-walk the section links, **zero the physics accumulators `v+0xF0..+0x13C`** (force/torque/impulse/push-out) and the direction vect"
+0x0010ADA0,0x0010A9D0,FUN_0010a9d0,,alta,7,RE_CARCOL.md:49,"FUN_0010A9D0 [C] build the hull-query context (two frames, two inverse || ## 3. Narrow phase — FUN_0010A9D0 / FUN_0010ABC0 / FUN_0010AC20 [C]"
+0x0010AEA0,0x0010AAD0,FUN_0010aad0,,alta,3,PHYSICS_GLUE_LEDGER.md:182,"narrow phase (+0x20C == 1 ? FUN_00107950 : FUN_0010AAD0) -> +0x212 @0x00109EE6 || Then FUN_00109ea0 (body vs soup via FUN_00107950/FUN_0010aad0),"
+0x0010AF90,0x0010ABC0,FUN_0010abc0,,alta,3,RE_CARCOL.md:51,"└─ FUN_0010ABC0 [C] coincidence reject, then || ## 3. Narrow phase — FUN_0010A9D0 / FUN_0010ABC0 / FUN_0010AC20 [C]"
+0x0010AFF0,0x0010AC20,FUN_0010ac20,,alta,5,RE_CARCOL.md:52,└─ FUN_0010AC20 [C] the convex-hull narrow phase || ## 3. Narrow phase — FUN_0010A9D0 / FUN_0010ABC0 / FUN_0010AC20 [C]
+0x0010B5E0,0x0010B210,FUN_0010b210,,alta,2,RE_CARCOL.md:54,├─ FUN_0010B210 support-edge soup ├─ FUN_0010C0D0 clip+dedup || 4. `dir = normalize(pB_in_A)`; `FUN_0010B210` emits **both endpoints of every
+0x0010B6E0,0x0010B310,FUN_0010b310,,alta,2,RE_CARCOL.md:56,"├─ FUN_0010B310 AABB centre ├─ FUN_0010C000 closest plane || 8. **Contact point** = centre of the AABB of all points (`FUN_0010B310`,"
+0x0010C240,0x0010BE70,FUN_0010be70,,alta,2,RE_CARCOL.md:57,├─ FUN_00031330 rotate vector └─ FUN_0010BE70 ray exit plane || 10. **Penetration**: `FUN_0010BE70` shoots the segment
+0x0010C3D0,0x0010C000,FUN_0010c000,,alta,2,RE_CARCOL.md:56,"├─ FUN_0010B310 AABB centre ├─ FUN_0010C000 closest plane || `|dot3(n, cp_local) − d|` (`FUN_0010C000`). `|n|² < 2.3283064e-10`"
+0x0010C4A0,0x0010C0D0,FUN_0010c0d0,,alta,2,RE_CARCOL.md:54,├─ FUN_0010B210 support-edge soup ├─ FUN_0010C0D0 clip+dedup || 5. `FUN_0010C0D0` clips that segment list against **all** of B's planes
+0x0010C5F0,0x0010C220,FUN_0010c220,,alta,2,RE_CARCOL.md:55,"│ └─ FUN_0010C220 half-space clip ├─ FUN_00038C00 batch xform || (`FUN_0010C220` per plane, ping-ponging two 120-vec4 scratch buffers at"
+0x0010C920,0x0010C550,FUN_0010c550,,alta,2,RE_CARCOL.md:109,"`FUN_0010C550` returns ""is a car"" for types **0, 1, 2**. || (`FUN_0010C550`), stores **the already-crashed car's racecar** into `+0x0C`"
+0x0010D590,0x0010D1C0,FUN_0010d1c0,,alta,2,PHYSICS_GLUE_LEDGER.md:1320,"-> `FUN_0010D1C0(dt)` -> **car updates** (@0x00110EE7/F15/F45/F75) -> || - `FUN_0010D1C0(0x0064ACE8, dt)` @0x00110ECB: Director crash camera tracking and cooldown"
+0x0010DE90,0x0010DAC0,FUN_0010dac0,,alta,2,RE_NOTES.md:2093,"through the jump table in `FUN_0010DAC0` @`0x0010DAE2`), **`+0x590`** (the"
+0x0010E070,0x0010DCA0,FUN_0010dca0,,alta,25,PHYSICS_GLUE_LEDGER.md:341,"by frame with no slack. **14/14.** Nothing is patched except `FUN_0010DCA0`, || `FUN_0010DCA0` — including every near-miss (distant wall never touched,"
+0x0010E0F0,0x0010DD20,FUN_0010dd20,,alta,21,PHYSICS_GLUE_LEDGER.md:466,"[C], `FUN_0010DCA0` @0x0010DCA0 → `FUN_0010DD20` @0x0010DD20, head of the || * **`immune_until` — RECOVERED [C].** Proven to be retail `FUN_0010DD20` per-slot crash latch"
+0x0010E8E0,0x0010E510,FUN_0010e510,,alta,2,RE_NOTES.md:3030,0010e3d3 CALL FUN_0010E510 contact vector from veh+0x160 || 0010e3d3 CALL FUN_0010E510 build the contact vector from veh+0x160
+0x0010E950,0x0010E580,FUN_0010e580,,alta,1,RE_CARCOL.md:600,`FUN_0010DCA0` nor `FUN_0010E580` writes `veh+0x210` (both are 37/46
+0x0010EA60,0x0010E690,FUN_0010e690,,alta,1,RE_NOTES.md:1513,Collision resolver FUN_00111CD0 → severity gate FUN_0010E690 (impact energy
+0x0010EFE0,0x0010EC10,FUN_0010ec10,,alta,2,RE_NOTES.md:1515,FUN_0010EC10 → FUN_00115130 → FUN_001253C0(0) wreck stamp + debris burst; || | `0x0010ECA7` / `0x0010ECFD` | 0x01 / 0x02 | 0.50 | `FUN_0010EC10` |
+0x0010F100,0x0010ED30,FUN_0010ed30,,alta,4,PHYSICS_GLUE_LEDGER.md:705,- Hard-landing roll `FUN_0010ED30`: `rand01 < (impact-8000)/17000` — || crashed-wheel passes' job). Feeds FUN_0010ED30's probability roll:
+0x0010F4D0,0x0010F100,FUN_0010f100,,alta,1,RE_NOTES.md:1971,| +0x1A40 | result byte of FUN_0010F100/0x10F200 |
+0x0010F5D0,0x0010F200,FUN_0010f200,,alta,1,RE_NOTES.md:2151,"`FUN_0010F200`, does run the full set including `FUN_0011AEF0` — that is the"
+0x0010F740,0x0010F370,FUN_0010f370,game_vtable,alta,1,PHYSICS_GLUE_LEDGER.md:1310,| +0x2CCA0 | +0xE6C88 | 0x1560 | 0x003B1138 | `FUN_0010F370`->`FUN_0011BE50` | `FUN_0011BE40` |
+0x0010FCD0,0x0010F8D0,FUN_0010f8d0,,alta,10,PHYSICS_GLUE_LEDGER.md:92,"| contact | `FUN_00113960` @0x00113B57..0x00114032 | role-2 car, −0.9 normal bend, `FUN_0010F8D0`, `FUN_00106500` | || constraint, and use `FUN_0010F8D0` for the opposing normal deflections."
+0x0010FF20,0x0010FB20,FUN_0010fb20,,alta,3,RE_PROPS.md:158,"| 3 `@0x00111DEB..0x00111E1B` | `FUN_0010FB20(other)` **and** other handle type **5** | **`FUN_00113890`** — the prop | || | 4 `@0x00111E22..0x00111E4E` | `FUN_0010FB20` both | `FUN_00113960`, the generic solver |"
+0x0010FF70,0x0010FB70,FUN_0010fb70,,alta,2,RE_CARCOL.md:555,`FUN_0010FB70` hands the narrow phase the model's own hull at `model+0x1060`. || | 3 | `0x00113005` | `FUN_00040AE0` inverts B's frame on the stack; `FUN_0010FB70` supplies B's hull |
+0x0010FFC0,0x0010FBC0,FUN_0010fbc0,,alta,7,PHYSICS_GLUE_LEDGER.md:583,Note `FUN_0010FBC0`'s jump table @0x0010FC04 sends type 7 to the same class-6 || `FUN_0010FBC0` maps type → interaction class:
+0x00110050,0x0010FC50,FUN_0010fc50,,alta,2,RE_CARCOL.md:118,"* `DAT_0039AE88[a*7+b]` (u32, interaction kind, read by `FUN_0010FC50`) = || * `kindA/kindB = DAT_0039AE88[clsX][clsY]` (`FUN_0010FC50`); both 2 → return."
+0x001100E0,0x0010FCE0,FUN_0010fce0,,alta,4,RE_CARCOL.md:572,"| 6 | `0x0011308E` | the RESPONSE narrow phase is a **2-D CAPSULE** test in (x,z): each body's axis runs `at*(bbmin.z + bbmax.x)` -> `at*(bbmax.z - bbmax.x)` about its origin, radius `bbmax.x`. `FUN_0010FCE0` returns the closest points and the distance | || arm; `b3_carcol_seg_closest2d()` is FUN_0010FCE0. In this harness one"
+0x00110680,0x00110280,FUN_00110280,,alta,1,RE_MASTER.md:101,"pools, 4 traffic, 6/7 non-car physics bodies (`FUN_00110280` stamps;"
+0x00110820,0x00110420,FUN_00110420,,alta,3,RE_MASTER.md:331,"instance lists; reader `FUN_00110420 @0x001109CB..0x00110A46` (world slot || `FUN_00110420 @0x001109CB..0x00110A46`, transcribed instruction by instruction:"
+0x00110EF0,0x00110AF0,FUN_00110af0,game_engine,alta,13,PHYSICS_GLUE_LEDGER.md:432,"re-arms the byte every frame in `FUN_00110AF0` @0x00110E20/E46/E70/EA2, || manager `FUN_00110AF0` drives one update per frame per allocated body through"
+0x00111740,0x00111340,FUN_00111340,,alta,6,PHYSICS_GLUE_LEDGER.md:606,"`FUN_001069C0` — the call `FUN_00111340` makes the instant it takes a free || FUN_00111340 take a slot, then -> FUN_001069C0"
+0x00111A20,0x00111620,FUN_00111620,,alta,1,RE_CARCOL.md:542,trailer and towed partner) through **`FUN_00111620`** @0x001A2DB0 / 0x001A2EEA
+0x00111C50,0x00111850,FUN_00111850,,alta,1,PHYSICS_GLUE_LEDGER.md:1403,- `FUN_00111850` @0x001AA907: Collision world dead-entity garbage collection (unlinks objects
+0x001120D0,0x00111CD0,FUN_00111cd0,,alta,15,PHYSICS_GLUE_LEDGER.md:811,* **the OBJECT arm — RECOVERED (props & traffic lifecycle CLOSED).** Retail `FUN_00111CD0` || (`FUN_00111CD0` @0x00110DF4) -> `[car+0x1353]` clear pass -> `FUN_00114E60`
+0x001125F0,0x001121F0,FUN_001121f0,,alta,19,RE_CARCOL.md:43,"├─ both cars, BOTH un-crashed (veh+0x210 == 0) -> FUN_001121F0 [C] || FUN_001121F0 / FUN_00113960 both open with"
+0x00113270,0x00112E70,FUN_00112e70,,alta,29,PHYSICS_GLUE_LEDGER.md:800,arm `FUN_00112E70`; all three are ported. What was GLUE was the *geometry* || routes collision-handle type-3 entities to `FUN_00112E70`. Static and dynamic props
+0x001139E0,0x001135E0,FUN_001135e0,,alta,3,RE_CARCOL.md:558,"`FUN_00112E70` (other side 0/1/2/4) or `FUN_001135E0` (6/7), ordering the pair || | 1 `@0x00111D14..0x00111D8B` | one handle type **3**, other in {0,1,2,4,6,7} | `FUN_00112E70` (A in {0,1,2,4}) else `FUN_001135E0` |"
+0x00113C90,0x00113890,FUN_00113890,,alta,6,RE_CARCOL.md:7,"> overview chain and its listing under §10 ""Open / not ported"". `FUN_00113890` || └─ car vs type-5 object -> FUN_00113890 [?]"
+0x00113D60,0x00113960,FUN_00113960,,alta,35,PHYSICS_GLUE_LEDGER.md:92,"| contact | `FUN_00113960` @0x00113B57..0x00114032 | role-2 car, −0.9 normal bend, `FUN_0010F8D0`, `FUN_00106500` | || The retail trigger is `FUN_0011AEF0` (wall) / `FUN_00113960` (car) / the object"
+0x00114670,0x00114270,FUN_00114270,,alta,7,PHYSICS_GLUE_LEDGER.md:1316,AABB refresh (`FUN_00114270`) -> sweep-and-prune + `_qsort` -> **every || ├─ FUN_00114270 [C] per-object world AABB (rec +0x10 / +0x20)
+0x00114A10,0x00114610,FUN_00114610,,alta,7,PHYSICS_GLUE_LEDGER.md:1359,"Retail pair filter `FUN_00114610` (`b3_carcol_pair_admitted`) gates admissions; || ├─ FUN_00114610 [S] pair filter (3-vs-3, 5-vs-5, both asleep)"
+0x00114B30,0x00114730,FUN_00114730,,alta,4,PHYSICS_GLUE_LEDGER.md:89,"| promotion | `FUN_00114730` @0x00114730 | 16-body pool, LRU by +0x224 | || the whole image is `FUN_00114730`'s recycle scan @0x001147A0, which picks the"
+0x00114D10,0x00114910,FUN_00114910,,alta,6,PHYSICS_GLUE_LEDGER.md:815,The type-3 traffic wreck promotion lifecycle is ported from retail `FUN_00114910` @0x00114910 || **The link itself** is `FUN_00114910` (the self-recursive spawner): it spawns
+0x00115110,0x00114D10,FUN_00114d10,,alta,2,PHYSICS_GLUE_LEDGER.md:1399,"`FUN_0012F820`, and calls `FUN_00114D10` on timeout. The harness models this via || | +0x1A24 | crash kind (0 -> FUN_00114D10 slot path, else FUN_0010DD20) |"
+0x00115260,0x00114E60,FUN_00114e60,,alta,3,PHYSICS_GLUE_LEDGER.md:1319,(`FUN_00111CD0` @0x00110DF4) -> `[car+0x1353]` clear pass -> `FUN_00114E60` || - `FUN_00114E60` @0x00110EB9: Ported as `b3_collision_manager_update_traffic_proximity()`
+0x00115330,0x00114F30,FUN_00114f30,,alta,2,RE_CARCOL.md:360,"(`FUN_00114F30` refines this when `vehA+0x212` is set — mapped, **not || * `FUN_00114F30` — the `veh+0x212` refinement of the wreck-path separation"
+0x00115530,0x00115130,FUN_00115130,,alta,3,RE_MASTER.md:198,- `FUN_001253C0(arg)`: crash entry `FUN_00115130 @0x0011560B` passes 1 = || (`FUN_00115130 @0x00115265` → `FUN_00127180`).
+0x001163C0,0x00115FC0,FUN_00115fc0,,alta,1,RE_NOTES.md:1489,* **FUN_00115FC0** [S] — detached→gone: when a flying-part (type-7) record
+0x00117B30,0x00117730,FUN_00117730,,alta,2,PHYSICS_GLUE_LEDGER.md:1100,"the vehicle reset `FUN_00117730`, where `AL == 0` (`XOR EAX,EAX` || `+0x215` VEHICLE CLASS — 1 player (`FUN_00117730`), 2/3 the two AI racer"
+0x00118810,0x00118410,FUN_00118410,,alta,22,PHYSICS_GLUE_LEDGER.md:1084,"`b3_wreck_aftertouch` is a faithful `FUN_00118410` port. takedown.c:857 is a || aftertouch is `FUN_00118410`'s steer block, ported as"
+0x0011A000,0x00119C00,FUN_00119c00,game_vtable,alta,4,PHYSICS_GLUE_LEDGER.md:863,"virtual"" (`FUN_0011FE90` @0x0011FECF/@0x0011FEDE, and `FUN_00119C00` skipping || unmodelled releaser fires sooner (`FUN_00119C00`'s gate `racecar+0x19BE`,"
+0x0011A340,0x00119F40,FUN_00119f40,,alta,2,PHYSICS_GLUE_LEDGER.md:108,"access in the image — the only writers are `FUN_00119F40`, `FUN_0011A020` and || seed the pool the way `FUN_00119F40` does (@0x00119F83 `+0x220 = 0`,"
+0x0011A420,0x0011A020,FUN_0011a020,,alta,7,PHYSICS_GLUE_LEDGER.md:90,"| body setup | `FUN_0011A020` @0x0011A0A5..0x0011A317 | radius, mass, inertia, com height, **the random up-biased LAUNCH** | || access in the image — the only writers are `FUN_00119F40`, `FUN_0011A020` and"
+0x0011A730,0x0011A330,FUN_0011a330,game_vtable,alta,7,PHYSICS_GLUE_LEDGER.md:93,"| update | `FUN_0011A330` (vtable 0x003B1120 +0) | `F += dir·−speed²`, `T += ω·(−2|ω|)`, `FUN_00109560` | || `FUN_0011A330` is two drag terms and `FUN_00109560`, and the vtable at"
+0x0011A890,0x0011A490,FUN_0011a490,game_vtable,alta,6,PHYSICS_GLUE_LEDGER.md:175,"| 6 — knocked prop | 0x003B1120 | `FUN_0011A490` | @0x0011A706 | || The class-6 vtable's slot **+0x10 is `FUN_0011A490`**, and the collision"
+0x0011AB20,0x0011A720,FUN_0011a720,,alta,1,RE_CARFX.md:495,"frame = FUN_0011A720(groundPlane(veh+0x520), veh+0x30) ground-aligned basis"
+0x0011AC10,0x0011A810,FUN_0011a810,,alta,2,RE_NOTES.md:556,"`FUN_0011A810`, which indexes a config cache with `iVar3 * 0x1D0 + param_1`. || Call chain: `FUN_001049A0` → `FUN_0011A8F0` → `FUN_0011A810`"
+0x0011ACF0,0x0011A8F0,FUN_0011a8f0,,alta,2,RE_NOTES.md:636,"Call chain: `FUN_001049A0` → `FUN_0011A8F0` → `FUN_0011A810` || == v+0xCC0, file ptr at +0x40); FUN_0011A8F0: com height +0x1F4 ="
+0x0011AFB0,0x0011ABB0,FUN_0011abb0,,alta,1,RE_NOTES.md:1906,"if |n.y| < 0.2 [0x3A69B4] reject slivers (edge v0-v1, then FUN_0011ABB0 on"
+0x0011B030,0x0011AC30,FUN_0011ac30,,alta,5,PHYSICS_GLUE_LEDGER.md:1679,"`FUN_0011AC30`'s `n.y > 0.7` (0x3B17D8). 11.8% of the track's structure faces || ground-collision/crash response — per-poly FUN_0011AC30 tests, a"
+0x0011B2F0,0x0011AEF0,FUN_0011aef0,,alta,75,PHYSICS_GLUE_LEDGER.md:36,"arm** recovered by the THIRD wave — the substep relocation (FUN_0011AEF0 || **The gap.** `FUN_0011AEF0`, the chassis-vs-world contact resolve, was ported"
+0x0011BFE0,0x0011BBE0,FUN_0011bbe0,,alta,10,PHYSICS_GLUE_LEDGER.md:1337,"| B1 | `FUN_0011BE50` @0x0011BF43 `FUN_0011BC60` — soup gathered ONCE per frame, outside the substeps | **SAME-ORDER**: `v->soup_freeze` takes one raw local collision snapshot; rays use it directly and the chassis view applies the recovered `FUN_0011BBE0` wall || `mesh_collide`'s push-out. `FUN_0011BBE0` bounds the normal only from BELOW"
+0x0011C060,0x0011BC60,FUN_0011bc60,,alta,16,PHYSICS_GLUE_LEDGER.md:301,"`FUN_0011BC60` @0x0011BF43, **outside** the loop. The point of the position || | `FUN_0011BC60` @0x0011BF43, once per frame | `v->soup_freeze(v->soup_user, v)` right after the input stage |"
+0x0011C250,0x0011BE50,FUN_0011be50,,alta,39,HANDOFF.md:139,"`FUN_0011BE50`'s main path over substeps: force pass `FUN_0011D460`, suspension || (`FUN_0011BE50` → `FUN_00123000`) integrates."
+0x0011C890,0x0011C490,FUN_0011c490,,alta,1,RE_NOTES.md:2150,"pass holds it up. (`FUN_0011C490`, the multi-substep runner called by"
+0x0011CB20,0x0011C720,FUN_0011c720,,alta,4,RE_NOTES.md:755,| `FUN_0011C720` | 22 | 2 | — | small helper (called twice) | || FUN_00123000 dispatcher + FUN_0011C720) — the crash agent's domain (section
+0x0011CBC0,0x0011C7C0,FUN_0011c7c0,,alta,4,RE_CONTROL_AUDIT.md:91,"| 13 | Force pass | `FUN_0011D460` (+ LSDM `FUN_0011C7C0`) | **[C]** validate_port (10 tyre/airborne + 1 LSDM) | || * **LSDM — FUN_0011C7C0** (speed·2.2374 < LsdmSpeedLimit 0x13AC, or reverse):"
+0x0011D860,0x0011D460,FUN_0011d460,,alta,25,HANDOFF.md:139,"`FUN_0011BE50`'s main path over substeps: force pass `FUN_0011D460`, suspension || pipeline: `:173`'s brake drag is `FUN_0011D460` @0x0011DBD7..0x0011DCF7,"
+0x0011F0F0,0x0011ECF0,FUN_0011ecf0,,alta,24,HANDOFF.md:138,"per-frame pipeline (input stage `FUN_0011ECF0` including engine, then || `tools/emulate_pipeline.py`'s real init chain, runs the real `FUN_0011ECF0`,"
+0x0011FC00,0x0011F800,FUN_0011f800,,alta,1,RE_NOTES.md:1305,"(FUN_0011F800; 0x13D8 ← config +0x1B0 In Air Corkscrew Damping), applies the"
+0x00120290,0x0011FE90,FUN_0011fe90,game_engine,alta,2,PHYSICS_GLUE_LEDGER.md:863,"virtual"" (`FUN_0011FE90` @0x0011FECF/@0x0011FEDE, and `FUN_00119C00` skipping || `FUN_0011FE90` @`0x0011FF81` sets it to **1.0** [`0x003B168C`],"
+0x001203A0,0x0011FFA0,FUN_0011ffa0,,alta,2,RE_NOTES.md:763,"| 14 | FUN_0011FFA0 | skid/smoke classifier: writes wheel+0x78 state + v+0x1529, spawns effects (FUN_001202A0) | [C] STUBBED: same ablation, 0.0 delta |"
+0x001206A0,0x001202A0,FUN_001202a0,,alta,1,RE_NOTES.md:2394,"| 14 | FUN_0011FFA0 | skid/smoke classifier: writes wheel+0x78 state + v+0x1529, spawns effects (FUN_001202A0) | [C] STUBBED: same ablation, 0.0 delta |"
+0x001207A0,0x001203A0,FUN_001203a0,game_engine,alta,3,RE_MASTER.md:91,"- Class inverse inertia (`FUN_001203A0` [C]): default 0.0008/0.0011/0.0013; || inverse-inertia diagonal** (`FUN_001203A0`, §14) instead of a box formula"
+0x00120870,0x00120470,FUN_00120470,,alta,1,RE_NOTES.md:1981,re-syncs the drivetrain (wheel omegas := speed/radius via FUN_00120470 +
+0x001208C0,0x001204C0,FUN_001204c0,,alta,10,PHYSICS_GLUE_LEDGER.md:829,"relaunch are recovered (`FUN_001714F0` place + `FUN_001204C0` speed, || ribbon at relaunch speed 30 mph (`FUN_001204C0`). Ported in `src/burnout3_full.c:6935`."
+0x001209E0,0x001205E0,FUN_001205e0,,alta,6,RE_CARCOL.md:266,"**and then** routed through `FUN_001205E0`, which adds it to `+0xF0` || differential cases confirm it. `FUN_001205E0`'s routing:"
+0x00120AD0,0x001206D0,FUN_001206d0,,alta,7,RE_MASTER.md:138,"`FUN_001206D0` at-point impulse, gated BRAKE `veh+0x1404 <= 0.1`; || FUN_001206D0 (below) -- the AIRBORNE path applies it AT THE CONTACT"
+0x00120C00,0x00120800,FUN_00120800,game_vtable,alta,2,RE_MASTER.md:199,CRUMPLE only; EXPLODE `FUN_00120800 @0x0012085E` passes 0 = detach all. || FUN_00120800 is the explode variant (-Y impulse 100000 + same stamp). The
+0x00120C80,0x00120880,FUN_00120880,,alta,1,PHYSICS_GLUE_LEDGER.md:1050,[0x0039B3E8]` (>100°) -> `FUN_00120880`; and on the kingpin branch
+0x00120D90,0x00120990,FUN_00120990,,alta,1,PHYSICS_GLUE_LEDGER.md:1053,`FUN_00120AA0` + `FUN_00120990`; impulse magnitude vs `5.0 [0x003B1694]`
+0x00120EA0,0x00120AA0,FUN_00120aa0,,alta,1,PHYSICS_GLUE_LEDGER.md:1053,`FUN_00120AA0` + `FUN_00120990`; impulse magnitude vs `5.0 [0x003B1694]`
+0x00120FA0,0x00120BA0,FUN_00120ba0,,alta,5,PHYSICS_GLUE_LEDGER.md:816,"and `FUN_00120BA0` @0x00120BA0: promotes type 3 to type 4 wreck, binds frame, inverts || **Bonus finding, previously unrecorded:** `FUN_00120BA0` @0x00120C08 also"
+0x00121330,0x00120F30,FUN_00120f30,game_vtable,alta,12,PHYSICS_GLUE_LEDGER.md:745,articulated-vehicle body's per-frame update is **`FUN_00120F30`** || the coupled sleep byte run from collision-unit ownership per `FUN_00120F30`
+0x001217C0,0x001213C0,FUN_001213c0,,alta,3,PHYSICS_GLUE_LEDGER.md:757,"00120f98 entering a unit: [esi+0x242C] = 1, FUN_001213C0(esi) || accumulator clearing (`FUN_001213C0`), off-unit park/reset (`FUN_00104840`), and"
+0x00121800,0x00121400,FUN_00121400,,alta,4,PHYSICS_GLUE_LEDGER.md:778,"The detachment handler `FUN_00121400` (speed transfer and unlinking) is wired, || `< −0.5 [0x003B16A4]` (>120°) -> detach `FUN_00121400` @0x00121311;"
+0x001218A0,0x001214A0,FUN_001214a0,,alta,1,RE_NOTES.md:2491,"FUN_001214A0 transmission reset (PRNG seeds, rev limit, gear count)."
+0x00121960,0x00121560,FUN_00121560,,alta,13,RE_CONTROL_AUDIT.md:89,| 11 | Input stage | `FUN_0011ECF0` incl. engine `FUN_00121560` | **[C]** validate_port (19 engine/transmission cases) | || and calls `FUN_00121560` with throttle/omega/kick/boost = 0 (the engine
+0x00122170,0x00121D70,FUN_00121d70,,alta,2,PHYSICS_GLUE_LEDGER.md:655,"zero, then @0x001229ED builds the array (`FUN_00121D70(rec)`; || `FUN_00121D70` sets `rec+0xB4 = 0x43820000 = 260.0` and zeroes"
+0x00122380,0x00121F80,FUN_00121f80,,alta,1,PHYSICS_GLUE_LEDGER.md:657,"`FUN_00121F80(rec, bgv+0xEA0+k*0x20)` — the *same* inertia law, and"
+0x00122670,0x00122270,FUN_00122270,,alta,1,PHYSICS_GLUE_LEDGER.md:660,"`FUN_00122270` @0x001222B1, the LOOSE (state 1) **hinge integrator**"
+0x00122B10,0x00122710,FUN_00122710,,alta,1,RE_NOTES.md:1954,paths); cleared to 0 by FUN_00110AF0 and the inits FUN_00122710/
+0x00122C30,0x00122830,FUN_00122830,,alta,5,PHYSICS_GLUE_LEDGER.md:654,Vehicle ctor `FUN_00122830` @0x001229C8 REP-STOSDs `veh+0xCE0..+0x1160` to || `FUN_00122830` (the collision-object init) does
+0x00123020,0x00122C20,FUN_00122c20,,alta,4,PHYSICS_GLUE_LEDGER.md:1202,"`veh+0x220` by `FUN_00122C20`, with `veh+0x208 = veh+0x220` set by the || `FUN_00122C20(veh+0x220, bgvfile+0x1060)` and then sets"
+0x00123100,0x00122D00,FUN_00122d00,game_vtable,alta,13,PHYSICS_GLUE_LEDGER.md:174,| racecar (crashed) | 0x003B1240 | `FUN_0011BE40` → `FUN_00122D00` | @0x00122F81 | || class vtable slot **+0x10** → `FUN_0011BE40` @0x0011BE4A → **`FUN_00122D00`**
+0x00123400,0x00123000,FUN_00123000,game_vtable,alta,30,PHYSICS_GLUE_LEDGER.md:222,`FUN_00123000` @0x001236F0 likewise skips the wreck's suspension pass once it || (`FUN_0011BE50` → `FUN_00123000`) integrates.
+0x00123B90,0x00123790,FUN_00123790,,alta,3,PHYSICS_GLUE_LEDGER.md:1652,`FUN_00123790`'s tail @0x00123952..0x0012399D turns the parametric hit into a || world-transformed; the soup query FUN_00123790 (surface-type filter: in
+0x00123DC0,0x001239C0,FUN_001239c0,,alta,18,HANDOFF.md:140,"pre-pass `FUN_001239C0`, force pass `FUN_00123FD0`, stop-check, integrator || `FUN_00126D40` @0x00122FB0 → `FUN_001239C0` @0x00122FD2 — run BEFORE slot +0"
+0x001243D0,0x00123FD0,FUN_00123fd0,,alta,37,HANDOFF.md:140,"pre-pass `FUN_001239C0`, force pass `FUN_00123FD0`, stop-check, integrator || ported `FUN_001239C0` + `FUN_00123FD0` ray pass. The function is deleted and"
+0x00125500,0x00125100,FUN_00125100,,alta,27,RE_MASTER.md:148,The −0.7071 constant (0x003B1DE0) only skips the two `FUN_00125100` || ### `FUN_00125100` — the crash-entry impulse kick [C]
+0x00125780,0x00125380,FUN_00125380,,alta,3,RE_NOTES.md:2070,"`FUN_00125380` [C] (`EAX` = veh, `CL` = flags, stack `(mag, pad)`, `ret 8`) || `b3_crash_kick_axis` (`FUN_00125380`), `b3_crash_mode_frame`"
+0x001257C0,0x001253C0,FUN_001253c0,,alta,3,RE_MASTER.md:198,"- `FUN_001253C0(arg)`: crash entry `FUN_00115130 @0x0011560B` passes 1 = || * **FUN_001253C0** [C data, S caller-chain] — total-wreck stamp: all panel"
+0x00125B90,0x00125790,FUN_00125790,,alta,2,PHYSICS_GLUE_LEDGER.md:1337,"| B1 | `FUN_0011BE50` @0x0011BF43 `FUN_0011BC60` — soup gathered ONCE per frame, outside the substeps | **SAME-ORDER**: `v->soup_freeze` takes one raw local collision snapshot; rays use it directly and the chassis view applies the recovered `FUN_0011BBE0` wall || `b3_vehicle_set_crash_floor()` implements retail `FUN_00125790` (verified 8/8"
+0x00125E50,0x00125A50,FUN_00125a50,,alta,6,PHYSICS_GLUE_LEDGER.md:610,FUN_00123000 @0x0012314E acc > 999 (DAT_005A80C8) -> FUN_00125A50 || FUN_00125A50 @0x00125A6F PUSH 1 / PUSH veh / PUSH k / PUSH 0x64B310
+0x00125EC0,0x00125AC0,FUN_00125ac0,,alta,2,PHYSICS_GLUE_LEDGER.md:641,`FUN_00125AC0` `PUSH 2` = glass/debris. `FUN_001072A0`'s sphere arm is gated || | +0x1023/+0x1024 | burst flag / aux model ptr (FUN_00125AC0) [S] |
+0x001260F0,0x00125CF0,FUN_00125cf0,,alta,5,RE_NOTES.md:1937,"* settle pass (FUN_00125CF0 true or +0x20E): `L *= 0.9` (0x3F666666), || - settle @`0x00123372`: speed < 1 AND (`FUN_00125CF0(veh,1)` OR"
+0x00126920,0x00126520,FUN_00126520,,alta,6,PHYSICS_GLUE_LEDGER.md:1344,"| B8 | @0x0011C213 `FUN_00126D40` + @0x0011C21E `FUN_00126520` on a LIVE car | `v->live_panels_step` hook in `b3_vehicle_step_full` at retail position advances crumpled panels | SAME-ORDER | || byte at its +0x1b stack flag is set), with FUN_00126520 per crashed-wheel."
+0x00127140,0x00126D40,FUN_00126d40,,alta,7,PHYSICS_GLUE_LEDGER.md:522,`FUN_00126D40` @0x00122FB0 → `FUN_001239C0` @0x00122FD2 — run BEFORE slot +0 || -> **`FUN_00109EA0` @0x00122F81** -> per-panel `FUN_00126D40` @0x00122FB0
+0x00127580,0x00127180,FUN_00127180,,alta,1,RE_MASTER.md:211,(`FUN_00115130 @0x00115265` → `FUN_00127180`).
+0x0012A100,0x00129D00,FUN_00129d00,,alta,1,RE_NOTES.md:1586,(FUN_0012A210 adds impact×0.25 to the kind-4 panel; FUN_00129D00 ±40×dt
+0x0012A610,0x0012A210,FUN_0012a210,,alta,1,RE_NOTES.md:1586,(FUN_0012A210 adds impact×0.25 to the kind-4 panel; FUN_00129D00 ±40×dt
+0x0012C2B0,0x0012BEB0,FUN_0012beb0,,alta,1,RE_NOTES.md:1588,FUN_00126D40/FUN_0012BEB0/FUN_0012C860 is unread).
+0x0012CA70,0x0012C670,FUN_0012c670,,alta,1,RE_MASTER.md:203,"- Accumulators: snapshot → `FUN_0012C670` adds `min(impact*0.002, 0.1)` to"
+0x0012CC60,0x0012C860,FUN_0012c860,,alta,2,RE_MASTER.md:200,- States (ctx+0x4B2): 0 pristine / 1 loose-flapping (`FUN_0012C860 || FUN_00126D40/FUN_0012BEB0/FUN_0012C860 is unread).
+0x0012FC20,0x0012F820,FUN_0012f820,,alta,1,PHYSICS_GLUE_LEDGER.md:1399,"`FUN_0012F820`, and calls `FUN_00114D10` on timeout. The harness models this via"
+0x0012FE40,0x0012FA40,FUN_0012fa40,,alta,5,PHYSICS_GLUE_LEDGER.md:1322,| 11 | `FUN_0012FA40` inside the physics call | `tdr_frame_pass` runs inside `b3_physics_step` immediately following debris updates (@0x001110E2) | **SAME-ORDER** | || 7. **Physics frame call cadence & `FUN_0012FA40` unified (Stages 1 & 11) — CLOSED (SAME-ORDER)**:
+0x001302E0,0x0012FEE0,FUN_0012fee0,,alta,4,RE_MASTER.md:207,"`FUN_0012FEE0`: loose 0.05–0.10, crumple 0.085–0.17, rip 0.14–0.20. || * **FUN_0012FEE0** [S] — ctx init: states 0, panel crumple thresholds"
+0x00132C90,0x00132950,FUN_00132950,,alta,3,HANDOFF.md:121,- `FUN_00132950` holds all 64 compiled-in defaults || **14 of 16 spot-checked defaults we recovered from `FUN_00132950` appear as exact
+0x00133050,0x00132D10,FUN_00132d10,game_engine,alta,7,HANDOFF.md:118,"- `FUN_00132D10` registers 64 params (`+0xB8`..`+0x1CC`, struct stride `0x1D0`) || `FUN_00132D10` it binds each parameter to a **global**, not a struct offset:"
+0x00134A50,0x00134710,FUN_00134710,,alta,9,HANDOFF.md:122,"- `FUN_00134710` copies config → live vehicle, which gave the live layout free || @0x0011E278, @0x0011E401); `FUN_00134710` @0x00134795 and `FUN_00123FD0`"
+0x00134E00,0x00134AC0,FUN_00134ac0,game_engine,alta,4,HANDOFF.md:119,"- `FUN_00134AC0` registers 9 more (`+0x88`..`+0xA8`) — mass + suspension only, || `FUN_00134AC0`, 9 params at +0x88..+0xA8 — RE_NOTES §10)."
+0x00135580,0x00135240,FUN_00135240,,alta,1,RE_FRONTEND.md:153,"| `FUN_00135240`, `FUN_0013dbc0` | generic bank preload | `sound\generic.awd` | string xref |"
+0x00136950,0x00136610,FUN_00136610,,alta,3,RE_MASTER.md:528,"- Surface beds `FUN_00136610`: four looping voices TAR/GVL/WOOD/METAL/SNOW, || loops: `FUN_00136610` reads a 20-entry table at `0x0039BC00` of"
+0x00136F90,0x00136C50,FUN_00136c50,,alta,1,RE_SFX.md:464,"`FUN_0013DE10` / `FUN_00136C50`), and traffic-pass master volume ramp"
+0x001370E0,0x00136DA0,FUN_00136da0,game_vehicle,alta,1,RE_BOOSTFX.md:349,variants — registered by `FUN_00136DA0` (`0x00136E1E`..`0x00136F6C`) against
+0x001372C0,0x00136F80,FUN_00136f80,game_engine,alta,4,RE_BOOSTFX.md:49,loaded by `FUN_00136F80` out of `sound\generic.awd`. || The racecar boost chain is not: `FUN_00136F80` loads ASCII literals and packs
+0x00137630,0x001372F0,FUN_001372f0,,alta,1,RE_SCORE_EVENTS.md:301,not the racecar. `FUN_001372F0` reads a sibling byte at `+0x10C3`. Their
+0x00137940,0x00137600,FUN_00137600,game_vehicle,alta,1,RE_BOOSTFX.md:324,"(`0x003AD3DC`), are the **chained-boost stings** `FUN_00137600` picks between"
+0x00138290,0x00137F50,FUN_00137f50,game_engine,alta,1,RE_MASTER.md:524,(recovered by EXECUTING registrar `FUN_00137F50`: 96 Sound/Surface + 48
+0x0013DF00,0x0013DBC0,FUN_0013dbc0,,alta,1,RE_FRONTEND.md:153,"| `FUN_00135240`, `FUN_0013dbc0` | generic bank preload | `sound\generic.awd` | string xref |"
+0x0013E150,0x0013DE10,FUN_0013de10,,alta,2,RE_MASTER.md:522,"- Tyre skid/squeal `FUN_0013DE10` ×2 (per side): three CONST01/02/03 loops || `FUN_0013DE10` / `FUN_00136C50`), and traffic-pass master volume ramp"
+0x0013E980,0x0013E640,FUN_0013e640,,alta,1,RE_SFX.md:352,`FUN_0013E640` @`0x0013E663` zeroes its rpm term when
+0x0013ED60,0x0013EA20,FUN_0013ea20,game_audio,alta,2,RE_FRONTEND.md:148,"| `FUN_0013ea20` | per-track surface/prop bank | `tracks\<track>\sound.awd` via `""%ssound.awd""` | string xref | || FUN_0013EA20 -> FUN_0014B600 -> FUN_001521C0 scrape loops"
+0x0013F600,0x0013F2C0,FUN_0013f2c0,,alta,3,RE_SFX.md:469,"`FUN_00140D30` / `FUN_00141150` / `FUN_0013F2C0`). || ### 9.3 Takedown Stingers & HUD Callout Audio (`FUN_001407B0`, `FUN_00140D30`, `FUN_00141150`, `FUN_0013F2C0`)"
+0x0013F730,0x0013F3F0,FUN_0013f3f0,,alta,1,RE_SFX.md:545,
+0x0013F950,0x0013F610,FUN_0013f610,,alta,5,RE_MASTER.md:542,`FUN_0013F610`/`FUN_0013F840` (table 0x004191B0) ducks nothing in crash. || The audio mix state machine confirms the absence of a duck. `FUN_0013F610`
+0x0013FB80,0x0013F840,FUN_0013f840,,alta,6,RE_MASTER.md:542,`FUN_0013F610`/`FUN_0013F840` (table 0x004191B0) ducks nothing in crash. || `FUN_0013F840` re-solves 15 group volumes from the 12 x 15 x 12-byte table at
+0x0013FD00,0x0013F9C0,FUN_0013f9c0,,alta,1,RE_FRONTEND.md:147,| `FUN_0013f9c0` | game-mode SFX bank chooser | mode 0/4 -> `sound\single.awd`; 1 -> `elim.awd`; 3 (sub 1-2) -> `roadrage.awd`; 6 (sub 3-5) -> `crash.awd` | switch over two vtable getters (+0x90/+0x94) |
+0x00140150,0x0013FE10,FUN_0013fe10,game_vehicle,alta,3,RE_SFX.md:468,"init (`FUN_0013FE10`), and takedown/HUD stinger dispatch (`FUN_001407B0` / || ### 9.1 Mode Audio Init (`FUN_0013FE10` @`0x0013FE10`, singleton `0x00411560`)"
+0x00140450,0x00140110,FUN_00140110,,alta,1,RE_FRONTEND.md:152,| `FUN_00140110` | frontend UI sounds | `sound\fe.awd` | string xref |
+0x001407C0,0x00140480,FUN_00140480,,alta,6,RE_MASTER.md:553,- SLAM/SHUNT split `FUN_001989A0` → `FUN_00140610`/`FUN_00140480`. || | `FUN_00140480` **shunt** | `SHUNT_____` (mode bank) | same field | Cooldown `+0x54 = 30`. `[S]` |
+0x00140950,0x00140610,FUN_00140610,,alta,5,RE_MASTER.md:553,"- SLAM/SHUNT split `FUN_001989A0` → `FUN_00140610`/`FUN_00140480`. || | `FUN_00140610` takedown **slam** | `SLAM______` (mode bank) | mode-object `+0x5C`, halved on the non-racecar branch at `0x0014075E` | native rate, no pitch shift. Cooldown `+0x50 = 30`. Also stamps `0x0040E12C = clock + 0.06`. `[S]` on the level itself |"
+0x00140AF0,0x001407B0,FUN_001407b0,,alta,4,RE_SFX.md:468,"init (`FUN_0013FE10`), and takedown/HUD stinger dispatch (`FUN_001407B0` / || ### 9.3 Takedown Stingers & HUD Callout Audio (`FUN_001407B0`, `FUN_00140D30`, `FUN_00141150`, `FUN_0013F2C0`)"
+0x00141070,0x00140D30,FUN_00140d30,,alta,3,RE_SFX.md:469,"`FUN_00140D30` / `FUN_00141150` / `FUN_0013F2C0`). || ### 9.3 Takedown Stingers & HUD Callout Audio (`FUN_001407B0`, `FUN_00140D30`, `FUN_00141150`, `FUN_0013F2C0`)"
+0x00141130,0x00140DF0,FUN_00140df0,,alta,3,RE_FRONTEND.md:442,"crosses 0) / FUN_00140DF0 (grow, crossing 0.3, @0x003B1750); the element's || | `FUN_00140DF0` boost ignition | `BOOSTGAIN` (mode bank) | **1.0** (`0x003EC26C`) | `[C]` |"
+0x00141230,0x00140EF0,FUN_00140ef0,,alta,3,RE_FRONTEND.md:441,"`+0x53A := 1` (shrank) or `2` (grew); SFX FUN_00140EF0 (shrink, as the timer || | `FUN_00140EF0` boost lost | `BOOSTLOSS` (mode bank) | **0.8** (`0x003EC268`) | `[C]` |"
+0x00141350,0x00141010,FUN_00141010,,alta,4,RE_FRONTEND.md:917,"(`FUN_00141010(0x94566800, 0x79477E7C, …)` @0x0004D47D). || stack** via `push hi32; push lo32` into `FUN_00141010` (`@0x00141010`, bank"
+0x00141490,0x00141150,FUN_00141150,,alta,3,RE_SFX.md:469,"`FUN_00140D30` / `FUN_00141150` / `FUN_0013F2C0`). || ### 9.3 Takedown Stingers & HUD Callout Audio (`FUN_001407B0`, `FUN_00140D30`, `FUN_00141150`, `FUN_0013F2C0`)"
+0x00141A40,0x00141700,FUN_00141700,,alta,4,RE_CARCOL.md:300,"if not light also FUN_00141700(vehA, ..., vehB) (sound cue) || FUN_001121F0 (carcol racer-vs-racer) -> FUN_00141700 -> FUN_00140480 SHUNT"
+0x00142060,0x00141D20,FUN_00141d20,,alta,4,RE_BOOSTFX.md:333,"`FUN_00141D20`, this time with the *packed* names `BOOSTLOOP` (`0x0039C338`) || The module therefore runs the one level that *is* `[C]` — `FUN_00141D20`'s"
+0x00142890,0x00142550,FUN_00142550,game_vehicle,alta,1,RE_FRONTEND.md:144,"| `FUN_00142550` | crash-escape jingle; crashing-traffic skids | `crashescap`; `smltrafskd12`, `smltrafskd22`, `lrgtrafskd` — all `sound\generic.awd` | opens generic.awd, 4x pack+lookup, handles at +0x48/+0x0C/+0x10/+0x14 |"
+0x001462A0,0x00145F60,FUN_00145f60,,alta,2,RE_MASTER.md:534,by `FUN_00145F60`; per-frame voice re-positioning `FUN_001CC3E0
+0x001467C0,0x00146480,FUN_00146480,,alta,1,RE_SFX.md:507,- Bit 8 (`0x100`): Traffic pass active (`FUN_00146480`)
+0x00146870,0x00146530,FUN_00146530,game_engine,alta,2,RE_FRONTEND.md:145,"| `FUN_00146530` | boost/doppler pass-by | `bstpss0%i` (small), `bstpsl0%i` (large), i=1..4; `cardry1` — generic.awd | sprintf'd names, lookup on trigger; speed-dependent vol/pitch from globals in the Doppler param block (""Big/Little Pass Scalar"" [S]) | || - Traffic pass whoosh `FUN_00146530`: bstpsl0N/bstpss0N fired by a"
+0x00147B40,0x00147800,FUN_00147800,game_engine,alta,1,RE_FRONTEND.md:146,"| `FUN_00147800` | traffic vehicle engines | `cartar0%i`, i = `rand()%5+1` (cars); `trkeng01` (lorry); `buseng01` (bus) — generic.awd | literal `_sprintf(buf,""cartar0%i"",rand%5+1)` in decompile; type switch on vehicle+0x173 |"
+0x00149220,0x00148EE0,FUN_00148ee0,game_engine,alta,1,RE_FRONTEND.md:149,"| `FUN_00148ee0` | per-vehicle engine loops | `pveh/<class>/Car<N>.hwd` / `.lwd` via `_sprintf(""%swd"", base+""h""|""l"")`, high/low flag at +0x5e | decompile; `.h`/`.l` strings registered next to Sound/Esm.cfg |"
+0x0014A9F0,0x0014A6B0,FUN_0014a6b0,,alta,5,RE_BOOSTFX.md:143,idiom in `FUN_0014A6B0` uses (`docs/RE_SFX.md` §2). **There is no other || | `DAT_0054F46C = 2^-32` | `[S]` | BSS; the same idiom in `FUN_0014A6B0` fixes the scale |
+0x0014AA50,0x0014A710,FUN_0014a710,game_audio,alta,4,RE_SFX.md:165,`FUN_0014A710` is the racecar-audio initialiser. It writes every tuple as a || `tools/emulate_sfx_params.py` executes `FUN_0014A710` (and
+0x0014B710,0x0014B3D0,FUN_0014b3d0,,alta,1,RE_MUSIC.md:461,`FUN_0014B3D0` initialises the manager's three stream volumes:
+0x0014B940,0x0014B600,FUN_0014b600,game_engine,alta,6,RE_FRONTEND.md:150,"| `FUN_0014b600` | crash-mode impact bank | `sound\g_crsh##.awd` (base `g_crsh04` + variant) or `sound\crashmod.awd`; binds ~20 wave handles | decompile | || | `FUN_0014b600` | crash aftermath music rotation | `tracks\crash%d.rws` with `%d = (u8 counter % 20) + 1`, counter incremented per crash -> sequential loop through the disc's crash1..crash20.rws | literal in decompile (`% 0x14 + 1`) |"
+0x0014CBC0,0x0014C880,FUN_0014c880,game_engine,alta,3,RE_MUSIC.md:384,"| `FUN_00150E80` | the per-frame driver, called from `FUN_0014C880` @`0x0014CDC5`/`0x0014CDE5` | || `FUN_00150E80`'s second argument is the sustain condition: `FUN_0014C880`"
+0x0014D430,0x0014D0F0,FUN_0014d0f0,,alta,5,RE_MASTER.md:539,"contacts route IMPACTFATA (`FUN_0014D0F0`; impulse ÷ mass DIVSS || | `FUN_00150D40` | the trigger, called from the impact router `FUN_0014D0F0` @`0x0014D20B` |"
+0x0014D600,0x0014D2C0,FUN_0014d2c0,,alta,1,RE_SFX.md:269,FUN_00186030 -> FUN_0014D2C0 heavy world impact pair
+0x0014D930,0x0014D5F0,FUN_0014d5f0,,alta,2,RE_SFX.md:198,| `FUN_0014D5F0` windscreen | `GLASSFRONT` (crashmod) | `+0x598` | 0.010 | 0.015 | 0.50 → 0.80 | 0.80 → 1.20 | 30 | || | `FUN_001516C0` explosion | `EXP` (crashmod) x2 | — | also fires `FUN_0014D5F0` and `FUN_0014F130` at impulse `100000.0` `[C]` |
+0x0014DBE0,0x0014D8A0,FUN_0014d8a0,,alta,1,RE_SFX.md:199,| `FUN_0014D8A0` side glass | `GLASSSIDES` (crashmod) | `+0x5A0` | 0.020 | 0.400 | 0.80 → 1.00 | 0.80 → 1.20 | 30 |
+0x0014DE90,0x0014DB50,FUN_0014db50,,alta,1,RE_SFX.md:200,| `FUN_0014DB50` rear glass | `GLASSWINDS` (crashmod) | `+0x59C` | 0.040 | 0.600 | 0.80 → 1.00 | 0.80 → 1.30 | 30 |
+0x0014E130,0x0014DDF0,FUN_0014ddf0,,alta,1,RE_SFX.md:266,-> FUN_001839E0 / FUN_00183BD0 -> FUN_0014DDF0 per-track prop hits
+0x0014E850,0x0014E510,FUN_0014e510,,alta,1,RE_PROPS.md:690,"the image (stride 0x18 at `fx_mgr+0x190`, `FUN_0014E510`) is an FX/audio"
+0x0014EB10,0x0014E7D0,FUN_0014e7d0,,alta,1,RE_SFX.md:256,-> FUN_0014E7D0 per-vehicle impact accumulator + emitter choice:
+0x0014ECA0,0x0014E960,FUN_0014e960,,alta,1,RE_SFX.md:253,-> FUN_0014E960 collision-EVENT sound dispatch: switches on the two
+0x0014EE40,0x0014EB00,FUN_0014eb00,,alta,1,RE_SFX.md:201,| `FUN_0014EB00` large panel deform | `CARPARTLDE` (crashmod) | `+0x5E0` | 0.035 | 0.400 | 0.80 → 1.00 | 0.70 → 1.20 | 4 |
+0x0014EFF0,0x0014ECB0,FUN_0014ecb0,,alta,1,RE_SFX.md:202,| `FUN_0014ECB0` medium panel deform | `CARPARTMDE` (crashmod) | `+0x5F8` | 0.050 | 0.300 | 0.60 → 1.00 | 0.80 → 1.20 | 7 |
+0x0014F1E0,0x0014EEA0,FUN_0014eea0,,alta,3,RE_SFX.md:197,| `FUN_0014EEA0` car-vs-world | `IMPACTWORL` (crashmod) | `+0x6A0` | 6 | 22 | 0.20 → 0.60 | 0.80 → 1.10 | 20 + rand%20 | || FUN_00185360 -> FUN_0014D0F0 -> FUN_0014EEA0 (IMPACTWORL) / FUN_0014F130
+0x0014F470,0x0014F130,FUN_0014f130,,alta,5,RE_SFX.md:196,| `FUN_0014F130` crash-mode fatal impact | `IMPACTFATA` (crashmod) | `+0x6E8` | 2 | 10 | 0.80 → 1.00 | 0.90 → 1.30 | 20 | || | `FUN_001516C0` explosion | `EXP` (crashmod) x2 | — | also fires `FUN_0014D5F0` and `FUN_0014F130` at impulse `100000.0` `[C]` |
+0x0014F720,0x0014F3E0,FUN_0014f3e0,,alta,3,RE_SFX.md:85,"`FUN_0014F3E0` (IMPACTNUDG) as the reference, with `ESI` = the per-racecar || | `FUN_0014F3E0` car-vs-car, victim alive | `IMPACTNUDG` (crashmod) | `+0x6D0` | 700 | 4000 | 0.25 → 0.80 | 0.70 → 1.10 | 20 + rand%20 |"
+0x0014F9D0,0x0014F690,FUN_0014f690,,alta,2,RE_SFX.md:195,"| `FUN_0014F690` car-vs-car, victim wrecked | `IMPACTFATA` (crashmod) | `+0x700` | 100 | 5000 | 0.30 → 1.00 | 0.75 → 1.05 | 20 | || victim +0x210 != 0 -> FUN_0014F690 (IMPACTFATA)"
+0x0014FF70,0x0014FC30,FUN_0014fc30,,alta,1,RE_NOTES.md:1477,"init) + FUN_0014FC30(rec+0x204+0x30, 100.0)."
+0x0014FFC0,0x0014FC80,FUN_0014fc80,,alta,1,RE_SFX.md:203,| `FUN_0014FC80` large panel detach | `CARPARTLRE` (crashmod) | `+0x610` | 99 | 100 | 0.12 | 0.80 → 1.20 | 4 |
+0x001501A0,0x0014FE60,FUN_0014fe60,,alta,1,RE_SFX.md:204,| `FUN_0014FE60` medium panel detach | `CARPARTMRE` (crashmod) | `+0x628` | 99 | 100 | 0.50 | 0.80 → 1.20 | 7 |
+0x00150380,0x00150040,FUN_00150040,,alta,1,RE_SFX.md:205,| `FUN_00150040` loose large panel vs world | `CARPARTLPR` (crashmod) | `+0x640` | 800 | 1500 | 0.10 → 0.50 (x0.5) | 0.80 → 1.10 | 15 |
+0x001505A0,0x00150260,FUN_00150260,,alta,1,RE_SFX.md:206,| `FUN_00150260` loose medium panel vs world | `CARPARTMPR` (crashmod) | `+0x660` | 800 | 5000 | 0.10 → 0.50 (x0.5) | 0.80 → 1.10 | 10 |
+0x001507C0,0x00150480,FUN_00150480,,alta,2,RE_SFX.md:207,| `FUN_00150480` loose wheel vs world | `CARPARTWPR` (crashmod) | `+0x680` | 1000 | 2500 | 0.70 → 1.00 | 0.80 → 1.20 | 5 |
+0x00150ED0,0x00150B90,FUN_00150b90,,alta,2,RE_SFX.md:225,"| `FUN_00150B90` kerb strike | `KURBBOUNCE` (crashmod) | — | cooldown `+0x60 = 5`; needs a live viewport list, not captured `[S]` | || FUN_0014C880 -> FUN_00150B90 / FUN_00151B70 kerb / steam"
+0x00151080,0x00150D40,FUN_00150d40,game_engine,alta,5,RE_MASTER.md:546,"`FUN_00150D40` within 50.0 units (0x003B16B8); LAYER GATE = the divisor: || | `FUN_00150D40` | the trigger, called from the impact router `FUN_0014D0F0` @`0x0014D20B` |"
+0x001511C0,0x00150E80,_RwIm3DRenderPrimitive,game_engine,alta,5,RE_CRASHFM.md:576,"`FUN_00150E80`, the bed's state machine, only ever touches its own two layer || | `FUN_00150E80` | the per-frame driver, called from `FUN_0014C880` @`0x0014CDC5`/`0x0014CDE5` |"
+0x00151720,0x001513E0,FUN_001513e0,game_engine,alta,1,RE_MUSIC.md:417,"`FUN_001513E0` builds, instead of the global set — the extracted"
+0x001517D0,0x00151490,FUN_00151490,,alta,2,RE_NOTES.md:2067,"tail FUN_00151490(&DAT_0040F270, mag) = the FX/sound spawn || | `FUN_00151490` air ram | `AIRRAM` (crashmod) | — | `[S]` |"
+0x00151A00,0x001516C0,FUN_001516c0,,alta,2,RE_SFX.md:227,| `FUN_001516C0` explosion | `EXP` (crashmod) x2 | — | also fires `FUN_0014D5F0` and `FUN_0014F130` at impulse `100000.0` `[C]` |
+0x00151EB0,0x00151B70,__rwXbCameraBeginUpdate,game_engine,alta,2,RE_SFX.md:228,| `FUN_00151B70` radiator steam | `STEAMRADAT` (crashmod) | — | looping `[S]` | || FUN_0014C880 -> FUN_00150B90 / FUN_00151B70 kerb / steam
+0x00152200,0x00151EC0,FUN_00151ec0,,alta,1,RE_NOTES.md:2603,"| `0x001235A1`..`0x001235ED` | zero every wheel omega (`+0x87C + i*0xC0`), `FUN_00151EC0(&DAT_0040F270, veh)` unless `veh+0x215 == 1`, `veh+0x20E := 1`, and **skip `FUN_00123FD0`** (`jmp 0x123701` — the integrator still runs) |"
+0x00152500,0x001521C0,FUN_001521c0,game_engine,alta,2,RE_SFX.md:224,| `FUN_001521C0` body scrape | `CARSCRAPLO` + `CARSCRAPHI` (crashmod) | crossfaded by the caller | both loops start together `[S]` | || FUN_0013EA20 -> FUN_0014B600 -> FUN_001521C0 scrape loops
+0x00153210,0x00152ED0,FUN_00152ed0,,alta,1,RE_MUSIC.md:79,"`FUN_00152ED0` (the ""apply music options"" path) refreshes one field of"
+0x00153270,0x00152F30,FUN_00152f30,,alta,1,RE_CRASHFM.md:509,
+0x00153570,0x00153230,FUN_00153230,game_engine,alta,2,RE_CRASHFM.md:401,| `FUN_00153230` start (state 9) | `b3_music_set_hold(0)` + `b3_music_skip()` |
+0x00153650,0x00153310,FUN_00153310,,alta,2,RE_CRASHFM.md:247,"case 0: FUN_00153310(); /* stop the music */ || | `FUN_00153310` stop (mode 4, case 0) | same call, same place |"
+0x001536D0,0x00153390,FUN_00153390,game_engine,alta,3,RE_CRASHFM.md:409,"else FUN_00153390() (advance the playlist) -> 3 || advances the playlist (`FUN_00153390`) *before* the line, and state 9 starts"
+0x001538C0,0x00153580,FUN_00153580,,alta,2,RE_CRASHFM.md:407,when expired: if FUN_00153580() < 20000 (song position) || just started — under 20000 on `FUN_00153580()` re-arms the cooldown instead.
+0x00153BD0,0x00153890,FUN_00153890,,alta,1,RE_CRASHFM.md:405,2 music playing; when FUN_00153890() (song ended / cue) -> 0xB
+0x00153C10,0x001538D0,FUN_001538d0,,alta,1,RE_CRASHFM.md:402,0 music running; when FUN_001538D0() (music actually playing) -> 1
+0x00153E40,0x00153B00,FUN_00153b00,,alta,2,RE_CRASHFM.md:109,"> (`FUN_00153B00`, §4.2), walks it modulo `0x26`, and partitions the bank into || - **Constructor `FUN_00153B00`** fills it with the identity `0,1,…,0x25`:"
+0x00153F20,0x00153BE0,FUN_00153be0,,alta,3,RE_CRASHFM.md:283,"`+0x610` in exactly three places** — `FUN_00153BE0:0x153CCA` (boot, once) || `FUN_00153BE0:0x153DC4` derives everything from one user setting,"
+0x00154190,0x00153E50,FUN_00153e50,,alta,1,RE_CRASHFM.md:221,"(`Radio::SetMode`) [C], and the per-frame driver `FUN_00153E50` dispatches on"
+0x00154450,0x00154110,FUN_00154110,,alta,3,RE_CRASHFM.md:220,"The radio has a **mode** at `+0x5F8` set through `FUN_00154110` || `FUN_00154110` also swaps the music gain with the mode: modes **4, 5 and 6 get"
+0x001545B0,0x00154270,FUN_00154270,,alta,2,RE_CRASHFM.md:249,case 4: FUN_00154270(); /* start the ident */
+0x00154690,0x00154350,FUN_00154350,,alta,1,RE_CRASHFM.md:419,0xC crash-cinema hold: wait out FUN_00154350() -> 0xB
+0x001546F0,0x001543B0,FUN_001543b0,game_engine,alta,2,RE_CRASHFM.md:404,"NEXT ident (FUN_001543B0); start/park the music -> 2 || `FUN_001543B0` builds the jingle path with the `""%s%s%d.awd""` format found at"
+0x00154800,0x001544C0,FUN_001544c0,,alta,5,RE_CRASHFM.md:227,"| 1, 2 | `FUN_001544C0` | — | frontend / menus | || The sub-event field `+0x5FC`, which `FUN_001544C0` switches on (cases 0/1/2 vs"
+0x00154B40,0x00154800,FUN_00154800,,alta,6,RE_CRASHFM.md:229,"| 4 | `FUN_00154800` | `FUN_00155590` | loading / attract | || **`FUN_00154800`, the mode 4 machine, has no cooldown gate at all.** Its"
+0x00154DB0,0x00154A70,FUN_00154a70,,alta,9,RE_CRASHFM.md:230,| **5** | **`FUN_00154A70`** | **`FUN_001554A0`** | **in race** | || and `FUN_00154A70:0x154C5F` / `:0x154EF9` (after a line). No mode change
+0x001553A0,0x00155060,FUN_00155060,game_engine,alta,2,RE_CRASHFM.md:205,"else if ((rng() & 7) == 0) FUN_00155060(trk, path); /* region bank */ || `FUN_00155060` picks the region bank (`DJAS`/`DJEU`/`DJUS`) via"
+0x001553F0,0x001550B0,FUN_001550b0,game_engine,alta,11,RE_CRASHFM.md:77,"- **Per-track race banks**: built by `FUN_001550B0` (§2.1) as || > three ranges that sum to exactly 38 (`FUN_001550B0`, §2.1). The disc's entry"
+0x00155520,0x001551E0,FUN_001551e0,game_engine,alta,5,RE_CRASHFM.md:142,### 2.2 `FUN_001551E0` — the game-mode intro bank [C] || case 0xF: FUN_001551E0(path); lo = hi = 0; break; /* 1/16 mode intro */
+0x00155710,0x001553D0,FUN_001553d0,,alta,1,RE_CRASHFM.md:347,- **`FUN_001553D0`** re-seeds the cursor and shuffles:
+0x00155760,0x00155420,FUN_00155420,,alta,1,RE_CRASHFM.md:400,pick the next song (FUN_00155420) unless one is already queued
+0x001557E0,0x001554A0,FUN_001554a0,game_engine,alta,5,RE_CRASHFM.md:178,"**`FUN_001554A0`** — the idle / between-songs selector, called from the in-race || | **5** | **`FUN_00154A70`** | **`FUN_001554A0`** | **in race** |"
+0x001558D0,0x00155590,FUN_00155590,,alta,4,RE_CRASHFM.md:193,**`FUN_00155590`** — the loading/attract selector: || | 4 | `FUN_00154800` | `FUN_00155590` | loading / attract |
+0x00155970,0x00155630,FUN_00155630,,alta,2,RE_CRASHFM.md:201,**`FUN_00155630`** — the results/post-race selector: || `FUN_001554A0` / `FUN_00155590` / `FUN_00155630`; the pick itself is a
+0x00155A00,0x001556C0,FUN_001556c0,,alta,2,RE_CRASHFM.md:350,FUN_001556C0(); /* Fisher-Yates over the table */ || - **`FUN_001556C0`** is a textbook Fisher-Yates using the same PRNG:
+0x00156310,0x00155FD0,FUN_00155fd0,,alta,1,RE_SFX.md:278,FUN_00155FD0 -> FUN_00156300 near-miss whoosh
+0x00156640,0x00156300,FUN_00156300,,alta,2,RE_SFX.md:230,| `FUN_00156300` near-miss whoosh | `STATICPASS` (generic) | — | `[S]` | || FUN_00155FD0 -> FUN_00156300 near-miss whoosh
+0x00156740,0x00156400,B3Main,game_engine,alta,1,PHYSICS_GLUE_LEDGER.md:1301,`FUN_00156400` -> `FUN_000165F0` -> `FUN_00017060` -> `FUN_001AA720`
+0x00156850,0x00156510,FUN_00156510,,alta,1,PHYSICS_GLUE_LEDGER.md:1205,"Retail DOES have a box-hull builder, `FUN_00156510` (8 verts, 6 axis planes"
+0x00157830,0x001574F0,FUN_001574f0,game_engine,alta,2,RE_BGD.md:63,"to `""tracks/<REG>/<Cn>_<Vn>/""` built by `FUN_001574f0` from the packed || * **Track directory** — `FUN_001574F0` builds `tracks/<REG>/<Cn>_<Vn>/`"
+0x001578E0,0x001575A0,FUN_001575a0,,alta,1,RE_FRONTEND.md:1408,0x00079797 CALL FUN_001575A0 (ESI=0x4D3000) ; -> flagsA[i] != 0
+0x00157930,0x001575F0,FUN_001575f0,,alta,1,RE_FRONTEND.md:1537,"* **Read** — `FUN_0001BCC0(id_lo, id_hi)`: `FUN_001575F0(id) < 0 → 0`,"
+0x00157970,0x00157630,FUN_00157630,,alta,1,RE_FRONTEND.md:1411,0x000797B1 CALL FUN_00157630 ; region from id[0]
+0x00158930,0x001585F0,FUN_001585f0,,alta,1,RE_FRONTEND.md:1554,"event-name}` — read by `FUN_001585F0(i, ?, locked)`, which returns `+0`"
+0x00158950,0x00158610,FUN_00158610,,alta,1,RE_FRONTEND.md:1568,"`FUN_00158610(id)` linear-searches `DAT_0039E880`, ten packed u64 event"
+0x00158980,0x00158640,FUN_00158640,,alta,1,RE_FRONTEND.md:1538,"else `i = FUN_00158640(id)`, `i == -1 → 1`, else `DAT_0044D0CC[i]`."
+0x001589C0,0x00158680,FUN_00158680,,alta,1,RE_FRONTEND.md:1614,`FUN_00158680(i)` is the accessor for the third and returns Globalus 1258
+0x001589E0,0x001586A0,FUN_001586a0,,alta,1,RE_CRASHFM.md:210,`FUN_001586A0()` returning an index into `PTR_DAT_003EC8EC` [C].
+0x00158EB0,0x00158B70,FUN_00158b70,,alta,4,RE_BGD.md:332,calls FUN_00158B70 (0018B5EC); RIDX similarly comes from `+0x3CC/+0x3D0`. || executes FUN_00158B70 on each original TDESC under Unicorn. All ten checked
+0x00159000,0x00158CC0,FUN_00158cc0,,alta,2,PHYSICS_GLUE_LEDGER.md:926,"16-byte-point base, and `+0x10` row count. `FUN_00158CC0` relocates the first || point_base, count}`. `FUN_00158CC0` relocates 0x14-byte source descriptors"
+0x00159050,0x00158D10,FUN_00158d10,,alta,1,RE_BGD.md:367,"`FUN_00158D10` once per row, which relocates its internal pointers."
+0x00159120,0x00158DE0,FUN_00158de0,,alta,3,RE_AI.md:764,`FUN_00158DE0` proves that every index row is relocated from three || all three offsets are relative to the row itself. `FUN_00158DE0` adds the
+0x0015B9D0,0x0015B690,FUN_0015b690,,alta,1,RE_TAKEDOWN_FX.md:682,"| 15 | `+0x500` | `0x003AA118` | `0x0015B6D0` | `0x0015B750` | overlay, enabled by `FUN_0015B690` (`|= 0x8000`) |"
+0x0015D130,0x0015CDF0,FUN_0015cdf0,,alta,3,RE_TAKEDOWN_FX.md:20,"> `FUN_0015D170` / `FUN_0015D340` / `FUN_0015CDF0`)**. Ported 1:1 in || | 12 takedown director | **`FUN_0015EF20`, `FUN_0015F0A0`, `FUN_0015F270`, `FUN_0015CDF0`, `FUN_0015D340` executed** + image bytes | `DAT_004CFB20` listener wiring (`0x001674E3` → `FUN_00168490`), Mode 1 geometry/angle/FOV constants at literal addresses, 8 exe"
+0x0015D4B0,0x0015D170,FUN_0015d170,game_vtable,alta,1,RE_TAKEDOWN_FX.md:20,> `FUN_0015D170` / `FUN_0015D340` / `FUN_0015CDF0`)**. Ported 1:1 in
+0x0015D680,0x0015D340,FUN_0015d340,game_vtable,alta,3,RE_TAKEDOWN_FX.md:20,"> `FUN_0015D170` / `FUN_0015D340` / `FUN_0015CDF0`)**. Ported 1:1 in || | 12 takedown director | **`FUN_0015EF20`, `FUN_0015F0A0`, `FUN_0015F270`, `FUN_0015CDF0`, `FUN_0015D340` executed** + image bytes | `DAT_004CFB20` listener wiring (`0x001674E3` → `FUN_00168490`), Mode 1 geometry/angle/FOV constants at literal addresses, 8 exe"
+0x0015E3A0,0x0015E060,FUN_0015e060,game_vtable,alta,1,RE_TAKEDOWN_FX.md:962,| `[mode+0x24]` | yaw-tracking gate (`FUN_0015E060` @ `0x0015E072` sets it to 1) |
+0x0015E890,0x0015E550,FUN_0015e550,game_engine,alta,12,RE_MASTER.md:513,"- Chase camera = director mode 2 (`FUN_0015E550`): offset (0, 0.95, −6.8), || That is decisive, because `FUN_0015E550`'s blend exponent is"
+0x0015F260,0x0015EF20,FUN_0015ef20,,alta,4,RE_TAKEDOWN_FX.md:18,"> (`t = 2.5 s`) drive **Mode 1 (Takedown Camera, `FUN_0015EF20` / || | 12 takedown director | **`FUN_0015EF20`, `FUN_0015F0A0`, `FUN_0015F270`, `FUN_0015CDF0`, `FUN_0015D340` executed** + image bytes | `DAT_004CFB20` listener wiring (`0x001674E3` → `FUN_00168490`), Mode 1 geometry/angle/FOV constants at literal addresses, 8 exe"
+0x0015F3E0,0x0015F0A0,FUN_0015f0a0,game_vtable,alta,3,RE_TAKEDOWN_FX.md:19,"> `FUN_0015F0A0` / `FUN_0015F270`)** through **Mode 10 (Camera Blender, || | 12 takedown director | **`FUN_0015EF20`, `FUN_0015F0A0`, `FUN_0015F270`, `FUN_0015CDF0`, `FUN_0015D340` executed** + image bytes | `DAT_004CFB20` listener wiring (`0x001674E3` → `FUN_00168490`), Mode 1 geometry/angle/FOV constants at literal addresses, 8 exe"
+0x0015F5B0,0x0015F270,FUN_0015f270,game_vtable,alta,3,RE_TAKEDOWN_FX.md:19,"> `FUN_0015F0A0` / `FUN_0015F270`)** through **Mode 10 (Camera Blender, || | 12 takedown director | **`FUN_0015EF20`, `FUN_0015F0A0`, `FUN_0015F270`, `FUN_0015CDF0`, `FUN_0015D340` executed** + image bytes | `DAT_004CFB20` listener wiring (`0x001674E3` → `FUN_00168490`), Mode 1 geometry/angle/FOV constants at literal addresses, 8 exe"
+0x001609D0,0x00160690,FUN_00160690,,alta,1,RE_TAKEDOWN_FX.md:717,`mgr+0x2A80` (`FUN_00160690` hands one out keyed on the owner pair
+0x00160A50,0x00160710,FUN_00160710,,alta,1,RE_TAKEDOWN_FX.md:718,`racecar+0x1970/+0x1974`; released by `FUN_00160710`). Layout and the
+0x00160B80,0x00160840,FUN_00160840,game_camera,alta,2,RE_TAKEDOWN_FX.md:321,"* **`FUN_00160840`** — `Camera/Follow/`, `Camera/Look Back/`, || **Geometry — `FUN_00160840`**, per local player, at `mgr+0x28D0` and"
+0x00160ED0,0x00160B90,FUN_00160b90,game_physics,alta,3,RE_TAKEDOWN_FX.md:327,"* **`FUN_00160B90`** — the camera-shake spring system, cfg path || **Shake — `FUN_00160B90`**, one instance at `mgr+0x2C30`, 11 groups of"
+0x00161CD0,0x00161990,FUN_00161990,,alta,1,RE_TAKEDOWN_FX.md:758,"0x001AAA64 ADD EAX, 0x2C30 ; FUN_001AA990 -> unregistrar FUN_00161990"
+0x00162D70,0x00162A30,FUN_00162a30,,alta,1,RE_TAKEDOWN_FX.md:1423,- Wall raycast sweep (`FUN_00162A30` at `0x0015F3BE`): sweeps from `veh_pos`
+0x00162DD0,0x00162A90,FUN_00162a90,,alta,4,RE_TAKEDOWN_FX.md:948,"the low-speed camera-collision probe `FUN_00162A90` @ `0x0015EEEF` is || runs the camera-collision probe `FUN_00162A90`, fed a point"
+0x00163520,0x001631E0,FUN_001631e0,,alta,1,RE_TAKEDOWN_FX.md:1413,- Ground clearance check (`FUN_001631E0` at `0x0015F1AD`): probes
+0x001652F0,0x00164FB0,FUN_00164fb0,,alta,1,PHYSICS_GLUE_LEDGER.md:1401,- `FUN_00164FB0(dt)` x2 @0x001AA8E8/@0x001AA8F7: Local player viewport and audio listener update
+0x00167560,0x00167220,FUN_00167220,,alta,1,RE_TAKEDOWN_FX.md:757,"0x00167273 LEA EAX,[EDX + 0x2C30] ; FUN_00167220 -> registrar FUN_00160B90"
+0x001677F0,0x001674B0,FUN_001674b0,,alta,2,RE_TAKEDOWN_FX.md:627,"The camera is a separate C++ object, built by `FUN_001674B0` and || * Immediately after `FUN_001B4170` zeroes `+0x04` inside `FUN_001674B0`,"
+0x00167C80,0x00167940,FUN_00167940,,alta,4,RE_NOTES.md:2850,and `FUN_00167940`'s 20-mode dispatch chooses per mode || `ticks * DAT_0060EA1C` — the **dilated** per-frame dt — and `FUN_00167940`'s
+0x00167FD0,0x00167C90,FUN_00167c90,,alta,1,RE_TAKEDOWN_FX.md:658,"Disable — `FUN_00167C90(index)`: `vtbl[+0x0C]`, clear the bit."
+0x00168020,0x00167CE0,FUN_00167ce0,,alta,8,RE_TAKEDOWN_FX.md:655,"Switch — `FUN_00167CE0(index)`: deactivate every set bit (calling each || (`0x001693C6..0x001693E7`, then `FUN_00167CE0(0x11)`)."
+0x001686A0,0x00168360,FUN_00168360,,alta,2,RE_TAKEDOWN_FX.md:700,"| 7 | `0x00168516` | toggles the player view: `+0xC3C = 5` or `2` (with `DAT_004AE1DD`), then `FUN_00168360` | || `FUN_00168360` is the view applier: `if (+0xC3C == 2) FUN_00167CE0(2)"
+0x001697D0,0x00169490,FUN_00169490,,alta,2,RE_AI.md:897,"functions, `FUN_00169490`/`FUN_00169540`, and it is now fully recovered. || exactly the `+0x21`, `+0x22`, `+0x48` fields `FUN_00169490` initialises."
+0x00169880,0x00169540,FUN_00169540,,alta,7,RE_AI.md:865,"+0x2419` (`FUN_00169540` family, params fully known); `FUN_0016C450` avoidance; || functions, `FUN_00169490`/`FUN_00169540`, and it is now fully recovered."
+0x00169F10,0x00169BD0,FUN_00169bd0,,alta,2,RE_AI.md:995,"| 0 | idle | `FUN_00169BD0` picks a target → `+0x21 = 1`, state 1 for `Max. time to try and get into slamming position` = **30 s** | || ### 14.3 Target selection — `FUN_00169BD0` [C]"
+0x0016A0B0,0x00169D70,FUN_00169d70,,alta,2,RE_AI.md:1054,* `+0x40` = `FUN_00169D70` — **can we slam right now**: || * The lateral spread that makes the gate `FUN_00169D70` open often — retail
+0x0016A1C0,0x00169E80,FUN_00169e80,,alta,2,RE_AI.md:999,"| 4 | slam | `+0x22 = 1`, `rc+0x1BF1 = 1`, `FUN_00169E80` each frame; on expiry the abandon fork | || state 4 (SLAM), FUN_00169E80 @0x0016A057:"
+0x0016A3E0,0x0016A0A0,FUN_0016a0a0,,alta,2,RE_AI.md:996,"| 1 | approach | `FUN_0016A950` retaliation first; `+0x22 = +0x42`; if `+0x40` (can slam) → the fork; else `FUN_0016A0A0` positioning aim, and if `+0x41` → state 7 for `(BlockMax−BlockMin)×aggression + BlockMin` | || state 1/2 (positioning), FUN_0016A0A0 @0x0016A170:"
+0x0016A650,0x0016A310,FUN_0016a310,,alta,1,RE_AI.md:1000,| 5 | cooldown | on expiry `FUN_0016A310` → idle |
+0x0016A6A0,0x0016A360,FUN_0016a360,,alta,1,RE_AI.md:1094,Every one of them gates its `+0x20` through `FUN_0016A360`: the physics
+0x0016A720,0x0016A3E0,FUN_0016a3e0,,alta,1,RE_AI.md:1060,"* `+0x41` = `FUN_0016A3E0` — block range: `|Δmph| <= 20`, and we are ahead by"
+0x0016A820,0x0016A4E0,FUN_0016a4e0,,alta,2,RE_AI.md:1002,"| 7 | block | `+0x22 = 0`, `+0x21 = 1`; `FUN_0016A4E0` block aim; if it fails or the timer expired → state 1; **every exit of state 7 lands on `0x00169B78`, so it always reports `blocked`** | || state 7 (block), FUN_0016A4E0 @0x0016A4FC:"
+0x0016A960,0x0016A620,FUN_0016a620,,alta,1,RE_AI.md:1063,* `+0x42` = `FUN_0016A620` — hold the target's exact speed: not
+0x0016AB10,0x0016A7D0,FUN_0016a7d0,,alta,3,RE_AI.md:991,`FUN_0016A7D0` (measure) run every frame before the switch. || aggro+0x48 = target ; FUN_0016A7D0() ; return 1
+0x0016AB70,0x0016A830,FUN_0016a830,,alta,1,RE_AI.md:1224,* `FUN_0016A830`'s arming of the rubbed-blind timer (it calls the RNG
+0x0016AC00,0x0016A8C0,FUN_0016a8c0,,alta,2,RE_AI.md:990,"Then `FUN_0016A8C0` (blind timer), the victim-wrecked abort, and"
+0x0016AC90,0x0016A950,FUN_0016a950,,alta,2,RE_AI.md:996,"| 1 | approach | `FUN_0016A950` retaliation first; `+0x22 = +0x42`; if `+0x40` (can slam) → the fork; else `FUN_0016A0A0` positioning aim, and if `+0x41` → state 7 for `(BlockMax−BlockMin)×aggression + BlockMin` | || * `racecar+0x1650` (the designated rival `FUN_0016A950` retaliates against) —"
+0x0016AE00,0x0016AAC0,FUN_0016aac0,,alta,11,RE_AI.md:563,"FUN_0016AAC0 arbitrate: FUN_00175B10 (target follower, nav graph) || `FUN_0016AAC0`'s risk arbitration numerics; the source of `racecar+0x1904`."
+0x0016B130,0x0016ADF0,FUN_0016adf0,,alta,5,RE_AI.md:566,"-> FUN_0016ADF0 / FUN_0016AE20 commit AI+0x770, AI+0x784 || | **+0x470** | **+0x720** | +0x2120 | the avoidance **direction** — what `FUN_0016ADF0` commits |"
+0x0016B160,0x0016AE20,FUN_0016ae20,,alta,8,RE_AI.md:566,"-> FUN_0016ADF0 / FUN_0016AE20 commit AI+0x770, AI+0x784 || ### 9.1 `FUN_0016AE20` — direction and time-to-target"
+0x0016B1E0,0x0016AEA0,FUN_0016aea0,,alta,1,RE_AI.md:1368,FUN_0016AEA0 ; FUN_0016AF10 # aggression channels (section 14)
+0x0016B250,0x0016AF10,FUN_0016af10,,alta,3,RE_AI.md:903,"other side: `FUN_0016AF10` reads `AI+0x191`, `AI+0x192`, `AI+0x1B8`, which are || **2. Speed.** `FUN_0016AF10` (called by the arbitrator `FUN_0016AAC0`"
+0x0016B310,0x0016AFD0,CB3AIAttribs__Register,game_vehicle,alta,4,RE_AI.md:267,## 1. The AI parameter registrar — FUN_0016AFD0 [C] || `FUN_0016AFD0` is the AI config constructor + registrar. It is called from
+0x0016C790,0x0016C450,FUN_0016c450,,alta,11,RE_AI.md:564,"+0x2419` (`FUN_00169540` family, params fully known); `FUN_0016C450` avoidance; || gets it from the nav-graph lane offsets and `FUN_0016C450` avoidance"
+0x0016C7F0,0x0016C4B0,FUN_0016c4b0,,alta,5,RE_AI.md:1260,"| +0x440/+0x441/+0x442 | +0x6F0.. | | the CAR'S OWN FOOTPRINT: strip count / high / low. `FUN_00170100` sets them to `128 +- 5*half_extent` — this is **not** a road-wide band, and every aggregate in `FUN_0016C4B0` is taken over it (corrected 2026-08-20) | || ### 15.4 The chooser — `FUN_0016C4B0` [C]"
+0x0016D630,0x0016D2F0,FUN_0016d2f0,,alta,2,RE_AI.md:1278,"`FUN_0016D2F0 @0x0016D32F` resets three parallel 256-entry arrays every || | 4 | **AVOIDANCE** | **`FUN_0016C450`** → `FUN_0016D2F0` + `FUN_0016C4B0` | `AI+0x720` dir, `AI+0x734` tt, `AI+0x738` speed, `AI+0x740..0x74C` risks, `AI+0x75C` state | **PORTED this pass** — §15.2-15.4 law, real parameters; strip source is harness route + co"
+0x0016E920,0x0016E5E0,FUN_0016e5e0,,alta,1,RE_AI.md:1306,"| `FUN_0016EC70` | **TRAFFIC and every other physics vehicle**: the global list `DAT_00731E90[]` (`DAT_00731F9C` entries) | uses `v+0xBC` speed and `v+0x204` frame — a swept forecast. **No distance discard**: the only cuts are `abs(dy) <= ""Vert dist to discard"
+0x0016ED80,0x0016EA40,FUN_0016ea40,,alta,2,RE_AI.md:1304,"| `FUN_0016EA40` | **the other RACECARS** | the `DAT_0073A1A8[]` table, `DAT_0073A19C` entries; gated on `racecar+0x134C != 0`; skips wrecked (`+0x18FA`), the aggression target (`+0x1BB8`), and cars in a takedown cinematic (`+0x27D8`) | || | 4b | racecar stamper | `FUN_0016EA40` | type-2 strips | ported [C law] |"
+0x0016EEA0,0x0016EB60,FUN_0016eb60,,alta,3,RE_AI.md:1305,"| `FUN_0016EB60` | **TRAFFIC** | per-slot proximity list: counts `byte[0x649B36 + slot]`, indices `byte[0x6499F8 + slot*0x19 + i]`, records `0x625FB0 + idx*0x180` | || | 4c | traffic stamper | `FUN_0016EB60` | type-3 strips | ported [C law] |"
+0x0016EFB0,0x0016EC70,FUN_0016ec70,,alta,2,RE_AI.md:1306,"| `FUN_0016EC70` | **TRAFFIC and every other physics vehicle**: the global list `DAT_00731E90[]` (`DAT_00731F9C` entries) | uses `v+0xBC` speed and `v+0x204` frame — a swept forecast. **No distance discard**: the only cuts are `abs(dy) <= ""Vert dist to discard || | 4d | vehicle-list stamper | `FUN_0016EC70` | swept strips | folded into 4b/4c |"
+0x0016F340,0x0016F000,FUN_0016f000,,alta,1,RE_AI.md:1326,aim = FUN_0016F000() + road_fwd*... # straight on
+0x0016F740,0x0016F400,FUN_0016f400,,alta,1,RE_AI.md:1262,"| +0x444 / +0x448 / +0x44C | | | road **width** (not half-width) / the car's distance from the LEFT edge / from the RIGHT edge. `strip(p) = (int)((dot(p - right, axis) - lat_right) * 5) + 128`, proved by executing `FUN_0016F400`; the origin cancels, so only th"
+0x0016FA00,0x0016F6C0,FUN_0016f6c0,,alta,4,RE_AI.md:1303,"| `FUN_0016F6C0` | **road / no-go edges** | walks route nodes ahead; node 0 uses `Hard No Go offset {distance,time}` (200 m / 0 s), node k uses `Soft No Go offset {distance,time}` + k × `Extra softNoGo offset {dist,time} for future` (101 + 5k m, 2.5 + 0.08k s) || | 4a | road no-go stamper | `FUN_0016F6C0` | type-6 strips from the Soft/Hard No Go params | ported in shape: HARD no-go = barrier rays on the real collision mesh; SOFT no-go = the other carriageway at `AVOID: Soft No Go offset time` (2.5 s), its boundary deri"
+0x0016FE90,0x0016FB50,FUN_0016fb50,,alta,4,RE_AI.md:1286,"`FUN_0016FB50` (the arbitrator's ""risk at this world position"" query) is the || r_here = FUN_0016FB50(car position) # risk at our own strip"
+0x00170010,0x0016FCD0,FUN_0016fcd0,,alta,2,RE_AI.md:1290,| 4e | world→strip query | `FUN_0016FB50` / `FUN_0016FCD0` | risk at a position | ported (risk at the strip) [C] |
+0x00170440,0x00170100,FUN_00170100,,alta,1,RE_AI.md:1260,"| +0x440/+0x441/+0x442 | +0x6F0.. | | the CAR'S OWN FOOTPRINT: strip count / high / low. `FUN_00170100` sets them to `128 +- 5*half_extent` — this is **not** a road-wide band, and every aggregate in `FUN_0016C4B0` is taken over it (corrected 2026-08-20) |"
+0x001705A0,0x00170260,FUN_00170260,,alta,1,RE_AI.md:1261,| +0x000 / +0x010 / +0x020 / +0x030 | | | LEFT edge point / RIGHT edge point (the frame ORIGIN) / the car's world position / the unit right→left axis with y forced to 0 (`FUN_00170260`) |
+0x00170930,0x001705F0,FUN_001705f0,,alta,7,RE_AI.md:503,`FUN_001705F0` (navigator ctor) plants aggregate back-pointers: || 1 unconditionally; its non-wrapped path only accepts type 4. `FUN_001705F0`
+0x00170B60,0x00170820,FUN_00170820,game_vtable,alta,16,PHYSICS_GLUE_LEDGER.md:58,"> driver `FUN_00170820` is ported (`src/burnout3_ai.c`, section 16, transcribed || `FUN_00170820`, released by `FUN_0018CB60`)."
+0x00170D30,0x001709F0,FUN_001709f0,,alta,2,RE_AI.md:702,"`racecar+0x19C0..+0x19DC`, then `FUN_00179760` + `FUN_001709F0` (place the || | 42 | The reset itself | teleport to the nearest route point | `FUN_001714F0`: set node `+0x18D0` (wrapped by `DAT_0073A188`), re-walk the section links, **zero the physics accumulators `v+0xF0..+0x13C`** (force/torque/impulse/push-out) and the direction vect"
+0x00170E70,0x00170B30,FUN_00170b30,game_vtable,alta,7,RE_AI.md:661,"### 9.6 `FUN_00170B30` — §4's mover, identified || missed, `FUN_00170B30` (gap `0x00170B29..0x001711B0`), reached through the"
+0x001714F0,0x001711B0,FUN_001711b0,,alta,3,PHYSICS_GLUE_LEDGER.md:888,"`FUN_001711B0` @0x00171456 (60 consecutive ticks of progress delta in || `FUN_00170820` also runs `FUN_001711B0`, `FUN_001712E0`, and, after more than"
+0x00171620,0x001712E0,FUN_001712e0,,alta,5,RE_AI.md:692,"* **Off-world**: `FUN_001712E0` interpolates the road height at the current || `FUN_00170820` also runs `FUN_001711B0`, `FUN_001712E0`, and, after more than"
+0x00171830,0x001714F0,FUN_001714f0,,alta,15,PHYSICS_GLUE_LEDGER.md:829,"relaunch are recovered (`FUN_001714F0` place + `FUN_001204C0` speed, || (−5.0 `[0x003B16E4]`, −1.0 `[0x003B16C0]`] -> `FUN_001714F0(seg−8, 0)`), has"
+0x00171A10,0x001716D0,FUN_001716d0,,alta,1,RE_AI.md:1049,"* `+0x38` = `FUN_001716D0` = `|dot(own.pos − targ.pos, normalize(flatten(own.right)))|`"
+0x00171AF0,0x001717B0,FUN_001717b0,,alta,2,RE_AI.md:1051,"* `+0x3C` = `FUN_001717B0` = `−dot(own.pos − targ.pos, normalize(flatten(own+0x18E0)))` || rel = FUN_001717B0(own, target) ; + = target ahead"
+0x00171D50,0x00171A10,FUN_00171a10,,alta,4,RE_AI.md:559,"cinematic hands the wheel to via `racecar+0x27D8`) → `FUN_00171A10`: || `FUN_00170820` → `FUN_00171A10`, per AI car, per frame:"
+0x00171F20,0x00171BE0,FUN_00171be0,,alta,5,RE_AI.md:569,"FUN_00171BE0 drift decision (""Angle at which drift is started"") || written by **`FUN_00171BE0`** (§14.7). `src/burnout3_ai.h` carries the"
+0x001720D0,0x00171D90,FUN_00171d90,,alta,5,RE_AI.md:571,with a further 2 s re-arm lockout); `FUN_00171D90` latches `AI+0xA19` — the || `FUN_00171D90` then latches: window still armed → `AI+0xA18 = 1`; `AI+0xA18`
+0x00172170,0x00171E30,FUN_00171e30,,alta,8,RE_AI.md:516,* `racecar+0x23C0` = `AI+0x9C0` — written by **`FUN_00171E30`** || FUN_00171E30 -> AI+0x9C0 target steering angle
+0x00172830,0x001724F0,FUN_001724f0,,alta,12,RE_AI.md:517,* `racecar+0x23C4` = `AI+0x9C4` — written by **`FUN_001724F0`** || ### 9.4 `FUN_001724F0` — the target speed
+0x00172BB0,0x00172870,FUN_00172870,,alta,8,PHYSICS_GLUE_LEDGER.md:1183,"image**: reads @0x001727D3 and @0x00172937 (the consumer `FUN_00172870`, || `FUN_00172870` writes `[0x003B168C] = 1.0` on `racecar+0x2450 == 1`. [C]"
+0x00172F00,0x00172BC0,FUN_00172bc0,,alta,1,RE_AI.md:1862,"A = FUN_00172BC0() # per-section MIN speed; no section table -> ""Min speed"
+0x00173060,0x00172D20,FUN_00172d20,,alta,1,RE_AI.md:1864,"B = FUN_00172D20() # per-section MAX speed; no section table -> ""Top speed"
+0x001731C0,0x00172E80,FUN_00172e80,,alta,5,RE_AI.md:239,"> `FUN_00172E80`), so it is no longer GLUE; and `src/burnout3_ai_pace.h` no || ### 9.3 `FUN_00172E80` — the corner-speed law (§7's ""[S] interpolation shape"")"
+0x001732E0,0x00172FA0,FUN_00172fa0,,alta,10,RE_AI.md:519,* `racecar+0x2419` = `AI+0xA19` — written by **`FUN_00172FA0`** (aggression) || AI+0x9C4 = FUN_00172FA0(spd) # aggression speed match
+0x00173800,0x001734C0,FUN_001734c0,,alta,5,RE_AI.md:638,"AI+0x9C4 = FUN_001734C0(AI, AI+0x9C4) # catch-up || `FUN_001734C0` (catch-up) writes `AI+0x9DC = v+0x155C * 17.8816 + 17.8816`"
+0x001739D0,0x00173690,FUN_00173690,,alta,5,RE_AI.md:562,FUN_00173690 AI+0xA08 = Top speed mps (racing) || | 1 | hard speed cap | `FUN_00173690` | `AI+0xA08` = Top speed mps | ported (`b3_ai_params.top_speed_mps`) [C] |
+0x00173FA0,0x00173C60,FUN_00173c60,,alta,4,RE_AI.md:774,"table. `FUN_00173C60` scans its caller-supplied node count and rejects nodes || `FUN_00173C60` type-5 scan before `FUN_00178310`, previously omitted."
+0x00173FF0,0x00173CB0,FUN_00173cb0,,alta,1,RE_AI.md:730,route-selection byte. `FUN_00173CB0` is a separate selector helper with
+0x00174180,0x00173E40,FUN_00173e40,,alta,2,RE_AI.md:671,no-go offsets from `FUN_00173E40`/`FUN_00174610`/`FUN_00174680`; || | 3b | lateral no-go offsets | `FUN_00173E40` / `FUN_00174610` / `FUN_00174680` | node-relative no-go offsets used by 3 and by the OOR mover | not ported (nav graph) |
+0x00174390,0x00174050,FUN_00174050,,alta,2,RE_AI.md:732,* `FUN_00174050` classifies the car against that node's four-point XZ ribbon || `FUN_00174050` reports four ribbon half-space bits. `FUN_00175570` consumes
+0x00174950,0x00174610,FUN_00174610,,alta,2,RE_AI.md:671,no-go offsets from `FUN_00173E40`/`FUN_00174610`/`FUN_00174680`; || | 3b | lateral no-go offsets | `FUN_00173E40` / `FUN_00174610` / `FUN_00174680` | node-relative no-go offsets used by 3 and by the OOR mover | not ported (nav graph) |
+0x001749C0,0x00174680,FUN_00174680,,alta,2,RE_AI.md:671,no-go offsets from `FUN_00173E40`/`FUN_00174610`/`FUN_00174680`; || | 3b | lateral no-go offsets | `FUN_00173E40` / `FUN_00174610` / `FUN_00174680` | node-relative no-go offsets used by 3 and by the OOR mover | not ported (nav graph) |
+0x00174A30,0x001746F0,FUN_001746f0,,alta,1,RE_AI.md:784,current/next pair's four points is dotted with `FUN_001746F0`'s
+0x00174A80,0x00174740,FUN_00174740,,alta,3,RE_AI.md:742,"* `FUN_00174740` builds the forward direction from the two-point pairs at || retail graph, uses `FUN_00174740`'s four-pair forward difference for heading,"
+0x00174CA0,0x00174960,FUN_00174960,,alta,6,RE_AI.md:771,"`FUN_00174960` → `FUN_00175570` ribbon walk, and uses the selected A/B/C || That byte starts at `0xFF`, while `FUN_00174960`'s nearest-route fallback"
+0x00174DD0,0x00174A90,FUN_00174a90,,alta,2,RE_AI.md:748,"**Both terms under the factor are distances.** `X` is `FUN_00174A90` || it stubbed `FUN_00174A90` with a bare `RET`, which leaves XMM0 carrying"
+0x00174E30,0x00174AF0,FUN_00174af0,,alta,3,RE_AI.md:752,"`from > to`); `D` is `FUN_00174AF0` (@`0x00176204`), the projection inside || `FUN_00174AF0` approach projection and no-go outputs remain. `FUN_00178310`"
+0x00175030,0x00174CF0,FUN_00174cf0,,alta,3,RE_AI.md:727,"* `FUN_00174CF0` seeds missing/stale navigator state by scanning every || `FUN_00174960`; that routine seeds missing state with `FUN_00174CF0`, then"
+0x00175220,0x00174EE0,FUN_00174ee0,,alta,4,RE_AI.md:734,forward/reverse step through `FUN_00174EE0`; at a non-loop terminal that || guard. `FUN_00174EE0` honors local ±1 moves and wraps flagged sections; on
+0x001757F0,0x001754B0,FUN_001754b0,,alta,1,RE_TAKEDOWN_FX.md:1396,* Calls `FUN_001754B0` (`0x0015EFF3`) for the victim's lateral road
+0x001758B0,0x00175570,FUN_00175570,,alta,6,RE_AI.md:737,"alternate fallback. `FUN_00175570` applies them in priority `4,8,1,2` and || `FUN_00174960` → `FUN_00175570` ribbon walk, and uses the selected A/B/C"
+0x00175D50,0x00175A10,FUN_00175a10,,alta,2,RE_AI.md:800,"initializer `FUN_00175A10` starts `+0x1F0=1`, `+0x1F1=0`, `+0x1FC=2`, and || `FUN_00175A10 @0x00175A1F` — the target-follower constructor, `ESI` = the AI"
+0x00175E50,0x00175B10,FUN_00175b10,,alta,12,RE_AI.md:155,"* `FUN_00175B10` reconciles occupied and target ownership after `00176290`. || FUN_0016AAC0 arbitrate: FUN_00175B10 (target follower, nav graph)"
+0x001763D0,0x00176090,FUN_00176090,,alta,1,RE_TAKEDOWN_FX.md:623,
+0x00176490,0x00176150,FUN_00176150,,alta,3,RE_AI.md:745,"* `FUN_00176150` then produces `AI+0x1D0` as || | 3a | corner brake law | `FUN_00176150` | `AI+0x1D0` from `Dist to brake speed factor` | planner `u16 +6` is direct native m/s; the recovered interpolation is live, with `FUN_00174AF0`'s exact approach projection still GLUE |"
+0x001765D0,0x00176290,FUN_00176290,,alta,7,RE_AI.md:775,"with `(link+3 & 7) == 5`; `FUN_00176290` always passes `DX=1`, while its || than the `+0x27D8` route cursor. `FUN_00176290` retains navigator `+0x1D4/+0x1D8`"
+0x00176E30,0x00176AF0,FUN_00176af0,,alta,2,RE_AI.md:161,"* If no plan is found, `FUN_00176AF0` traverses forward links, then restarts || then publishes that record's A/B/C node window. `FUN_00176AF0` tests its"
+0x001775E0,0x001772A0,FUN_001772a0,,alta,5,RE_AI.md:159,occupied cursor. `FUN_001772A0` also has a second scan: when no upcoming || four-node forward difference. `FUN_001772A0`'s separate planning records are
+0x00178440,0x00178100,FUN_00178100,,alta,1,RE_AI.md:854,`FUN_00178100` obtains the car's lateral projection across the selected
+0x00178500,0x001781C0,FUN_001781c0,,alta,1,RE_AI.md:855,"node pair, clamps its factor to `0.4..0.6`, and `FUN_001781C0` returns"
+0x00178650,0x00178310,FUN_00178310,,alta,5,RE_AI.md:776,separate `FUN_00178310` call spans the target node through `+8`. Its register || `FUN_00174AF0` approach projection and no-go outputs remain. `FUN_00178310`
+0x00178860,0x00178520,FUN_00178520,,alta,1,RE_AI.md:799,retail code under Unicorn across this matrix. `FUN_00178520` is its one-node form. The
+0x00178900,0x001785C0,FUN_001785c0,,alta,1,RE_AI.md:814,successor admission also includes `FUN_001785C0`'s eight-node
+0x00178DE0,0x00178AA0,FUN_00178aa0,,alta,1,RE_AI.md:1376,"# takedown-cam variant via FUN_00178AA0 when racecar+0x1B61, x0.5"
+0x00179AA0,0x00179760,FUN_00179760,,alta,8,PHYSICS_GLUE_LEDGER.md:62,> The HEADLINE rollup naming all three as waiting on `FUN_00179760` is stale. || plus reset helper `FUN_00179760` places stalled/off-world cars ~3 nodes back along the `.bgd`
+0x00179FD0,0x00179C90,FUN_00179c90,,alta,1,RE_BOOSTFX.md:258,the camera/blur ramps `FUN_00179C90` / `FUN_00179FD0` consume (`+0x08` becomes
+0x0017A270,0x00179F30,FUN_00179f30,,alta,2,RE_BOOSTFX.md:158,"## 3. Size, colour and pool — `FUN_00179F30` [C] || `carObj+0x11B0` — exactly what `FUN_00179F30` reads:"
+0x0017A310,0x00179FD0,FUN_00179fd0,,alta,1,RE_BOOSTFX.md:258,the camera/blur ramps `FUN_00179C90` / `FUN_00179FD0` consume (`+0x08` becomes
+0x0017A430,0x0017A0F0,CB3Burn__RegisterStaticVariables,game_vehicle,alta,4,RE_AI.md:273,registrar FUN_0017A0F0). It writes the compiled defaults into the struct and || * **FUN_0017A0F0** registers the **5** `Boost Bar` params (0x3F72DC..0x3F7310).
+0x0017A660,0x0017A320,FUN_0017a320,,alta,1,RE_GAMEPLAY.md:54,* **FUN_00192320 / FUN_0017A320** are the matching unregister walkers.
+0x0017A700,0x0017A3C0,FUN_0017a3c0,,alta,2,RE_GAMEPLAY.md:223,"**Boost record** (racecar+0x119C; constructor **FUN_0017A3C0** proves every || After generic constructor `FUN_0017A3C0`, the Burning Lap initializer"
+0x0017A7C0,0x0017A480,FUN_0017a480,,alta,7,RE_BOOSTFX.md:226,"## 4. The level — `FUN_0017A480`'s tail [C] || * **Drain/stop** (`FUN_0017A480` head, EAX=racecar, ECX=record): while"
+0x0017A870,0x0017A530,FUN_0017a530,,alta,8,RE_AI.md:1145,"set → `FUN_0017A530(rc+0x11D0)` and `AI+0xA19 = 1`; otherwise || * **Award** (`FUN_0017A530`, ESI=record, arg=units; inlined at ~10 sites):"
+0x0017A8F0,0x0017A5B0,FUN_0017a5b0,,alta,6,RE_AI.md:407,FUN_0017A5B0. While boosting un-ramped (+0x11F1 clear) it sets +0x11EF — || through the verified `FUN_0017A5B0` gate.
+0x0017C510,0x0017C170,FUN_0017c170,,alta,1,RE_TD_RULES.md:215,"`0x00112959`, `FUN_0011BE50` @`0x0011C27F`, `FUN_0017C170` @`0x0017C4B6`,"
+0x0017D490,0x0017D0F0,FUN_0017d0f0,,alta,1,PHYSICS_GLUE_LEDGER.md:1387,The retail crash-director caller `FUN_0017D0F0` (`b3_crash_director_stage_zone`) and
+0x0017E3D0,0x0017E030,FUN_0017e030,,alta,1,RE_BGD.md:116,| +0x3AC | u32 | target count; `FUN_0017e030` computes `target - takedowns` remaining. Road Rage default = 15 takedowns | [C] |
+0x0017F1A0,0x0017EE00,FUN_0017ee00,,alta,2,RE_BOOSTFX.md:189,"`FUN_0017EE00` walks a three-entry table at `0x003A3E7C`: || `FUN_0017EE00`, which normalises it as a colour). It lives at"
+0x0017FAD0,0x0017F730,FUN_0017f730,,alta,4,RE_BOOSTFX.md:53,"## 1. The dispatcher — `FUN_0017F730` [C] || crashed -> stop the loop, no release GLUE (see §1: FUN_0017F730"
+0x00180950,0x001805B0,FUN_001805b0,,alta,1,RE_MASTER.md:361,"`FUN_001805B0` (×255, 510/s) toward `surfrow[0]·skid/[4]/[8]`, emitters"
+0x00183D80,0x001839E0,FUN_001839e0,,alta,1,RE_SFX.md:266,-> FUN_001839E0 / FUN_00183BD0 -> FUN_0014DDF0 per-track prop hits
+0x00183F70,0x00183BD0,FUN_00183bd0,,alta,3,RE_SFX.md:252,-> FUN_001839E0 / FUN_00183BD0 -> FUN_0014DDF0 per-track prop hits || collision-event record (`[ESI+0x20]` chain out of `FUN_00183BD0`); that field
+0x00185700,0x00185360,FUN_00185360,,alta,2,RE_SFX.md:268,FUN_00185360 -> FUN_0014D0F0 -> FUN_0014EEA0 (IMPACTWORL) / FUN_0014F130 || `FUN_00185360` (the chassis contact handler) hands every world contact to the
+0x001863D0,0x00186030,FUN_00186030,,alta,1,RE_SFX.md:269,FUN_00186030 -> FUN_0014D2C0 heavy world impact pair
+0x00187580,0x001871E0,FUN_001871e0,,alta,7,RE_BOOSTFX.md:30,"closed for type 8: type 8 IS the exhaust.** `FUN_001871E0` reads exactly || and `…,2` @`0x00179F5C`. `FUN_001871E0` turns it into the pool pointer with"
+0x00187D80,0x001879E0,FUN_001879e0,,alta,1,RE_CARFX.md:536,
+0x00187E60,0x00187AC0,FUN_00187ac0,,alta,1,RE_CARFX.md:536,
+0x00187F80,0x00187BE0,FUN_00187be0,,alta,3,RE_BOOSTFX.md:279,"`FUN_00042b00(&colour, 400.0f, size, 0.5f)` (`FUN_00187BE0`) is the reference. || `{""coronaglow"", ""coronaboost"", ""coronaboostred""}`; `FUN_00187BE0` hard-codes"
+0x00188010,0x00187C70,FUN_00187c70,,alta,3,RE_CARFX.md:69,"└─ FUN_0017F730 (0x0017F730) -> FUN_00187C70 light coronas || `FUN_00187C70` tests `0x10` before `0x08`, so a braking car draws the brake"
+0x00188C20,0x00188880,FUN_00188880,,alta,2,RE_CARFX.md:340,"FUN_00188880 (0x00188880) relocates +0x98..+0xA4 || `FUN_00188880` (`0x00188880`) does the relocation, for exactly four fields,"
+0x00188C90,0x001888F0,FUN_001888f0,,alta,4,RE_CARFX.md:337,"FUN_001888F0 (0x001888F0) the environment loader || (normalised in place by `FUN_001888F0`/`FUN_00011570`), y = −sin(round"
+0x00188FA0,0x00188C00,FUN_00188c00,,alta,1,RE_CARFX.md:343,"FUN_00188C00 @0x00188A40 (EAX = 0x0060E040, ECX = the loaded buffer)"
+0x001891B0,0x00188E10,FUN_00188e10,game_engine,alta,2,RE_POSTFX.md:143,"0x001AE46A FUN_00188E10 SKY PASS -> FUN_00032580 with modes 0, 1 <-- after opaque || `FUN_00188E10` (`0x00188E10`) issues `EBX = 0` then `EBX = 1`. Inside"
+0x001893E0,0x00189040,FUN_00189040,game_engine,alta,4,RE_POSTFX.md:141,0x001AE3EA FUN_00189040 SKY PASS -> FUN_00032580 with mode 6 <-- before the world || `FUN_00189040` (`0x00189040`) issues `EBX = 6` then `EBX = 5`;
+0x00189590,0x001891F0,FUN_001891f0,game_engine,alta,4,RE_MASTER.md:416,"`FUN_001891F0` rebuilds a 64×32 RT per frame (CreateTexture @0x001A9FFD → || | The LUT is regenerated per frame by `FUN_001891F0` from the 32×32 `gradients` source (pass 1 = a stretched column, pass 2 = a sun-glow band, pass 3 = a second column) | [C] for the draw calls, [S] for the pass-2/3 semantics |"
+0x00189A00,0x00189660,FUN_00189660,,alta,2,RE_POSTFX.md:307,azimuthal **sun-glow** band (`k` comes from `FUN_00189660`). **[S]** for the || and the second column pass. Needs `FUN_00189660` (which produces the sun
+0x0018A510,0x0018A170,FUN_0018a170,,alta,1,RE_SFX.md:279,
+0x0018B5F0,0x0018B250,FUN_0018b250,,alta,7,PHYSICS_GLUE_LEDGER.md:928,"point base to `+0x0C`; `FUN_0018B250` then seeds the runtime table from that || in **`FUN_0018B250`**, an async `.bgd` loader state machine reached only from"
+0x0018C030,0x0018BC90,FUN_0018bc90,,alta,2,PHYSICS_GLUE_LEDGER.md:1388,"multi-vehicle loop `FUN_0018BC90` (`b3_crash_director_update_zones`) are ported, || director zones (`FUN_0018BC90` @0x001AA84A) -> `carcol_pass()` (AABB refresh, SAP, world contact, narrow phase) ->"
+0x0018C8B0,0x0018C510,FUN_0018c510,game_vtable,alta,3,PHYSICS_GLUE_LEDGER.md:905,"The *flag* semantics are `[C]` (`racecar+0x27D8`, `FUN_0018C510` @0x0018C53A → || `FUN_0018C510` calls `FUN_00170820`, which unconditionally calls"
+0x0018CBC0,0x0018C820,FUN_0018c820,game_vtable,alta,1,PHYSICS_GLUE_LEDGER.md:879,"the three racecar vtables (`0x003B11A0` slot +0x10 = `FUN_0018C820`, clearing"
+0x0018CF00,0x0018CB60,FUN_0018cb60,,alta,10,PHYSICS_GLUE_LEDGER.md:906,"`FUN_00170820`, released by `FUN_0018CB60`). || `FUN_00170820` (@0x0018C53A/54A). Set by `FUN_0018CB60 @0x0018CB6A` for"
+0x0018CF60,0x0018CBC0,FUN_0018cbc0,,alta,1,RE_PROPS.md:681,"which is walked with `ADD EDX,0x70` @0x0019B6EC), the arena copy `FUN_0018CBC0`"
+0x0018D480,0x0018D0E0,FUN_0018d0e0,,alta,12,PHYSICS_GLUE_LEDGER.md:855,"The write sits at the tail of `FUN_0018D0E0`, the racecar spawn/asset-load || gameplay state.** The car loader `FUN_0018D0E0` clears it and sets it for"
+0x0018DB30,0x0018D790,FUN_0018d790,,alta,9,PHYSICS_GLUE_LEDGER.md:885,"@0x0018D91E (inside `FUN_0018D790`, on the `[ebx+0x18FA] == 0` — NOT wrecked — || `FUN_0018D790` before its countdown/crash guards. `FUN_0018D790` invokes"
+0x0018DDA0,0x0018DA00,FUN_0018da00,,alta,4,RE_NOTES.md:762,"| 12 | FUN_0018DA00 | slam/aftertouch camera-wobble writer on the racecar object (+0x1930 matrix, +0x54..0x60), gated by slam clocks +0x1598/+0x1690 | [C] STUBBED: differential ablation over 360 frames = 0.0 trajectory delta | || `FUN_0018DA00`, the per-frame slam/aftertouch camera-wobble writer gated"
+0x0018E1A0,0x0018DE00,FUN_0018de00,,alta,1,RE_CARFX.md:61,
+0x0018E3F0,0x0018E050,FUN_0018e050,,alta,5,RE_TAKEDOWN_FX.md:581,"| 11 crash director | **the whole `FUN_0015E550` executed** + image bytes | the camera law over 7 seeded wreck attitudes (eye / quat / FOV / pitch / yaw per frame), the ""messages 4 and 5 are the dispatcher's default"" negative, `FUN_00018B90`'s and `FUN_0018E05 || **(a) `FUN_0018E050` is not a camera call, and 4/5 are not camera"
+0x0018E690,0x0018E2F0,FUN_0018e2f0,,alta,2,RE_AI.md:703,"car ~3 nodes back, camera-occlusion tested through `FUN_0018E2F0`) + || | 42 | The reset itself | teleport to the nearest route point | `FUN_001714F0`: set node `+0x18D0` (wrapped by `DAT_0073A188`), re-walk the section links, **zero the physics accumulators `v+0xF0..+0x13C`** (force/torque/impulse/push-out) and the direction vect"
+0x0018F1B0,0x0018EE10,FUN_0018ee10,,alta,1,RE_FRONTEND.md:1252,"`FUN_0018EE10`-family: depth-sorts the cars, then for each one that is"
+0x0018F400,0x0018F060,FUN_0018f060,,alta,2,RE_FRONTEND.md:1260,"FUN_0018F060(state, string, slot, car, player, 0,0,0, 0.5) @0x0018EDCA || `FUN_0018F060`, verbatim (z = camera-space depth, W/H = viewport px):"
+0x001906D0,0x00190330,FUN_00190330,,alta,3,HANDOFF.md:210,reading/following header pointers. Top hits `FUN_00190330`/`FUN_00190380` || pointers (`+0x4C..+0x68`) and then following them. Top hits `FUN_00190330` /
+0x00190720,0x00190380,FUN_00190380,,alta,3,HANDOFF.md:210,reading/following header pointers. Top hits `FUN_00190330`/`FUN_00190380` || `FUN_00190380` scored 16/16 — and are **not** parsers. They are 33-line loops
+0x001907D0,0x00190430,CB3Score__RegisterStaticVariables,game_vehicle,alta,6,RE_AI.md:272,immediately before the Score registrar FUN_00190430 and the Boost Bar || All 31 xrefs land in **FUN_00190430** — the Score registrar. It uses the same
+0x001926C0,0x00192320,FUN_00192320,,alta,1,RE_GAMEPLAY.md:54,* **FUN_00192320 / FUN_0017A320** are the matching unregister walkers.
+0x001930C0,0x00192D20,FUN_00192d20,,alta,9,RE_FRONTEND.md:525,"category tier that **FUN_00192D20** maintains against the ""Score/BP || The record is the 0x1C-byte `B3CatRecord` FUN_00192D20 maintains"
+0x00193990,0x001935F0,FUN_001935f0,,alta,12,RE_AI.md:39,"`FUN_001935F0` branches on wreck/respawn state at `001939AD..001939D9`; || * Score tick `FUN_001935F0`, stage selection `001936C9..00193707`, invokes"
+0x00194560,0x001941C0,FUN_001941c0,,alta,1,RE_FRONTEND.md:1303,"`(0.5,0,0,1)` a car `FUN_001941C0` says you are level with,"
+0x001945A0,0x00194200,FUN_00194200,,alta,2,RE_AI.md:1784,"ahead = FUN_00194200(me+0x10D0, tgt+0x10D0) # @0x00106407 || * `FUN_00194200` is the ordering comparator: laps (`+0x350`), checkpoints"
+0x00194720,0x00194380,FUN_00194380,,alta,2,RE_AI.md:1036,gap = trackdist(target) - trackdist(own) ; FUN_00194380 || : (FUN_00194380(racecar+0x10D0) - racecar+0x135C)
+0x001947D0,0x00194430,FUN_00194430,,alta,1,RE_AI.md:1119,&& !(target has no race progress: FUN_00194430 == 0 && own+0x1394 > 0)
+0x00194830,0x00194490,FUN_00194490,,alta,1,RE_BGD.md:156,"`FUN_00194490` until the start is armed, then `FUN_001945A0` for each ordered"
+0x001948F0,0x00194550,FUN_00194550,,alta,1,RE_BGD.md:157,"checkpoint, then `FUN_00194550` for finish. Exactly one stage runs per tick."
+0x00194940,0x001945A0,FUN_001945a0,,alta,1,RE_BGD.md:156,"`FUN_00194490` until the start is armed, then `FUN_001945A0` for each ordered"
+0x001949A0,0x00194600,FUN_00194600,,alta,1,RE_BGD.md:159,"excluding the initial grid-to-start run-up. `FUN_00194600` advances the lap,"
+0x00194E20,0x00194A80,FUN_00194a80,,alta,5,RE_GAMEPLAY.md:303,"[C]), FUN_00194A80 (rubbing), FUN_00194EE0 (near miss), FUN_00195490 (crash || * **Rubbing** (FUN_00194A80) [S logic, C params]: per-opponent contact timers"
+0x00195280,0x00194EE0,FUN_00194ee0,,alta,9,RE_GAMEPLAY.md:303,"[C]), FUN_00194A80 (rubbing), FUN_00194EE0 (near miss), FUN_00195490 (crash || * **Near miss** (FUN_00194EE0) [S struct, C params]: 8 tracked slots"
+0x00195830,0x00195490,FUN_00195490,,alta,3,RE_GAMEPLAY.md:303,"[C]), FUN_00194A80 (rubbing), FUN_00194EE0 (near miss), FUN_00195490 (crash || * **Crash escape / denied** (FUN_00195490 / FUN_00195CE0) [S logic, C params]:"
+0x00195D40,0x001959A0,FUN_001959a0,,alta,2,RE_GAMEPLAY.md:304,"escape), FUN_001959A0 (tailgating), FUN_00195CE0 (denied), FUN_00197260 || * **Tailgating** (FUN_001959A0) [S logic, C params]: behind a car within 18 m"
+0x00196080,0x00195CE0,FUN_00195ce0,,alta,8,RE_GAMEPLAY.md:15,"> (`FUN_00195CE0` in `src/burnout3_td_rules.c`). The earn-event half of the || escape), FUN_001959A0 (tailgating), FUN_00195CE0 (denied), FUN_00197260"
+0x00196170,0x00195DD0,FUN_00195dd0,,alta,4,RE_GAMEPLAY.md:320,proximity table `DAT_00649A8E`/count `DAT_00649B3C` via FUN_00195DD0 || ### 4.1 The proximity test — `FUN_00195DD0` [C]
+0x00196CE0,0x00196940,FUN_00196940,,alta,8,RE_GAMEPLAY.md:305,"(grinding), FUN_00197180 (position BP), FUN_00196940/BE0/E10 (air/oncoming/ || * **Air/oncoming/drift** (FUN_00196940/FUN_00196BE0/FUN_00196E10) share one"
+0x00196F80,0x00196BE0,FUN_00196be0,,alta,5,RE_GAMEPLAY.md:309,"* **Air/oncoming/drift** (FUN_00196940/FUN_00196BE0/FUN_00196E10) share one || | 0x00193A3D | **FUN_00196BE0 oncoming** | EDI = score, XMM1 = step |"
+0x001971B0,0x00196E10,FUN_00196e10,,alta,4,RE_GAMEPLAY.md:309,"* **Air/oncoming/drift** (FUN_00196940/FUN_00196BE0/FUN_00196E10) share one || | 0x00193A48 | **FUN_00196E10 drift** | EDI = score, XMM1 = step |"
+0x001973E0,0x00197040,FUN_00197040,,alta,9,RE_GAMEPLAY.md:306,"drift), FUN_00197040 (takedown claim scan), then FUN_0017A480 (boost update). || 3. **Claim scan** (`FUN_00197040`, per frame): a pending claim at"
+0x00197520,0x00197180,FUN_00197180,,alta,2,RE_GAMEPLAY.md:305,"(grinding), FUN_00197180 (position BP), FUN_00196940/BE0/E10 (air/oncoming/ || * **Position** (FUN_00197180) [S]: each place gained ⇒"
+0x00197600,0x00197260,FUN_00197260,,alta,6,RE_GAMEPLAY.md:304,"escape), FUN_001959A0 (tailgating), FUN_00195CE0 (denied), FUN_00197260 || * **Grinding** (FUN_00197260) [S logic, C params]: wall-scrape state ⇒"
+0x001977D0,0x00197430,FUN_00197430,,alta,10,RE_GAMEPLAY.md:358,"2. **Attribution stamps** (`FUN_00197430`, run when a car crashes): every || cause record +0x0C; `FUN_00197430` tail arms the claim iff wreck"
+0x00197A20,0x00197680,FUN_00197680,,alta,1,RE_SFX.md:271,FUN_00197680 / FUN_00197BE0 -> FUN_001989A0 (the slam scorer)
+0x00197AF0,0x00197750,FUN_00197750,,alta,4,RE_TD_RULES.md:90,"└─ FUN_00197750(record, score) stores the record at score+0x308 || `FUN_00197750(record, score)`, which copies it to **`score+0x308` ="
+0x00197CC0,0x00197920,FUN_00197920,,alta,8,RE_NOTES.md:3231,routing every `mark` case through `FUN_00197920` instead of `FUN_001979E0`. || | `score` | **live** | `FUN_00197920` / `FUN_001979E0` | 22 score-object ranges |
+0x00197D80,0x001979E0,FUN_001979e0,,alta,7,RE_NOTES.md:3231,routing every `mark` case through `FUN_00197920` instead of `FUN_001979E0`. || | `score` | **live** | `FUN_00197920` / `FUN_001979E0` | 22 score-object ranges |
+0x00197DC0,0x00197A20,FUN_00197a20,,alta,5,RE_MASTER.md:346,"`DAT_0039AE50` row 6 all zeros [C]. Prop-hit ""audio"" `FUN_00197A20` is || 0011392e CALL FUN_00197A20 prop-hit score/audio, and only when the other"
+0x00197F80,0x00197BE0,FUN_00197be0,,alta,8,RE_SFX.md:271,"FUN_00197680 / FUN_00197BE0 -> FUN_001989A0 (the slam scorer) || | `td_rules` | **live** | `FUN_00197BE0` | 33 racecar ranges, stateful world |"
+0x001980C0,0x00197D20,FUN_00197d20,,alta,8,RE_TD_RULES.md:79,"3 side light -> FUN_00197D20(flag 0) light-slam BP, NO OOC stamp || `FUN_00197D20` and never stamp `+0x1598`, so a light slam does *not* put the"
+0x00198240,0x00197EA0,FUN_00197ea0,,alta,5,RE_TD_RULES.md:78,"2 wall shunt -> FUN_00197EA0 aggressor stamp, both cars >= 40 mph || | 2 | `FUN_00197EA0` | EAX = victim racecar, ECX = attacker racecar |"
+0x00198330,0x00197F90,FUN_00197f90,,alta,4,RE_GAMEPLAY.md:412,"with FUN_00197F90 and FUN_0019A050 live, and src/burnout3_td_rules.c || * the type is FUN_00197F90's geometry, 0 glance / 1 rear / 2,3 the two"
+0x00198530,0x00198190,FUN_00198190,,alta,4,RE_CONTROL_AUDIT.md:115,"| 32 | OOC envelope | authority `v+0x1534` = 0.1 (mode 2) / 0.05; mode 0 throws full opposite lock unless `FUN_00198190`; mode 1 holds the previous input | **[C]** validate_ai (3 cases) + validate_gameplay (3 cases) | || if (FUN_00198190(attacker score, 1.0)) return 0 # +0x1598 window"
+0x00198570,0x001981D0,FUN_001981d0,,alta,3,RE_TD_RULES.md:164,"if (FUN_001981D0(attacker score, 1.0)) return 0 # +0x1690 window || `FUN_00198190`/`FUN_001981D0` are three-line predicates (""is this car still"
+0x00198A40,0x001986A0,FUN_001986a0,,alta,2,RE_BGD.md:113,"| +0x3A0 | f32 | gold threshold | [C] `FUN_001986a0` (score ≥ → medal 2), also `0x2455c/0x24692/0x24a4b/0x24d75` |"
+0x00198B40,0x001987A0,FUN_001987a0,,alta,4,RE_TD_RULES.md:168,"FUN_001987A0(attacker pv, victim pv, strength, flag) # the BP [S] || light-slam BP (`FUN_001987A0`), the signature-takedown tables"
+0x00198D40,0x001989A0,FUN_001989a0,,alta,27,RE_AI.md:1176,"`FUN_001989A0 @0x00198D95` — the slam handler — **raises it on every hit**: || (`FUN_001989A0`, docs/RE_GAMEPLAY.md §6): it awards the attacker Slam BP and"
+0x00199200,0x00198E60,FUN_00198e60,,alta,19,PHYSICS_GLUE_LEDGER.md:840,(`FUN_00198E60` @0x00198F65 `[C]`) and that an earlier releaser exists at || **The 5-second stamp exists and is DEAD.** `FUN_00198E60` @0x00198F65..
+0x00199330,0x00198F90,FUN_00198f90,,alta,1,RE_BGD.md:161,* `FUN_00194673..001946B3` uses `FUN_00198F90` before medal comparisons.
+0x00199420,0x00199080,FUN_00199080,,alta,5,RE_GAMEPLAY.md:302,"Per-frame update FUN_001935F0 calls, in order: FUN_00199080 (window expiry || 6. **Window expiry** (`FUN_00199080`, per frame, ECX=score+0x124) [C]: an"
+0x001996F0,0x00199350,FUN_00199350,,alta,10,RE_MASTER.md:244,"DENIED/LUCKY via callout priority (`FUN_00199350`); revenge bookkeeping || chain (`FUN_001994D0` -> `FUN_00199350`, accept test `0x001993EF`) is"
+0x00199870,0x001994D0,FUN_001994d0,,alta,17,RE_GAMEPLAY.md:373,"5. **BP award** (`FUN_001994D0`) [C for the executed path]: base Takedown BP; || | takedown commit | FUN_00198E60(+FUN_001994D0) | 3 | dedup, counters, revenge flags, BP=1000, windows |"
+0x00199F80,0x00199BE0,FUN_00199be0,,alta,2,RE_TD_RULES.md:420,FUN_00199BE0(ESI = attacker racecar + 0x11F4) -> msg 0x35 DENIED || totals (`score+0x4C` / `+0xB0`). `FUN_00199CA0`/`FUN_00199BE0` are inline
+0x0019A040,0x00199CA0,FUN_00199ca0,,alta,2,RE_TD_RULES.md:418,if (score+0x5E6) { FUN_00199CA0(ESI = score+0x124) -> msg 0x36 LUCKY || totals (`score+0x4C` / `+0xB0`). `FUN_00199CA0`/`FUN_00199BE0` are inline
+0x0019A100,0x00199D60,FUN_00199d60,,alta,1,RE_GAMEPLAY.md:293,"FUN_00199D60, and awards a whole bar. Not integrated (no green case; +0x50"
+0x0019A3D0,0x0019A030,FUN_0019a030,,alta,1,RE_FRONTEND.md:1302,"(`(0.49,0.25,0,1)` the current rival via `FUN_0019A030(player+0x11F4)`,"
+0x0019A3F0,0x0019A050,FUN_0019a050,,alta,5,RE_GAMEPLAY.md:335,"dt × 30 units/s + Grinding Category BP via FUN_0019A050. || with FUN_00197F90 and FUN_0019A050 live, and src/burnout3_td_rules.c"
+0x0019A920,0x0019A580,FUN_0019a580,,alta,3,RE_CARFX.md:71,"└─ FUN_0019A580 (0x0019A580) @0x001AE4BE ALL car shadows, one later pass || `FUN_0019A580` (`0x0019A580`) runs **after** all car meshes — the scene"
+0x0019AB60,0x0019A7C0,FUN_0019a7c0,,alta,3,RE_CARFX.md:441,**Correction worth recording.** Reading `FUN_0019A7C0` naively makes rows 0/3 || (`FUN_000303D0`); blobbyshadow `FUN_0019A7C0`/`FUN_00043570` (airFade =
+0x0019AD80,0x0019A9E0,FUN_0019a9e0,,alta,1,RE_BGD.md:148,* `FUN_0019A9E0` receives a wrapper pointing to the authored volume and
+0x0019B1B0,0x0019AE10,FUN_0019ae10,,alta,1,RE_NOTES.md:156,| `static.dat` | `0x003B1098` | `FUN_0019AE10` |
+0x0019B580,0x0019B1E0,FUN_0019b1e0,game_engine,alta,1,RE_MASTER.md:393,- Animated materials: `FUN_0019B1E0` (sole caller `FUN_001AA720
+0x0019B880,0x0019B4E0,FUN_0019b4e0,,alta,2,RE_PROPS.md:104,"0x70 bytes, relocated by `FUN_0019B4E0`: bbox MAX at +0x00, bbox MIN at +0x10, || index and nothing else: the loader `FUN_0019B4E0` gives it a base fix-up only"
+0x0019C9E0,0x0019C640,FUN_0019c640,,alta,1,RE_CARFX.md:819,"`FUN_0019C640(ECX = out float[9], EDX = in s8[9])` is fully recovered:"
+0x0019D4A0,0x0019D100,FUN_0019d100,,alta,2,RE_MASTER.md:399,- Unit/LOD: `FUN_0019D100 @0x0019D23B..49` |unit offset| vs 4 → blockA/B || 0x001AE375 FUN_0019D100 build the visible-cell arrays
+0x0019D750,0x0019D3B0,FUN_0019d3b0,,alta,3,PHYSICS_GLUE_LEDGER.md:1236,"indexed by `veh+0x217`, then `FUN_0019D3B0` with callback `FUN_00109CE0`). [C] || @0x005a52b0}, calls `FUN_00109d20` (unit lookup + `FUN_0019d3b0` +"
+0x0019D7A0,0x0019D400,FUN_0019d400,,alta,8,RE_CARFX.md:40,"SH coefficients are a **per-position light probe**: `FUN_0019D400` samples || > track"") is **wrong**. A fourth writer, `FUN_0019D400`, rewrites the same"
+0x0019DB00,0x0019D760,FUN_0019d760,,alta,1,RE_MASTER.md:316,by `FUN_0019D7A0 @0x0019D7D9 -> FUN_0019D760` against
+0x0019DB40,0x0019D7A0,FUN_0019d7a0,,alta,2,RE_MASTER.md:316,"by `FUN_0019D7A0 @0x0019D7D9 -> FUN_0019D760` against || `FUN_0019d7a0` is the block relinker: `+0xA0/+0xA4 += base`, then"
+0x0019DB90,0x0019D7F0,FUN_0019d7f0,,alta,1,RE_NOTES.md:1669,FUN_0019d7f0 is exactly this test [C numeric + disasm]
+0x0019E950,0x0019E5B0,FUN_0019e5b0,,alta,2,RE_BGD.md:451,"**The (path,row) → (manager record, slot) binding.** `FUN_0019E5B0` @0x0019E5B0 || `FUN_0019E5B0` and `FUN_0019E640` under Unicorn against the recovered model"
+0x0019E9E0,0x0019E640,FUN_0019e640,,alta,2,RE_BGD.md:452,returns the binding with the largest `start_row <= row` (and `FUN_0019E640` || `FUN_0019E5B0` and `FUN_0019E640` under Unicorn against the recovered model
+0x0019F560,0x0019F1C0,FUN_0019f1c0,,alta,9,PHYSICS_GLUE_LEDGER.md:916,then `FUN_0019F1C0`. The latter advances persistent `S+0x30` by || `FUN_0019F1C0` disables an agent when its cursor exceeds that descriptor's row
+0x0019F750,0x0019F3B0,FUN_0019f3b0,,alta,4,PHYSICS_GLUE_LEDGER.md:921,"`FUN_0019F3B0` then updates occupancy. This is direct raw-code evidence, not || Pass 2 (`FUN_0019F1C0` cursor advance & `FUN_0019FFA0` B-spline pose), Pass 3 (`FUN_0019F3B0`"
+0x0019F900,0x0019F560,FUN_0019f560,,alta,6,PHYSICS_GLUE_LEDGER.md:915,"0x50-byte agents at `0x0063DCB0`, calls `FUN_0019F560` for their speed law, || `FUN_0019F560` @0x0019FAB4 compares `gap` against `S+0x14` directly (no unlocated"
+0x001A0260,0x0019FEC0,FUN_0019fec0,,alta,4,PHYSICS_GLUE_LEDGER.md:968,"retained, and `FUN_0019FEC0`'s avoidance magnitude with its `[-0.10, +0.10]` latch || `FUN_001A20F0` multi-pass pipeline executes Pass 1 (`FUN_0019F560` speed law with `FUN_0019FEC0` nudge),"
+0x001A0340,0x0019FFA0,FUN_0019ffa0,,alta,6,PHYSICS_GLUE_LEDGER.md:918,"`FUN_0019FFA0`, which clamps rows `floor(S+0x30)-1 .. +2` to its path-table || samples its pair line with `FUN_0019FFA0`'s verified clamped four-row uniform"
+0x001A0790,0x001A03F0,FUN_001a03f0,,alta,1,RE_BGD.md:421,physical-pool assignment policy. `FUN_001A03F0` / `FUN_001A0600`'s same-descriptor owner
+0x001A09A0,0x001A0600,FUN_001a0600,,alta,1,RE_BGD.md:421,physical-pool assignment policy. `FUN_001A03F0` / `FUN_001A0600`'s same-descriptor owner
+0x001A0AF0,0x001A0750,FUN_001a0750,,alta,5,PHYSICS_GLUE_LEDGER.md:935,`FUN_001A0750` identifies the formerly unknown third source pointer as one || descriptor row carries `FUN_001A0750`'s 0x12-byte branch row (four target
+0x001A0D90,0x001A09F0,FUN_001a09f0,,alta,2,PHYSICS_GLUE_LEDGER.md:933,"count; `FUN_001A09F0` only selects its next speed profile at a boundary, not a || `FUN_001A09F0` chooses a speed profile there rather than linking to a new"
+0x001A13A0,0x001A1000,FUN_001a1000,,alta,1,RE_BGD.md:583,"* **Road profile — full FUN_001A1000:** one RNG draw rounded to float, then"
+0x001A1790,0x001A13F0,FUN_001a13f0,,alta,8,RE_BGD.md:356,* `FUN_001a13f0` is the traffic manager state machine: || `FUN_001A13F0` sets traffic-manager mode `+0x363B8` when `TDESC+0xB4 & 4`;
+0x001A2490,0x001A20F0,FUN_001a20f0,,alta,9,PHYSICS_GLUE_LEDGER.md:914,**The road-agent mover is located.** `FUN_001A20F0` enumerates active || `FUN_001A20F0` initializes the branch-attempt count at agent `+0x48` to 1
+0x001A2C50,0x001A28B0,FUN_001a28b0,,alta,5,PHYSICS_GLUE_LEDGER.md:940,preserves `FUN_001A28B0`'s TDESC `+0xA4/+0xA8` progress-window table: each || `FUN_001A28B0` pass re-fills the request. The window walk matches too -- the
+0x001A2EC0,0x001A2B20,FUN_001a2b20,,alta,14,PHYSICS_GLUE_LEDGER.md:773,"agent LIFO push), rollback on starvation (`FUN_001A2B20`), and trailer partner || retail occupancy bit map. `FUN_001A2B20` then pops one physical entry from"
+0x001A34B0,0x001A3110,_RwMatrixRotateOneMinusCosineSine,,alta,1,RE_BGD.md:601,"FUN_001A3110 does not reissue three full request windows every frame, as the"
+0x001A3810,0x001A3470,FUN_001a3470,,alta,5,PHYSICS_GLUE_LEDGER.md:951,`FUN_001A3470` writes each selected six-byte request's row span into the || The brake horizon / trigger distance `S+0x14` is recovered [C]: `FUN_001A3470` @0x001A37E1..0x001A37F8
+0x001A3C90,0x001A38F0,FUN_001a38f0,,alta,4,PHYSICS_GLUE_LEDGER.md:771,"(@0x00120F30..0x00121044). Dual-pool lifecycle (`FUN_001A38F0` physical pop, || `manager+0x36364` via `FUN_001A38F0` and one 0x50-byte road agent from"
+0x001A3D10,0x001A3970,FUN_001a3970,,alta,2,PHYSICS_GLUE_LEDGER.md:774,unlinking / physical recursion (`FUN_001A75A0`/`FUN_001A3970`) are fully ported || traffic-manager slot is freed (`FUN_001A3970`) and **its lane cursor
+0x001A3DB0,0x001A3A10,FUN_001a3a10,,alta,4,PHYSICS_GLUE_LEDGER.md:772,"`FUN_001A41A0` physical FIFO append, `FUN_001A3A10` agent LIFO pop, `FUN_001A3A80` || `manager+0x3636C` via `FUN_001A3A10`. `FUN_001A41A0` appends released"
+0x001A3E20,0x001A3A80,FUN_001a3a80,,alta,4,PHYSICS_GLUE_LEDGER.md:772,"`FUN_001A41A0` physical FIFO append, `FUN_001A3A10` agent LIFO pop, `FUN_001A3A80` || physical entries to the tail (FIFO reuse), whereas `FUN_001A3A80` pushes"
+0x001A3E80,0x001A3AE0,FUN_001a3ae0,,alta,6,RE_BGD.md:370,`FUN_001A3AE0` maps a row's `+0x04` source-table addresses through parallel || * **TDESC +0x4C / +0x50** — the `0x58`-byte schedule rows `FUN_001A3AE0` walks.
+0x001A4240,0x001A3EA0,FUN_001a3ea0,,alta,1,RE_BGD.md:439,"| the RNG | `FUN_00048760` @0x00048760 | `s' = (s<<16) + (int16)(s>>16) + c; c' = c + s'`; uniform = `(float)(uint32)s' * 1/2^32`. The traffic manager's own pair is `0x00649B28/0x00649B2C` (= manager `+0x36348/+0x3634C`, manager base `0x006137E0`) and `FUN_001"
+0x001A44F0,0x001A4150,FUN_001a4150,,alta,1,RE_BGD.md:442,"| occupancy veto | `FUN_001A6610` @0x001A6610 → `FUN_001A4150` @0x001A4150 | `DAT_00498D80[row>>2] & (1 << ((row&3)*2 + (direction==0)))` — two bits per row, gated on manager `+0x363B9`. |"
+0x001A4540,0x001A41A0,FUN_001a41a0,,alta,6,PHYSICS_GLUE_LEDGER.md:772,"`FUN_001A41A0` physical FIFO append, `FUN_001A3A10` agent LIFO pop, `FUN_001A3A80` || `manager+0x3636C` via `FUN_001A3A10`. `FUN_001A41A0` appends released"
+0x001A4600,0x001A4260,FUN_001a4260,,alta,2,RE_BGD.md:362,"- `FUN_001a4260` then builds `""<car name>.btv""` (`0x7674622e`) per entry, || `FUN_001A4260` ("".btv"") → relinker `FUN_000310F0` (same as .bgv)."
+0x001A4AB0,0x001A4710,FUN_001a4710,game_engine,alta,4,RE_CARFX.md:277,"| `0x001A74C5 .. 0x001A755A` | `[ecx+0xCC .. +0xEC]` | the `FUN_001A4710` instance (`obj+0x70`) | || `FUN_001A4710` passes `obj+0x70`, so `+0xCC` is too.)"
+0x001A5A20,0x001A5680,FUN_001a5680,,alta,1,RE_BGD.md:460,`FUN_001A5680` @0x001A5680 parks the row pointer at `record+0x40` and derives
+0x001A5B30,0x001A5790,FUN_001a5790,,alta,1,RE_BGD.md:544,* **Rate timers — full FUN_001A5790 including FUN_001A5DC0.** Visit each
+0x001A5C20,0x001A5880,FUN_001a5880,,alta,4,RE_BGD.md:369,in that mode `FUN_001A5880` selects `FUN_001A5C70`. Stage 2 of || FUN_001A5880/001A5910 for window-specific entry records/offsets. Those lists
+0x001A5CB0,0x001A5910,FUN_001a5910,,alta,3,RE_BGD.md:590,* **Timed queue — FUN_001A5910 through 001A5AB0:** enqueue in class order || and record `+0x1B` is the designation flag. Normal-mode `FUN_001A5910`
+0x001A6010,0x001A5C70,FUN_001a5c70,,alta,4,RE_BGD.md:369,"in that mode `FUN_001A5880` selects `FUN_001A5C70`. Stage 2 of || directly to `FUN_001A7210`, and `FUN_001A5C70` sources that argument from"
+0x001A6160,0x001A5DC0,FUN_001a5dc0,,alta,1,RE_BGD.md:544,* **Rate timers — full FUN_001A5790 including FUN_001A5DC0.** Visit each
+0x001A61D0,0x001A5E30,FUN_001a5e30,,alta,6,RE_BGD.md:443,"| vehicle CLASS | `FUN_001A6590` @0x001A6590 | `r = uniform() * rate_sum; acc = 0; for cls in 0..5 { acc += rate[cls]; if (acc > r) return cls; } return 1`. The 6-float table lives at `[record + slot*4 + 0x10]` and is indexed **by class code**; index 0 is unus || | MODEL in class | `FUN_001A5E30` @0x001A5E30 | jump table @0x001A5F10, index `class-1`: `1→TDESC+0x54, 2→+0x60, 3→+0x78, 4→+0x84, 5→+0x6C, 0xB→+0x90` — i.e. the six lists this repo already extracted, **but the class order is not the list order**. Each list is"
+0x001A6330,0x001A5F90,FUN_001a5f90,,alta,4,RE_BGD.md:445,"| PAINT | `FUN_001A5F90` @0x001A5F90 | `k = rng % 100` against eight cumulative percentage bytes at record **+0x08..+0x0F** (same `<=` compare). US_C3_V1 ships `10,18,18,18,18,18,0,0` for most records. | || `FUN_00048760`, `FUN_001A6590`, `FUN_001A5E30`, `FUN_001A5F90`,"
+0x001A6410,0x001A6070,FUN_001a6070,,alta,11,RE_BGD.md:434,"`FUN_001A6070`, which decides the population, the placement, the vehicle and || | population | `FUN_001A6070` @0x001A6183 | `rate_sum = Σ rate[0..5]`; `v = speed_mph * 0.44704` (@0x003A5958); `n_f = (span_m / v) * (1/60) (@0x003B1838) * rate_sum`; skip if `n_f < 0.5` (@0x003B1684); `spacing = span_m / n_f`; `n = (int)(n_f + 0.5)`. The rat"
+0x001A6930,0x001A6590,FUN_001a6590,,alta,2,RE_BGD.md:443,"| vehicle CLASS | `FUN_001A6590` @0x001A6590 | `r = uniform() * rate_sum; acc = 0; for cls in 0..5 { acc += rate[cls]; if (acc > r) return cls; } return 1`. The 6-float table lives at `[record + slot*4 + 0x10]` and is indexed **by class code**; index 0 is unus || `FUN_00048760`, `FUN_001A6590`, `FUN_001A5E30`, `FUN_001A5F90`,"
+0x001A69B0,0x001A6610,FUN_001a6610,,alta,1,RE_BGD.md:442,"| occupancy veto | `FUN_001A6610` @0x001A6610 → `FUN_001A4150` @0x001A4150 | `DAT_00498D80[row>>2] & (1 << ((row&3)*2 + (direction==0)))` — two bits per row, gated on manager `+0x363B9`. |"
+0x001A6C70,0x001A68D0,FUN_001a68d0,,alta,1,RE_BGD.md:552,"* **Per-agent cycle — FUN_001A68D0, 001A6980..001A69EB.** Positive count"
+0x001A6EE0,0x001A6B40,FUN_001a6b40,,alta,4,PHYSICS_GLUE_LEDGER.md:974,(`FUN_001A6B40` physical bodies / `FUN_001A8640` trailers and tow constraints). || reservations; Pass 4: `FUN_001A6B40` / `FUN_001A8640` bodies and trailers).
+0x001A75B0,0x001A7210,FUN_001a7210,,alta,10,PHYSICS_GLUE_LEDGER.md:1010,| `model+0x169C` | `model+0x16BA` | `FUN_001A7210` @0x001A7321 | || | `model+0x16A0` | `model+0x16BB` | `FUN_001A7210` @0x001A7345 |
+0x001A7940,0x001A75A0,FUN_001a75a0,,alta,1,PHYSICS_GLUE_LEDGER.md:774,unlinking / physical recursion (`FUN_001A75A0`/`FUN_001A3970`) are fully ported
+0x001A85C0,0x001A8220,FUN_001a8220,,alta,1,RE_SCORE_EVENTS.md:456,"— are FUN_001A6B40 (@0x001A6D2B), FUN_001A8220 (@0x001A85BC) and"
+0x001A89E0,0x001A8640,FUN_001a8640,,alta,6,PHYSICS_GLUE_LEDGER.md:974,(`FUN_001A6B40` physical bodies / `FUN_001A8640` trailers and tow constraints). || reservations; Pass 4: `FUN_001A6B40` / `FUN_001A8640` bodies and trailers).
+0x001A9220,0x001A8E80,FUN_001a8e80,,alta,1,PHYSICS_GLUE_LEDGER.md:1583,
+0x001A9280,0x001A8EE0,FUN_001a8ee0,,alta,6,PHYSICS_GLUE_LEDGER.md:945,"when the selected racecar has `+0x1920 == 0`, otherwise 0; `FUN_001A8EE0` || with **zero** branch attempts, `FUN_001A8EE0` never calls the selector, and"
+0x001A93E0,0x001A9040,FUN_001a9040,,alta,4,PHYSICS_GLUE_LEDGER.md:938,cursor become `FUN_001A9040`'s reassignment inputs. `traffic_paths.bin` v3 now || before `FUN_001A9040` commits the new descriptor. The manager's progress-window
+0x001A9D90,0x001A99F0,FUN_001a99f0,game_vtable,alta,1,PHYSICS_GLUE_LEDGER.md:1303,sibling of it — it runs *inside* it. The class installer is `FUN_001A99F0`
+0x001A9FF0,0x001A9C50,FUN_001a9c50,,alta,2,RE_POSTFX.md:231,"Called twice from `FUN_001A9C50` (`0x001A9FEF` with arg 1, `0x001A9FF5` with || `FUN_001A9C50` @ `0x001A9FFD` creates it:"
+0x001AA4A0,0x001AA100,CB3World__Prepare,game_network,alta,1,PHYSICS_GLUE_LEDGER.md:1187,"`FUN_001AA100` @0x001AA17B: state 2 opens (`FUN_001B33A0`), states 3/4/6 read"
+0x001AAAC0,0x001AA720,FUN_001aa720,,alta,4,PHYSICS_GLUE_LEDGER.md:1301,`FUN_00156400` -> `FUN_000165F0` -> `FUN_00017060` -> `FUN_001AA720` || hooked at `FUN_001AA720 @0x001AA84A` before `carcol_pass`. Evaluates vehicle rigid body
+0x001AAD30,0x001AA990,CB3World__Release,,alta,1,RE_TAKEDOWN_FX.md:758,"0x001AAA64 ADD EAX, 0x2C30 ; FUN_001AA990 -> unregistrar FUN_00161990"
+0x001AB2A0,0x001AAF00,FUN_001aaf00,game_engine,alta,1,RE_CARFX.md:792,FUN_001AE340 @0x001AE49A -> FUN_001AAF00 (car pre-draw)
+0x001AD840,0x001AD4A0,FUN_001ad4a0,,alta,6,PHYSICS_GLUE_LEDGER.md:1235,"`FUN_00109D20` (`FUN_001AD4A0` over the grid at `DAT_007397C8` stride 0x1CC || @0x001AAFAE CALL FUN_001AD4A0(streamCtx, carObj+0x40) which streamed unit?"
+0x001ADB40,0x001AD7A0,FUN_001ad7a0,game_engine,alta,1,RE_POSTFX.md:142,0x001AE460 FUN_001AD7A0 streamed opaque + backdrop + water
+0x001ADDE0,0x001ADA40,FUN_001ada40,game_engine,alta,1,RE_MASTER.md:312,"`+0x62`, near/far `+0x64/+0x68`); reader `FUN_001ADA40"
+0x001AE100,0x001ADD60,FUN_001add60,game_engine,alta,1,RE_POSTFX.md:144,
+0x001AE5A0,0x001AE200,FUN_001ae200,,alta,1,RE_POSTFX.md:145,
+0x001AE6E0,0x001AE340,FUN_001ae340,game_engine,alta,6,RE_CARFX.md:70,FUN_001AE340 (0x001AE340) scene dispatcher || dispatcher `FUN_001AE340` calls the car draw `FUN_001A4710` first and reaches
+0x001AEA90,0x001AE6F0,RwCameraClear,,alta,1,RE_CARFX.md:314,The **front-end showcase** (`FUN_001AE6F0`) draws the car twice: the second
+0x001AEE40,0x001AEAA0,FUN_001aeaa0,,alta,3,RE_BGD.md:91,"encoding as vlist.bin car IDs; encoder `FUN_001aeaa0`, decoder || them at runtime with `FUN_001AEAA0` before the usual `FUN_001C9E50` bank"
+0x001AF060,0x001AECC0,FUN_001aecc0,game_engine,alta,4,RE_BGD.md:92,0x00079778 CALL FUN_001AECC0 ; base-40 decode -> [ESP+0x28] || * The car name is the **base-40 decode** (`FUN_001AECC0`) of the packed 8-byte
+0x001AF0D0,0x001AED30,FUN_001aed30,,alta,1,RE_SFX.md:43,found record (`FUN_001AED30` at 0x001C9ABA) and offsets the record index by a
+0x001AF150,0x001AEDB0,FUN_001aedb0,game_engine,alta,1,RE_GAMEPLAY.md:41,param-registry machinery as the physics registrars (`FUN_001AEDB0` allocates a
+0x001AF1C0,0x001AEE20,FUN_001aee20,,alta,1,RE_AI.md:261,"FUN_001AEE20 and the hash core 0x001AF250), and the driver formulas were"
+0x001AF250,0x001AEEB0,FUN_001aeeb0,,alta,1,RE_NOTES.md:1111,"* Registration key composition (`FUN_001AEEB0`), **captured from the real"
+0x001AF5F0,0x001AF250,FUN_001af250,,alta,1,RE_NOTES.md:1116,* The hash core `FUN_001AF250` is table-CRC over the 256-dword table at
+0x001B0310,0x001AFF70,FUN_001aff70,,alta,5,PHYSICS_GLUE_LEDGER.md:1708,"`FUN_001AFF70` @0x0011BD9B whose leaf test is sphere-vs-AABB. For COMPCAR1 || kd node (0x10 bytes, two planes per node -- traversal FUN_001aff70):"
+0x001B0650,0x001B02B0,FUN_001b02b0,,alta,2,RE_NOTES.md:1674,`FUN_001b02b0` relinks the collision header (below). The per-frame unit || ### Collision header + kd-tree (relinker FUN_001b02b0)
+0x001B08A0,0x001B0500,FUN_001b0500,,alta,1,RE_BGD.md:151,"helper `FUN_001B0500` checks segment/sphere intersection, including endpoint"
+0x001B0D60,0x001B09C0,FUN_001b09c0,,alta,3,PHYSICS_GLUE_LEDGER.md:235,"with FUN_001B09C0, one axis per call; < 3 verts survive -> drop @0x00107A3E || x, z, y order via FUN_001B09C0, >= 3 verts at every stage). Centroid ="
+0x001B0FA0,0x001B0C00,FUN_001b0c00,,alta,2,RE_NOTES.md:1908,"triangle against the bbox (FUN_001B0C00: Sutherland-Hodgman slabs in || (FUN_001B0C00/FUN_001B09C0), b3_crash_impulse (FUN_00106720),"
+0x001B12A0,0x001B0F00,FUN_001b0f00,,alta,1,RE_NOTES.md:1700,
+0x001B1380,0x001B0FE0,FUN_001b0fe0,,alta,1,RE_NOTES.md:1710,"(FUN_001b0fe0 + FUN_00011640). C1_V1: 49/49 units, 67,547 triangles, bounds"
+0x001B20E0,0x001B1D40,FUN_001b1d40,,alta,1,RE_NOTES.md:1689,(flag 0 would select FUN_001b1d40's float3-vertex leaves)
+0x001B25D0,0x001B2230,FUN_001b2230,,alta,6,RE_CARFX.md:1036,"`FUN_001B24A0` (`0x001B26C3` / `0x001B26D7`) from `FUN_001B2230`'s || surface types via ptr[2]; ray/triangle test FUN_001B2230, grip scalar"
+0x001B2790,0x001B23F0,FUN_001b23f0,,alta,1,RE_MASTER.md:400,geometry swap; submesh frustum test `FUN_001B23F0` vs `DAT_004D67F0`.
+0x001B2840,0x001B24A0,FUN_001b24a0,,alta,1,RE_CARFX.md:1036,`FUN_001B24A0` (`0x001B26C3` / `0x001B26D7`) from `FUN_001B2230`'s
+0x001B2CE0,0x001B2940,FUN_001b2940,,alta,2,RE_CARFX.md:1020,"prim's `u8` corner indices at `+0x00..+0x03`, and matching `FUN_001B2940`'s || Quad decomposition (FUN_001b2940, verified by hooked-callback enumeration):"
+0x001B3740,0x001B33A0,CGTFileSystem__Open,,alta,1,PHYSICS_GLUE_LEDGER.md:1187,"`FUN_001AA100` @0x001AA17B: state 2 opens (`FUN_001B33A0`), states 3/4/6 read"
+0x001B4510,0x001B4170,FUN_001b4170,,alta,3,RE_TAKEDOWN_FX.md:378,`+0x04` is set to 0 by its Init (`FUN_001B4170` @ `0x001B4191`) and **no || because `FUN_001B4170` zeroes `+0x04`. That was a misread:
+0x001B45D0,0x001B4230,FUN_001b4230,game_vtable,alta,2,RE_TAKEDOWN_FX.md:380,"`FUN_001B4230` (the method at `vtable+0x0C`, `0x001B4230`) returns || * So `DAT_004CFB20[i]->vtable[+0x0C]` (`FUN_001B4230`) calls **the 23-message"
+0x001B5C20,0x001B5880,FUN_001b5880,game_engine,alta,1,RE_NOTES.md:3175,(`FUN_001D20BD` returns 0x2BB5C755). The period is set by `FUN_001B5880` from
+0x001B5C80,0x001B58E0,FUN_001b58e0,game_engine,alta,3,RE_NOTES.md:2811,"0x00016C31 CALL FUN_001B58E0(1,4) ; ticks for the NEXT frame || 00016C2D PUSH 4 ; PUSH 1 ; CALL FUN_001B58E0 ; base = 1, MAX TICKS = 4"
+0x001B5E60,0x001B5AC0,CGtTimer__Update,,alta,7,RE_NOTES.md:2807,0x00016B06 CALL FUN_001B5AC0 (ECX=0x0060EA00) ; THE GAME TIMER || 00016B06 CALL FUN_001B5AC0 (ECX=0x0060EA00) ; -> DAT_0060EA1C / DAT_0060EA20
+0x001B5F00,0x001B5B60,FUN_001b5b60,,alta,5,PHYSICS_GLUE_LEDGER.md:1128,"`FUN_001B5B60`'s rescale tail (ported verbatim as || `FUN_001B5AC0` (thiscall, ECX = timer) is the tick; `FUN_001B5B60` (ECX ="
+0x001C1310,0x001C0F50,FUN_001c0f50,,alta,1,RE_FRONTEND.md:258,"`FUN_001c1060`/`FUN_001c0f50` look up `charmap[c & 0x7F]`, compare the"
+0x001C1420,0x001C1060,FUN_001c1060,,alta,2,RE_FRONTEND.md:246,"+0x08 f32,f32 layout scale (FUN_001c1060 divides widths by +0x08) || `FUN_001c1060`/`FUN_001c0f50` look up `charmap[c & 0x7F]`, compare the"
+0x001C1960,0x001C15A0,FUN_001c15a0,,alta,1,RE_FRONTEND.md:236,carry an RGBA each — `FUN_001c15a0/FUN_001c17f0` init nodes as
+0x001C1A30,0x001C1670,FUN_001c1670,,alta,1,RE_FRONTEND.md:238,"`FUN_001c1670`). The gold, the white, the menu blue are all runtime tints"
+0x001C1BB0,0x001C17F0,FUN_001c17f0,,alta,1,RE_FRONTEND.md:236,carry an RGBA each — `FUN_001c15a0/FUN_001c17f0` init nodes as
+0x001C6CE0,0x001C6920,FUN_001c6920,,alta,2,RE_FRONTEND.md:667,"`FUN_001C6920` **once per batch** with `ECX` pointing at a `float[4]`, and || **per-vertex** `float[4]` array instead. `FUN_001C6920` packs it as"
+0x001C6D80,0x001C69C0,FUN_001c69c0,game_engine,alta,1,RE_FRONTEND.md:1203,"only `FUN_001C69C0` (flush), `D3DDevice_SetTexture` and `FUN_001C7430`"
+0x001C7510,0x001C7150,FUN_001c7150,game_engine,alta,2,RE_FRONTEND.md:617,"image); `FUN_001C7150` fills them from compiled-in immediates, and || `FUN_001C7150`'s stores plus the C's GL mapping and draw order, and `[10]` a"
+0x001C76B0,0x001C72F0,FUN_001c72f0,game_engine,alta,2,RE_FRONTEND.md:643,"`FUN_001C72F0` (2D pass begin) sets `0x004A1B20 = 1` and `0x004A1B5C = 0`, || **Pass state** (`@0x0018ED7C..`): `FUN_001C72F0` (2D begin),"
+0x001C77F0,0x001C7430,FUN_001c7430,,alta,5,RE_FRONTEND.md:404,"The quad emitter `FUN_001C7430(EAX=verts, [esp+4]=node, count, uvs)` adds || `FUN_001C7430` (rect batch) and `FUN_001C7710` (strip batch) call"
+0x001C7AD0,0x001C7710,FUN_001c7710,,alta,2,RE_FRONTEND.md:666,"`FUN_001C7430` (rect batch) and `FUN_001C7710` (strip batch) call || 0x000501C0) call the strip batcher `FUN_001C7710`, batch kind 2, whose"
+0x001C7D20,0x001C7960,FUN_001c7960,,alta,1,RE_FRONTEND.md:668,give every emitted vertex that one colour; `FUN_001C7960` takes a
+0x001C8050,0x001C7C90,FUN_001c7c90,,alta,1,RE_FRONTEND.md:1289,"emitted by FUN_001C7C90 (3 verts, one colour) @0x0018F757"
+0x001C86A0,0x001C82E0,FUN_001c82e0,,alta,9,RE_FRONTEND.md:544,state (FUN_001C8470 / FUN_001C82E0 with 0/1) — so the **layer intensities** || (`FUN_001C8470` / `FUN_001C82E0` called with 0/1 around the draw sections)
+0x001C8790,0x001C83D0,FUN_001c83d0,,alta,1,RE_FRONTEND.md:1270,"0 = plain alpha**, `FUN_001C83D0(0)` = the default texture,"
+0x001C8830,0x001C8470,FUN_001c8470,,alta,6,RE_FRONTEND.md:544,state (FUN_001C8470 / FUN_001C82E0 with 0/1) — so the **layer intensities** || (`FUN_001C8470` / `FUN_001C82E0` called with 0/1 around the draw sections)
+0x001C8A50,0x001C8690,FUN_001c8690,,alta,1,RE_FRONTEND.md:1271,`FUN_001C8690(1)`. Both the ordinal and the triangle therefore draw under
+0x001C91E0,0x001C8E20,FUN_001c8e20,,alta,1,RE_POSTFX.md:90,handing each to the texture registrar `FUN_001C8E20`:
+0x001C9D90,0x001C99D0,FUN_001c99d0,game_engine,alta,2,RE_FRONTEND.md:125,"- `FUN_001c99d0(dict, packed64)` resolves the wave handle in the dictionary. || `FUN_001C99D0` is a lower-bound binary search over the bank's sorted"
+0x001CA040,0x001C9C80,FUN_001c9c80,game_engine,alta,1,RE_FRONTEND.md:121,"- `FUN_001c9c80(fmt, path, prio, 0x2000)` opens/loads a wave dictionary."
+0x001CA210,0x001C9E50,FUN_001c9e50,,alta,1,RE_BOOSTFX.md:313,them at runtime with `FUN_001AEAA0` before the usual `FUN_001C9E50` bank
+0x001CBA80,0x001CB6C0,FUN_001cb6c0,,alta,2,RE_MASTER.md:545,"(rotate); buffered pre-crash (`FUN_001CB6C0 @0x001512A0`); unpaused by || The bed is opened and **pre-buffered while idle** — `FUN_001CB6C0(bed, 0,"
+0x001CBCC0,0x001CB900,FUN_001cb900,game_engine,alta,1,RE_MUSIC.md:503,00151104 CALL FUN_001CB900 ; past the end -> STOP
+0x001CBDA0,0x001CB9E0,FUN_001cb9e0,,alta,3,RE_MASTER.md:548,"bed+0x15C), else zSloCrashNN (+0x160; `FUN_001CB9E0` MOVSS indexed); || `FUN_001CB9E0` settles what `+0x15C` and `+0x160` on a stream object are:"
+0x001CC060,0x001CBCA0,FUN_001cbca0,,alta,2,RE_MUSIC.md:474,"`FUN_001CBCA0(0.71, 0.6, 0, 0.35)` @`0x00150DE3` with `ECX = -1` (all || crossfaded, is **`[?]`** — `FUN_001CBCA0` only sets 5.1 mix-bin volumes"
+0x001CC2F0,0x001CBF30,FUN_001cbf30,,alta,1,RE_MUSIC.md:382,"| `FUN_0014B600` @`0x0014C269` | race init: creates the stream object (`mgr+0x884`, `FUN_001CBF30`) and picks the race's first bed |"
+0x001CC7A0,0x001CC3E0,FUN_001cc3e0,game_engine,alta,1,RE_MASTER.md:534,by `FUN_00145F60`; per-frame voice re-positioning `FUN_001CC3E0
+0x001CD540,0x001CD180,FUN_001cd180,,alta,1,RE_MASTER.md:535,@0x0014663C`; 15/50 roll-off `FUN_001CD180`; Big/Little Pass Scalar
+0x001CDF80,0x001CDBC0,FUN_001cdbc0,,alta,4,RE_SFX.md:467,"`0x002BC0F0`, `FUN_0013F840`, `FUN_001CDBC0`), mode-audio `Sound/HUD.cfg` || ### 9.2 The 12-State x 15-Group Priority & Ducking Matrix (`0x004191B0`, `FUN_0013F610`, `FUN_0013F840`, `FUN_001CDBC0`)"
+0x001CE500,0x001CE140,FUN_001ce140,,alta,2,RE_CRASHFM.md:250,4 allocate the speech stream voice (FUN_001CE140)
+0x001CE540,0x001CE180,FUN_001ce180,,alta,1,RE_CRASHFM.md:418,"stop (FUN_001CE920), free the voice (FUN_001CE180) -> 9"
+0x001CE8C0,0x001CE500,FUN_001ce500,,alta,1,RE_CRASHFM.md:413,5 open the bank (FUN_001CE500); pick the line index (§4.3) -> 6
+0x001CEA60,0x001CE6A0,FUN_001ce6a0,game_engine,alta,1,RE_CRASHFM.md:414,6 start the decode at that index (FUN_001CE6A0) -> 7
+0x001CECE0,0x001CE920,FUN_001ce920,,alta,1,RE_CRASHFM.md:418,"stop (FUN_001CE920), free the voice (FUN_001CE180) -> 9"
+0x001CF150,0x001CED90,FUN_001ced90,,alta,1,RE_CRASHFM.md:417,8 wait for the line to finish (FUN_001CED90);
+0x001CF170,0x001CEDB0,FUN_001cedb0,,alta,1,RE_CRASHFM.md:518,"`FUN_001CEDB0` — the function called immediately before every DJ line, and the"
+0x001CF513,0x001CF153,FUN_001cf153,,alta,1,RE_POSTFX.md:172,00032742 CALL FUN_001CF153 worldMatrix . DAT_004D66F0 (view-proj)
+0x001D246C,0x001D20AC,QueryPerformanceCounter,rw_driver_xbox,alta,1,RE_NOTES.md:3174,"guard. The clock is `rdtsc` (`FUN_001D20AC`) at 733,333,333 Hz"
+0x001D247D,0x001D20BD,QueryPerformanceFrequency,rw_world_pipe_xbox,alta,1,RE_NOTES.md:3175,(`FUN_001D20BD` returns 0x2BB5C755). The period is set by `FUN_001B5880` from
+0x001D73D2,0x001D7012,XcSHAUpdate,rw_driver_xbox,alta,1,RE_NOTES.md:135,"`FUN_001D7012` is `jmp [0x80000150]` — `0x150` = 336, matching the table entry."
+0x001D7400,0x001D7040,__rwXbFlushCacheBuffer,rw_driver_xbox,alta,1,RE_FRONTEND.md:597,"`FUN_001D7040` is the state flusher, and reading it gives the whole scheme:"
+0x001D74F0,0x001D7130,FUN_001d7130,rw_driver_xbox,alta,1,RE_FRONTEND.md:610,"Corroborated by the two raw setters: `FUN_001D7130(state, value)` writes"
+0x001D7510,0x001D7150,FUN_001d7150,rw_driver_xbox,alta,1,RE_FRONTEND.md:611,"`0x0075D4A0 + state*4`; `FUN_001D7150(stage, type, value)` writes"
+0x001D7540,0x001D7180,__rwXbCacheInit,rw_driver_xbox,alta,1,RE_MASTER.md:422,state-major 0x0075D740 + k*0x10 + stage*4 (`FUN_001D7180` seeds
+0x001D80D0,0x001D7D10,FUN_001d7d10,rw_driver_xbox,alta,3,RE_NOTES.md:2271,"stubbed; FUN_0034EDB0 / FUN_001D7D10 captured at entry): || rec+0x0C to the indexed draw FUN_001D7D10(6, count, ptr) (call sites"
+0x001D8110,0x001D7D50,FUN_001d7d50,rw_driver_xbox,alta,2,RE_CARFX.md:464,"`0x0054F058`, drawn with `FUN_001D7D50(6, 8, 0x0054F058, 0x14)` — prim type || the `0x18` stride of the `FUN_001D7D50(8, 4, …)` **`D3DPT_QUADLIST`** draw."
+0x001D9660,0x001D92A0,FUN_001d92a0,rw_driver_xbox,alta,1,RE_POSTFX.md:193,viewport setters `FUN_001D92A0` (near → `view+0x80`) and `FUN_001D9360`
+0x001D9720,0x001D9360,FUN_001d9360,rw_driver_xbox,alta,1,RE_POSTFX.md:193,viewport setters `FUN_001D92A0` (near → `view+0x80`) and `FUN_001D9360`
+0x001DAF90,0x001DABD0,FUN_001dabd0,rw_driver_xbox,alta,1,RE_CARFX.md:923,"`FUN_001DABD0 → FUN_0034E790` reads `[obj+8]`'s `+0xD8` (`PSTextureModes`),"
+0x002653E0,0x00265030,FUN_00265030,,alta,1,RE_FRONTEND.md:955,"(`0x0054F3F8/C = 1/210, 1/26`, computed by the initialiser FUN_00265030),"

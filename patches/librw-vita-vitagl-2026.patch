@@ -1,0 +1,71 @@
+diff --git a/src/gl/gl3device.cpp b/src/gl/gl3device.cpp
+index f2aee69..bbbf5cc 100644
+--- a/src/gl/gl3device.cpp
++++ b/src/gl/gl3device.cpp
+@@ -1653,10 +1653,10 @@ openGLFW(EngineOpenParams *openparams)
+ #ifdef PSP2_USE_SHADER_COMPILER
+ 	vglSetupRuntimeShaderCompiler(SHARK_OPT_UNSAFE, SHARK_ENABLE, SHARK_ENABLE, SHARK_ENABLE);
+ #else
+-	vglEnableRuntimeShaderCompiler(GL_FALSE);
++	/* vitaGL actual: sin compilador en tiempo de ejecución si no se usa el pipeline fijo */
+ #endif
+-	vglInitExtended(0, 960, 544, 0x800000, SCE_GXM_MULTISAMPLE_4X);
+-	vglUseVram(GL_TRUE);
++	vglInitExtended(0, 960, 544, 0x800000, SCE_GXM_MULTISAMPLE_NONE);
++	/* vglUseVram ya no existe: vitaGL usa VRAM por defecto */
+ 
+ 	/* Init GLFW */
+ 	// if(!glfwInit()){
+diff --git a/src/gl/gl3immed.cpp b/src/gl/gl3immed.cpp
+index a03e84a..904235a 100644
+--- a/src/gl/gl3immed.cpp
++++ b/src/gl/gl3immed.cpp
+@@ -155,7 +155,7 @@ im2DRenderPrimitive(PrimitiveType primType, void *vertices, int32 numVertices)
+ 	vglIndexPointerMapped(gConstIndices);
+ 	gVertexBufferIm2D += numVertices*(sizeof(Im2DVertex)/sizeof(float));
+ 	
+-	vglDrawObjects(primTypeMap[primType], numVertices, GL_FALSE);
++	vglDrawObjects(primTypeMap[primType], numVertices);
+ 	
+ // #ifndef RW_GL_USE_VAOS
+ 	// disableAttribPointers(im2dattribDesc, 3);
+@@ -207,7 +207,7 @@ im2DRenderIndexedPrimitive(PrimitiveType primType,
+ 	vglVertexAttribPointerMapped(0, gVertexBufferIm2D);
+ 	gVertexBufferIm2D += numVertices*(sizeof(Im2DVertex)/sizeof(float));
+ 		
+-	vglDrawObjects(primTypeMap[primType], numIndices, GL_FALSE);
++	vglDrawObjects(primTypeMap[primType], numIndices);
+ 	
+ // #ifndef RW_GL_USE_VAOS
+ 	// disableAttribPointers(im2dattribDesc, 3);
+@@ -305,7 +305,7 @@ im3DRenderPrimitive(PrimitiveType primType)
+ 	vglIndexPointerMapped(gConstIndices);
+ 	vglVertexAttribPointerMapped(0, gVertexBufferIm3D);
+ 	gVertexBufferIm3D += num3DVertices*(sizeof(Im3DVertex)/sizeof(float));
+-	vglDrawObjects(primTypeMap[primType], num3DVertices, GL_FALSE);
++	vglDrawObjects(primTypeMap[primType], num3DVertices);
+ }
+ 
+ void
+@@ -317,7 +317,7 @@ im3DRenderIndexedPrimitive(PrimitiveType primType, void *indices, int32 numIndic
+ 	vglVertexAttribPointerMapped(0, gVertexBufferIm3D);
+ 	gVertexBufferIm3D += num3DVertices*(sizeof(Im3DVertex)/sizeof(float));
+ 	gIndicesIm3D += numIndices;
+-	vglDrawObjects(primTypeMap[primType], numIndices, GL_FALSE);
++	vglDrawObjects(primTypeMap[primType], numIndices);
+ }
+ 
+ void
+diff --git a/src/gl/gl3render.cpp b/src/gl/gl3render.cpp
+index f13fee3..364092d 100644
+--- a/src/gl/gl3render.cpp
++++ b/src/gl/gl3render.cpp
+@@ -26,7 +26,7 @@ drawInst_simple(InstanceDataHeader *header, InstanceData *inst)
+ {
+ 	vglIndexPointerMapped((uint8_t*)header->indexBuffer + inst->offset);
+ 	vglVertexAttribPointerMapped(0, header->vertexBuffer);
+-	vglDrawObjects(header->primType, inst->numIndex, GL_FALSE);
++	vglDrawObjects(header->primType, inst->numIndex);
+ }
+ 
+ // Emulate PS2 GS alpha test FB_ONLY case: failed alpha writes to frame- but not to depth buffer

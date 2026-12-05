@@ -1,0 +1,53 @@
+direccion,libreria,nombre
+0x001E0CC0,renderware,RpAtomicSetFrame (engancha a la lista del frame +0x90 y lo marca con 0x001DD5E0)
+0x001E11C0,renderware,RwEngineInstance (devuelve &D_00759794)
+0x001ED5C0,renderware,registro_plugins_juego (8 plugins 0x501..0x50B con 0x001DB000 = Rp*RegisterPlugin)
+0x001F5A60,audio,audio_set_global (D_0041B7C4)
+0x001F5A70,audio,audio_set_global (D_0041B7C8)
+0x001F5BD0,audio,audio_bloquear (inicio de bloque de órdenes)
+0x001F5C00,audio,audio_desbloquear (fin de bloque; contador D_0041B7D8)
+0x001F5DD0,audio,audio_tabla_set
+0x001F5E60,audio,audio_crear_objeto_2 (tipo 0x10812)
+0x001F6730,audio,audio_crear_objeto (tipo 0x10812)
+0x001F6770,audio,audio_tabla_añadir (entradas de 12 bytes)
+0x001F74E0,audio,audio_enviar_mensaje (cola D_0041B890)
+0x001F7B50,audio,audio_lista_insertar (lista D_0041B910)
+0x001F7B90,audio,audio_set_global (D_003C1620)
+0x001F7BA0,audio,audio_lista_seleccionar (D_0041B91C)
+0x001F96A0,audio,audio_orden_con_semaforo_B (semáforo D_007644DC)
+0x001F9750,audio,audio_orden_con_semaforo_A (semáforo D_007644DC)
+0x001FB490,audio,audio_voz_set_param (voz+0x28; +0x74 = D_0041BC40)
+0x001FB4D0,audio,audio_voz_set_onda (voz+0x64; +0x78 = frecuencia; mensaje 0xB)
+0x0020A560,audio,audio_efecto_set_datos (IDirectSound_SetEffectData)
+0x0020A5B0,audio,audio_efecto_set_params (12 dwords; ¿reverb I3DL2?)
+0x0020B800,audio,audio_enviar_mensaje_2 (cola D_0041CE68)
+0x0020BFB0,audio,audio_voz3d_set_posicion (+0x2C..+0x34)
+0x0020BFF0,audio,audio_voz3d_set (+0xF4; bandera 0x10)
+0x0020C010,audio,audio_voz3d_set (+0xF8; bandera 0x10)
+0x0020C060,audio,audio_voz3d_set (+0x54; bandera 0x100)
+0x0020C680,audio,audio_voz3d_set (+0xB4; bandera 0x800000)
+0x00210CF0,dirtysock,lobby_crear (0x17C4 bytes; tiempo límite 15 s)
+0x00210DA0,dirtysock,lobby_campos_usuario (NUMUSR/USRPTR/VOCBAN/GAMERTAG)
+0x00211010,dirtysock,lobby_estado_si
+0x00211060,dirtysock,lobby_estado
+0x00211130,dirtysock,lobby_invitacion_aceptada (XOnlineFriendsGetAcceptedGameInvite)
+0x00211A40,dirtysock,proto_actualizar
+0x00211B00,dirtysock,proto_enviar
+0x00211F70,dirtysock,proto_cerrar
+0x00211F90,dirtysock,proto_destruir
+0x00212CC0,dirtysock,proto_idle
+0x00213860,dirtysock,TagFieldFind (buscar "clave=" o "clave:")
+0x00214150,dirtysock,TagFieldGetNumber (atoi)
+0x002143F0,dirtysock,TagFieldGetString
+0x00214B50,dirtysock,xnet_sesion_crear
+0x00214BD0,dirtysock,xnet_tarea_cerrar (XOnlineTaskClose)
+0x00214BF0,dirtysock,xnet_sesion_buscar
+0x00214CC0,dirtysock,xnet_sesion_continuar (XOnlineTaskContinue)
+0x00215000,dirtysock,SocketInetAddrToStr
+0x00215040,dirtysock,SocketInetStrToAddr
+0x00215580,dirtysock,NetConnStartup (-nosecure/-coop; XOnlineStartup)
+0x00215950,dirtysock,NetConnStatus (selectores de 4 letras)
+0x00215D60,dirtysock,NetConnIdle (llama a los clientes cada 5 ms)
+0x0021C5E0,dirtysock,lista_get (+0x14)
+0x0021C5F0,dirtysock,lista_get_indice
+0x0021C6C0,dirtysock,lista_filtrar

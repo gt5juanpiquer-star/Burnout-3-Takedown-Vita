@@ -1,0 +1,55 @@
+// @difftest args=eax:ptr ret=void
+/* 0x000605A0 — inicializa las 46 tablas de métodos virtuales (vtables) de los
+ * subobjetos en una estructura grande (desplazamientos hasta 0x7634).
+ * Convención: puntero al objeto en EAX. */
+#include "decomp/decomp.h"
+
+void fn_000605A0(uint32_t o)
+{
+    U32(o, 0) = 0x003AB900;
+    U32(o, 0x70) = 0x003AB960;
+    U32(o, 0xA60) = 0x003AB988;
+    U32(o, 0xA7C) = 0x003AB948;
+    U32(o, 0xA98) = 0x003AB940;
+    U32(o, 0xAC4) = 0x003AB978;
+    U32(o, 0xB9C) = 0x003AB850;
+    U32(o, 0xC8C) = 0x003AB8C8;
+    U32(o, 0xCE8) = 0x003AB848;
+    U32(o, 0xD08) = 0x003AB968;
+    U32(o, 0xD80) = 0x003AB998;
+    U32(o, 0xE38) = 0x003AB860;
+    U32(o, 0xE70) = 0x003AB8A8;
+    U32(o, 0xF08) = 0x003AB838;
+    U32(o, 0xF40) = 0x003AB928;
+    U32(o, 0x4160) = 0x003AB910;
+    U32(o, 0x49D0) = 0x003AB938;
+    U32(o, 0x4A10) = 0x003AB8B0;
+    U32(o, 0x4A30) = 0x003AB868;
+    U32(o, 0x4A70) = 0x003AB8F8;
+    U32(o, 0x4AA0) = 0x003AB880;
+    U32(o, 0x4AD0) = 0x003AB858;
+    U32(o, 0x4B00) = 0x003AB8D0;
+    U32(o, 0x4BF0) = 0x003AB890;
+    U32(o, 0x5A80) = 0x003AB980;
+    U32(o, 0x5AD0) = 0x003AB920;
+    U32(o, 0x5B3C) = 0x003AB8C0;
+    U32(o, 0x5B58) = 0x003AB870;
+    U32(o, 0x5D20) = 0x003AB8E0;
+    U32(o, 0x5D60) = 0x003AB898;
+    U32(o, 0x5E20) = 0x003AB990;
+    U32(o, 0x6078) = 0x003AB950;
+    U32(o, 0x60C0) = 0x003AB930;
+    U32(o, 0x60E0) = 0x003A9C64;
+    U32(o, 0x61C0) = 0x003AB918;
+    U32(o, 0x6428) = 0x003AB8F0;
+    U32(o, 0x6468) = 0x003AB888;
+    U32(o, 0x6548) = 0x003AB840;
+    U32(o, 0x6620) = 0x003AB8D8;
+    U32(o, 0x6828) = 0x003AB878;
+    U32(o, 0x6868) = 0x003AB8E8;
+    U32(o, 0x68F0) = 0x003AB8A0;
+    U32(o, 0x6ED0) = 0x003AB970;
+    U32(o, 0x6EF0) = 0x003AB958;
+    U32(o, 0x7580) = 0x003AB908;
+    U32(o, 0x7634) = 0x003AB8B8;
+}

@@ -1,0 +1,46 @@
+// @difftest args=ecx:ptr ret=void
+/* 0x000159C0 — inicializa las tablas de funciones virtuales (vtables) de un
+ * objeto en sus distintos subobjetos y desplazamientos.
+ * Convención: thiscall (ECX). */
+#include "decomp/decomp.h"
+
+void fn_000159C0(uint32_t o)
+{
+    U32(o, 0) = 0x003A9C4C;
+    U32(o, 0x70) = 0x003A99D4;
+    U32(o, 0x100) = 0x003A97C4;
+    U32(o, 0x120) = 0x003AA178;
+    U32(o, 0x138) = 0x003A9FEC;
+    U32(o, 0x158) = 0x003A9C48;
+    U32(o, 0x190) = 0x003A99FC;
+    U32(o, 0x1A8) = 0x003A98CC;
+    U32(o, 0x1C8) = 0x003A96B0;
+    U32(o, 0x1E0) = 0x003A954C;
+    U32(o, 0x200) = 0x003A943C;
+    U32(o, 0x218) = 0x003AA4E8;
+    U32(o, 0x238) = 0x003AA114;
+    U32(o, 0x250) = 0x003A9C64;
+    U32(o, 0x2F0) = 0x003AA3BC;
+    U32(o, 0x370) = 0x003A967C;
+    U32(o, 0x398) = 0x003A967C;
+    U32(o, 0x3C0) = 0x003A9418;
+    U32(o, 0x400) = 0x003A9418;
+    U32(o, 0x440) = 0x003A9418;
+    U32(o, 0x480) = 0x003A9418;
+    U32(o, 0x4C0) = 0x003A9418;
+    U32(o, 0x500) = 0x003A9404;
+    U32(o, 0x520) = 0x003A9404;
+    U32(o, 0x540) = 0x003AA28C;
+    U32(o, 0x730) = 0x003AA28C;
+    U32(o, 0x920) = 0x003AA2A0;
+    U32(o, 0x930) = 0x003A9C64;
+    U32(o, 0x980) = 0x003A9C64;
+    U32(o, 0x9D0) = 0x003A9C64;
+    U32(o, 0xA20) = 0x003A9C64;
+    U32(o, 0xAB0) = 0x003A99E8;
+    U32(o, 0xABC) = 0x003A99E8;
+    U32(o, 0xAD0) = 0x003A99D4;
+    U32(o, 0xB60) = 0x003AA4D4;
+    U32(o, 0xB90) = 0x003A9418;
+    U32(o, 0xBD0) = 0x003A9B20;
+}
