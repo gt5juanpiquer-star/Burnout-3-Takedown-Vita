@@ -16,7 +16,7 @@ Descarga: [Releases](../../releases) — versión **0.8.3**.
 ### Requisitos
 - PS Vita / PS TV con HENkaku / Ensō.
 - `libshacccg.suprx` en `ur0:data/` (instálalo con [ShaRKBR33D](https://github.com/Rinnegatamante/ShaRKBR33D)).
-- ISO **PAL** de Xbox de Burnout 3: Takedown y unos 4 GB libres en `ux0:`.
+- ISO **PAL** de Xbox de Burnout 3: Takedown y unos 4 GB libres en `ux0:`. Por ahora solo es compatible la edición **Europe (En,Es,Nl,Sv)**, con `default.xbe` de SHA-1 `0c1a7e6fa5b8ab75178c428cbe3443903715836d`; trabajaremos para admitir otras ediciones.
 - En el PC: [extract-xiso](https://github.com/XboxDev/extract-xiso) y [ffmpeg](https://ffmpeg.org/).
 - *(Opcional)* plugin **NoTrpDrm** para los trofeos del sistema.
 
@@ -58,7 +58,7 @@ Versión de prueba: los modos principales funcionan; el rendimiento aún no es e
 ### Requirements
 - PS Vita / PS TV with HENkaku / Ensō.
 - `libshacccg.suprx` in `ur0:data/` (install with [ShaRKBR33D](https://github.com/Rinnegatamante/ShaRKBR33D)).
-- Your own **PAL Xbox ISO** of Burnout 3: Takedown and ~4 GB free on `ux0:`.
+- Your own **PAL Xbox ISO** of Burnout 3: Takedown and ~4 GB free on `ux0:`. For now only the **Europe (En,Es,Nl,Sv)** edition is supported, with a `default.xbe` whose SHA-1 is `0c1a7e6fa5b8ab75178c428cbe3443903715836d`; we will work on supporting other editions.
 - On PC: [extract-xiso](https://github.com/XboxDev/extract-xiso) and [ffmpeg](https://ffmpeg.org/).
 - *(Optional)* **NoTrpDrm** plugin for system trophies.
 
