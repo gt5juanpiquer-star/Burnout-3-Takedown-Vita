@@ -2415,6 +2415,12 @@ void __attribute__((no_instrument_function)) xk_tick_si_toca(void)
         { xk_donde = 18;   /* VOLCAR: si existe ux0:data/burnout3/volcar.on se fuerza un fallo para obtener un volcado (psp2dmp) con la pila de cada hilo */
             static unsigned long long uv; if (ahora - uv > 2000000ull) { SceIoStat stv; uv = ahora; if (sceIoGetstat("ux0:data/burnout3/volcar.on", &stv) >= 0) { sceIoRemove("ux0:data/burnout3/volcar.on"); boot_log("VOLCAR: provocando fallo para volcado"); *(volatile int *)0 = 1; } }
         }
+        {   /* (6-dic) DESBLOQUEAR TODO para pruebas: con ux0:data/burnout3/desbloquear.on, en el menú principal (perfil ya cargado), se hace lo mismo que
+             * «Unlock All» del menú de depuración del original (página 0x55A664, caso 0 de fn_0007B240: fn_0001C0E0 con eax = [0x44D37C]). Una sola vez. */
+            static unsigned long long ud; static int hecho_d; if (!hecho_d && ahora - ud > 2000000ull) { SceIoStat std_; ud = ahora;
+                if (R32(0x44D37C) && R32(0x567530 + 4) == 0x5675F0u && R32(0x557E24) == 5 && sceIoGetstat("ux0:data/burnout3/desbloquear.on", &std_) >= 0) { extern void fn_0001C0E0(void);
+                    hecho_d = 1; sceIoRemove("ux0:data/burnout3/desbloquear.on"); ((uint32_t (*)(uint32_t))fn_0001C0E0)(R32(0x44D37C)); boot_log("DESBLOQUEAR: Unlock All aplicado al perfil %X", R32(0x44D37C)); } }
+        }
         if (!sdg()) { xk_donde = 19;   /* TEXTOS: cuando la página 0x567A20 está activa, volcado de las cadenas que usa el diálogo (tabla de textos [[0x4D56EC]+0xC], UTF-16) */
             static int hecho_t; if (!hecho_t && R32(0x567530 + 4) == 0x567A20 && R32(0x557E24) == 5) { static const int ids[] = { 0x8C1, 0x8B8, 0x86, 0x84, 0xC9, 0x1D6, 0x1D7, 0x1D8, 0x1D9, 0x27E, 0x27F, 0x34, 0x4E, 0x68, 0x1A, 0x0, 0x1, 0x2 }; int q; uint32_t tb = R32(R32(0x4D56EC) + 0xC);
                 hecho_t = 1; boot_log("TEXTOS tabla=%X (4D56EC=%X)", tb, R32(0x4D56EC)); { uint32_t vt = R32(0x55C8D4); boot_log("PAGINA55C8D4 vt=%X m0=%X m1=%X m2=%X m3=%X +4=%X +8=%X +C=%X", vt, R32(vt), R32(vt + 4), R32(vt + 8), R32(vt + 12), R32(0x55C8D4 + 4), R32(0x55C8D4 + 8), R32(0x55C8D4 + 12)); }

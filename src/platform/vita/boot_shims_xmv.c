@@ -85,6 +85,13 @@ uint32_t fn_002CCEBC(uint32_t dec, uint32_t tex, uint32_t pxr, uint32_t pframe)
         for (i = 0; i < XV_MAX; i++) if (xv[i].estado == 2) { xvb_cerrar(&xv[i]); xv[i].estado = 0; }      /* el decodificador por hardware solo admite un reproductor vivo: los vídeos ya terminados sueltan el suyo antes de abrir otro */
         for (i = 0; i < XV_MAX; i++) if (!xv[i].estado) { v = &xv[i]; break; }
         if (!v) for (i = 0; i < XV_MAX; i++) if (xv[i].estado == 2) { xvb_cerrar(&xv[i]); xv[i].estado = 0; v = &xv[i]; break; }      /* sin hueco libre: se reutiliza un vídeo ya terminado */
+        if (v && xk_xmv_ultimo[0] && (w <= 0 || h <= 0 || w > 1280 || h > 720)) {      /* (6-dic, issue #6) a muchos volcados del disco les falta algún .xmv (p. ej. ovid/englis30.xmv): el juego no lee cabecera
+                                                                                          * (ancho 8191, alto 0) y se quedaba en LOADING para siempre. Si está la copia .mp4, se reproduce esa con el tamaño de los vídeos del juego (640x480) */
+            char mp4[300]; size_t L = strlen(xk_xmv_ultimo); snprintf(mp4, sizeof mp4, "%s", xk_xmv_ultimo);
+            if (L > 4 && !strcasecmp(mp4 + L - 4, ".xmv")) memcpy(mp4 + L - 4, ".mp4", 4);
+            if (access(xk_xmv_ultimo, R_OK) != 0 && access(mp4, R_OK) == 0) {
+                boot_log("XMV HLE: falta %s (cabecera %dx%d): se usa %s a 640x480", xk_xmv_ultimo, w, h, mp4);
+                w = 640; h = 480; *(uint32_t *)xb_ptr(dec + 0x40) = 640u; *(uint32_t *)xb_ptr(dec + 0x44) = 480u; } }
         if (!v || !xk_xmv_ultimo[0] || w <= 0 || h <= 0 || w > 1280 || h > 720) { *(uint32_t *)xb_ptr(pxr) = 3; return 0x80004005u; }
         memset(v, 0, sizeof *v); v->dec = dec; v->gen = xk_xmv_gen; snprintf(v->ruta, sizeof v->ruta, "%s", xk_xmv_ultimo);
         if (xvb_abrir(v, w, h) != 0) { *(uint32_t *)xb_ptr(pxr) = 3; return 0x80004005u; }
@@ -111,6 +118,10 @@ uint32_t fn_002CCEBC(uint32_t dec, uint32_t tex, uint32_t pxr, uint32_t pframe)
     dato = *(uint32_t *)xb_ptr(tex + 4) & 0x03FFFFFFu; size = *(uint32_t *)xb_ptr(tex + 0x10);
     pitch = ((size >> 24) + 1u) * 64u;
     if (pitch < (uint32_t)w * 4u) pitch = (uint32_t)w * 4u;
+    if (size == 0xFFFFFFFEu || pitch > (uint32_t)w * 8u) {      /* (6-dic, issue #6) textura creada sin cabecera de vídeo (falta el .xmv): su tamaño no vale y escribir con ese paso salía de la textura; el vídeo avanza sobre el búfer de reserva y no se ve */
+        static unsigned nt_; if (!buf_pre || (uint32_t)w * 4u * (uint32_t)h > 640u * 480u * 4u) { *(uint32_t *)xb_ptr(pxr) = 2; return 0; }
+        if (nt_++ < 3) boot_log("XMV HLE: textura %X sin tamaño válido (size=%X): el vídeo %s va al búfer de reserva", tex, size, v->ruta);
+        dato = buf_pre; pitch = (uint32_t)w * 4u; }
     /* ritmo: el fotograma n toca en t0 + n / fps (el descodificador original lo decidía con su reloj) */
 #ifndef __vita__
     if ((xv_us() - v->t0) * v->fps < (uint64_t)v->fotos * 1000000u) { *(uint32_t *)xb_ptr(pxr) = 0; return 0; }

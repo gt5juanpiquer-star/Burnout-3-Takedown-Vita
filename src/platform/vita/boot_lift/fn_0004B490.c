@@ -6,6 +6,7 @@
 uint32_t fn_0004B490(uint32_t eax, uint32_t a_s0, uint32_t a_s1)
 {
     XB_COV(1602);
+    uint32_t eax_ent_ = eax;      /* objeto etiqueta: [[eax]+4] = cadena UTF-16 (para la guarda de longitud) */
     uint32_t sp0 = xb_pila_sp;
     uint32_t lf_base = xb_local(480), esp;
     uint32_t ecx = 0;
@@ -324,6 +325,14 @@ L_4B689: ;
     (void)lf_logic(&fl, LO16(edi) & LO16(edi), 0xFFFFu, 0x8000u);
     /* 4B698: je 0x4b6d6 */
     if (CC_E(fl)) goto L_4B6D6;
+    {   /* (6-dic, issue #1) guarda: el original no limita la cadena; los búferes de destino (posiciones 0x49FE90, UV 0x4A0E70) caben 254
+         * letras. Una cadena sin terminador hacía que las coordenadas de las letras pisaran toda la memoria que sigue (máquina de estados del
+         * frontend, lista de voces del sonido…): cuelgue con pitido. Se corta como si la cadena acabara aquí y se registra cuál era. */
+        static unsigned nlarga_; uint32_t ini_ = U32((U32(eax_ent_, 0) + 4u), 0);
+        if (U32((ebp + 0xFFFFFFFCu), 0) >= 254u || U32((ebp + 0xFFFFFFF8u), 0) - ini_ >= 8192u) {
+            if (nlarga_++ < 8) { extern void boot_log(const char *, ...); char t_[48]; int k_; for (k_ = 0; k_ < 40; k_++) { uint32_t c_ = U16((ini_ + 2u * (uint32_t)k_), 0); t_[k_] = (char)((c_ >= 32u && c_ < 127u) ? c_ : '.'); } t_[40] = 0;
+                boot_log("GUARDA 4B490: cadena %X sin terminar (letras=%u) «%s»", ini_, U32((ebp + 0xFFFFFFFCu), 0), t_); }
+            goto L_4B6D6; } }
     /* 4B69A: movss xmm5, dword ptr [ecx + 0x18] */
     xm5.u[0] = U32((ecx + 0x18u), 0); xm5.u[1] = xm5.u[2] = xm5.u[3] = 0;
     /* 4B69F: mov ecx, edi */

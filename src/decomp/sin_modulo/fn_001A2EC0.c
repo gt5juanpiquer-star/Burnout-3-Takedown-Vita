@@ -1,4 +1,4 @@
-// @difftest args=s0:ptr,s1:idx10,s2:u32,s3:u32,s4:idx10,s5:u32,s6:u32,s7:u32,s8:u32,s9:u32,s10:u32,s11:u8,s12:u8,s13:idx12 ret=void zonas=64 cases=3000 min=300 calls=fn_001A3C90:edx:ptr|fn_001A3DB0:eax:ptr|fn_001A3D10:eax,esi,s0:pop|fn_001A75B0:ecx,s0,s1:pop:u8|fn_001A3E20:ecx,eax|fn_000155D0:eax|fn_001A0790:eax,esi,s0,s1,s2:pop:u8|fn_001A0320:ecx|fn_00011AF0:eax,ecx|fn_00011610:eax,edx,xmm0:f32|fn_00013C90:eax,ecx,s0:pop|fn_00111A20:esi,ecx|fn_001A3450:ecx:u8 finitos=1 mascara=fn_00011610.0:0
+// @difftest args=s0:ptr,s1:idx10,s2:u32,s3:u32,s4:idx10,s5:u32,s6:u32,s7:u32,s8:u32,s9:u32,s10:u32,s11:u8,s12:u8,s13:idx12 ret=void zonas=64 cases=3000 min=300 calls=fn_001A3C90:edx:ptr|fn_001A3DB0:eax:ptr|fn_001A3D10:eax,esi,s0:pop|fn_001A75B0:ecx,s0,s1:pop:u8|fn_001A3E20:ecx,eax|fn_000155D0:eax|fn_001A0790:eax,esi,s0,s1,s2:pop:u8|fn_001A0320:ecx|fn_00011AF0:eax,ecx|fn_00011610:eax,edx,xmm0:f32|fn_00013C90:eax,ecx,s0:pop|fn_00111A20:esi,ecx|fn_001A3450:ecx:u8 finitos=1 mascara=fn_00011610.0:0,fn_00013C90.0:0
 /* 0x001A2EC0 — crea (si hay nodos libres) un vehículo/efecto de tipo a1 en el sistema a0: toma un
  * nodo de la cola (fn_001A3C90) y el objetivo actual (fn_001A3DB0), lo prepara (fn_001A75B0), lo
  * coloca en la pista (fn_001A0790), enlaza los clones extra (tipos 7, 8 y 9) y el acompañante a4.
@@ -83,8 +83,7 @@ uint32_t fn_001A2EC0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_
         idx = U8(U32(ebx, 0x114), 0x49);
         fn_00011AF0(ebx + 0x70, idx * 80 + s + 0x2F430);
         l = xb_local(0x30);
-        fn_00011610(l, ebx + 0x80, F32(ebx, 0x120));
-        fn_00013C90(l + 0x10, ebx + 0xA0, l);
+        fn_00013C90(l + 0x10, ebx + 0xA0, fn_00011610(l, ebx + 0x80, F32(ebx, 0x120)));   /* (6-dic) el original pasa el resultado de 11610 (push eax), no el local */
         xb_local_fin(sp);
         if (!(U8(ebx, 0x174) & 4) || a1 == 8)
             fn_00111A20(0x0064B6C0, ebx);

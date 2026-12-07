@@ -1,4 +1,4 @@
-// @difftest args=eax:ptr,s0:ptr,s1:idx5 ret=void campos=a0+0x114:=a0+0x200,a0+0x110:=a0+0x300 calls=fn_001A7940:ecx|fn_001A9280:eax|fn_001A79A0:esi|fn_001A9510:eax,s0,s1:pop|fn_001A7CB0:edi|fn_001A0A90:s0:pop|fn_001A09A0:eax|fn_001A3D10:eax,esi,s0:pop cases=3000 min=300
+// @difftest args=eax:ptr,s0:ptr,s1:idx5 ret=void campos=a0+0x114:=a0+0x200,a0+0x110:=a0+0x300 calls=fn_001A7940:ecx|fn_001A9280:eax|fn_001A79A0:esi|fn_001A9510:eax,s0,s1:pop|fn_001A7CB0:edi|fn_001A0A90:s0:pop|fn_001A09A0:eax|fn_001A3D10:eax,esi,s0:pop cases=20000 min=300
 /* 0x001A6EE0 — actualiza un vehículo de tráfico o frente a n objetivos v (entradas de 0x70 bytes).
  * Pone +0xC8 = 0xD; para cada objetivo con +0x18 (desde v+0x50) mide la distancia² en XZ a +0xA0 y
  * marca el bit i de +0x17B y anota el id (+0x177) en las listas D_006497B4/D_00649EE0; luego calcula la
