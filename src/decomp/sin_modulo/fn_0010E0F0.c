@@ -11,6 +11,7 @@
  * Convención: eax (edi), ecx (esi) y ebx ocultos; a y b en la pila (ret 8). */
 /* NOMBRE: (sin nombre) — [C], `FUN_0010DCA0` @0x0010DCA0 → `FUN_0010DD20` @0x0010DD20, head of the || * **`immune_until` — RECOVERED [C].** Proven to be retail `FUN_0010DD20` per-slot crash latch */
 #include "decomp/decomp.h"
+#include "platform/vita/b3par.h"
 #include "decomp/protos.h"
 #include "decomp/x87.h"
 
@@ -19,6 +20,7 @@ typedef void (*mv2)(uint32_t self, uint32_t x, uint32_t y);
 void fn_0010E0F0(uint32_t eax, uint32_t ecx, uint32_t ebx, uint32_t a, uint32_t b)
 {
     XB_COV(379);
+    PAR_SERIE();      /* (13-dic, multinúcleo) toca estado de fuera del objeto: un hilo cada vez si va en un lote de b3par.c */
     XB_SIN_ENT("fn_0010E0F0"); /* SINENT */
     uint32_t sp, l, rec, veh, M, N4, P14, M20;
     uint8_t special, f13;

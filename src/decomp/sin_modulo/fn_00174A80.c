@@ -5,7 +5,7 @@
  * Convención: idx en AX, obj y out en la pila (ret 8). ~107 llamadas por fotograma en carrera (20-nov, plan 30 fps). */
 #include "decomp/decomp.h"
 
-extern float xb_xm0_ret;
+
 
 uint32_t fn_00174A80(uint32_t eax, uint32_t obj, uint32_t out)
 {

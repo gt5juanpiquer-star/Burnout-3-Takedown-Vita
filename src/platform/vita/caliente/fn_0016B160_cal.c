@@ -1,3 +1,4 @@
+extern int xk_bandera(const char *); extern int xk_bandera_consumir(const char *);
 /* 0x0016B160 — elevado automáticamente de 118 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 /* NOMBRE: (sin nombre) — -> FUN_0016ADF0 / FUN_0016AE20 commit AI+0x770, AI+0x784 || ### 9.1 `FUN_0016AE20` — direction and time-to-target */
 #include "decomp/decomp.h"
@@ -120,7 +121,7 @@ extern void boot_log(const char *, ...);
 static int cmp_on_(void) { static int v = -1; if (v < 0) v = getenv("B3_CMPNAT") != 0; return v; }
 #else
 #include <psp2/io/stat.h>
-static int cmp_on_(void) { static int v; static unsigned c; if ((c++ & 0xFFFu) == 0) { SceIoStat s; v = sceIoGetstat("ux0:data/burnout3/comparar_nat.on", &s) >= 0; } return v; }
+static int cmp_on_(void) { static int v; static unsigned c; if ((c++ & 0xFFFu) == 0) { v = xk_bandera("ux0:data/burnout3/comparar_nat.on"); } return v; }
 #endif
 uint32_t fn_0016B160(uint32_t esi)
 {

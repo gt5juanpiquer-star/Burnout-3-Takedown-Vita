@@ -1,7 +1,7 @@
 /* 0x000C16F0 — elevado automáticamente de 362 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_001424A0(void);
 typedef uint32_t (*lfs_uint32_t_u)(uint32_t);
 
@@ -192,7 +192,7 @@ L_C180F: ;
     /* C1844: movss dword ptr [esp + 0x1c], xmm0 */
     P_U32((esp + 0x1Cu), 0) = xm0.u[0];
     /* C184A: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* C184F: movaps xmmword ptr [eax + 0x10], xmm0 */
     lf_store_ps((eax + 0x10u), &xm0);
     /* C1853: pop edi */

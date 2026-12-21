@@ -267,7 +267,7 @@ L_83C22: ;
     /* 83D74: movss dword ptr [esp + 0x4c], xmm1 */
     P_U32((esp + 0x4Cu), 0) = xm1.u[0];
     /* 83D7A: movaps xmm7, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm7, (esp + 0x40u));
+    lf_load_ps_p(&xm7, (esp + 0x40u));
     /* 83D7F: movaps xmmword ptr [esi + 0x4c0], xmm7 */
     lf_store_ps((esi + 0x4C0u), &xm7);
     /* 83D86: lea edx, [esi + 0x4c0] */
@@ -433,7 +433,7 @@ L_83C22: ;
     /* 83F6A: movaps xmm5, xmmword ptr [0x557c50] */
     lf_load_ps(&xm5, 0x00557C50u);
     /* 83F71: movaps xmmword ptr [esp + 0x50], xmm7 */
-    lf_store_ps((esp + 0x50u), &xm7);
+    lf_store_ps_p((esp + 0x50u), &xm7);
     /* 83F76: movss xmm7, dword ptr [0x3b1a4c] */
     xm7.u[0] = U32(0x003B1A4Cu, 0); xm7.u[1] = xm7.u[2] = xm7.u[3] = 0;
     /* 83F7E: movss dword ptr [esp + 8], xmm7 */
@@ -483,7 +483,7 @@ L_83C22: ;
     /* 83FFD: movss dword ptr [esi + 0x458], xmm7 */
     U32((esi + 0x458u), 0) = xm7.u[0];
     /* 84005: movaps xmm7, xmmword ptr [esp + 0x50] */
-    lf_load_ps(&xm7, (esp + 0x50u));
+    lf_load_ps_p(&xm7, (esp + 0x50u));
     /* 8400A: mov dword ptr [esi + 0x464], eax */
     U32((esi + 0x464u), 0) = (uint32_t)(eax);
     /* 84010: lea edx, [esi + 0x210] */
@@ -727,7 +727,7 @@ L_83C22: ;
     /* 842E4: movss dword ptr [esp + 0x4c], xmm1 */
     P_U32((esp + 0x4Cu), 0) = xm1.u[0];
     /* 842EA: movaps xmm7, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm7, (esp + 0x40u));
+    lf_load_ps_p(&xm7, (esp + 0x40u));
     /* 842EF: movaps xmmword ptr [esi + 0x540], xmm7 */
     lf_store_ps((esi + 0x540u), &xm7);
     /* 842F6: lea eax, [esi + 0x540] */

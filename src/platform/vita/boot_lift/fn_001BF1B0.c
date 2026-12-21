@@ -1,8 +1,8 @@
 /* 0x001BF1B0 — elevado automáticamente de 254 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_ebx; /*HIDOUT*/
-extern float xb_xm0_ret;
+ /*HIDOUT*/
+
 
 uint32_t fn_001BF1B0(uint32_t ebx, uint32_t a_s0, uint32_t a_s1)
 {

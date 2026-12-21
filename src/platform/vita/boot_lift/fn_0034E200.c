@@ -1,7 +1,8 @@
 /* 0x0034E200 — elevado automáticamente de 148 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
+void d3d_rec_setpalette(uint32_t s, uint32_t pl);
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_0034CAF0(void);
 extern void fn_00351C80(void);
 typedef uint32_t (*lfs_uint32_t_u)(uint32_t);
@@ -9,6 +10,7 @@ typedef uint32_t (*lfs_uint32_t_u_u)(uint32_t, uint32_t);
 
 uint32_t fn_0034E200(uint32_t a_s0, uint32_t a_s1)
 {
+    d3d_rec_setpalette(a_s0, a_s1);      /* estado propio (d3d_propio.c) */
     XB_COV(8441);
     uint32_t sp0 = xb_pila_sp;
     uint32_t lf_base = xb_local(112), esp;

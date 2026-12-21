@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — → `FUN_00025CC0` decrements, requests divisor 5 @0x00025D5C). || → `FUN_00025CC0` charged to the ATTACKER; divisor-5 only for human */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_ebx; /*HIDOUT*/
+ /*HIDOUT*/
 extern void fn_000114E0(void);
 extern void fn_00011510(void);
 extern void fn_000173D0(void);

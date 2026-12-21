@@ -319,25 +319,25 @@ L_F9F40: ;
     /* F9F4D: movss dword ptr [esp + 0x54], xmm1 */
     P_U32((esp + 0x54u), 0) = xm1.u[0];
     /* F9F53: movaps xmmword ptr [esp + 0xb0], xmm6 */
-    lf_store_ps((esp + 0xB0u), &xm6);
+    lf_store_ps_p((esp + 0xB0u), &xm6);
     /* F9F5B: movaps xmmword ptr [esp + 0xc0], xmm6 */
-    lf_store_ps((esp + 0xC0u), &xm6);
+    lf_store_ps_p((esp + 0xC0u), &xm6);
     /* F9F63: movaps xmmword ptr [esp + 0xd0], xmm6 */
-    lf_store_ps((esp + 0xD0u), &xm6);
+    lf_store_ps_p((esp + 0xD0u), &xm6);
     /* F9F6B: movaps xmmword ptr [esp + 0xe0], xmm7 */
-    lf_store_ps((esp + 0xE0u), &xm7);
+    lf_store_ps_p((esp + 0xE0u), &xm7);
     /* F9F73: movaps xmmword ptr [esp + 0xf0], xmm7 */
-    lf_store_ps((esp + 0xF0u), &xm7);
+    lf_store_ps_p((esp + 0xF0u), &xm7);
     /* F9F7B: movaps xmmword ptr [esp + 0x100], xmm7 */
-    lf_store_ps((esp + 0x100u), &xm7);
+    lf_store_ps_p((esp + 0x100u), &xm7);
     /* F9F83: movaps xmmword ptr [esp + 0x110], xmm7 */
-    lf_store_ps((esp + 0x110u), &xm7);
+    lf_store_ps_p((esp + 0x110u), &xm7);
     /* F9F8B: movaps xmmword ptr [esp + 0x120], xmm6 */
-    lf_store_ps((esp + 0x120u), &xm6);
+    lf_store_ps_p((esp + 0x120u), &xm6);
     /* F9F93: movaps xmmword ptr [esp + 0x130], xmm6 */
-    lf_store_ps((esp + 0x130u), &xm6);
+    lf_store_ps_p((esp + 0x130u), &xm6);
     /* F9F9B: movaps xmmword ptr [esp + 0x140], xmm6 */
-    lf_store_ps((esp + 0x140u), &xm6);
+    lf_store_ps_p((esp + 0x140u), &xm6);
     /* F9FA3: jne 0xf9fab */
     if (CC_NE(fl)) goto L_F9FAB;
     /* F9FA5: mov esi, dword ptr [0x464a84] */

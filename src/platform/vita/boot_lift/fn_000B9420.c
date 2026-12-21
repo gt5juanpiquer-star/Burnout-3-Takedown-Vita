@@ -154,7 +154,7 @@ L_B9528: ;
     /* B9528: cmp esi, 4 */
     (void)lf_sub(&fl, esi, 0x4u, 0xFFFFFFFFu, 0x80000000u);
     /* B952B: movaps xmm0, xmmword ptr [esp + 0x90] */
-    lf_load_ps(&xm0, (esp + 0x90u));
+    lf_load_ps_p(&xm0, (esp + 0x90u));
     /* B9533: movaps xmmword ptr [eax], xmm0 */
     lf_store_ps((eax), &xm0);
     /* B9536: ja 0xb9741 */
@@ -481,7 +481,7 @@ L_B97D4: ;
     /* B980B: movss dword ptr [esp + 0xac], xmm1 */
     P_U32((esp + 0xACu), 0) = xm1.u[0];
     /* B9814: movaps xmm0, xmmword ptr [esp + 0xa0] */
-    lf_load_ps(&xm0, (esp + 0xA0u));
+    lf_load_ps_p(&xm0, (esp + 0xA0u));
     /* B981C: movaps xmmword ptr [eax + 0x10], xmm0 */
     lf_store_ps((eax + 0x10u), &xm0);
 L_B9820: ;

@@ -48,9 +48,9 @@ L_222430: ;
     edx = ebx;
     /* 22243E: call 0x222330 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ebx; xb_ho_ebx = ebx; }
+    {  xb_ho_ebx = ebx; }
     eax = ((lfs_uint32_t_u_u)fn_00222330)(edx, P_U32(esp, 0));
-    { extern uint32_t xb_ho_ebx; ebx = xb_ho_ebx; } /*HIDOUT*/
+    {  ebx = xb_ho_ebx; } /*HIDOUT*/
     /* 222443: mov ecx, dword ptr [edi + 0x14] */
     ecx = U32((edi + 0x14u), 0);
     /* 222446: mov esi, dword ptr [ecx + eax*4] */

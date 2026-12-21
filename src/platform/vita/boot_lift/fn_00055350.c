@@ -231,7 +231,7 @@ L_554A3: ;
     /* 554D7: comiss xmm5, xmm2 */
     lf_comiss(&fl, xm5.f[0], xm2.f[0]);
     /* 554DA: movaps xmmword ptr [esp + 0x70], xmm0 */
-    lf_store_ps((esp + 0x70u), &xm0);
+    lf_store_ps_p((esp + 0x70u), &xm0);
     /* 554DF: movss xmm0, dword ptr [esi + 8] */
     xm0.u[0] = U32((esi + 0x8u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 554E4: mulss xmm0, xmm3 */

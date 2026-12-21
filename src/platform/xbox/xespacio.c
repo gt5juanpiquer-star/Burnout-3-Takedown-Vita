@@ -1,6 +1,7 @@
 /* xespacio.c — ver xespacio.h. Asignador: lista de bloques libres ordenada por dirección, con
  * primer ajuste y fusión de vecinos; cabecera de 16 bytes antes de cada bloque. */
 #include "xespacio.h"
+#include "decomp/xb_ctx.h"      /* (12-dic) estado del traductor por hilo */
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -21,8 +22,8 @@ uint8_t xb_espacio[XB_TAM] __attribute__((aligned(0x10000)));
 #endif
 #endif
 /* Pila Xbox de decomp.h (xb_local): 256 KB al final del bloque; xespacio_init fija la cima */
-uint32_t xb_pila_sp;
-uint32_t xb_cnt;      /* contador de entradas a funciones con locales (puntos de cesión en la Vita) */
+
+      /* contador de entradas a funciones con locales (puntos de cesión en la Vita) */
 static void *nativo;
 
 /* Cabecera de bloque (en memoria Xbox): tamaño total y siguiente libre (0 = fin). */
@@ -49,6 +50,7 @@ int xespacio_init(void)
     xb_base = (uintptr_t)nativo;
     libres = XB_MONTON_INI;
     M32(libres) = XB_TAM - XB_PILA_TAM - XB_MONTON_INI;   /* los últimos 256 KB son la pila Xbox */
+    xb_ctx_si_falta();      /* (12-dic) contexto del traductor del hilo que arranca el juego */
     xb_pila_sp = XB_TAM;
     M32(libres + 4) = 0;
     iniciado = 1;

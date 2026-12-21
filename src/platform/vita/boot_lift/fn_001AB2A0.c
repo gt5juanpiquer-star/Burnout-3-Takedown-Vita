@@ -1,3 +1,4 @@
+#include "platform/vita/efectos_carrera.h"
 /* 0x001AB2A0 — elevado automáticamente de 667 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 /* NOMBRE: (sin nombre) — FUN_001AE340 @0x001AE49A -> FUN_001AAF00 (car pre-draw) */
 #include "decomp/decomp.h"
@@ -317,7 +318,7 @@ L_1AB3F7: ;
     /* 1AB428: jle 0x1ab47b */
     if (CC_LE(fl)) goto L_1AB47B;
     /* 1AB42A: movaps xmm2, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm2, (esp + 0x20u));
+    lf_load_ps_p(&xm2, (esp + 0x20u));
     /* 1AB42F: xorps xmm3, xmm3 */
     xm3.u[0] = xm3.u[0] ^ xm3.u[0];
     xm3.u[1] = xm3.u[1] ^ xm3.u[1];
@@ -485,6 +486,7 @@ L_1AB510: ;
     (void)lf_logic(&fl, eax & eax, 0xFFFFFFFFu, 0x80000000u);
     /* 1AB516: je 0x1ab522 */
     if (CC_E(fl)) goto L_1AB522;
+    { extern uint32_t xb_coche_jugador; if (eax != xb_coche_jugador && xb_coche_jugador && !xb_int(INT_RIV_DIBUJO)) goto L_1AB522; }      /* (17-dic) ablación: rivales sin dibujar */
     /* 1AB518: mov esi, eax */
     esi = eax;
     /* 1AB51A: call 0x18e1a0 */

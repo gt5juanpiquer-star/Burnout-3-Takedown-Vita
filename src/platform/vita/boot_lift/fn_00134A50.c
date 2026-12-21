@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — - `FUN_00134710` copies config → live vehicle, which gave the live layout free || @0x0011E278, @0x0011E401); `FUN_00134710` @0x00134795 and `FUN_00123FD0` */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_00134A50(uint32_t eax, uint32_t ecx)
 {

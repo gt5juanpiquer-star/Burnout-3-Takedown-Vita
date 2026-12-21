@@ -1,7 +1,7 @@
 /* 0x000D8200 — elevado automáticamente de 244 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_000D8200(uint32_t eax, uint32_t ecx, uint32_t edx, float xmm1)
 {
@@ -119,7 +119,7 @@ L_D8200: ;
     /* D82D0: movss dword ptr [esp + 0x2c], xmm1 */
     P_U32((esp + 0x2Cu), 0) = xm1.u[0];
     /* D82D6: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* D82DB: movaps xmmword ptr [eax + 0x10], xmm0 */
     lf_store_ps((eax + 0x10u), &xm0);
     /* D82DF: mov dword ptr [eax], edx */

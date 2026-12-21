@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — crosses 0) / FUN_00140DF0 (grow, crossing 0.3, @0x003B1750); the element's || | `FUN_00140DF0` boost ignition | `BOOSTGAIN` (mode bank) | **1.0** (`0x003EC26C`) | `[C]` | */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_ecx; /*HIDOUT*/
+ /*HIDOUT*/
 extern void fn_001C9D90(void);
 extern void fn_001CDC90(void);
 typedef uint32_t (*lfs_uint32_t_u_u)(uint32_t, uint32_t);

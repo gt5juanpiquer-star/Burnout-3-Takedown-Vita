@@ -2,7 +2,7 @@
 #include <string.h>
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_00011640(void);
 extern void fn_000BFEF0(void);
 typedef uint32_t (*lfs_uint32_t_u_u_u)(uint32_t, uint32_t, uint32_t);
@@ -59,9 +59,9 @@ L_BFF80: ;
     /* BFF96: lea eax, [esp + 0x10] */
     eax = (esp + 0x10u);
     /* BFF9A: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* BFF9F: movaps xmmword ptr [esp + 0x10], xmm1 */
-    lf_store_ps((esp + 0x10u), &xm1);
+    lf_store_ps_p((esp + 0x10u), &xm1);
     /* BFFA4: call 0x11640 */
     xb_pila_sp = esp - 16;
     ((lfs_void_u)fn_00011640)(eax);
@@ -77,7 +77,7 @@ L_BFF80: ;
     /* BFFB9: mov eax, dword ptr [ebp + 8] */
     eax = U32((ebp + 0x8u), 0);
     /* BFFBC: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* BFFC1: mov esi, ebx */
     esi = ebx;
     /* BFFC3: mov ecx, 0x10 */
@@ -85,7 +85,7 @@ L_BFF80: ;
     /* BFFC8: mov edi, eax */
     edi = eax;
     /* BFFCA: movaps xmmword ptr [esp + 0x60], xmm0 */
-    lf_store_ps((esp + 0x60u), &xm0);
+    lf_store_ps_p((esp + 0x60u), &xm0);
     /* BFFCF: rep movsd dword ptr es:[edi], dword ptr [esi] */
     { extern void xb_rep_enorme(const char *, uint32_t, uint32_t, uint32_t); if (ecx > 0x100000u || (edi <= 0x4D573Cu && edi + ecx * 4u > 0x4D573Cu)) xb_rep_enorme(__func__, ecx, edi, esi); }
     if (!lf_df && ecx >= 4u && ecx < 0x400000u && (((edi) & 0x7FFFFFFFu) + (ecx) * 4 < 0x4000000u && (edi) < 0xF0000000u) && (((esi) & 0x7FFFFFFFu) + (ecx) * 4 < 0x4000000u && (esi) < 0xF0000000u)) { uint8_t *d_ = (uint8_t *)xb_ea(edi), *s_ = (uint8_t *)xb_ea(esi); uint32_t n_ = ecx * 4; if (!(d_ > s_ && d_ < s_ + n_)) { memmove(d_, s_, n_); edi += n_; esi += n_; ecx = 0; XB_PUNTO(); } }

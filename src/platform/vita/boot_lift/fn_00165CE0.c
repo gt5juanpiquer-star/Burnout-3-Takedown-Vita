@@ -439,13 +439,13 @@ L_165FB9: ;
     /* 165FD6: push eax */
     { uint32_t lf_v = eax; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 165FD7: movaps xmmword ptr [esp + 0x24], xmm0 */
-    lf_store_ps((esp + 0x24u), &xm0);
+    lf_store_ps_p((esp + 0x24u), &xm0);
     /* 165FDC: movaps xmm0, xmmword ptr [esp + 0xb4] */
-    lf_load_ps(&xm0, (esp + 0xB4u));
+    lf_load_ps_p(&xm0, (esp + 0xB4u));
     /* 165FE4: push edi */
     { uint32_t lf_v = edi; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 165FE5: movaps xmmword ptr [esp + 0x38], xmm0 */
-    lf_store_ps((esp + 0x38u), &xm0);
+    lf_store_ps_p((esp + 0x38u), &xm0);
     /* 165FEA: call 0x1ad840 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u)fn_001AD840)(P_U32(esp, 0), P_U32(esp, 4));

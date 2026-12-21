@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — successor admission also includes `FUN_001785C0`'s eight-node */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_ecx; /*HIDOUT*/
+ /*HIDOUT*/
 extern void fn_00173FA0(void);
 extern void fn_00178650(void);
 typedef uint32_t (*lfs_uint32_t_u_u_u)(uint32_t, uint32_t, uint32_t);

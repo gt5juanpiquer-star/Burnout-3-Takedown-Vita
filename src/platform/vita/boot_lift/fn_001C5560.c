@@ -3,7 +3,7 @@
 #include "decomp/decomp.h"
 #include <stdio.h>
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 #include <stdlib.h>
 extern void fn_001C5360(void);
 extern void fn_001C6D80(void);

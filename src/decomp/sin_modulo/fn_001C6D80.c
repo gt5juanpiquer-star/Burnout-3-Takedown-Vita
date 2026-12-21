@@ -15,7 +15,15 @@ uint32_t fn_001C6D80(uint32_t eax_0)
     }
     /* 17-nov: x86 = mov edx,0x4A1EA0 / mov ecx,0xBE; fn_0034FD40(ecx=índice, edx=datos, cuenta). Antes iban cambiados: carga de
      * constantes en el índice 0x4A1EA0 con datos de la dirección 0xBE cada vez que se vaciaba la cola de cuadros 2D. */
+#ifdef XB_PRUEBA
     fn_0034FD40(0xBE, 0x004A1EA0u, 8);
+#else
+    {   /* (18-dic) la proyección 2D (c190-c191) casi nunca cambia entre vaciados del HUD: si es la misma que la última que se cargó aquí y
+         * desde entonces nadie ha cargado constantes (d3d_kgen igual), la carga es redundante y se salta (35 vaciados por fotograma) */
+        extern volatile uint32_t d3d_kgen; static uint32_t kg_ = 0xFFFFFFFFu, ult_[8]; uint32_t k_, igual_ = (d3d_kgen == kg_);
+        for (k_ = 0; igual_ && k_ < 8u; k_++) igual_ = U32(0x004A1EA0u, k_ * 4u) == ult_[k_];
+        if (!igual_) { fn_0034FD40(0xBE, 0x004A1EA0u, 8); for (k_ = 0; k_ < 8u; k_++) ult_[k_] = U32(0x004A1EA0u, k_ * 4u); kg_ = d3d_kgen; } }
+#endif
     { extern void xk_cur_chk(const char *); xk_cur_chk("tras 34FD40"); }
     uint32_t p = U32(0x004A1F5C, 0);
     uint32_t idx = U32(0x004A1E90, 0);

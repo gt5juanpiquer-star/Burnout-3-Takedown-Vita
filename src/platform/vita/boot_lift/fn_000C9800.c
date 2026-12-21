@@ -1,7 +1,7 @@
 /* 0x000C9800 — elevado automáticamente de 874 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 typedef uint32_t (*lfs_uint32_t_u_u)(uint32_t, uint32_t);
 extern void fn_000C9710(void);
 extern void fn_001C1D60(void);
@@ -391,7 +391,7 @@ L_C9A71: ;
     /* C9A71: mov dword ptr [esp + 0x28], edx */
     P_U32((esp + 0x28u), 0) = (uint32_t)(edx);
     /* C9A75: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* C9A7A: movaps xmmword ptr [eax], xmm0 */
     lf_store_ps((eax), &xm0);
 L_C9A7D: ;

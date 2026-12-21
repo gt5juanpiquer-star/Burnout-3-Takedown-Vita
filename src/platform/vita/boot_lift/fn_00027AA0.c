@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — | `0x000279FD` | 1 | `FUN_000279C0` | cinematic exit [C] | || if (me+0x134C == 3 || me+0x18FA) -> FUN_000279C0 (abort) */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_00027AA0(uint32_t edx)
 {

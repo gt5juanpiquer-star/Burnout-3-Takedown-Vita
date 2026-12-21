@@ -1,4 +1,4 @@
-// @difftest args=ecx:ptr,ebx:ptr,esi:ptr,ebp:u32 ret=void zonas=16 cases=1500 min=150 finitos=1
+// @difftest args=ecx:ptr,ebx:ptr,esi:ptr,ebp:u32 ret=u32 zonas=16 cases=1500 min=150 finitos=1
 /* 0x003522D0 — elevado automáticamente de 314 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 /* NOMBRE: (sin nombre) — elevado automáticamente de 314 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
@@ -10,7 +10,7 @@ static const uint8_t lf_code[1338] = {15,182,81,13,15,182,130,169,35,53,0,255,36
 #define LFC16(a) ((uint32_t)lf_code[(uint32_t)(a) - 0x003522D0u] | ((uint32_t)lf_code[(uint32_t)(a) + 1 - 0x003522D0u] << 8))
 #define LFC32(a) ((uint32_t)LFC16(a) | ((uint32_t)LFC16((uint32_t)(a) + 2) << 16))
 
-void fn_003522D0(uint32_t ecx, uint32_t ebx, uint32_t esi, uint32_t ebp)
+uint32_t fn_003522D0(uint32_t ecx, uint32_t ebx, uint32_t esi, uint32_t ebp)      /* (11-dic) devuelve en EAX el formato de superficie (antes se perdía) */
 {
     XB_COV(1112);
     XB_SIN_ENT("fn_003522D0"); /* SINENT */
@@ -166,5 +166,5 @@ L_35237B: ;
 Lret:
     xb_local_fin(sp0);
     (void)esp;
-    return;
+    return eax;
 }

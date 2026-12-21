@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — azimuthal **sun-glow** band (`k` comes from `FUN_00189660`). **[S]** for the || and the second column pass. Needs `FUN_00189660` (which produces the sun */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_00189A00(uint32_t eax, uint32_t ecx, uint32_t a_s0)
 {

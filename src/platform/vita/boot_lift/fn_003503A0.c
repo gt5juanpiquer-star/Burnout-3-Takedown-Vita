@@ -1,3 +1,4 @@
+extern int xk_bandera(const char *); extern int xk_bandera_consumir(const char *);
 /* 0x003503A0 — elevado automáticamente de 721 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include <string.h>
 #include "decomp/decomp.h"
@@ -29,7 +30,8 @@ uint32_t fn_003503A0(uint32_t a_s0, uint32_t a_s1, uint32_t a_s2)
         }
     }
     if (__builtin_expect(xk_diagp, 0)) { extern void nat_censo(uint32_t, uint32_t); nat_censo(0, a_s1); }      /* CENSO de dibujo (diag.on) */
-    { extern uint32_t nat_vs_hash(void); extern void nat_censo_emu(int, uint32_t, uint32_t, uint32_t); extern uint32_t nat_vb_paso; static int ce_ = -1; if (ce_ < 0) { SceIoStat st_; ce_ = sceIoGetstat("ux0:data/burnout3/censo_emu.on", &st_) >= 0; } if (ce_ && U32(0x567534u, 0) == 0x567560u) nat_censo_emu(1, nat_vs_hash(), a_s1, nat_vb_paso); }      /* (18-nov) censo de lo emulado por llamador (censo_emu.on) */
+    { extern uint32_t nat_vs_hash(void); extern void nat_censo_emu(int, uint32_t, uint32_t, uint32_t); extern uint32_t nat_vb_paso; static int ce_ = -1; if (ce_ < 0) { ce_ = xk_bandera("ux0:data/burnout3/censo_emu.on"); } if (ce_ && U32(0x567534u, 0) == 0x567560u) nat_censo_emu(1, nat_vs_hash(), a_s1, nat_vb_paso); }      /* (18-nov) censo de lo emulado por llamador (censo_emu.on) */
+    { extern int nativo_gen_idx(uint32_t, uint32_t, uint32_t); if (nativo_gen_idx(a_s0, a_s1, a_s2)) return 0; }      /* (12-dic) dibujo genérico propio */
     /* D3DNAT */ if (__builtin_expect(xk_d3d_nat_fn(0x003503A0U), 0)) { fn_003503A0_nat(a_s0, a_s1, a_s2); return 0; }
     XB_COV(8482);
     uint32_t sp0 = xb_pila_sp;

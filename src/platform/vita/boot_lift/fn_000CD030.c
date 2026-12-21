@@ -1,7 +1,7 @@
 /* 0x000CD030 — elevado automáticamente de 695 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_000D4AF0(void);
 extern void fn_000D5ED0(void);
 extern void fn_001C6C80(void);

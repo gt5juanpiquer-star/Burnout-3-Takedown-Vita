@@ -86,7 +86,7 @@ L_1CDC90: ;
     /* 1CDCFA: mov edx, dword ptr [eax + 8] */
     edx = U32((eax + 0x8u), 0);
     /* 1CDCFD: movaps xmm1, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm1, (esp + 0x20u));
+    lf_load_ps_p(&xm1, (esp + 0x20u));
     /* 1CDD02: add edx, 0x30 */
     edx = lf_add(&fl, edx, 0x30u, 0xFFFFFFFFu, 0x80000000u);
     /* 1CDD05: mov eax, dword ptr [edx] */
@@ -114,7 +114,7 @@ L_1CDC90: ;
     /* 1CDD37: movss dword ptr [esp + 0x38], xmm0 */
     P_U32((esp + 0x38u), 0) = xm0.u[0];
     /* 1CDD3D: movaps xmm0, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm0, (esp + 0x30u));
+    lf_load_ps_p(&xm0, (esp + 0x30u));
     /* 1CDD42: subps xmm1, xmm0 */
     xm1.f[0] = xm1.f[0] - xm0.f[0];
     xm1.f[1] = xm1.f[1] - xm0.f[1];
@@ -125,7 +125,7 @@ L_1CDC90: ;
     /* 1CDD4A: lea eax, [esp + 0x20] */
     eax = (esp + 0x20u);
     /* 1CDD4E: movaps xmmword ptr [esp + 0x20], xmm1 */
-    lf_store_ps((esp + 0x20u), &xm1);
+    lf_store_ps_p((esp + 0x20u), &xm1);
     /* 1CDD53: movss dword ptr [esp + 0x10], xmm0 */
     P_U32((esp + 0x10u), 0) = xm0.u[0];
     /* 1CDD59: call 0x38dd0 */

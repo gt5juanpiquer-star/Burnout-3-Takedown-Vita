@@ -212,9 +212,9 @@ L_1EE380: ;
     U32((esi + 0x4u), 0) = (uint32_t)(edx);
     /* 1EE3BC: call 0x1f0bc0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ecx; xb_ho_ecx = ecx; }
+    {  xb_ho_ecx = ecx; }
     eax = ((lfs_uint32_t_u_u)fn_001F0BC0)(P_U32(esp, 0), P_U32(esp, 4));
-    { extern uint32_t xb_ho_ecx; ecx = xb_ho_ecx; } /*HIDOUT*/
+    {  ecx = xb_ho_ecx; } /*HIDOUT*/
     /* 1EE3C1: mov dword ptr [esi + 8], eax */
     U32((esi + 0x8u), 0) = (uint32_t)(eax);
     /* 1EE3C4: mov dword ptr [esi], ebx */

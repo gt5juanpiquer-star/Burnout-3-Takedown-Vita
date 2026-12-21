@@ -1,7 +1,7 @@
 /* 0x001BEE50 — elevado automáticamente de 65 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_001BF140(void);
 extern void fn_001BF1B0(void);
 typedef float (*lfs_float_u_u_u)(uint32_t, uint32_t, uint32_t);

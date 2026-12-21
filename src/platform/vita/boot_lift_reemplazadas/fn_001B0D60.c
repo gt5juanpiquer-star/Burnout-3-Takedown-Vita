@@ -3,7 +3,7 @@
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
 
-extern uint32_t xb_hi_xm6, xb_hi_xm7; /* entradas XMM ocultas (LTCG): las fija fn_001B0FA0 */
+ /* entradas XMM ocultas (LTCG): las fija fn_001B0FA0 */
 uint32_t fn_001B0D60(uint32_t a_s0, uint32_t a_s1, uint32_t a_s2, uint32_t a_s3)
 {
     uint32_t sp0 = xb_pila_sp;

@@ -89,7 +89,7 @@ L_38F20: ;
     xm0.u[3] = xm0.u[3] ^ lf_s.u[3];
     }
     /* 38F75: movaps xmmword ptr [esp + 0x60], xmm0 */
-    lf_store_ps((esp + 0x60u), &xm0);
+    lf_store_ps_p((esp + 0x60u), &xm0);
     /* 38F7A: mov esi, dword ptr [0x60e520] */
     esi = U32(0x0060E520u, 0);
     /* 38F80: mov ecx, dword ptr [esp + 0x60] */

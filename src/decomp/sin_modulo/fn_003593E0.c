@@ -10,6 +10,7 @@
  * Deja el cursor en ctx+0. stdcall (ctx, base), ret 8; nadie usa EAX. 28-nov: caliente en carrera (cada dibujo). */
 #include "decomp/decomp.h"
 #include "decomp/protos.h"
+#include "platform/vita/d3d_propio.h"
 void fn_00359350(void);
 
 void fn_003593E0(uint32_t ctx, uint32_t base)
@@ -31,6 +32,7 @@ void fn_003593E0(uint32_t ctx, uint32_t base)
         for (k = 0; k < 16; k++) {
             uint32_t s = t + ((uint32_t)U8(tab + k, 0) << 4);
             U32(p, 0) = (U32(0x0035D660u + U32(s, 0x14) * 12u, 0) << 8) + U32(s, 0x1C);
+            d3d_r[(0x1760u >> 2) + (uint32_t)k] = U32(p, 0); D3R_SUCIO((0x1760u >> 2) + (uint32_t)k); /* d3d_r: estado propio */
             p += 4;
         }
     }
@@ -42,6 +44,7 @@ void fn_003593E0(uint32_t ctx, uint32_t base)
         if (!a) continue;
         U32(p, 0) = r;
         U32(p, 4) = (base ? U32(q, 0) * base : 0u) + U32(a, 4) + U32(s, 0x18) + U32(q, 4);
+        d3d_r[(0x1720u >> 2) + (uint32_t)k] = U32(p, 4); D3R_SUCIO((0x1720u >> 2) + (uint32_t)k); /* d3d_r: estado propio */
         p += 8;
     }
     U32(ctx, 0) = p;

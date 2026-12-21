@@ -98,9 +98,9 @@ L_22B100: ;
     ebx = (esp + 0x48u);
     /* 22B140: call 0x22b020 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ebx; xb_ho_ebx = ebx; }
+    {  xb_ho_ebx = ebx; }
     eax = ((lfs_uint32_t_u_u_u)fn_0022B020)(eax, ecx, ebx);
-    { extern uint32_t xb_ho_ebx; ebx = xb_ho_ebx; } /*HIDOUT*/
+    {  ebx = xb_ho_ebx; } /*HIDOUT*/
     /* 22B145: mov ecx, dword ptr [esp + 0x14] */
     ecx = P_U32((esp + 0x14u), 0);
     /* 22B149: push ecx */

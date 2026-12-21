@@ -1,7 +1,7 @@
 /* 0x001C5B80 — elevado automáticamente de 216 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_001C5B80(uint32_t eax, uint32_t ecx, uint32_t esi, uint32_t edi, uint32_t a_s0, uint32_t a_s1)
 {

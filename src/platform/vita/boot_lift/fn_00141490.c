@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — `FUN_00140D30` / `FUN_00141150` / `FUN_0013F2C0`). || ### 9.3 Takedown Stingers & HUD Callout Audio (`FUN_001407B0`, `FUN_00140D30`, `FUN_00141150`, `FUN_0013F2C0`) */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_00141350(void);
 typedef void (*lfs_void_u_u_u_u_u_u_u)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 

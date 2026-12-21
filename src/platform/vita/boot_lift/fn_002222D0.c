@@ -1,7 +1,7 @@
 /* 0x002222D0 — elevado automáticamente de 83 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_ecx; /*HIDOUT*/
+ /*HIDOUT*/
 
 uint32_t fn_002222D0(uint32_t a_s0)
 {

@@ -1,7 +1,7 @@
 /* 0x001662E0 — elevado automáticamente de 759 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_0015B4B0(void);
 extern void fn_00162780(void);
 extern void fn_001665E0(void);

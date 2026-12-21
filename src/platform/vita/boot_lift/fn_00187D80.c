@@ -1,7 +1,7 @@
 /* 0x00187D80 — elevado automáticamente de 217 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_ecx; /*HIDOUT*/
+ /*HIDOUT*/
 extern void fn_00187F80(void);
 typedef uint32_t (*lfs_uint32_t_u_u_u_u_u_u)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 
@@ -70,7 +70,7 @@ L_187DB5: ;
     /* 187DB5: movaps xmm0, xmmword ptr [ebx] */
     lf_load_ps(&xm0, (ebx));
     /* 187DB8: movaps xmmword ptr [esp + 0x40], xmm0 */
-    lf_store_ps((esp + 0x40u), &xm0);
+    lf_store_ps_p((esp + 0x40u), &xm0);
     /* 187DBD: mov esi, dword ptr [ebp + 0xc] */
     esi = U32((ebp + 0xCu), 0);
     /* 187DC0: mov edi, dword ptr [esp + 0x1c] */
@@ -126,7 +126,7 @@ L_187DB5: ;
     xm0.f[2] = xm0.f[2] + xm1.f[2];
     xm0.f[3] = xm0.f[3] + xm1.f[3];
     /* 187DF3: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* 187DF8: mov ecx, dword ptr [esp + 0x24] */
     ecx = P_U32((esp + 0x24u), 0);
     /* 187DFC: mov eax, dword ptr [esp + 0x20] */
@@ -166,7 +166,7 @@ L_187DB5: ;
     /* 187E30: lea ecx, [esp + 0x60] */
     ecx = (esp + 0x60u);
     /* 187E34: movaps xmmword ptr [esp + 0x60], xmm0 */
-    lf_store_ps((esp + 0x60u), &xm0);
+    lf_store_ps_p((esp + 0x60u), &xm0);
     /* 187E39: call 0x187f80 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u_u_u_u_u)fn_00187F80)(eax, ecx, P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8), P_U32(esp, 12));

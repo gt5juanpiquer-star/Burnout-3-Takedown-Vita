@@ -42,11 +42,11 @@ L_10F2C0: ;
     /* 10F2D0: movaps xmm0, xmmword ptr [eax + 0x10] */
     lf_load_ps(&xm0, (eax + 0x10u));
     /* 10F2D4: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* 10F2D9: movaps xmm0, xmmword ptr [eax + 0x20] */
     lf_load_ps(&xm0, (eax + 0x20u));
     /* 10F2DD: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* 10F2E2: movaps xmm0, xmmword ptr [eax + 0x30] */
     lf_load_ps(&xm0, (eax + 0x30u));
     /* 10F2E6: lea ecx, [esp] */
@@ -54,7 +54,7 @@ L_10F2C0: ;
     /* 10F2E9: mov edx, esi */
     edx = esi;
     /* 10F2EB: movaps xmmword ptr [esp + 0x30], xmm0 */
-    lf_store_ps((esp + 0x30u), &xm0);
+    lf_store_ps_p((esp + 0x30u), &xm0);
     /* 10F2F0: call 0xffff0 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u)fn_000FFFF0)(ecx, edx);

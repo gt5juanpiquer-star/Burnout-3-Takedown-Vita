@@ -1,7 +1,7 @@
 /* 0x000E2310 — elevado automáticamente de 665 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_000D6A00(void);
 extern void fn_000DB070(void);
 extern void fn_000DB2D0(void);

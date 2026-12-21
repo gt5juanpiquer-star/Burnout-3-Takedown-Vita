@@ -121,13 +121,13 @@ L_19D7E7: ;
     /* 19D81A: movss dword ptr [esp + 0x88], xmm1 */
     P_U32((esp + 0x88u), 0) = xm1.u[0];
     /* 19D823: movaps xmm1, xmmword ptr [esp + 0x80] */
-    lf_load_ps(&xm1, (esp + 0x80u));
+    lf_load_ps_p(&xm1, (esp + 0x80u));
     /* 19D82B: push edx */
     { uint32_t lf_v = edx; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 19D82C: lea eax, [esp + 0x94] */
     eax = (esp + 0x94u);
     /* 19D833: movaps xmmword ptr [esp + 0x94], xmm0 */
-    lf_store_ps((esp + 0x94u), &xm0);
+    lf_store_ps_p((esp + 0x94u), &xm0);
     /* 19D83B: addps xmm0, xmm1 */
     xm0.f[0] = xm0.f[0] + xm1.f[0];
     xm0.f[1] = xm0.f[1] + xm1.f[1];
@@ -138,7 +138,7 @@ L_19D7E7: ;
     /* 19D83F: add ecx, 0x739b78 */
     ecx = lf_add(&fl, ecx, 0x739B78u, 0xFFFFFFFFu, 0x80000000u);
     /* 19D845: movaps xmmword ptr [esp + 0xa8], xmm0 */
-    lf_store_ps((esp + 0xA8u), &xm0);
+    lf_store_ps_p((esp + 0xA8u), &xm0);
     /* 19D84D: call 0x19d700 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u_u_u)fn_0019D700)(ecx, esi, P_U32(esp, 0), P_U32(esp, 4));

@@ -151,7 +151,7 @@ L_164E8C: ;
     /* 164EA7: lea eax, [esp + 0x10] */
     eax = (esp + 0x10u);
     /* 164EAB: movaps xmmword ptr [esp + 0x10], xmm1 */
-    lf_store_ps((esp + 0x10u), &xm1);
+    lf_store_ps_p((esp + 0x10u), &xm1);
     /* 164EB0: call 0x13cd0 */
     xb_pila_sp = esp - 16;
     xm0.f[0] = ((lfs_float_u)fn_00013CD0)(eax);

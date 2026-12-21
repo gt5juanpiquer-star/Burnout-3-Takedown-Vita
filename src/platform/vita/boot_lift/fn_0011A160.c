@@ -187,7 +187,7 @@ L_11A244: ;
     /* 11A24F: mov esi, edi */
     esi = edi;
     /* 11A251: movaps xmmword ptr [esp + 0x2c], xmm0 */
-    lf_store_ps((esp + 0x2Cu), &xm0);
+    lf_store_ps_p((esp + 0x2Cu), &xm0);
     /* 11A256: call 0x125500 */
     xb_pila_sp = esp - 16;
     ((lfs_void_u_u_f_u)fn_00125500)(esi, P_U32(esp, 0), P_F32(esp, 4), P_U32(esp, 8));

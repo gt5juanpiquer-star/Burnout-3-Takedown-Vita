@@ -31,7 +31,7 @@ uint32_t fn_0001A110(uint32_t ecx)
     esp = lf_base + 96 - 4;
     P_U32(esp, 0) = 0;
 L_1A110: ;
-    {   /*DIAG*/ extern void boot_log(const char *, ...); extern uint32_t xb_cnt; static unsigned dn; if (++dn < 4 || (dn & 0x3Fu) == 0) boot_log("DIAGMODO fn_0001A110 llamada#%u xb_cnt=%u", dn, xb_cnt); }
+    {   /*DIAG*/ extern void boot_log(const char *, ...);  static unsigned dn; if (++dn < 4 || (dn & 0x3Fu) == 0) boot_log("DIAGMODO fn_0001A110 llamada#%u xb_cnt=%u", dn, xb_cnt); }
     /* 1A110: mov eax, dword ptr [0x3faa18] */
     eax = U32(0x003FAA18u, 0);
     /* 1A115: test eax, eax */

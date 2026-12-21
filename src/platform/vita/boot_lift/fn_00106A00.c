@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — 0.1 > d -> L -= row2*(row2.L) FUN_00106630 @0x00106E19 || else if (0.1 > d) FUN_00106630 + FUN_00013C60 + FUN_000BFB10 @0x00106E17 */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_00106A00(uint32_t eax)
 {

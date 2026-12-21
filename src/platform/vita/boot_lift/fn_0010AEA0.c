@@ -112,9 +112,9 @@ L_10AEA0: ;
     xm0.u[3] = xm0.u[3] ^ lf_s.u[3];
     }
     /* 10AF51: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* 10AF56: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* 10AF5B: jmp 0x10af64 */
     goto L_10AF64;
 L_10AF5D: ;
@@ -127,7 +127,7 @@ L_10AF64: ;
     SET_LO8(ecx, U8((ecx + 0x214u), 0));
     /* 10AF71: push 0x5a6680 */
     esp -= 4;
-    P_U32(esp, 0) = 0x5A6680u;
+    { extern uint32_t par_ctx_5A6680[]; P_U32(esp, 0) = par_ctx_5A6680[xb_ctx()->trabajador]; }      /* (13-dic, multinúcleo) contexto de consulta propio de cada hilo */
     /* 10AF76: push eax */
     { uint32_t lf_v = eax; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 10AF77: mov byte ptr [eax + 0x111], cl */

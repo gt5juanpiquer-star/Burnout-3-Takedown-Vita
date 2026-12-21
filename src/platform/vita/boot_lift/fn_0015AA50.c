@@ -1,7 +1,7 @@
 /* 0x0015AA50 — elevado automáticamente de 120 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_00013D60(void);
 extern void fn_00040CF0(void);
 extern void fn_00159FD0(void);
@@ -45,11 +45,11 @@ L_15AA50: ;
     /* 15AA59: movaps xmm0, xmmword ptr [esi] */
     lf_load_ps(&xm0, (esi));
     /* 15AA5C: movaps xmmword ptr [esp + 0x1c], xmm0 */
-    lf_store_ps((esp + 0x1Cu), &xm0);
+    lf_store_ps_p((esp + 0x1Cu), &xm0);
     /* 15AA61: movaps xmm0, xmmword ptr [esi + 0x10] */
     lf_load_ps(&xm0, (esi + 0x10u));
     /* 15AA65: movaps xmmword ptr [esp + 0x2c], xmm0 */
-    lf_store_ps((esp + 0x2Cu), &xm0);
+    lf_store_ps_p((esp + 0x2Cu), &xm0);
     /* 15AA6A: movaps xmm0, xmmword ptr [esi + 0x20] */
     lf_load_ps(&xm0, (esi + 0x20u));
     /* 15AA6E: push edi */
@@ -57,13 +57,13 @@ L_15AA50: ;
     /* 15AA6F: lea eax, [esp + 0x20] */
     eax = (esp + 0x20u);
     /* 15AA73: movaps xmmword ptr [esp + 0x40], xmm0 */
-    lf_store_ps((esp + 0x40u), &xm0);
+    lf_store_ps_p((esp + 0x40u), &xm0);
     /* 15AA78: movaps xmm0, xmmword ptr [esi + 0x30] */
     lf_load_ps(&xm0, (esi + 0x30u));
     /* 15AA7C: push eax */
     { uint32_t lf_v = eax; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 15AA7D: movaps xmmword ptr [esp + 0x54], xmm0 */
-    lf_store_ps((esp + 0x54u), &xm0);
+    lf_store_ps_p((esp + 0x54u), &xm0);
     /* 15AA82: call 0x40cf0 */
     xb_pila_sp = esp - 16;
     ((lfs_void_u)fn_00040CF0)(P_U32(esp, 0));

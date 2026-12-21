@@ -148,9 +148,9 @@ L_216366: ;
     { uint32_t lf_v = eax; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 216371: call 0x2222d0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ecx; xb_ho_ecx = ecx; }
+    {  xb_ho_ecx = ecx; }
     eax = ((lfs_uint32_t_u)fn_002222D0)(P_U32(esp, 0));
-    { extern uint32_t xb_ho_ecx; ecx = xb_ho_ecx; } /*HIDOUT*/
+    {  ecx = xb_ho_ecx; } /*HIDOUT*/
     /* 216376: add esp, 4 */
     esp = lf_add(&fl, esp, 0x4u, 0xFFFFFFFFu, 0x80000000u);
     /* 216379: test eax, eax */

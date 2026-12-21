@@ -236,9 +236,9 @@ L_80DDF: ;
     eax = 0x5571E0u;
     /* 80DE4: call 0xcb3b0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edx; xb_ho_edx = edx; }
+    {  xb_ho_edx = edx; }
     eax = ((lfs_uint32_t_u)fn_000CB3B0)(eax);
-    { extern uint32_t xb_ho_edx; edx = xb_ho_edx; } /*HIDOUT*/
+    {  edx = xb_ho_edx; } /*HIDOUT*/
 L_80DE9: ;
     /* 80DE9: mov ecx, dword ptr [esi + 4] */
     ecx = U32((esi + 0x4u), 0);

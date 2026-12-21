@@ -4,10 +4,13 @@
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
 #include "decomp/protos.h"
+#include "platform/vita/efectos_carrera.h"
+#include <math.h>
 typedef uint32_t (*lfs_uint32_t_u_u)(uint32_t, uint32_t);
 typedef uint8_t (*lfs_uint8_t_u_u_u_f_f_f_u_u_u_u_u)(uint32_t, uint32_t, uint32_t, float, float, float, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 typedef void (*lfs_void_u_u_u)(uint32_t, uint32_t, uint32_t);
 
+unsigned xb_fx_tipo_actual = 0xFFFFFFFFu;      /* (20-dic) tipo del emisor en curso, para fn_00035E10 */
 void fn_00181E20(uint32_t eax, uint32_t a_s0, uint32_t a_s1, uint32_t a_s2, uint32_t a_s3, uint32_t a_s4, uint32_t a_s5, uint32_t a_s6, uint32_t a_s7, uint32_t a_s8, uint32_t a_s9, uint32_t a_s10)
 {
     XB_COV(780);
@@ -66,6 +69,8 @@ void fn_00181E20(uint32_t eax, uint32_t a_s0, uint32_t a_s1, uint32_t a_s2, uint
     U32(esp, 0) = esi;
     /* 181E37: mov esi, eax */
     esi = eax;
+    const unsigned tipo_ = eax;
+    const float cant_ = xb_fx_rueda_cantidad(eax); const float min_ = xb_fx_rueda_minimo(eax);      /* (19-dic) más partículas por tipo de emisor (1 = original) */
     /* 181E39: imul esi, esi, 0x38 */
     { int64_t lf_t = (int64_t)(int32_t)esi * (int64_t)(int32_t)0x38u; uint32_t lf_r = (uint32_t)lf_t; esi = lf_r; fl.cf = fl.of = (lf_t != (int64_t)(int32_t)lf_r); }
     /* 181E3C: add esi, 0x3a3a08 */
@@ -135,7 +140,7 @@ L_181E96:
     /* 181EAD: fmul st(1) */
     fp[1] = x87_mul(fp[1], fp[0]);
     /* 181EAF: fstp dword ptr [esp + 0x18] */
-    U32((esp + 0x18u), 0) = lf_f2u(x87_f32(fp[1]));
+    U32((esp + 0x18u), 0) = lf_f2u(fmaxf(x87_f32(fp[1]) * cant_, min_));      /* base del número de partículas de este paso (solo se usa para contarlas); mínimo en fidelidad para polvo y tierra/nieve */
     /* 181EB3: fstp st(0) */
     /* 181EB5: je 0x181ef9 */
     if (CC_E(fl)) goto L_181EF9;
@@ -852,7 +857,9 @@ L_1823C9:
     lf_store_ps((esp + 0xF4u), &xm0);
     /* 182412: call 0x35e10 */
     xb_pila_sp = esp - 16;
+    xb_fx_tipo_actual = tipo_;      /* (20-dic) solo durante esta llamada: fn_00035E10 sabe qué tipo de partícula es */
     SET_LO8(eax, ((lfs_uint8_t_u_u_u_f_f_f_u_u_u_u_u)fn_00035E10)(eax, edx, U32(esp, 0), F32(esp, 4), F32(esp, 8), F32(esp, 12), U32(esp, 16), U32(esp, 20), U32(esp, 24), U32(esp, 28), U32(esp, 32)));
+    xb_fx_tipo_actual = 0xFFFFFFFFu;
     esp += 36;
     /* 182417: test al, al */
     (void)lf_logic(&fl, LO8(eax) & LO8(eax), 0xFFu, 0x80u);

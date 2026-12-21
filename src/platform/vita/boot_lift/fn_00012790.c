@@ -1,7 +1,7 @@
 /* 0x00012790 — elevado automáticamente de 406 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 typedef uint32_t (*lfs_uint32_t_u)(uint32_t);
 extern void fn_00017560(void);
 typedef float (*lfs_float_u)(uint32_t);

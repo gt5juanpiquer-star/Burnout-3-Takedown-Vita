@@ -11,8 +11,38 @@ typedef uint32_t (*lfs_uint32_t_u_u_u)(uint32_t, uint32_t, uint32_t);
 typedef uint32_t (*lfs_uint32_t_u_u_u_u_u_u_u_u)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 typedef void (*lfs_void_u_u)(uint32_t, uint32_t);
 
+/* (14-dic) MATERIAL APLAZADO: dentro de 1AE100 (a950_dif) el material del grupo (395D0 + 34F150) se aplica con la primera copia visible
+ * (3AA50 o 3ACE0, a950_aplicar). Si el grupo no dibuja nada se suelta (a950_soltar) sin aplicarlo, salvo los tipos que dejan estado que
+ * el material siguiente no rehace (1, 2, 3, 4, 7: constantes 0x62-0x68, RS 0x3D, etapas de textura del tipo 3): esos se aplican igual.
+ * Así el estado de D3D que ve cada dibujo es el mismo que con el orden original. */
+void a950_soltar(void);
+int a950_dif, a950_pend, a950_dif_tipos; static uint32_t a950_esi, a950_edi; unsigned a950_n_sueltos;
+extern void fn_000395D0(void);
+void a950_aplicar(void)
+{
+    uint32_t t_;
+    if (!a950_pend) return;
+    a950_pend = 0;
+    ((uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))fn_000395D0)(a950_edi, a950_esi, 0, 0, 0, 0, 0, 0);
+    t_ = U32(U32(a950_edi, 0xC4u), 0);
+    ((uint32_t (*)(uint32_t, uint32_t, uint32_t))fn_0034F150)(0u, U32(a950_edi, 0xC8u), t_ == 9u ? 0x18u : 0x14u);
+}
+void a950_poner(uint32_t edi, uint32_t esi)      /* (14-dic) material pendiente (también desde 1AD1A0) */
+{
+    a950_soltar();
+    U32(edi + 0xC4u, 0) = esi; a950_esi = esi; a950_edi = edi; a950_pend = 1;
+}
+void a950_soltar(void)
+{
+    uint32_t t_;
+    if (!a950_pend) return;
+    t_ = U32(a950_esi, 0);
+    if (t_ == 1u || t_ == 2u || t_ == 3u || t_ == 4u || t_ == 7u) { a950_aplicar(); return; }
+    a950_pend = 0; a950_n_sueltos++;
+}
 uint32_t fn_0003A950(uint32_t eax, uint32_t ecx, uint32_t ebx, uint32_t edi, uint32_t a_s0, uint32_t a_s1, uint32_t a_s2, uint32_t a_s3, uint32_t a_s4)
 {
+    a950_soltar();      /* (14-dic) el grupo anterior no dibujó nada */
     XB_COV(1523);
     uint32_t sp0 = xb_pila_sp;
     uint32_t lf_base = xb_local(432), esp;
@@ -123,6 +153,7 @@ L_3A950: ;
 L_3AA0A: ;
     /* 3AA0A: mov esi, dword ptr [ebp + 0xc] */
     esi = U32((ebp + 0xCu), 0);
+    if (a950_dif) { U32(edi + 0xC4u, 0) = esi; a950_esi = esi; a950_edi = edi; a950_pend = 1; eax = 0; goto Lret; }      /* (14-dic) aplazado */
     /* 3AA0D: mov eax, edi */
     eax = edi;
     /* 3AA0F: call 0x395d0 */

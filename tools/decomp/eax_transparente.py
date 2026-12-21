@@ -34,7 +34,7 @@ def transparente(addr):
                     continue
                 if mn in SOLO_LEE or mn.startswith('rep') and 'movs' in mn: continue
                 if mn.startswith('fn') or mn.startswith('fist') or mn.startswith('fst'):
-                    if 'ax' in i.op_str: res = False; break
+                    if i.op_str.strip() in ('ax', 'eax'): res = False; break      # fnstsw ax (no [eax] de memoria)
                 if EAXW.match(i.op_str): res = False; break
         except Exception: res = False
     cache[addr] = res; return res

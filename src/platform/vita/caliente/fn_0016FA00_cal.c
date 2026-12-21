@@ -1,3 +1,4 @@
+extern int xk_bandera(const char *); extern int xk_bandera_consumir(const char *);
 /* 0x0016FA00 — elevado automáticamente de 1152 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 /* NOMBRE: (sin nombre) — | `FUN_0016F6C0` | **road / no-go edges** | walks route nodes ahead; node 0 uses `Hard No Go offset {distance,time}` (200 m / 0 s), node k uses `Soft No Go offset {distance,time}` + k × `Extra softNoGo offset {dist,time} for future` (101 +  */
 #include "decomp/decomp.h"
@@ -806,7 +807,7 @@ extern void boot_log(const char *, ...);
 static int cmp_on_(void) { static int v = -1; if (v < 0) v = getenv("B3_CMPNAT") != 0; return v; }
 #else
 #include <psp2/io/stat.h>
-static int cmp_on_(void) { static int v; static unsigned c; if ((c++ & 0xFFFu) == 0) { SceIoStat s; v = sceIoGetstat("ux0:data/burnout3/comparar_nat.on", &s) >= 0; } return v; }
+static int cmp_on_(void) { static int v; static unsigned c; if ((c++ & 0xFFFu) == 0) { v = xk_bandera("ux0:data/burnout3/comparar_nat.on"); } return v; }
 #endif
 uint32_t fn_0016FA00(uint32_t a_s0)
 {

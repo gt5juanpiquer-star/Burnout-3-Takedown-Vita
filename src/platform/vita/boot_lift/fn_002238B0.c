@@ -885,9 +885,9 @@ L_223CFF: ;
     ebp = lf_logic(&fl, ebp ^ ebp, 0xFFFFFFFFu, 0x80000000u);
     /* 223D38: call 0x2237f0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ecx; xb_ho_ecx = ecx; }
+    {  xb_ho_ecx = ecx; }
     eax = ((lfs_uint32_t_u_u_u_u)fn_002237F0)(eax, ecx, esi, edi);
-    { extern uint32_t xb_ho_ecx; ecx = xb_ho_ecx; } /*HIDOUT*/
+    {  ecx = xb_ho_ecx; } /*HIDOUT*/
     /* 223D3D: test eax, eax */
     (void)lf_logic(&fl, eax & eax, 0xFFFFFFFFu, 0x80000000u);
     /* 223D3F: mov ebx, dword ptr [esp + 0x5c] */

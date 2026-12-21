@@ -260,7 +260,7 @@ L_EDBA0: ;
     /* EDC43: mov ecx, dword ptr [esp + 0x1c] */
     ecx = P_U32((esp + 0x1Cu), 0);
     /* EDC47: movaps xmm0, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm0, (esp + 0x40u));
+    lf_load_ps_p(&xm0, (esp + 0x40u));
     /* EDC4C: mov dword ptr [esp + 0x24], ecx */
     P_U32((esp + 0x24u), 0) = (uint32_t)(ecx);
     /* EDC50: subss xmm3, dword ptr [esp + 0x24] */

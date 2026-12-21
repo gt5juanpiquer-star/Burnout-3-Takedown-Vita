@@ -59,7 +59,7 @@ void fn_001599F0(uint32_t ebx, uint32_t edi);
 void fn_001B71B0(uint32_t esi);
 void fn_0019B7E0(uint32_t p);                 /* ECX (ya decompilada) */
 /* x86: EAX, ECX y uno en la pila (stdcall) */
-void fn_001C6C80(uint32_t eax, uint32_t ecx, uint32_t a);
+uint32_t fn_001C6C80(uint32_t eax, uint32_t ecx, uint32_t a);
 /* x86: EAX */
 void fn_00153570(uint32_t eax);
 void fn_00155EF0(uint32_t eax);
@@ -113,9 +113,9 @@ int32_t fn_00245001(uint32_t a, uint32_t b);
 
 /* x86: EAX */
 void fn_00148F50(uint32_t eax);
-void fn_001CECE0(uint32_t eax);
+uint32_t fn_001CECE0(uint32_t eax);
 /* x86: ESI */
-void fn_001CEE40(uint32_t esi);
+uint32_t fn_001CEE40(uint32_t esi);
 /* x86: ESI, EDI */
 void fn_001CE540(uint32_t esi, uint32_t edi);
 
@@ -408,7 +408,7 @@ uint32_t fn_0019E9E0(uint32_t g, int32_t lim, uint32_t idx, uint32_t val);   /* 
 /* x86: EAX, EDX, EBX, EDI y cuatro en la pila (stdcall, ret 0x10) */
 void fn_001A6410(uint32_t eax, uint32_t edx, uint32_t ebx, uint32_t edi, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
 /* x86: EAX, EDI */
-void fn_001CC7A0(uint32_t eax, uint32_t edi);
+uint32_t fn_001CC7A0(uint32_t eax, uint32_t edi);
 /* x86: pila (stdcall, 1 argumento) */
 void fn_00155520(uint32_t a);
 /* x86: EAX, EDI */
@@ -571,7 +571,7 @@ uint8_t fn_001542C0(uint32_t edi);           /* devuelve AL (ya decompilada) */
 void fn_001465C0(uint32_t o);                   /* EAX (ya decompilada) */
 void fn_00114D10(uint32_t ecx, uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, uint32_t f);  /* stdcall 0x18 */
 
-void fn_0011FC90(uint32_t edi, uint32_t a, uint32_t b);      /* objeto (vehículo) en EDI, a y b en la pila (ret 8) */
+uint32_t fn_0011FC90(uint32_t edi, uint32_t a, uint32_t b);      /* objeto (vehículo) en EDI, a y b en la pila (ret 8) */
 void fn_00106880(uint32_t o, uint32_t v, uint32_t a);   /* ESI, EAX y uno en la pila, ret 4 (ya decompilada) */
 
 uint8_t fn_001BF400(uint32_t p);                /* ECX (lo conserva); AL (ya decompilada) */
@@ -1768,7 +1768,7 @@ uint32_t fn_001CBF80(uint32_t x_0);
 
 uint32_t fn_001CAA40(uint32_t ecx_0);
 uint32_t fn_0013ED60(uint32_t s0_0); /* ret estrecho: uint8_t */
-void fn_003522D0(uint32_t ecx, uint32_t ebx, uint32_t esi, uint32_t ebp);
+uint32_t fn_003522D0(uint32_t ecx, uint32_t ebx, uint32_t esi, uint32_t ebp);
 uint32_t fn_00232040(uint32_t a_s0, uint32_t a_s1, uint32_t a_s2, uint32_t a_s3, float a_s4);
 void fn_001B1240(uint32_t dst, uint32_t src);
 float fn_001B5AA0(uint32_t a, float x);

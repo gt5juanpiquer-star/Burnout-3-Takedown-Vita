@@ -2,7 +2,7 @@
 /* NOMBRE: lstrcpynA [shipa-2:xbsymboldb] */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_ebx; /*HIDOUT*/
+ /*HIDOUT*/
 
 uint32_t fn_001D4016(uint32_t a_s0, uint32_t a_s1, uint32_t a_s2)
 {

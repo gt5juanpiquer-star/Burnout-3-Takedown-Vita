@@ -3,7 +3,7 @@
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
 typedef uint32_t (*lfv1)(uint32_t);
-extern float xb_xm0_ret;
+
 extern void fn_00011510(void);
 extern void fn_00013CD0(void);
 extern void fn_000173D0(void);
@@ -89,9 +89,9 @@ L_193990: ;
     SET_LO8(ebx, 0x1u);
     /* 1939AB: call 0x199420 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edi; xb_ho_edi = edi; }
+    {  xb_ho_edi = edi; }
     eax = ((lfs_uint32_t_u_u)fn_00199420)(eax, ecx);
-    { extern uint32_t xb_ho_edi; edi = xb_ho_edi; } /*HIDOUT*/
+    {  edi = xb_ho_edi; } /*HIDOUT*/
     /* 1939B0: mov eax, dword ptr [edi + 0xc8] */
     eax = U32((edi + 0xC8u), 0);
     /* 1939B6: movaps xmm0, xmmword ptr [eax + 0x40] */
@@ -570,7 +570,7 @@ L_193D39: ;
     xm0.f[2] = xm0.f[2] - xm1.f[2];
     xm0.f[3] = xm0.f[3] - xm1.f[3];
     /* 193D66: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* 193D6B: jne 0x193e20 */
     if (CC_NE(fl)) goto L_193E20;
     /* 193D71: mov al, byte ptr [esi + 0x18fb] */
@@ -899,7 +899,7 @@ L_194084: ;
     /* 194092: jne 0x1940de */
     if (CC_NE(fl)) goto L_1940DE;
     /* 194094: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* 194099: mulps xmm0, xmm0 */
     xm0.f[0] = xm0.f[0] * xm0.f[0];
     xm0.f[1] = xm0.f[1] * xm0.f[1];
@@ -918,13 +918,13 @@ L_194084: ;
     /* 1940AE: addss xmm0, xmm2 */
     xm0.f[0] = xm0.f[0] + xm2.f[0];
     /* 1940B2: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* 1940B7: sqrtss xmm0, xmm0 */
     xm0.f[0] = sse_sqrt(xm0.f[0]);
     /* 1940BB: movss dword ptr [esp + 0x10], xmm0 */
     P_U32((esp + 0x10u), 0) = xm0.u[0];
     /* 1940C1: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* 1940C6: lea ecx, [esp + 0xc] */
     ecx = (esp + 0xCu);
     /* 1940CA: movss dword ptr [ecx], xmm0 */

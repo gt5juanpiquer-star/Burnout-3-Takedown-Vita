@@ -1,3 +1,4 @@
+#include <math.h>
 /*
  * boot_shims_input.c — mando de la Xbox (XDK: XGetDeviceChanges / XInputOpen / XInputClose / XInputGetState) sobre el mando de la Vita.
  * El juego (fn_001B5B80) pregunta qué mandos se han insertado, abre el del puerto y copia su XINPUT_STATE en el registro del puerto
@@ -33,11 +34,36 @@ static unsigned long long auto_ahora_virtual(void) { static unsigned long long v
 #include <psp2/ctrl.h>
 #include <psp2/touch.h>
 #include <psp2/io/fcntl.h>
+#include <psp2/kernel/threadmgr.h>
+/* (19-dic) pad.txt (mando virtual de las pruebas) lo sondea un hilo aparte cada 1,5 s: abrir un fichero que no existe en la tarjeta
+ * costaba 3-11 ms en el hilo principal (un fotograma perdido cada 1,5 s también jugando normal). El hilo deja el texto en pad_lector_txt,
+ * consume el fichero si no lleva "hold" y sube pad_lector_seq; el principal lo recoge en GetState. */
+static volatile char pad_lector_txt[96]; static volatile int pad_lector_len; static volatile unsigned pad_lector_seq;
+static int pad_lector(SceSize n_, void *a_)
+{
+    extern void xk_hilo_rol(const char *, int); char b_[96]; int l_, ant_ = 0; (void)n_; (void)a_;
+    xk_hilo_rol("pad_lector", 2);
+    for (;;) {
+        SceUID fd = sceIoOpen("ux0:data/burnout3/pad.txt", SCE_O_RDONLY, 0); l_ = 0;
+        if (fd >= 0) { l_ = sceIoRead(fd, b_, sizeof b_ - 1); sceIoClose(fd); if (l_ < 0) l_ = 0; }
+        b_[l_] = 0;
+        if (l_ > 0 && !strstr(b_, "hold")) sceIoRemove("ux0:data/burnout3/pad.txt");
+        if (l_ > 0 || ant_ > 0) { memcpy((char *)pad_lector_txt, b_, (size_t)l_ + 1u); pad_lector_len = l_; __sync_synchronize(); pad_lector_seq++; }
+        ant_ = l_;
+        sceKernelDelayThread(1500000);
+    }
+    return 0;
+}
+static void pad_lector_arrancar(void)
+{
+    static int hecho_; extern int xk_mascara_rol(int);
+    if (hecho_) return; hecho_ = 1;
+    { SceUID t_ = sceKernelCreateThread("pad_lector", pad_lector, 0xB8, 0x2000, 0, xk_mascara_rol(2), NULL); if (t_ >= 0) sceKernelStartThread(t_, 0, NULL); }
+}
 #endif
 extern void boot_log(const char *fmt, ...);
 extern volatile int xk_pad_host_on;      /* Mac: B3_PADSTART pulsa todos los botones durante un instante */
 volatile int xk_pad_host_on;
-volatile unsigned xk_traza_menu_n;
 
 uint32_t fn_00364151(uint32_t tipo, uint32_t ins, uint32_t ret)      /* XGetDeviceChanges(tipo, &insertados, &retirados) */
 {
@@ -58,7 +84,41 @@ uint32_t fn_00363FC4(uint32_t tipo, uint32_t puerto, uint32_t ranura, uint32_t p
 
 uint32_t fn_0036401A(uint32_t h) { (void)h; return 0; }      /* XInputClose */
 
-static int16_t eje(int v) { int r = (v - 128) * 256; return (int16_t)(r > 32767 ? 32767 : r < -32768 ? -32768 : r); }
+static int16_t eje(int v) { int r = (v - 128) * 256; return (int16_t)(r > 32767 ? 32767 : r < -32767 ? -32767 : r); }      /* (19-dic) -32767 y no -32768: al invertir Y (ly/ry = -eje) el tope arriba desbordaba a -32768 = abajo */
+
+/* (19-dic) cámara orbital con el stick derecho (pedido del usuario, como en otros juegos de coches): el juego original no usa el stick
+ * derecho en carrera. La cámara de persecución (fn_0015E890, modo 2 del director) deja su matriz final (filas derecha, arriba, delante,
+ * posición) en la pila antes de convertirla en cuaternión; aquí se gira el ojo alrededor del coche: horizontal hasta 180° (mirar atrás con el
+ * stick a fondo) y vertical: arriba sube la cámara hasta 35°, abajo la baja solo 7° (más la mete bajo el asfalto). Al soltar vuelve suave detrás del coche. La salida va al objeto cámara del director, no al estado de
+ * la persecución, así que no altera su suavizado. */
+static volatile int16_t pad_rx, pad_ry;
+static void rota_eje(float *v, const float *k, float c, float s)      /* Rodrigues: v gira alrededor del eje unitario k */
+{
+    const float d = k[0] * v[0] + k[1] * v[1] + k[2] * v[2];
+    const float x = k[1] * v[2] - k[2] * v[1], y = k[2] * v[0] - k[0] * v[2], z = k[0] * v[1] - k[1] * v[0];
+    v[0] = v[0] * c + x * s + k[0] * d * (1.f - c); v[1] = v[1] * c + y * s + k[1] * d * (1.f - c); v[2] = v[2] * c + z * s + k[2] * d * (1.f - c);
+}
+static float zona_muerta(int v) { float f = (float)v / 32767.f; const float m = .2f; if (f > m) return (f - m) / (1.f - m); if (f < -m) return (f + m) / (1.f - m); return 0.f; }
+void b3_cam_orbita(uint32_t m, uint32_t coche)
+{
+    static float giro, alza; float obj_g = zona_muerta(pad_rx) * 3.14159265f, obj_a = zona_muerta(pad_ry) * (pad_ry > 0 ? .6108652f : .1221730f), c, sn, piv[3], up[3], r[3];
+    float *fl = (float *)(uintptr_t)xb_ptr(m); int i;
+    giro += (obj_g - giro) * .2f; alza += (obj_a - alza) * .2f;
+    if (giro > -1e-3f && giro < 1e-3f && alza > -1e-3f && alza < 1e-3f) { giro = alza = 0.f; return; }
+    if (!coche || !U32(coche, 0x204)) return;
+    {   const uint32_t cm = U32(coche, 0x204);
+        for (i = 0; i < 3; i++) { up[i] = F32(cm, 0x10 + 4 * i); piv[i] = F32(cm, 0x30 + 4 * i) + up[i] * .95f; } }
+    {   float n = sqrtf(up[0] * up[0] + up[1] * up[1] + up[2] * up[2]); if (n < 1e-4f) return; for (i = 0; i < 3; i++) up[i] /= n; }
+    for (i = 0; i < 3; i++) fl[12 + i] -= piv[i];
+    c = cosf(giro); sn = sinf(giro);
+    rota_eje(fl + 0, up, c, sn); rota_eje(fl + 4, up, c, sn); rota_eje(fl + 8, up, c, sn); rota_eje(fl + 12, up, c, sn);
+    if (alza != 0.f) {
+        float n; for (i = 0; i < 3; i++) r[i] = fl[i]; n = sqrtf(r[0] * r[0] + r[1] * r[1] + r[2] * r[2]);
+        if (n > 1e-4f) { for (i = 0; i < 3; i++) r[i] /= n; c = cosf(alza); sn = sinf(alza);
+            rota_eje(fl + 4, r, c, sn); rota_eje(fl + 8, r, c, sn); rota_eje(fl + 12, r, c, sn); }
+    }
+    for (i = 0; i < 3; i++) fl[12 + i] += piv[i];
+}
 
 #if defined(__vita__) || defined(XB_HOST)
 static uint32_t botones_virtuales(const char *palabras)
@@ -93,7 +153,6 @@ static uint32_t fn_00364026_real(uint32_t h, uint32_t st)      /* XInputGetState
 {
     uint16_t bt = 0; uint8_t an[8] = { 0, 0, 0, 0, 0, 0, 0, 0 }; int16_t lx = 0, ly = 0, rx = 0, ry = 0; static uint32_t paquete; int k; int tx_black = 0, tx_white = 0, tx_l3 = 0, tx_r3 = 0;
     (void)h;
-    {   /*DIAG*/ static unsigned nx_; extern void boot_log(const char *, ...); if ((++nx_ % 300) == 0) boot_log("DIAGXINPUT n=%u estado=%X", nx_, *(uint32_t *)xb_ptr(0x567534)); }   /*DIAG*/
 #if defined(__vita__) || defined(XB_HOST)
     {   static int ini; SceCtrlData p;
         if (!ini) { sceCtrlSetSamplingMode(SCE_CTRL_MODE_ANALOG); ini = 1; }
@@ -102,13 +161,17 @@ static uint32_t fn_00364026_real(uint32_t h, uint32_t st)      /* XInputGetState
         {   /* Mac: teclado de la ventana (boot_shims_ventana.c) */ extern uint32_t xk_host_teclas; extern uint8_t xk_host_lx, xk_host_ly; p.buttons |= xk_host_teclas; if (xk_host_lx != 128) p.lx = xk_host_lx; if (xk_host_ly != 128) p.ly = xk_host_ly; }
 #endif
         {   /* depuración: ux0:data/burnout3/pad.txt con palabras (start select cross circle square triangle up down left right ltrig rtrig) añade esos botones (mando virtual para pruebas remotas) */
-            static unsigned n; static char txt[96]; static int len, resto; static unsigned long long ult_pad_;
+            static unsigned n; static char txt[96]; static int len, resto; static unsigned pad_visto_;
+            pad_lector_arrancar();
             /* pulsación única: sin la palabra "hold" el fichero se consume y los botones se mantienen 5 sondeos (un toque limpio); con "hold" se mantiene mientras exista (comportamiento antiguo) */
             if (resto > 0) { resto--; if (resto == 0) len = 0; }
-            else if (n++, sceKernelGetProcessTimeWide() - ult_pad_ >= 1500000ull) { unsigned long long b_ = sceKernelGetProcessTimeWide(); ult_pad_ = b_; SceUID fd = sceIoOpen("ux0:data/burnout3/pad.txt", SCE_O_RDONLY, 0); { static unsigned nb_; unsigned long long d_ = sceKernelGetProcessTimeWide() - b_; if (d_ > 2000ull && nb_++ < 20) boot_log("XINPUT sceIoOpen pad.txt tardó %llu us", d_); } len = 0; if (fd >= 0) { len = sceIoRead(fd, txt, sizeof txt - 1); sceIoClose(fd); if (len < 0) len = 0; } txt[len] = 0;
-                if (len > 0 && !strstr(txt, "hold")) { sceIoRemove("ux0:data/burnout3/pad.txt"); resto = 5; } }
+            else if (n++, pad_lector_seq != pad_visto_) { pad_visto_ = pad_lector_seq; len = pad_lector_len; memcpy(txt, (const char *)pad_lector_txt, (size_t)len); txt[len] = 0;      /* (19-dic) lo lee el hilo pad_lector */
+                if (len > 0 && !strstr(txt, "hold")) resto = 5;
+                if (len > 0) { char *mk_ = strstr(txt, "marca:"); boot_log("%s t=%llu ms hsm=%X pag=%X: %.80s", mk_ ? "PASO" : "PADV", sceKernelGetProcessTimeWide() / 1000ull, *(uint32_t *)xb_ptr(0x567534), *(uint32_t *)xb_ptr(0x557E24), mk_ ? mk_ + 6 : txt);      /* (18-dic) recorrido de menús por pasos */
+                    if (mk_) { len = 0; resto = 0; } } }
             if (len > 0) {
                 p.buttons |= botones_virtuales(txt);
+                if (strstr(txt, "rs_izq")) p.rx = 0; if (strstr(txt, "rs_der")) p.rx = 255; if (strstr(txt, "rs_arr")) p.ry = 0; if (strstr(txt, "rs_aba")) p.ry = 255;      /* (19-dic) stick derecho virtual para probar la cámara orbital */
                 if (strstr(txt, "black")) tx_black = 1;
                 if (strstr(txt, "white")) tx_white = 1;
                 if (strstr(txt, "l3")) tx_l3 = 1;
@@ -128,6 +191,7 @@ static uint32_t fn_00364026_real(uint32_t h, uint32_t st)      /* XInputGetState
                     { char *q = b2; while (*q && nreg < 128) { unsigned e = 0, d = 0; char w[40]; int c = 0; if (*q == '@' && sscanf(q + 1, "%x %39s %u%n", &e, w, &d, &c) >= 3 && c > 0) { rg[nreg].est = e; rg[nreg].dur = d; strcpy(rg[nreg].w, w); nreg++; q += c + 1; } else { while (*q && *q != '\n') q++; } while (*q == '\n' || *q == '\r') q++; } }
                     if (nreg) boot_log("AUTO: %d reglas por estado", nreg); }
                 if (nreg) { unsigned long long ahora = AUTO_AHORA(); int i; uint32_t est = *(uint32_t *)xb_ptr(0x567534), pag = *(uint32_t *)xb_ptr(0x557E24);
+                    for (i = 0; i < nreg; i++) if (est == rg[i].est && !strcmp(rg[i].w, "apagar")) { nreg = 0; boot_log("AUTO: reglas apagadas en el estado %X", est); break; }      /* (18-dic) "@ESTADO apagar 0": deja de aplicar las reglas (p. ej. al empezar la carrera, para volver al frontend a mano) */
                     for (i = 0; i < nreg; i++) { if (est != rg[i].vest) { rg[i].vest = est; rg[i].vis = 0; rg[i].hecho = 0; } { if (!(rg[i].est == 0xFFFFFFu || est == rg[i].est)) rg[i].vis = 0; else if (!rg[i].vis) rg[i].vis = ahora; } { const char *at = strchr(rg[i].w, '@'); if (at && (rg[i].est == 0xFFFFFFu || est == rg[i].est) && ahora < rg[i].vis + (unsigned long long)atoi(at + 1) * 1000000ull) continue; } if ((rg[i].est == 0xFFFFFFu || est == rg[i].est) && !rg[i].hecho && (pag == 5 || rg[i].w[0] == 'p' || !strncmp(rg[i].w, "llama", 5) || strchr(rg[i].w, '!')) && ahora > rg[i].ult + 3000000ull && !rg[i].hasta) { rg[i].hasta = ahora + (unsigned long long)rg[i].dur * 1000ull; rg[i].ult = ahora; { size_t lw_ = strlen(rg[i].w); if (lw_ && rg[i].w[lw_ - 1] == 'x') rg[i].hecho = 1; } boot_log("AUTO: regla @%X -> %s", est, rg[i].w); if (!strncmp(rg[i].w, "poke=", 5)) { unsigned pa = 0, pv = 0; if (sscanf(rg[i].w + 5, "%x,%x", &pa, &pv) == 2) { *(volatile uint8_t *)xb_ptr(pa) = (uint8_t)pv; boot_log("AUTO: poke [%X]=%X", pa, pv); } } if (!strncmp(rg[i].w, "poke32=", 7)) { unsigned pa = 0, pv = 0; if (sscanf(rg[i].w + 7, "%x,%x", &pa, &pv) == 2) { *(volatile uint32_t *)xb_ptr(pa) = pv; boot_log("AUTO: poke32 [%X]=%X", pa, pv); } }
                         if (!strncmp(rg[i].w, "llama=", 6)) { unsigned fa = 0, a0 = 0, a1 = 0, a2 = 0, a3 = 0; int nn = sscanf(rg[i].w + 6, "%x,%x,%x,%x,%x", &fa, &a0, &a1, &a2, &a3); if (nn >= 1) { uint32_t r = XFN(uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t), fa)(a0, a1, a2, a3); boot_log("AUTO: llama fn_%08X(%X,%X,%X,%X) = %X", fa, a0, a1, a2, a3, r); } }
                         if (!strncmp(rg[i].w, "salta=", 6)) { unsigned h1 = 0, h2 = 0; extern void fn_000147A0(uint32_t, uint32_t, uint32_t, uint32_t); if (sscanf(rg[i].w + 6, "%x,%x", &h1, &h2) == 2) fn_000147A0(0x567530, h1, h2, 0); } }
@@ -146,6 +210,17 @@ static uint32_t fn_00364026_real(uint32_t h, uint32_t st)      /* XInputGetState
             /* reinicio desde la pausa: la recarga pasa por el estado 0x567548 y espera de nuevo el vídeo de carga (que no existe): pasado un rato esperando se da por terminado */
             if (hsm_ == 0x567548u && modo_ == 2u) { unsigned long long ah_ = (unsigned long long)sceKernelGetProcessTimeWide(); if (!t_carga_) t_carga_ = ah_; else if (ah_ > t_carga_ + 4000000ull) { *(uint32_t *)xb_ptr(0x4D4604) = 0x17u; boot_log("MODO 4D4604: 2 -> 0x17 tras esperar el vídeo de carga en 0x567548"); t_carga_ = 0; } }
             else if (hsm_ != 0x567548u) t_carga_ = 0;
+            /* (18-dic) salir de la carrera desde la pausa: el modo de película se forzó a 0x17 («reproduciendo») porque la carrera no tiene vídeo de carga, pero el
+             * descodificador del objeto de película (0x4D4598, +0x50) ya está liberado. De vuelta en el frontend el juego seguía creyendo que el vídeo de fondo
+             * (_FEMain, modo destino 0x1A) estaba en marcha y no lo reabría: menús sin vídeo. Se deja «pendiente» (0x18) y el controlador de transiciones lo abre */
+            {   static int de_carrera_;
+                if (hsm_ == 0x567560u || hsm_ == 0x5675C0u) de_carrera_ = 1;
+                else if (de_carrera_ && hsm_ != 0x567548u && hsm_ != 0u) { de_carrera_ = 0;
+                    if (modo_ == 0x17u && *(uint32_t *)xb_ptr(0x4D45E8) == 0u && *(uint32_t *)xb_ptr(0x4D4608) != 0u) { *(uint32_t *)xb_ptr(0x4D4604) = 0x18u;
+                        {   /* nadie bombea el cargador en esta página (el vigilante de xkernel.c lo hacía a los 30 s): el mismo bucle que usan las páginas del juego */
+                            extern uint32_t fn_00015290(uint32_t); uint32_t sp_ = xb_pila_sp; int it_; unsigned long long t0_ = sceKernelGetProcessTimeWide();
+                            for (it_ = 0; it_ < 600 && *(uint32_t *)xb_ptr(0x4D4604) != 0x17u; it_++) { fn_00015290(0x4D43C8); xb_pila_sp = sp_; if (*(uint32_t *)xb_ptr(0x4D4604) != 0x17u) sceKernelDelayThread(8000); }
+                            boot_log("MODO 4D4604: vídeo de fondo %X reabierto al volver de la carrera (%d llamadas, %llu ms, modo %X), HSM=%X", *(uint32_t *)xb_ptr(0x4D4608), it_, (sceKernelGetProcessTimeWide() - t0_) / 1000u, *(uint32_t *)xb_ptr(0x4D4604), hsm_); } } } }
         }
 #ifdef XB_HOST
         { extern volatile int xb_traza_en_pista; if (xb_traza_en_pista > 600 && getenv("B3_QUIETO")) p.buttons &= ~(unsigned)SCE_CTRL_CROSS; }
@@ -208,6 +283,7 @@ static uint32_t fn_00364026_real(uint32_t h, uint32_t st)      /* XInputGetState
         if (p.buttons & SCE_CTRL_LTRIGGER) an[6] = 255;
         if (p.buttons & SCE_CTRL_RTRIGGER) an[7] = 255;
         lx = eje(p.lx); ly = (int16_t)-eje(p.ly); rx = eje(p.rx); ry = (int16_t)-eje(p.ry);
+        pad_rx = rx; pad_ry = ry;
     }
 #else
     if (xk_pad_host_on) { bt = 0x00FF; for (k = 0; k < 8; k++) an[k] = 255; }
@@ -234,7 +310,6 @@ static uint32_t fn_00364026_real(uint32_t h, uint32_t st)      /* XInputGetState
         llamadas++;
         if ((k2 != ult && nlog++ < 60) || llamadas == 1 || (llamadas % 4000) == 0) boot_log("PAD: XInputGetState #%u botones=%04X A=%u B=%u X=%u Y=%u LT=%u RT=%u", llamadas, bt, an[0], an[1], an[2], an[3], an[6], an[7]);
         ult = k2; }
-    { static uint16_t prev; static unsigned armed = 1; uint32_t hsm = *(uint32_t *)xb_ptr(0x567534u); if (!bt) armed = 1; if (hsm == 0x00567610u && bt && bt != prev && armed && xk_traza_menu_n == 0) { xk_traza_menu_n = 180; armed = 0; boot_log("RACEPAD buttons=%04X analog=%u/%u/%u/%u", bt, an[0], an[1], an[2], an[3]); } prev = bt; }
     U32(st, 0) = ++paquete;
     U16(st, 4) = bt;
     for (k = 0; k < 8; k++) U8(st, 6 + k) = an[k];

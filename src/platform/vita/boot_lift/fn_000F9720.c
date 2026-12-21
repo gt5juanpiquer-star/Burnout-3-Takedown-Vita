@@ -1,7 +1,7 @@
 /* 0x000F9720 — elevado automáticamente de 232 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_000F9570(void);
 typedef uint32_t (*lfs_uint32_t_u_u)(uint32_t, uint32_t);
 

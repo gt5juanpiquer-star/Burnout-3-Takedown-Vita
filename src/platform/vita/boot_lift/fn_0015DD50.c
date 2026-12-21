@@ -101,19 +101,19 @@ L_15DD50: ;
     eax = ((lfs_uint32_t_u_u_u)fn_000116E0)(ecx, P_U32(esp, 0), P_U32(esp, 4));
     esp += 8;
     /* 15DDAF: movaps xmm0, xmmword ptr [esp + 0x50] */
-    lf_load_ps(&xm0, (esp + 0x50u));
+    lf_load_ps_p(&xm0, (esp + 0x50u));
     /* 15DDB4: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* 15DDB9: movaps xmm0, xmmword ptr [esp + 0x60] */
-    lf_load_ps(&xm0, (esp + 0x60u));
+    lf_load_ps_p(&xm0, (esp + 0x60u));
     /* 15DDBE: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* 15DDC3: movaps xmm0, xmmword ptr [esp + 0x70] */
-    lf_load_ps(&xm0, (esp + 0x70u));
+    lf_load_ps_p(&xm0, (esp + 0x70u));
     /* 15DDC8: movaps xmmword ptr [esp + 0x30], xmm0 */
-    lf_store_ps((esp + 0x30u), &xm0);
+    lf_store_ps_p((esp + 0x30u), &xm0);
     /* 15DDCD: movaps xmm0, xmmword ptr [esp + 0x80] */
-    lf_load_ps(&xm0, (esp + 0x80u));
+    lf_load_ps_p(&xm0, (esp + 0x80u));
     /* 15DDD5: jmp 0x15de42 */
     goto L_15DE42;
 L_15DDD7: ;
@@ -130,15 +130,15 @@ L_15DDD7: ;
     /* 15DDE7: movaps xmm0, xmmword ptr [eax] */
     lf_load_ps(&xm0, (eax));
     /* 15DDEA: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* 15DDEF: movaps xmm0, xmmword ptr [eax + 0x10] */
     lf_load_ps(&xm0, (eax + 0x10u));
     /* 15DDF3: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* 15DDF8: movaps xmm0, xmmword ptr [eax + 0x20] */
     lf_load_ps(&xm0, (eax + 0x20u));
     /* 15DDFC: movaps xmmword ptr [esp + 0x30], xmm0 */
-    lf_store_ps((esp + 0x30u), &xm0);
+    lf_store_ps_p((esp + 0x30u), &xm0);
     /* 15DE01: movaps xmm0, xmmword ptr [eax + 0x30] */
     lf_load_ps(&xm0, (eax + 0x30u));
     /* 15DE05: mov eax, dword ptr [edi + 0x204] */
@@ -166,20 +166,20 @@ L_15DE14: ;
     /* 15DE24: movaps xmm0, xmmword ptr [eax] */
     lf_load_ps(&xm0, (eax));
     /* 15DE27: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* 15DE2C: movaps xmm0, xmmword ptr [eax + 0x10] */
     lf_load_ps(&xm0, (eax + 0x10u));
     /* 15DE30: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* 15DE35: movaps xmm0, xmmword ptr [eax + 0x20] */
     lf_load_ps(&xm0, (eax + 0x20u));
     /* 15DE39: movaps xmmword ptr [esp + 0x30], xmm0 */
-    lf_store_ps((esp + 0x30u), &xm0);
+    lf_store_ps_p((esp + 0x30u), &xm0);
     /* 15DE3E: movaps xmm0, xmmword ptr [eax + 0x30] */
     lf_load_ps(&xm0, (eax + 0x30u));
 L_15DE42: ;
     /* 15DE42: movaps xmmword ptr [esp + 0x40], xmm0 */
-    lf_store_ps((esp + 0x40u), &xm0);
+    lf_store_ps_p((esp + 0x40u), &xm0);
 L_15DE47: ;
     /* 15DE47: mov edx, dword ptr [esi + 8] */
     edx = U32((esi + 0x8u), 0);
@@ -205,7 +205,7 @@ L_15DE47: ;
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u)fn_00011B10)(eax, ecx);
     /* 15DE78: movaps xmm0, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm0, (esp + 0x40u));
+    lf_load_ps_p(&xm0, (esp + 0x40u));
     /* 15DE7D: pop edi */
     { uint32_t lf_v = P_U32(esp, 0); esp += 4; edi = lf_v; }
     /* 15DE7E: movaps xmmword ptr [esi + 0x10], xmm0 */

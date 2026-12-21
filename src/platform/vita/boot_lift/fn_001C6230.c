@@ -1,7 +1,7 @@
 /* 0x001C6230 — elevado automáticamente de 194 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_001C6230(uint32_t ecx, uint32_t edx, uint32_t a_s0, uint32_t a_s1, uint32_t a_s2, uint32_t a_s3, uint32_t a_s4)
 {
@@ -108,7 +108,7 @@ L_1C6230: ;
     /* 1C62CC: mov esi, dword ptr [esp + 0x14] */
     esi = P_U32((esp + 0x14u), 0);
     /* 1C62D0: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* 1C62D5: mov dword ptr [eax + 4], esi */
     U32((eax + 0x4u), 0) = (uint32_t)(esi);
     /* 1C62D8: mov esi, dword ptr [ecx] */

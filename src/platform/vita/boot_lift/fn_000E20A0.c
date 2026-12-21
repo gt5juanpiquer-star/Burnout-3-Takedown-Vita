@@ -104,7 +104,7 @@ L_E20A0: ;
     /* E2136: movss dword ptr [esp + 0x1c], xmm1 */
     P_U32((esp + 0x1Cu), 0) = xm1.u[0];
     /* E213C: movaps xmm1, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm1, (esp + 0x10u));
+    lf_load_ps_p(&xm1, (esp + 0x10u));
     /* E2141: jmp 0xe2184 */
     goto L_E2184;
 L_E2143: ;
@@ -125,7 +125,7 @@ L_E2143: ;
     /* E2167: movss dword ptr [esp + 0x2c], xmm0 */
     P_U32((esp + 0x2Cu), 0) = xm0.u[0];
     /* E216D: movaps xmm1, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm1, (esp + 0x20u));
+    lf_load_ps_p(&xm1, (esp + 0x20u));
     /* E2172: jmp 0xe218a */
     goto L_E218A;
 L_E2174: ;
@@ -134,7 +134,7 @@ L_E2174: ;
     /* E2179: movss dword ptr [esp + 0x2c], xmm1 */
     P_U32((esp + 0x2Cu), 0) = xm1.u[0];
     /* E217F: movaps xmm1, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm1, (esp + 0x20u));
+    lf_load_ps_p(&xm1, (esp + 0x20u));
 L_E2184: ;
     /* E2184: mov esi, dword ptr [0x464998] */
     esi = U32(0x00464998u, 0);
@@ -150,7 +150,7 @@ L_E218A: ;
     /* E219C: mov ecx, dword ptr [ebx + 0x264] */
     ecx = U32((ebx + 0x264u), 0);
     /* E21A2: movaps xmmword ptr [esp + 0x30], xmm1 */
-    lf_store_ps((esp + 0x30u), &xm1);
+    lf_store_ps_p((esp + 0x30u), &xm1);
     /* E21A7: je 0xe2305 */
     if (CC_E(fl)) goto L_E2305;
     /* E21AD: mov al, byte ptr [ebx + 0x8e6] */

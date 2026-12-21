@@ -1,7 +1,7 @@
 /* 0x00011F10 — elevado automáticamente de 152 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_000114E0(void);
 typedef uint32_t (*lfs_uint32_t_u_u)(uint32_t, uint32_t);
 
@@ -56,7 +56,7 @@ L_11F10: ;
     xm1.f[2] = xm1.f[2] * xm0.f[2];
     xm1.f[3] = xm1.f[3] * xm0.f[3];
     /* 11F3A: movaps xmmword ptr [esp + 0x10], xmm1 */
-    lf_store_ps((esp + 0x10u), &xm1);
+    lf_store_ps_p((esp + 0x10u), &xm1);
     /* 11F3F: cvttss2si edx, dword ptr [esp + 0x10] */
     edx = (uint32_t)x86_cvtt(P_F32((esp + 0x10u), 0));
     /* 11F45: push 0xff */

@@ -1,3 +1,8 @@
+#ifndef XB_PRUEBA
+#include "platform/vita/efectos_carrera.h"
+#else
+#define xb_sub(i, k) 1
+#endif
 // @difftest args=ecx:ptr,eax:u32,s0:u32 ret=void calls=fn_001C1B60:edi|fn_001C66E0:edx,edi|fn_001C6760:eax,esi|fn_001C68C0:eax|fn_001C6D80:eax|fn_001C72F0:|fn_001C76B0: zonas=16 cases=1500 min=150 finitos=1
 /* 0x001C6B90 — elevado automáticamente de 127 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 /* NOMBRE: (sin nombre) — elevado automáticamente de 127 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
@@ -11,6 +16,7 @@ extern unsigned long long sceKernelGetProcessTimeWide(void);
 
 void fn_001C6B90(uint32_t ecx, uint32_t eax, uint32_t a_s0)
 {
+    int hud_k_ = 0;
     XB_COV(1074);
     XB_SIN_ENT("fn_001C6B90"); /* SINENT */
     uint32_t sp0 = xb_pila_sp;
@@ -57,9 +63,9 @@ void fn_001C6B90(uint32_t ecx, uint32_t eax, uint32_t a_s0)
     ebp = lf_logic(&fl, ebp ^ ebp, 0xFFFFFFFFu, 0x80000000u);
     /* 1C6BA4: call 0x1c76b0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ecx; xb_ho_ecx = ecx; }
+    {  xb_ho_ecx = ecx; }
     { unsigned long long q_ = sceKernelGetProcessTimeWide(); ((lfs_void_v)fn_001C76B0)(); q_ = sceKernelGetProcessTimeWide() - q_; if (q_ > 5000ull) { extern void boot_log(const char *, ...); boot_log("AUDIO1C6B90: fn_001C76B0 tardó %llu us", q_); } }
-    { extern uint32_t xb_ho_ecx; ecx = xb_ho_ecx; } /*HIDOUT*/
+    {  ecx = xb_ho_ecx; } /*HIDOUT*/
     /* 1C6BA9: mov edx, dword ptr [edi + 0x2c] */
     edx = U32((edi + 0x2Cu), 0);
     /* 1C6BAC: mov eax, dword ptr [esp + 0x14] */
@@ -72,6 +78,7 @@ void fn_001C6B90(uint32_t ecx, uint32_t eax, uint32_t a_s0)
     (void)lf_logic(&fl, eax & eax, 0xFFFFFFFFu, 0x80000000u);
     /* 1C6BB7: je 0x1c6bf5 */
     if (CC_E(fl)) goto L_1C6BF5;
+    hud_k_ = 0;
     /* 1C6BB9: mov dword ptr [esp + 0x14], eax */
     U32((esp + 0x14u), 0) = (uint32_t)(eax);
     /* 1C6BBD: lea ecx, [ecx] */
@@ -87,6 +94,7 @@ L_1C6BC0:
     (void)lf_logic(&fl, eax & eax, 0xFFFFFFFFu, 0x80000000u);
     /* 1C6BCA: je 0x1c6be7 */
     if (CC_E(fl)) goto L_1C6BE7;
+    if (U32(0x00567534u, 0) == 0x567560u && !xb_sub(INT_HUD, ++hud_k_ + 1)) goto L_1C6BE7;      /* (17-dic) subpaso hud:N = 1A2F0 y los N-1 primeros elementos de la capa 2D (en carrera) */
     /* 1C6BCC: mov edx, ebx */
     edx = ebx;
     /* 1C6BCE: mov edi, esi */

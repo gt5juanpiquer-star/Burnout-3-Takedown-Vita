@@ -2,7 +2,7 @@
 /* NOMBRE: __rwXbGetRasterFormat [shipa-2:community] */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_000D4320(void);
 extern void fn_000D4470(void);
 extern void fn_000D4570(void);

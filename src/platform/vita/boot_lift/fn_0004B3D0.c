@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — `FUN_0004B1C0`, a second custom-drawn HUD box (**210 x 26**, 0x003FCBE0/ || > `FUN_0004B1C0`, a second custom-drawn HUD box (**210 x 26**, 0x003FCBE0/ */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_0004B3D0(uint32_t eax, uint32_t ecx, uint32_t edx, uint32_t esi)
 {
@@ -82,7 +82,7 @@ L_4B3D0: ;
     /* 4B452: mov ecx, dword ptr [esp + 4] */
     ecx = P_U32((esp + 0x4u), 0);
     /* 4B456: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* 4B45B: mov dword ptr [eax], edx */
     U32((eax), 0) = (uint32_t)(edx);
     /* 4B45D: mov dword ptr [eax + 4], ecx */

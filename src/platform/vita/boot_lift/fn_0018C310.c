@@ -432,9 +432,9 @@ L_18C596: ;
     { uint32_t lf_v = ecx; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 18C59A: call 0x17cf50 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ebx; xb_ho_ebx = ebx; }
+    {  xb_ho_ebx = ebx; }
     eax = ((lfs_uint32_t_u_u)fn_0017CF50)(ebx, P_U32(esp, 0));
-    { extern uint32_t xb_ho_ebx; ebx = xb_ho_ebx; } /*HIDOUT*/
+    {  ebx = xb_ho_ebx; } /*HIDOUT*/
     esp += 4;
     /* 18C59F: mov edx, dword ptr [esi + 0x56c] */
     edx = U32((esi + 0x56Cu), 0);

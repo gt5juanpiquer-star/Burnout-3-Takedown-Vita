@@ -1,5 +1,13 @@
 /* 0x00358DD0 — elevado automáticamente de 865 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
+extern uint32_t d3d_r[0x800];
+#ifndef D3R_SUCIO
+extern uint8_t d3d_r_sucio[256]; extern uint32_t d3d_r_algo;
+extern uint8_t d3d_r_lista[256]; extern uint32_t d3d_r_nl;
+static inline void d3r_sucio_(uint32_t b) { b &= 255u; if (!d3d_r_sucio[b]) { d3d_r_sucio[b] = 1u; d3d_r_lista[d3d_r_nl++ & 255u] = (uint8_t)b; } d3d_r_algo++; }
+#define D3R_SUCIO(i) d3r_sucio_((uint32_t)(i) >> 3)      /* (14-dic) bloque de 8 registros escrito (nativo.c nat_pr_tomar) */
+#endif
+
 #include "decomp/lift.h"
 #include "decomp/lift_ext.h"
 extern void fn_00351C80(void);
@@ -155,14 +163,17 @@ L_358E64: ;
     U32((esi), 0) = (uint32_t)(0x40294u);
     /* 358E6A: mov dword ptr [esi + 4], edi */
     U32((esi + 0x4u), 0) = (uint32_t)(edi);
+    d3d_r[0xA5u] = (uint32_t)(edi); D3R_SUCIO(0xA5u); /* d3d_r: estado propio */
     /* 358E6D: mov dword ptr [esi + 8], 0x40314 */
     U32((esi + 0x8u), 0) = (uint32_t)(0x40314u);
     /* 358E74: mov dword ptr [esi + 0xc], ebx */
     U32((esi + 0xCu), 0) = (uint32_t)(ebx);
+    d3d_r[0xC5u] = (uint32_t)(ebx); D3R_SUCIO(0xC5u); /* d3d_r: estado propio */
     /* 358E77: mov dword ptr [esi + 0x10], 0x403b8 */
     U32((esi + 0x10u), 0) = (uint32_t)(0x403B8u);
     /* 358E7E: mov dword ptr [esi + 0x14], ebx */
     U32((esi + 0x14u), 0) = (uint32_t)(ebx);
+    d3d_r[0xEEu] = (uint32_t)(ebx); D3R_SUCIO(0xEEu); /* d3d_r: estado propio */
     /* 358E81: call 0x358970 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_v)fn_00358970)();
@@ -172,6 +183,7 @@ L_358E64: ;
     U32((esi + 0x18u), 0) = (uint32_t)(0x40298u);
     /* 358E93: mov dword ptr [esi + 0x1c], eax */
     U32((esi + 0x1Cu), 0) = (uint32_t)(eax);
+    d3d_r[0xA6u] = (uint32_t)(eax); D3R_SUCIO(0xA6u); /* d3d_r: estado propio */
     /* 358E96: push eax */
     { uint32_t lf_v = eax; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 358E97: lea eax, [esi + 0x20] */
@@ -189,14 +201,17 @@ L_358EA3: ;
     U32((eax), 0) = (uint32_t)(0x40314u);
     /* 358EA9: mov dword ptr [eax + 4], 0 */
     U32((eax + 0x4u), 0) = (uint32_t)(0x0u);
+    d3d_r[0xC5u] = (uint32_t)(0x0u); D3R_SUCIO(0xC5u); /* d3d_r: estado propio */
     /* 358EB0: mov dword ptr [eax + 8], 0x403b8 */
     U32((eax + 0x8u), 0) = (uint32_t)(0x403B8u);
     /* 358EB7: mov dword ptr [eax + 0xc], ecx */
     U32((eax + 0xCu), 0) = (uint32_t)(ecx);
+    d3d_r[0xEEu] = (uint32_t)(ecx); D3R_SUCIO(0xEEu); /* d3d_r: estado propio */
     /* 358EBA: mov dword ptr [eax + 0x10], 0x40294 */
     U32((eax + 0x10u), 0) = (uint32_t)(0x40294u);
     /* 358EC1: mov dword ptr [eax + 0x14], 0x20001 */
     U32((eax + 0x14u), 0) = (uint32_t)(0x20001u);
+    d3d_r[0xA5u] = (uint32_t)(0x20001u); D3R_SUCIO(0xA5u); /* d3d_r: estado propio */
     /* 358EC8: lea esi, [eax + 0x18] */
     esi = (eax + 0x18u);
 L_358ECB: ;
@@ -216,6 +231,7 @@ L_358ECB: ;
     U32((esi), 0) = (uint32_t)(0x403BCu);
     /* 358EF1: mov dword ptr [esi + 4], eax */
     U32((esi + 0x4u), 0) = (uint32_t)(eax);
+    d3d_r[0xEFu] = (uint32_t)(eax); D3R_SUCIO(0xEFu); /* d3d_r: estado propio */
     /* 358EF4: add esi, 8 */
     esi = lf_add(&fl, esi, 0x8u, 0xFFFFFFFFu, 0x80000000u);
     /* 358EF7: xor ecx, ecx */

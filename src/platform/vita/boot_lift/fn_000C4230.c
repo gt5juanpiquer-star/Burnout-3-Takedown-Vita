@@ -1,7 +1,7 @@
 /* 0x000C4230 — elevado automáticamente de 560 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_0005AC60(void);
 extern void fn_000C4040(void);
 extern void fn_001C1D60(void);

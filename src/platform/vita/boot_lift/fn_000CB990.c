@@ -380,14 +380,14 @@ L_CBB8B: ;
     /* CBBE9: mov ecx, dword ptr [0x4d56ec] */
     ecx = U32(0x004D56ECu, 0);
     /* CBBEF: movaps xmmword ptr [esp + 0x34], xmm0 */
-    lf_store_ps((esp + 0x34u), &xm0);
+    lf_store_ps_p((esp + 0x34u), &xm0);
     /* CBBF4: movaps xmm0, xmmword ptr [0x557c90] */
     lf_load_ps(&xm0, 0x00557C90u);
     /* CBBFB: push 0 */
     esp -= 4;
     P_U32(esp, 0) = 0x0u;
     /* CBBFD: movaps xmmword ptr [esp + 0x48], xmm0 */
-    lf_store_ps((esp + 0x48u), &xm0);
+    lf_store_ps_p((esp + 0x48u), &xm0);
     /* CBC02: movss xmm0, dword ptr [0x397270] */
     xm0.u[0] = U32(0x00397270u, 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* CBC0A: push 0x3f800000 */
@@ -461,7 +461,7 @@ L_CBB8B: ;
     /* CBC98: push ecx */
     { uint32_t lf_v = ecx; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* CBC99: movaps xmmword ptr [esp + 0x44], xmm0 */
-    lf_store_ps((esp + 0x44u), &xm0);
+    lf_store_ps_p((esp + 0x44u), &xm0);
     /* CBC9E: xorps xmm0, xmm0 */
     xm0.u[0] = xm0.u[0] ^ xm0.u[0];
     xm0.u[1] = xm0.u[1] ^ xm0.u[1];

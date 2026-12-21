@@ -166,7 +166,7 @@ L_15F3E0: ;
     /* 15F4D5: movaps xmm1, xmmword ptr [edi + 0x30] */
     lf_load_ps(&xm1, (edi + 0x30u));
     /* 15F4D9: movaps xmmword ptr [esp + 0x28], xmm1 */
-    lf_store_ps((esp + 0x28u), &xm1);
+    lf_store_ps_p((esp + 0x28u), &xm1);
     /* 15F4DE: movss xmm1, dword ptr [ebx + 0x68] */
     xm1.u[0] = U32((ebx + 0x68u), 0); xm1.u[1] = xm1.u[2] = xm1.u[3] = 0;
     /* 15F4E3: addss xmm1, dword ptr [esp + 0x2c] */
@@ -174,7 +174,7 @@ L_15F3E0: ;
     /* 15F4E9: movss dword ptr [esp + 0x2c], xmm1 */
     P_U32((esp + 0x2Cu), 0) = xm1.u[0];
     /* 15F4EF: movaps xmm1, xmmword ptr [esp + 0x28] */
-    lf_load_ps(&xm1, (esp + 0x28u));
+    lf_load_ps_p(&xm1, (esp + 0x28u));
     /* 15F4F4: subps xmm1, xmm0 */
     xm1.f[0] = xm1.f[0] - xm0.f[0];
     xm1.f[1] = xm1.f[1] - xm0.f[1];
@@ -185,9 +185,9 @@ L_15F3E0: ;
     /* 15F4FA: lea eax, [esp + 0x20] */
     eax = (esp + 0x20u);
     /* 15F4FE: movaps xmmword ptr [esp + 0x80], xmm0 */
-    lf_store_ps((esp + 0x80u), &xm0);
+    lf_store_ps_p((esp + 0x80u), &xm0);
     /* 15F506: movaps xmmword ptr [esp + 0x20], xmm1 */
-    lf_store_ps((esp + 0x20u), &xm1);
+    lf_store_ps_p((esp + 0x20u), &xm1);
     /* 15F50B: call 0x11640 */
     xb_pila_sp = esp - 16;
     ((lfs_void_u)fn_00011640)(eax);
@@ -201,9 +201,9 @@ L_15F3E0: ;
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u_u)fn_000BFEF0)(eax, ecx, ebx);
     /* 15F525: movaps xmm0, xmmword ptr [esp + 0x80] */
-    lf_load_ps(&xm0, (esp + 0x80u));
+    lf_load_ps_p(&xm0, (esp + 0x80u));
     /* 15F52D: movaps xmmword ptr [esp + 0x100], xmm0 */
-    lf_store_ps((esp + 0x100u), &xm0);
+    lf_store_ps_p((esp + 0x100u), &xm0);
     /* 15F535: mov ecx, 0x10 */
     ecx = 0x10u;
     /* 15F53A: mov esi, ebx */
@@ -215,21 +215,21 @@ L_15F3E0: ;
     if (!lf_df && ecx >= 4u && ecx < 0x400000u && (((edi) & 0x7FFFFFFFu) + (ecx) * 4 < 0x4000000u && (edi) < 0xF0000000u) && (((esi) & 0x7FFFFFFFu) + (ecx) * 4 < 0x4000000u && (esi) < 0xF0000000u)) { uint8_t *d_ = (uint8_t *)xb_ea(edi), *s_ = (uint8_t *)xb_ea(esi); uint32_t n_ = ecx * 4; if (!(d_ > s_ && d_ < s_ + n_)) { memmove(d_, s_, n_); edi += n_; esi += n_; ecx = 0; XB_PUNTO(); } }
     if (ecx) while (ecx) { XB_PUNTO(); U32(edi, 0) = U32(esi, 0); esi += (lf_df ? -4 : 4); edi += (lf_df ? -4 : 4); ecx--; }
     /* 15F545: movaps xmm0, xmmword ptr [esp + 0x90] */
-    lf_load_ps(&xm0, (esp + 0x90u));
+    lf_load_ps_p(&xm0, (esp + 0x90u));
     /* 15F54D: movaps xmmword ptr [esp + 0x50], xmm0 */
-    lf_store_ps((esp + 0x50u), &xm0);
+    lf_store_ps_p((esp + 0x50u), &xm0);
     /* 15F552: movaps xmm0, xmmword ptr [esp + 0xa0] */
-    lf_load_ps(&xm0, (esp + 0xA0u));
+    lf_load_ps_p(&xm0, (esp + 0xA0u));
     /* 15F55A: movaps xmmword ptr [esp + 0x60], xmm0 */
-    lf_store_ps((esp + 0x60u), &xm0);
+    lf_store_ps_p((esp + 0x60u), &xm0);
     /* 15F55F: movaps xmm0, xmmword ptr [esp + 0xb0] */
-    lf_load_ps(&xm0, (esp + 0xB0u));
+    lf_load_ps_p(&xm0, (esp + 0xB0u));
     /* 15F567: movaps xmmword ptr [esp + 0x70], xmm0 */
-    lf_store_ps((esp + 0x70u), &xm0);
+    lf_store_ps_p((esp + 0x70u), &xm0);
     /* 15F56C: mov esi, dword ptr [ebp + 8] */
     esi = U32((ebp + 0x8u), 0);
     /* 15F56F: movaps xmm0, xmmword ptr [esp + 0xc0] */
-    lf_load_ps(&xm0, (esp + 0xC0u));
+    lf_load_ps_p(&xm0, (esp + 0xC0u));
     /* 15F577: add esi, 0x20 */
     esi = lf_add(&fl, esi, 0x20u, 0xFFFFFFFFu, 0x80000000u);
     /* 15F57A: lea eax, [esp + 0x50] */
@@ -237,12 +237,12 @@ L_15F3E0: ;
     /* 15F57E: mov ecx, esi */
     ecx = esi;
     /* 15F580: movaps xmmword ptr [esp + 0x80], xmm0 */
-    lf_store_ps((esp + 0x80u), &xm0);
+    lf_store_ps_p((esp + 0x80u), &xm0);
     /* 15F588: call 0x11b10 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u)fn_00011B10)(eax, ecx);
     /* 15F58D: movaps xmm0, xmmword ptr [esp + 0xc0] */
-    lf_load_ps(&xm0, (esp + 0xC0u));
+    lf_load_ps_p(&xm0, (esp + 0xC0u));
     /* 15F595: pop edi */
     { uint32_t lf_v = P_U32(esp, 0); esp += 4; edi = lf_v; }
     /* 15F596: movaps xmmword ptr [esi + 0x10], xmm0 */

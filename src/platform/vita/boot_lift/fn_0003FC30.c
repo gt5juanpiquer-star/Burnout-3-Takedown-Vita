@@ -1,8 +1,12 @@
+#include "platform/vita/efectos_carrera.h"
 /* 0x0003FC30 — elevado automáticamente de 994 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 /* NOMBRE: (sin nombre) — at renderer+0x890 (`FUN_0003FA20 @0x0003FA43`), reduced 640→320→160×120 || and `FUN_0003FA20` (`0x0003FA20`), the first thing the in-race screen render */
 #include <string.h>
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
+#ifdef __vita__
+#include <psp2/io/fcntl.h>
+#endif
 extern void fn_000325E0(void);
 extern void fn_000326B0(void);
 extern void fn_00032790(void);
@@ -29,10 +33,31 @@ typedef uint32_t (*lfs_uint32_t_u_u_u_u_u_u_u)(uint32_t, uint32_t, uint32_t, uin
 typedef uint32_t (*lfs_uint32_t_v)(void);
 typedef void (*lfs_void_u_u_u)(uint32_t, uint32_t, uint32_t);
 
+/* (13-dic) caras del cubo de reflejos por turnos: n caras por fotograma, rotando (el original dibuja las 6 en cada fotograma:
+ * ~0,5 ms cada una). ux0:data/burnout3/cubo_caras.txt = «n k»: n caras (0..6) cada k fotogramas (1..9); por defecto «1 2». */
+static uint32_t cubo_fot; static unsigned cubo_cada = 2;      /* «n k»: n caras cada k fotogramas (por defecto 1 cada 2: el cubo entero cada 12 fotogramas) */
+static unsigned cubo_n(void)
+{
+    static int n_ = -1;
+    if (n_ < 0) {
+        n_ = 1;
+#ifdef __vita__
+        { char b_[8] = {0}; SceUID fd_ = sceIoOpen("ux0:data/burnout3/cubo_caras.txt", SCE_O_RDONLY, 0); if (fd_ >= 0) { sceIoRead(fd_, b_, 7); sceIoClose(fd_); if (b_[0] >= '0' && b_[0] <= '6') n_ = b_[0] - '0'; if (b_[1] == ' ' && b_[2] >= '1' && b_[2] <= '9') cubo_cada = (unsigned)(b_[2] - '0'); } }
+#else
+        n_ = 6;
+#endif
+    }
+    return (unsigned)n_;
+}
 uint32_t fn_0003FC30(uint32_t a_s0, uint32_t a_s1, uint32_t a_s2)
 {
     XB_COV(1541);
     uint32_t sp0 = xb_pila_sp;
+    cubo_fot++;
+    /* (13-dic) destino de color y profundidad al entrar (la pantalla): sin posproceso el cubo vuelve a dejarlo y la escena
+     * se dibuja directa a 960x544, sin la superficie 640x480 ni la presentación 3DCA0 (≈3,5 ms de GPU) */
+    uint32_t dest_c0 = U32(U32(0x35FEE8u, 0), 0x1A04), dest_z0 = U32(U32(0x35FEE8u, 0), 0x1A08);
+    int directo = !xb_int(INT_POSPROCESO) && dest_c0;
     uint32_t lf_base = xb_local(320), esp;
     uint32_t eax = 0;
     uint32_t ecx = 0;
@@ -89,7 +114,7 @@ L_3FC30: ;
     { uint32_t lf_v = eax; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 3FC59: call 0x34cf90 */
     xb_pila_sp = esp - 16;
-    eax = ((lfs_uint32_t_u_u)fn_0034CF90)(P_U32(esp, 0), P_U32(esp, 4));
+    eax = directo ? ((lfs_uint32_t_u_u)fn_0034CF90)(dest_c0, dest_z0) : ((lfs_uint32_t_u_u)fn_0034CF90)(P_U32(esp, 0), P_U32(esp, 4));
     esp += 8;
     /* 3FC5E: pop edi */
     { uint32_t lf_v = P_U32(esp, 0); esp += 4; edi = lf_v; }
@@ -257,6 +282,7 @@ L_3FC67: ;
     /* 3FDC9: lea esp, [esp] */
     esp = (esp);
 L_3FDD0: ;
+    if (cubo_n() < 6u && ((cubo_fot % cubo_cada) != 0u || (P_U32((esp + 0x14u), 0) + 6u - ((cubo_fot / cubo_cada) * cubo_n()) % 6u) % 6u >= cubo_n())) goto L_3FF43;      /* cara que no toca */
     /* 3FDD0: mov eax, dword ptr [esp + 0x18] */
     eax = P_U32((esp + 0x18u), 0);
     /* 3FDD4: mov ecx, dword ptr [esp + 0x1c] */
@@ -421,6 +447,8 @@ L_3FDD0: ;
     /* 3FEC4: call 0x1adde0 */
     xb_pila_sp = esp - 16;
     eax = ((uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))fn_001ADDE0)(P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8), P_U32(esp, 12), P_U32(esp, 16), P_U32(esp, 20), P_U32(esp, 24), P_U32(esp, 28), P_U32(esp, 32), P_U32(esp, 36));
+    esp += 4;      /* (13-dic) 1ADDE0 es stdcall (ret 4 en su cola 1AE0F4): faltaba; la pila quedaba 4 bytes corrida, el contador de caras
+                    * ([esp+0x14]) leía basura y el bucle del cubo salía tras la primera cara (solo 1 de las 6 se actualizaba) */
     /* 3FEC9: mov al, byte ptr [0x60e53c] */
     SET_LO8(eax, U8(0x0060E53Cu, 0));
     /* 3FECE: test al, al */
@@ -474,6 +502,7 @@ L_3FF39: ;
     /* 3FF3E: call 0x189320 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u)fn_00189320)(eax);
+L_3FF43: ;
     /* 3FF43: mov eax, dword ptr [esp + 0x14] */
     eax = P_U32((esp + 0x14u), 0);
     /* 3FF47: inc eax */
@@ -579,7 +608,7 @@ L_3FFEF: ;
     { uint32_t lf_v = ebx; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 40004: call 0x34cf90 */
     xb_pila_sp = esp - 16;
-    eax = ((lfs_uint32_t_u_u)fn_0034CF90)(P_U32(esp, 0), P_U32(esp, 4));
+    eax = directo ? ((lfs_uint32_t_u_u)fn_0034CF90)(dest_c0, dest_z0) : ((lfs_uint32_t_u_u)fn_0034CF90)(P_U32(esp, 0), P_U32(esp, 4));
     esp += 8;
     /* 40009: pop edi */
     { uint32_t lf_v = P_U32(esp, 0); esp += 4; edi = lf_v; }

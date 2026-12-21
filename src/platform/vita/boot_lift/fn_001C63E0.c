@@ -73,7 +73,7 @@ L_1C63E0: ;
     /* 1C6430: movss dword ptr [esp + 0x1c], xmm0 */
     P_U32((esp + 0x1Cu), 0) = xm0.u[0];
     /* 1C6436: movaps xmm1, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm1, (esp + 0x10u));
+    lf_load_ps_p(&xm1, (esp + 0x10u));
     /* 1C643B: cvtsi2ss xmm0, ecx */
     xm0.f[0] = (float)(int32_t)ecx;
     /* 1C643F: movzx ecx, byte ptr [eax + 6] */
@@ -119,11 +119,11 @@ L_1C63E0: ;
     xm1.f[2] = xm1.f[2] * xm0.f[2];
     xm1.f[3] = xm1.f[3] * xm0.f[3];
     /* 1C648C: movaps xmmword ptr [esp + 0x40], xmm1 */
-    lf_store_ps((esp + 0x40u), &xm1);
+    lf_store_ps_p((esp + 0x40u), &xm1);
     /* 1C6491: movaps xmmword ptr [esp + 0x50], xmm1 */
-    lf_store_ps((esp + 0x50u), &xm1);
+    lf_store_ps_p((esp + 0x50u), &xm1);
     /* 1C6496: movaps xmm1, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm1, (esp + 0x20u));
+    lf_load_ps_p(&xm1, (esp + 0x20u));
     /* 1C649B: movss dword ptr [esp + 8], xmm3 */
     P_U32((esp + 0x8u), 0) = xm3.u[0];
     /* 1C64A1: lea edx, [esp + 8] */
@@ -203,9 +203,9 @@ L_1C63E0: ;
     /* 1C652C: lea eax, [esp + 0x2c] */
     eax = (esp + 0x2Cu);
     /* 1C6530: movaps xmmword ptr [esp + 0x6c], xmm1 */
-    lf_store_ps((esp + 0x6Cu), &xm1);
+    lf_store_ps_p((esp + 0x6Cu), &xm1);
     /* 1C6535: movaps xmmword ptr [esp + 0x7c], xmm1 */
-    lf_store_ps((esp + 0x7Cu), &xm1);
+    lf_store_ps_p((esp + 0x7Cu), &xm1);
     /* 1C653A: movss dword ptr [esp + 0x14], xmm0 */
     P_U32((esp + 0x14u), 0) = xm0.u[0];
     /* 1C6540: movss dword ptr [esp + 0x18], xmm0 */

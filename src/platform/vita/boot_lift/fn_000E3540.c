@@ -1,7 +1,7 @@
 /* 0x000E3540 — elevado automáticamente de 415 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_001C1310(void);
 extern void fn_001C1EE0(void);
 typedef float (*lfs_float_u_u)(uint32_t, uint32_t);
@@ -116,7 +116,7 @@ L_E35A0: ;
     xm1.f[2] = xm1.f[2] * xm0.f[2];
     xm1.f[3] = xm1.f[3] * xm0.f[3];
     /* E35B1: movaps xmmword ptr [esp + 0x20], xmm1 */
-    lf_store_ps((esp + 0x20u), &xm1);
+    lf_store_ps_p((esp + 0x20u), &xm1);
     /* E35B6: jmp 0xe35f1 */
     goto L_E35F1;
 L_E35B8: ;
@@ -130,7 +130,7 @@ L_E35B8: ;
     xm1.f[2] = xm1.f[2] * xm0.f[2];
     xm1.f[3] = xm1.f[3] * xm0.f[3];
     /* E35C9: movaps xmmword ptr [esp + 0x20], xmm1 */
-    lf_store_ps((esp + 0x20u), &xm1);
+    lf_store_ps_p((esp + 0x20u), &xm1);
     /* E35CE: jmp 0xe35f1 */
     goto L_E35F1;
 L_E35D0: ;
@@ -150,7 +150,7 @@ L_E35E5: ;
     lf_load_ps(&xm0, 0x00557C40u);
 L_E35EC: ;
     /* E35EC: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
 L_E35F1: ;
     /* E35F1: test ecx, ecx */
     (void)lf_logic(&fl, ecx & ecx, 0xFFFFFFFFu, 0x80000000u);
@@ -185,7 +185,7 @@ L_E35F1: ;
     /* E3617: movaps xmm0, xmmword ptr [0x557c60] */
     lf_load_ps(&xm0, 0x00557C60u);
     /* E361E: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* E3623: jmp 0xe362a */
     goto L_E362A;
 L_E3625: ;

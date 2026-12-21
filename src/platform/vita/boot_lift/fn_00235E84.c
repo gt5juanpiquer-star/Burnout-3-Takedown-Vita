@@ -133,9 +133,9 @@ L_235ED4: ;
     P_U32((esp + 0x8u), 0) = (uint32_t)(eax);
     /* 235F17: call 0x23da70 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edi; xb_ho_edi = edi; }
+    {  xb_ho_edi = edi; }
     eax = ((lfs_uint32_t_u_u_u)fn_0023DA70)(P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8));
-    { extern uint32_t xb_ho_edi; edi = xb_ho_edi; } /*HIDOUT*/
+    {  edi = xb_ho_edi; } /*HIDOUT*/
 L_235F1C: ;
     /* 235F1C: lea edi, [edi + esi*8] */
     edi = (edi + esi * 8);

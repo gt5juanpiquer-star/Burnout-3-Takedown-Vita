@@ -120,13 +120,13 @@ L_11C8E6: ;
     /* 11C8F0: push eax */
     { uint32_t lf_v = eax; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 11C8F1: movaps xmmword ptr [esp + 0x14], xmm0 */
-    lf_store_ps((esp + 0x14u), &xm0);
+    lf_store_ps_p((esp + 0x14u), &xm0);
     /* 11C8F6: movaps xmm0, xmmword ptr [edi + 0x100] */
     lf_load_ps(&xm0, (edi + 0x100u));
     /* 11C8FD: push edi */
     { uint32_t lf_v = edi; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 11C8FE: movaps xmmword ptr [esp + 0x28], xmm0 */
-    lf_store_ps((esp + 0x28u), &xm0);
+    lf_store_ps_p((esp + 0x28u), &xm0);
     /* 11C903: call 0x11d860 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u)fn_0011D860)(P_U32(esp, 0), P_U32(esp, 4));
@@ -134,7 +134,7 @@ L_11C8E6: ;
     /* 11C908: movaps xmm0, xmmword ptr [edi + 0xf0] */
     lf_load_ps(&xm0, (edi + 0xF0u));
     /* 11C90F: subps xmm0, xmmword ptr [esp + 0x10] */
-    { XMM lf_s; lf_load_ps(&lf_s, (esp + 0x10u));
+    { XMM lf_s; lf_load_ps_p(&lf_s, (esp + 0x10u));
     xm0.f[0] = xm0.f[0] - lf_s.f[0];
     xm0.f[1] = xm0.f[1] - lf_s.f[1];
     xm0.f[2] = xm0.f[2] - lf_s.f[2];
@@ -145,11 +145,11 @@ L_11C8E6: ;
     /* 11C917: cmp ebx, 1 */
     (void)lf_sub(&fl, ebx, 0x1u, 0xFFFFFFFFu, 0x80000000u);
     /* 11C91A: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* 11C91F: movaps xmm0, xmmword ptr [edi + 0x100] */
     lf_load_ps(&xm0, (edi + 0x100u));
     /* 11C926: subps xmm0, xmmword ptr [esp + 0x20] */
-    { XMM lf_s; lf_load_ps(&lf_s, (esp + 0x20u));
+    { XMM lf_s; lf_load_ps_p(&lf_s, (esp + 0x20u));
     xm0.f[0] = xm0.f[0] - lf_s.f[0];
     xm0.f[1] = xm0.f[1] - lf_s.f[1];
     xm0.f[2] = xm0.f[2] - lf_s.f[2];
@@ -160,7 +160,7 @@ L_11C8E6: ;
     /* 11C92E: test eax, eax */
     (void)lf_logic(&fl, eax & eax, 0xFFFFFFFFu, 0x80000000u);
     /* 11C930: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* 11C935: jle 0x11ca7e */
     if (CC_LE(fl)) goto L_11CA7E;
     /* 11C93B: jmp 0x11c940 */
@@ -173,11 +173,11 @@ L_11C940: ;
     /* 11C947: jge 0x11c961 */
     if (CC_GE(fl)) goto L_11C961;
     /* 11C949: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* 11C94E: movaps xmmword ptr [edi + 0xf0], xmm0 */
     lf_store_ps((edi + 0xF0u), &xm0);
     /* 11C955: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* 11C95A: movaps xmmword ptr [edi + 0x100], xmm0 */
     lf_store_ps((edi + 0x100u), &xm0);
 L_11C961: ;

@@ -81,9 +81,9 @@ L_A566B: ;
     P_U32(esp, 0) = 0x20u;
     /* A5685: call 0x1b3240 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edi; xb_ho_edi = edi; }
+    {  xb_ho_edi = edi; }
     eax = ((lfs_uint32_t_u_u_u)fn_001B3240)(eax, ecx, P_U32(esp, 0));
-    { extern uint32_t xb_ho_edi; edi = xb_ho_edi; } /*HIDOUT*/
+    {  edi = xb_ho_edi; } /*HIDOUT*/
     /* A568A: movzx ecx, word ptr [esi + 0x177c] */
     ecx = U16((esi + 0x177Cu), 0);
     /* A5691: lea ecx, [ecx + ecx*2] */

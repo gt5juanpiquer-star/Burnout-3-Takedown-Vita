@@ -1,3 +1,4 @@
+extern int xk_bandera(const char *); extern int xk_bandera_consumir(const char *);
 /* 0x0003E730 — elevado automáticamente de 5366 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 /* NOMBRE: (sin nombre) — (`FUN_0003E520`, 2×2 box), presented by `FUN_0003DA90` via || | It is reduced 640×480 → 320×240 → 160×120 → 160×120 (`LIN_R5G6B5`) by `FUN_0003E520`, the radial zoom applied in the last pass | [C] | */
 #include "decomp/decomp.h"
@@ -6,7 +7,7 @@
 #ifdef __vita__
 #include <psp2/io/stat.h>
 #endif
-extern float xb_xm0_ret;
+
 extern void fn_001D7400(void);
 extern void fn_001DAF60(void);
 extern void fn_001DAF90(void);
@@ -27,7 +28,7 @@ typedef void (*lfs_void_v)(void);
 
 uint32_t fn_0003E730(uint32_t a_s0, uint32_t a_s1, uint32_t a_s2)
 {
-    { extern uint32_t nat_vs_hash(void); extern void nat_censo_emu(int, uint32_t, uint32_t, uint32_t); static int ce_ = -1; if (ce_ < 0) { SceIoStat st_; ce_ = sceIoGetstat("ux0:data/burnout3/censo_emu.on", &st_) >= 0; } if (ce_ && U32(0x567534u, 0) == 0x567560u) nat_censo_emu(3, nat_vs_hash(), 1, 0x0003E730U); }      /* (18-nov) censo: quién escribe dibujos a mano (paso = esta función) */
+    { extern uint32_t nat_vs_hash(void); extern void nat_censo_emu(int, uint32_t, uint32_t, uint32_t); static int ce_ = -1; if (ce_ < 0) { ce_ = xk_bandera("ux0:data/burnout3/censo_emu.on"); } if (ce_ && U32(0x567534u, 0) == 0x567560u) nat_censo_emu(3, nat_vs_hash(), 1, 0x0003E730U); }      /* (18-nov) censo: quién escribe dibujos a mano (paso = esta función) */
     XB_COV(1540);
     uint32_t sp0 = xb_pila_sp;
     uint32_t lf_base = xb_local(800), esp;

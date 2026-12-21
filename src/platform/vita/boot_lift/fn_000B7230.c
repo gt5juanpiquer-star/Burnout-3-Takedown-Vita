@@ -1,7 +1,7 @@
 /* 0x000B7230 — elevado automáticamente de 2558 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_0002DEF0(void);
 extern void fn_001B3290(void);
 extern void fn_001C6D80(void);
@@ -111,19 +111,19 @@ L_B7230: ;
     /* B72A9: mov dword ptr [esp + 0x1c], ecx */
     P_U32((esp + 0x1Cu), 0) = (uint32_t)(ecx);
     /* B72AD: movaps xmmword ptr [esp + 0x60], xmm1 */
-    lf_store_ps((esp + 0x60u), &xm1);
+    lf_store_ps_p((esp + 0x60u), &xm1);
     /* B72B2: mov dword ptr [esp + 0x20], eax */
     P_U32((esp + 0x20u), 0) = (uint32_t)(eax);
     /* B72B6: mov dword ptr [esp + 0x24], ecx */
     P_U32((esp + 0x24u), 0) = (uint32_t)(ecx);
     /* B72BA: movaps xmmword ptr [esp + 0x90], xmm1 */
-    lf_store_ps((esp + 0x90u), &xm1);
+    lf_store_ps_p((esp + 0x90u), &xm1);
     /* B72C2: mov dword ptr [esp + 0x50], eax */
     P_U32((esp + 0x50u), 0) = (uint32_t)(eax);
     /* B72C6: mov dword ptr [esp + 0x54], ecx */
     P_U32((esp + 0x54u), 0) = (uint32_t)(ecx);
     /* B72CA: movaps xmmword ptr [esp + 0xa0], xmm1 */
-    lf_store_ps((esp + 0xA0u), &xm1);
+    lf_store_ps_p((esp + 0xA0u), &xm1);
     /* B72D2: mov dword ptr [esp + 0x40], eax */
     P_U32((esp + 0x40u), 0) = (uint32_t)(eax);
     /* B72D6: mov dword ptr [esp + 0x44], ecx */
@@ -1122,7 +1122,7 @@ L_B7A59: ;
     /* B7AD3: mov ecx, dword ptr [esp + 0x34] */
     ecx = P_U32((esp + 0x34u), 0);
     /* B7AD7: movaps xmmword ptr [esp + 0x70], xmm0 */
-    lf_store_ps((esp + 0x70u), &xm0);
+    lf_store_ps_p((esp + 0x70u), &xm0);
     /* B7ADC: movss xmm0, dword ptr [ebx + 0x1c] */
     xm0.u[0] = U32((ebx + 0x1Cu), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* B7AE1: mulss xmm0, xmm1 */
@@ -1143,7 +1143,7 @@ L_B7A59: ;
     xm2.u[2] = xm2.u[2] ^ xm2.u[2];
     xm2.u[3] = xm2.u[3] ^ xm2.u[3];
     /* B7B01: movaps xmmword ptr [esp + 0xa0], xmm2 */
-    lf_store_ps((esp + 0xA0u), &xm2);
+    lf_store_ps_p((esp + 0xA0u), &xm2);
     /* B7B09: movss dword ptr [esp + 0xac], xmm0 */
     P_U32((esp + 0xACu), 0) = xm0.u[0];
     /* B7B12: movss xmm0, dword ptr [0x56fff4] */

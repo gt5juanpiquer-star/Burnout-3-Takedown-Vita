@@ -2,8 +2,8 @@
 /* NOMBRE: (sin nombre) — Per-frame update FUN_001935F0 calls, in order: FUN_00199080 (window expiry || 6. **Window expiry** (`FUN_00199080`, per frame, ECX=score+0x124) [C]: an */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_edi; /*HIDOUT*/
-extern float xb_xm0_ret;
+ /*HIDOUT*/
+
 extern void fn_00199690(void);
 extern void fn_001996F0(void);
 typedef uint32_t (*lfs_uint32_t_u)(uint32_t);

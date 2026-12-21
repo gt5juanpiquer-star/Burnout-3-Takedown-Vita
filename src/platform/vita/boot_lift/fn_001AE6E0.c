@@ -5,7 +5,7 @@
 #include "decomp/parches.h"
 #include "decomp/lift.h"
 typedef uint32_t (*lfv1)(uint32_t);
-extern float xb_xm0_ret;
+
 extern void fn_00014070(void);
 extern void fn_000173D0(void);
 extern void fn_00033950(void);
@@ -128,11 +128,11 @@ L_1AE6E0: ;
     U32(0x0060E520u, 0) = (uint32_t)(ebx);
     /* 1AE725: call 0x189590 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edi; xb_ho_edi = edi; }
+    {  xb_ho_edi = edi; }
     static unsigned cielo_fase;
     if ((cielo_fase++ % (unsigned)xb_efecto(FX_CIELO)) == 0)
         eax = ((lfs_uint32_t_u)fn_00189590)(eax);
-    { extern uint32_t xb_ho_edi; edi = xb_ho_edi; } /*HIDOUT*/
+    {  edi = xb_ho_edi; } /*HIDOUT*/
     /* 1AE72A: push ebx */
     { uint32_t lf_v = ebx; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 1AE72B: add edi, 0x12b810 */
@@ -144,7 +144,7 @@ L_1AE6E0: ;
     P_U32(esp, 0) = 0x4D6530u;
     /* 1AE737: call 0x3fc30 */
     xb_pila_sp = esp - 16;
-    eax = ((lfs_uint32_t_u_u_u)fn_0003FC30)(P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8));
+    if (xb_int(INT_REFLEJO)) eax = ((lfs_uint32_t_u_u_u)fn_0003FC30)(P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8));
     esp += 12;
     /* 1AE73C: lea edi, [ebx + 1] */
     edi = (ebx + 0x1u);
@@ -307,9 +307,9 @@ L_1AE7F0: ;
     { uint32_t lf_v = eax; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 1AE832: call 0x1a4ab0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edi; xb_ho_edi = edi; }
-    eax = ((lfs_uint32_t_u_u)fn_001A4AB0)(P_U32(esp, 0), P_U32(esp, 4));
-    { extern uint32_t xb_ho_edi; edi = xb_ho_edi; } /*HIDOUT*/
+    {  xb_ho_edi = edi; }
+    if (xb_int(INT_TRAFICO) && xb_int(INT_TRAF_DIBUJO)) eax = ((lfs_uint32_t_u_u)fn_001A4AB0)(P_U32(esp, 0), P_U32(esp, 4));
+    {  edi = xb_ho_edi; } /*HIDOUT*/
     esp += 8;   /* ret 8 del llamado: stdcall limpia sus argumentos */
 L_1AE837: ;
     /* 1AE837: push ebx */
@@ -333,7 +333,7 @@ L_1AE837: ;
     { uint32_t lf_v = ecx; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 1AE84E: call 0x1ae100 */
     xb_pila_sp = esp - 16;
-    eax = ((lfs_uint32_t_u)fn_001AE100)(P_U32(esp, 0));
+    if (xb_int(INT_OBJETOS)) eax = ((lfs_uint32_t_u)fn_001AE100)(P_U32(esp, 0));
     esp += 4;   /* ret 4 del llamado: stdcall limpia sus argumentos */
     /* 1AE853: push ebx */
     { uint32_t lf_v = ebx; esp -= 4; P_U32(esp, 0) = lf_v; }
@@ -342,7 +342,7 @@ L_1AE837: ;
     P_U32(esp, 0) = 0x60EA30u;
     /* 1AE859: call 0x19a920 */
     xb_pila_sp = esp - 16;
-    if (xb_efecto(FX_SOMBRAS)) eax = ((lfs_uint32_t_u_u)fn_0019A920)(P_U32(esp, 0), P_U32(esp, 4));
+    if (xb_efecto(FX_SOMBRAS) && xb_int(INT_TRAFICO) && xb_int(INT_TRAF_SOMBRAS)) eax = ((lfs_uint32_t_u_u)fn_0019A920)(P_U32(esp, 0), P_U32(esp, 4));
     esp += 8;
     /* 1AE85E: push ebx */
     { uint32_t lf_v = ebx; esp -= 4; P_U32(esp, 0) = lf_v; }
@@ -350,7 +350,7 @@ L_1AE837: ;
     esi = 0x5A9DB0u;
     /* 1AE864: call 0x17fb10 */
     xb_pila_sp = esp - 16;
-    eax = ((lfs_uint32_t_u_u)fn_0017FB10)(esi, P_U32(esp, 0));
+    if (xb_int(INT_DERRAPES)) eax = ((lfs_uint32_t_u_u)fn_0017FB10)(esi, P_U32(esp, 0));
     esp += 4;
     /* 1AE869: push ebx */
     { uint32_t lf_v = ebx; esp -= 4; P_U32(esp, 0) = lf_v; }
@@ -358,7 +358,7 @@ L_1AE837: ;
     { uint32_t lf_v = esi; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 1AE86B: call 0x17fb80 */
     xb_pila_sp = esp - 16;
-    eax = ((lfs_uint32_t_u_u)fn_0017FB80)(P_U32(esp, 0), P_U32(esp, 4));
+    if (xb_int(INT_PARTICULAS)) eax = ((lfs_uint32_t_u_u)fn_0017FB80)(P_U32(esp, 0), P_U32(esp, 4));
     esp += 8;
     /* 1AE870: push ebx */
     { uint32_t lf_v = ebx; esp -= 4; P_U32(esp, 0) = lf_v; }
@@ -366,7 +366,7 @@ L_1AE837: ;
     esi = (edi + 0x1265C0u);
     /* 1AE877: call 0x18c310 */
     xb_pila_sp = esp - 16;
-    eax = ((lfs_uint32_t_u_u)fn_0018C310)(esi, P_U32(esp, 0));
+    if (xb_int(INT_SOMBRAS)) eax = ((lfs_uint32_t_u_u)fn_0018C310)(esi, P_U32(esp, 0));
     esp += 4;   /* ret 4 del llamado: stdcall limpia sus argumentos */
     /* 1AE87C: mov esi, dword ptr [esp + 8] */
     esi = P_U32((esp + 0x8u), 0);
@@ -490,13 +490,13 @@ L_1AE915: ;
     eax = lf_add(&fl, eax, 0x1590u, 0xFFFFFFFFu, 0x80000000u);
     /* 1AE931: call 0x1ad0c0 */
     xb_pila_sp = esp - 16;
-    eax = ((lfs_uint32_t_u)fn_001AD0C0)(eax);
+    if (xb_sub(INT_LUCES, 1)) eax = ((lfs_uint32_t_u)fn_001AD0C0)(eax);      /* (17-dic) subpasos luces:1..4 */
 L_1AE936: ;
     /* 1AE936: mov eax, 0x60e3f0 */
     eax = 0x60E3F0u;
     /* 1AE93B: call 0x1894f0 */
     xb_pila_sp = esp - 16;
-    eax = ((lfs_uint32_t_u)fn_001894F0)(eax);
+    if (xb_sub(INT_LUCES, 2)) eax = ((lfs_uint32_t_u)fn_001894F0)(eax);
     /* 1AE940: mov edi, 0x4a4f50 */
     edi = 0x4A4F50u;
     /* 1AE945: call 0x14070 */
@@ -538,7 +538,7 @@ L_1AE97B: ;
     eax = 0x60E3F0u;
     /* 1AE980: call 0x189280 */
     xb_pila_sp = esp - 16;
-    eax = ((lfs_uint32_t_u)fn_00189280)(eax);
+    if (xb_sub(INT_LUCES, 3)) eax = ((lfs_uint32_t_u)fn_00189280)(eax);
     /* 1AE985: mov al, byte ptr [0x60e53c] */
     SET_LO8(eax, U8(0x0060E53Cu, 0));
     /* 1AE98A: test al, al */
@@ -553,7 +553,7 @@ L_1AE97B: ;
     if (CC_E(fl)) goto L_1AE99C;
     /* 1AE997: call 0x33950 */
     xb_pila_sp = esp - 16;
-    eax = ((lfs_uint32_t_v)fn_00033950)();
+    if (xb_sub(INT_LUCES, 4)) eax = ((lfs_uint32_t_v)fn_00033950)();
 L_1AE99C: ;
     /* 1AE99C: mov eax, dword ptr [0x4d68e4] */
     eax = U32(0x004D68E4u, 0);
@@ -567,7 +567,8 @@ L_1AE99C: ;
     U32(0x0060E520u, 0) = (uint32_t)(esi);
     /* 1AE9B0: call 0x3dca0 */
     xb_pila_sp = esp - 16;
-    eax = ((lfs_uint32_t_u_u)fn_0003DCA0)(eax, P_U32(esp, 0));
+    if (xb_int(INT_POSPROCESO)) eax = ((lfs_uint32_t_u_u)fn_0003DCA0)(eax, P_U32(esp, 0));      /* sin posproceso el cubo de reflejos (3FC30) devuelve el dibujo a la pantalla: no hace falta presentar */
+    else { extern void nat_doblar(void); nat_doblar(); }      /* (13-dic) pero sí doblar la intensidad (la escena va a media intensidad) */
     esp += 4;
     /* 1AE9B5: mov edi, dword ptr [0x4d68e4] */
     edi = U32(0x004D68E4u, 0);

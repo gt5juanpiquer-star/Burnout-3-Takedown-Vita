@@ -166,7 +166,7 @@ L_AF53F: ;
     /* AF546: lea eax, [ecx - 3] */
     eax = (ecx + 0xFFFFFFFDu);
     /* AF549: movaps xmmword ptr [esp + 0x30], xmm0 */
-    lf_store_ps((esp + 0x30u), &xm0);
+    lf_store_ps_p((esp + 0x30u), &xm0);
     /* AF54E: mov dword ptr [esp + 0x14], eax */
     P_U32((esp + 0x14u), 0) = (uint32_t)(eax);
     /* AF552: mov eax, dword ptr [esp + 0x14] */
@@ -190,7 +190,7 @@ L_AF53F: ;
     /* AF570: movss dword ptr [esp + 0x3c], xmm5 */
     P_U32((esp + 0x3Cu), 0) = xm5.u[0];
     /* AF576: movaps xmm0, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm0, (esp + 0x30u));
+    lf_load_ps_p(&xm0, (esp + 0x30u));
 L_AF57B: ;
     /* AF57B: lea edx, [ecx + ecx*4] */
     edx = (ecx + ecx * 4);

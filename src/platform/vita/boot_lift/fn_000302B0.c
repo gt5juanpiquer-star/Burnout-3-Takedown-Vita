@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — │ ├─ FUN_000300A0 (0x000300A0) glass tier dressing (RE_NOTES §13) || `"SmashedGlass"` and `"VehicleUnderside"` — the slots `FUN_000300A0` retargets */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_000302B0(uint32_t eax, uint32_t edx)
 {

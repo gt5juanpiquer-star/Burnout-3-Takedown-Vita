@@ -456,7 +456,7 @@ L_A39B6: ;
     /* A3A18: movss dword ptr [esp + 0x3c], xmm0 */
     P_U32((esp + 0x3Cu), 0) = xm0.u[0];
     /* A3A1E: movaps xmm0, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm0, (esp + 0x30u));
+    lf_load_ps_p(&xm0, (esp + 0x30u));
     /* A3A23: mov dword ptr [ecx + 0x1a0], edx */
     U32((ecx + 0x1A0u), 0) = (uint32_t)(edx);
     /* A3A29: mov dword ptr [ecx + 0x1a4], edx */

@@ -53,7 +53,7 @@ L_163230: ;
     /* 163258: push eax */
     { uint32_t lf_v = eax; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 163259: movaps xmmword ptr [esp + 8], xmm0 */
-    lf_store_ps((esp + 0x8u), &xm0);
+    lf_store_ps_p((esp + 0x8u), &xm0);
     /* 16325E: call 0x1632a0 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u_u)fn_001632A0)(esi, P_U32(esp, 0), P_U32(esp, 4));

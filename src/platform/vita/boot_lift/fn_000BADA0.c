@@ -590,7 +590,7 @@ L_BB150: ;
     /* BB2A2: movss dword ptr [esp + 0x5c], xmm1 */
     P_U32((esp + 0x5Cu), 0) = xm1.u[0];
     /* BB2A8: movaps xmm1, xmmword ptr [esp + 0x50] */
-    lf_load_ps(&xm1, (esp + 0x50u));
+    lf_load_ps_p(&xm1, (esp + 0x50u));
     /* BB2AD: movss dword ptr [esp + 0x28], xmm2 */
     P_U32((esp + 0x28u), 0) = xm2.u[0];
     /* BB2B3: movss dword ptr [esp + 0x2c], xmm2 */
@@ -602,7 +602,7 @@ L_BB150: ;
     /* BB2C5: movss dword ptr [esp + 0x4c], xmm2 */
     P_U32((esp + 0x4Cu), 0) = xm2.u[0];
     /* BB2CB: movaps xmm2, xmmword ptr [esp + 0x60] */
-    lf_load_ps(&xm2, (esp + 0x60u));
+    lf_load_ps_p(&xm2, (esp + 0x60u));
     /* BB2D0: mov dword ptr [edi + 0xe0], ebx */
     U32((edi + 0xE0u), 0) = (uint32_t)(ebx);
     /* BB2D6: mov dword ptr [edi + 0xe4], ebx */

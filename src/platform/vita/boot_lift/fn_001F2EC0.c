@@ -562,7 +562,7 @@ L_1F3230: ;
     /* 1F325B: movaps xmm0, xmm3 */
     xm0 = xm3;
     /* 1F325E: movaps xmmword ptr [esp + 0x40], xmm0 */
-    lf_store_ps((esp + 0x40u), &xm0);
+    lf_store_ps_p((esp + 0x40u), &xm0);
     /* 1F3263: movaps xmm1, xmm6 */
     xm1 = xm6;
     /* 1F3266: cmpltss xmm1, xmm0 */
@@ -570,15 +570,15 @@ L_1F3230: ;
     /* 1F326B: movss dword ptr [esp + 0x40], xmm1 */
     P_U32((esp + 0x40u), 0) = xm1.u[0];
     /* 1F3271: movaps xmm1, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm1, (esp + 0x40u));
+    lf_load_ps_p(&xm1, (esp + 0x40u));
     /* 1F3276: movaps xmmword ptr [esp + 0x40], xmm0 */
-    lf_store_ps((esp + 0x40u), &xm0);
+    lf_store_ps_p((esp + 0x40u), &xm0);
     /* 1F327B: rsqrtss xmm0, xmm0 */
     xm0.f[0] = 1.0f / sse_sqrt(xm0.f[0]);
     /* 1F327F: movss dword ptr [esp + 0x40], xmm0 */
     P_U32((esp + 0x40u), 0) = xm0.u[0];
     /* 1F3285: movaps xmm0, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm0, (esp + 0x40u));
+    lf_load_ps_p(&xm0, (esp + 0x40u));
     /* 1F328A: andps xmm0, xmm1 */
     xm0.u[0] = xm0.u[0] & xm1.u[0];
     xm0.u[1] = xm0.u[1] & xm1.u[1];
@@ -681,7 +681,7 @@ L_1F3230: ;
     /* 1F3351: movaps xmm0, xmm3 */
     xm0 = xm3;
     /* 1F3354: movaps xmmword ptr [esp + 0x40], xmm0 */
-    lf_store_ps((esp + 0x40u), &xm0);
+    lf_store_ps_p((esp + 0x40u), &xm0);
     /* 1F3359: movaps xmm1, xmm6 */
     xm1 = xm6;
     /* 1F335C: cmpltss xmm1, xmm0 */
@@ -689,15 +689,15 @@ L_1F3230: ;
     /* 1F3361: movss dword ptr [esp + 0x40], xmm1 */
     P_U32((esp + 0x40u), 0) = xm1.u[0];
     /* 1F3367: movaps xmm1, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm1, (esp + 0x40u));
+    lf_load_ps_p(&xm1, (esp + 0x40u));
     /* 1F336C: movaps xmmword ptr [esp + 0x40], xmm0 */
-    lf_store_ps((esp + 0x40u), &xm0);
+    lf_store_ps_p((esp + 0x40u), &xm0);
     /* 1F3371: rsqrtss xmm0, xmm0 */
     xm0.f[0] = 1.0f / sse_sqrt(xm0.f[0]);
     /* 1F3375: movss dword ptr [esp + 0x40], xmm0 */
     P_U32((esp + 0x40u), 0) = xm0.u[0];
     /* 1F337B: movaps xmm0, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm0, (esp + 0x40u));
+    lf_load_ps_p(&xm0, (esp + 0x40u));
     /* 1F3380: andps xmm0, xmm1 */
     xm0.u[0] = xm0.u[0] & xm1.u[0];
     xm0.u[1] = xm0.u[1] & xm1.u[1];

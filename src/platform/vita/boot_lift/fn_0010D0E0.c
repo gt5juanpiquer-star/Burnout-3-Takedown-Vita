@@ -2,7 +2,7 @@
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
 typedef uint32_t (*lfv1)(uint32_t);
-extern float xb_xm0_ret;
+
 typedef uint32_t (*lfs_uint32_t_u_u)(uint32_t, uint32_t);
 extern void fn_00013D20(void);
 extern void fn_00048970(void);
@@ -158,7 +158,7 @@ L_10D161: ;
     /* 10D17F: mov ecx, dword ptr [eax + 8] */
     ecx = U32((eax + 0x8u), 0);
     /* 10D182: movaps xmmword ptr [esp + 0x40], xmm0 */
-    lf_store_ps((esp + 0x40u), &xm0);
+    lf_store_ps_p((esp + 0x40u), &xm0);
     /* 10D187: movss xmm0, dword ptr [edi + 0x148] */
     xm0.u[0] = U32((edi + 0x148u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 10D18F: comiss xmm0, dword ptr [0x3a6d84] */
@@ -235,7 +235,7 @@ L_10D212: ;
     /* 10D216: movaps xmm0, xmmword ptr [eax] */
     lf_load_ps(&xm0, (eax));
     /* 10D219: mulps xmm0, xmmword ptr [esp + 0x40] */
-    { XMM lf_s; lf_load_ps(&lf_s, (esp + 0x40u));
+    { XMM lf_s; lf_load_ps_p(&lf_s, (esp + 0x40u));
     xm0.f[0] = xm0.f[0] * lf_s.f[0];
     xm0.f[1] = xm0.f[1] * lf_s.f[1];
     xm0.f[2] = xm0.f[2] * lf_s.f[2];
@@ -311,7 +311,7 @@ L_10D212: ;
     /* 10D2AA: mov dword ptr [esp + 0x4c], edx */
     P_U32((esp + 0x4Cu), 0) = (uint32_t)(edx);
     /* 10D2AE: movaps xmm0, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm0, (esp + 0x40u));
+    lf_load_ps_p(&xm0, (esp + 0x40u));
     /* 10D2B3: mulps xmm0, xmm0 */
     xm0.f[0] = xm0.f[0] * xm0.f[0];
     xm0.f[1] = xm0.f[1] * xm0.f[1];
@@ -330,13 +330,13 @@ L_10D212: ;
     /* 10D2C8: addss xmm0, xmm2 */
     xm0.f[0] = xm0.f[0] + xm2.f[0];
     /* 10D2CC: movaps xmmword ptr [esp + 0x40], xmm0 */
-    lf_store_ps((esp + 0x40u), &xm0);
+    lf_store_ps_p((esp + 0x40u), &xm0);
     /* 10D2D1: sqrtss xmm0, xmm0 */
     xm0.f[0] = sse_sqrt(xm0.f[0]);
     /* 10D2D5: movss dword ptr [esp + 0x40], xmm0 */
     P_U32((esp + 0x40u), 0) = xm0.u[0];
     /* 10D2DB: movaps xmm0, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm0, (esp + 0x40u));
+    lf_load_ps_p(&xm0, (esp + 0x40u));
     /* 10D2E0: lea ecx, [esp + 0x20] */
     ecx = (esp + 0x20u);
     /* 10D2E4: movss dword ptr [ecx], xmm0 */
@@ -545,7 +545,7 @@ L_10D459: ;
     /* 10D488: movaps xmm0, xmmword ptr [eax] */
     lf_load_ps(&xm0, (eax));
     /* 10D48B: movaps xmm1, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm1, (esp + 0x30u));
+    lf_load_ps_p(&xm1, (esp + 0x30u));
     /* 10D490: mov eax, dword ptr [ebx] */
     eax = U32((ebx), 0);
     /* 10D492: fmul dword ptr [0x3a6d84] */

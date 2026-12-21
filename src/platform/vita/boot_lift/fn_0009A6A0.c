@@ -357,9 +357,9 @@ L_9A821: ;
     U32((esi + 0x6ECu), 0) = (uint32_t)(ebx);
     /* 9A84F: call 0x9af40 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edx; xb_ho_edx = edx; }
+    {  xb_ho_edx = edx; }
     eax = ((lfs_uint32_t_v)fn_0009AF40)();
-    { extern uint32_t xb_ho_edx; edx = xb_ho_edx; } /*HIDOUT*/
+    {  edx = xb_ho_edx; } /*HIDOUT*/
     /* 9A854: mov dword ptr [esi + 0x120], eax */
     U32((esi + 0x120u), 0) = (uint32_t)(eax);
     /* 9A85A: mov dword ptr [esi + 0x124], edx */
@@ -451,9 +451,9 @@ L_9A8C4: ;
     if (CC_NE(fl)) goto L_9A908;
     /* 9A8EC: call 0x9af40 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edx; xb_ho_edx = edx; }
+    {  xb_ho_edx = edx; }
     eax = ((lfs_uint32_t_v)fn_0009AF40)();
-    { extern uint32_t xb_ho_edx; edx = xb_ho_edx; } /*HIDOUT*/
+    {  edx = xb_ho_edx; } /*HIDOUT*/
     /* 9A8F1: mov dword ptr [esi + 0x120], eax */
     U32((esi + 0x120u), 0) = (uint32_t)(eax);
     /* 9A8F7: mov dword ptr [esi + 0x124], edx */
@@ -475,9 +475,9 @@ L_9A908: ;
     U32((ebp + 0xFFFFFFF4u), 0) = (uint32_t)(eax);
     /* 9A91C: call 0x9b0b0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edx; xb_ho_edx = edx; }
+    {  xb_ho_edx = edx; }
     eax = ((lfs_uint32_t_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u)fn_0009B0B0)(P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8), P_U32(esp, 12), P_U32(esp, 16), P_U32(esp, 20), P_U32(esp, 24), P_U32(esp, 28), P_U32(esp, 32), P_U32(esp, 36), P_U32(esp, 40), P_U32(esp, 44), P_U32(esp, 48), P_U32(esp, 52), P_U32(esp, 56), P_U32(esp, 60), P_U32(esp, 64), P_U32(esp, 68));
-    { extern uint32_t xb_ho_edx; edx = xb_ho_edx; } /*HIDOUT*/
+    {  edx = xb_ho_edx; } /*HIDOUT*/
     esp += 4;
     /* 9A921: mov dword ptr [esi + 0x120], eax */
     U32((esi + 0x120u), 0) = (uint32_t)(eax);

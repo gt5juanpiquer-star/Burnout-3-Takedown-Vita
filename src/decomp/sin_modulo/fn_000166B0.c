@@ -53,11 +53,11 @@ static unsigned long long fase_sn[20], fase_snc[20]; static unsigned fase_snp;
 static void fase_pico(unsigned long long d_)
 {
     {   extern volatile int xk_sim_parada; xk_sim_parada = U32(0x567534u, 0) == 0x567560u && fase_pasos == fase_snp; }      /* (1-dic) carrera sin simular: xkernel.c cede ya al hilo de tramos */
-    if (d_ > 100000ull && U32(0x567534u, 0) == 0x567560u) {
+    if ((d_ > 100000ull && U32(0x567534u, 0) == 0x567560u) || (d_ > 60000ull && U32(0x567534u, 0) != 0x567560u && U32(0x567534u, 0) != 0x567548u && U32(0x567534u, 0))) {      /* (18-dic) también en los menús (>60 ms; salvo la pantalla de carga) */
         static const char *nm_[20] = { "total", "13FD0", "110E0", "23900", "16FB0", "cuenta", "21B50", "116510", "17120", "notif", "638D0", "17170", "1B5C80", "17260", "3DBF0", "1C6B90", "2EC50", "1D9640", "1D97E0", "" };
         char b_[600]; int o_ = 0, k_; static unsigned np_;
         for (k_ = 1; k_ < 19 && o_ < 560; k_++) { unsigned long long w_ = fase_us[k_] - fase_sn[k_], c_ = fase_cp[k_] - fase_snc[k_]; if (w_ >= 2000ull) o_ += snprintf(b_ + o_, 40, " %s=%llu%s", nm_[k_], w_ / 1000ull, c_ ? "" : ""), o_ += c_ ? snprintf(b_ + o_, 20, "(cpu %llu)", c_ / 1000ull) : 0; }
-        b_[o_] = 0; if (np_++ < 400) boot_log("PICO %llu ms pasos=%u:%s", d_ / 1000ull, fase_pasos - fase_snp, b_);
+        b_[o_] = 0; if (np_++ < 400) boot_log("PICO %llu ms hsm=%X pag=%X pasos=%u:%s", d_ / 1000ull, U32(0x567534u, 0), U32(0x557E24u, 0), fase_pasos - fase_snp, b_);
     }
 }
 #define FASE_FIN() do { fase_us[0] += sceKernelGetProcessTimeWide() - fase_t0; fase_pico(sceKernelGetProcessTimeWide() - fase_t0); if (++fase_n == 30) { int k_; { extern unsigned long long fase_cpu8; boot_log("FASECPU 17120: pared=%llu ms cpu=%llu ms (30 fotogramas) pasos=%u", fase_us[8]/1000, fase_cpu8/1000, fase_pasos); fase_cpu8 = 0; fase_pasos = 0; } { extern void xk_auditoria(unsigned long long); xk_auditoria(fase_us[0] / 1000); } { extern void xk_alerta_mala(unsigned long long); unsigned long long tt_ = 0; int q_; for (q_ = 0; q_ < 1; q_++) tt_ = fase_us[0] / 1000; if (tt_ > 3500) xk_alerta_mala(tt_); } boot_log("FASEESPERA ms/30 (pared-cpu): 16FB0=%lld 17170=%lld 17260=%lld 1D97E0=%lld", (long long)(fase_us[4] - fase_cp[4]) / 1000, (long long)(fase_us[11] - fase_cp[11]) / 1000, (long long)(fase_us[13] - fase_cp[13]) / 1000, (long long)(fase_us[18] - fase_cp[18]) / 1000); fase_cp[4] = fase_cp[11] = fase_cp[13] = fase_cp[18] = 0; /*DIAG*/ boot_log("FASES ms/30 fotogramas: total=%llu 13FD0=%llu 110E0=%llu 23900=%llu 16FB0=%llu cuenta=%llu 21B50=%llu 116510=%llu 17120=%llu notif=%llu 638D0=%llu 17170=%llu 1B5C80=%llu 17260=%llu 3DBF0=%llu 1C6B90=%llu 2EC50=%llu 1D9640=%llu 1D97E0=%llu", fase_us[0]/1000, fase_us[1]/1000, fase_us[2]/1000, fase_us[3]/1000, fase_us[4]/1000, fase_us[5]/1000, fase_us[6]/1000, fase_us[7]/1000, fase_us[8]/1000, fase_us[9]/1000, fase_us[10]/1000, fase_us[11]/1000, fase_us[12]/1000, fase_us[13]/1000, fase_us[14]/1000, fase_us[15]/1000, fase_us[16]/1000, fase_us[17]/1000, fase_us[18]/1000); boot_log("FASESMAX us (máx por llamada en 30 fotogramas): 13FD0=%llu 110E0=%llu 23900=%llu 16FB0=%llu cuenta=%llu 21B50=%llu 116510=%llu 17120=%llu 638D0=%llu 17170=%llu 1B5C80=%llu 17260=%llu 3DBF0=%llu 1C6B90=%llu 2EC50=%llu 1D9640=%llu 1D97E0=%llu", fase_mx[1], fase_mx[2], fase_mx[3], fase_mx[4], fase_mx[5], fase_mx[6], fase_mx[7], fase_mx[8], fase_mx[10], fase_mx[11], fase_mx[12], fase_mx[13], fase_mx[14], fase_mx[15], fase_mx[16], fase_mx[17], fase_mx[18]); for (k_ = 0; k_ < 20; k_++) { fase_us[k_] = 0; fase_mx[k_] = 0; } fase_n = 0; } { int s_; for (s_ = 0; s_ < 20; s_++) { fase_sn[s_] = fase_us[s_]; fase_snc[s_] = fase_cp[s_]; } fase_snp = fase_pasos; } } while (0)
@@ -71,6 +71,19 @@ void fn_000166B0(uint32_t o)
 {
     XB_COV(56);
     XB_SIN_ENT("fn_000166B0"); /* SINENT */
+#ifdef __vita__
+    {   /* (18-dic) carrera a 30 fps fijos (fps30 / modo fidelidad): cada fotograma del juego empieza 2 barridos REALES después del anterior.
+         * El limitador solo frenaba la presentación: el bucle del juego iba a su aire y unos fotogramas simulaban 1 paso y otros 3-4
+         * (efecto goma con 30 fps constantes). Se duerme soltando el candado del juego (los demás hilos siguen); si va tarde, no espera. */
+        extern volatile int b3_fps30_carrera;
+        if (b3_fps30_carrera && U32(0x567534u, 0) == 0x567560u) {
+            extern int sceDisplayGetVcount(void); extern void xk_dormir_us(unsigned); static uint32_t obj_;
+            uint32_t vc_ = (uint32_t)sceDisplayGetVcount();
+            if (obj_ && (int32_t)(obj_ - vc_) > 0 && (int32_t)(obj_ - vc_) <= 4) { while ((int32_t)(obj_ - (uint32_t)sceDisplayGetVcount()) > 0) xk_dormir_us(1000u); vc_ = obj_; }
+            obj_ = vc_ + 2u;
+        }
+    }
+#endif
     FASE_INI();
     uint32_t eax, ecx, edx, st, k, ebx = 0xFFFFFFFFu, edi;
 
@@ -273,11 +286,17 @@ sig:
             FASE(12, eax = fn_001B5C80(o + 0x2E198, 1, 4));
         U32(o, 0x2E20C) = eax;
         FASE(13, fn_00017260(o));
+#ifndef XB_PRUEBA
+        { extern void par_sonido_esperar(void); par_sonido_esperar(); }      /* (14-dic) el sonido de 17170 (hilo propio) */
+#endif
         break;
     default:
         break;
     }
 fin:
+#ifndef XB_PRUEBA
+    { extern void par_sonido_esperar(void); par_sonido_esperar(); }
+#endif
     FASE(14, fn_0003DBF0(0x004D6530u, 0); CHK464B("3DBF0"));
     if (U32(0x00557E30u, 0) != 0 || U8(0x0055611Au, 0) != 0)
         FASE(15, fn_001C6B90(0x00557DE0u, 0, U32(0x00557E10u, 0)));

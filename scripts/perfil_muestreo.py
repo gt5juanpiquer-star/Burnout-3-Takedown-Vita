@@ -10,7 +10,9 @@ agg = collections.Counter(); off = None; juego = otras = 0
 for l in open(log, errors="ignore"):
     m = re.search(r"MFUN base=([0-9A-Fa-f]+) juego=(\d+) otras_fases=(\d+)", l)
     if m: off = int(m.group(1), 16) - base_elf; juego += int(m.group(2)); otras += int(m.group(3)); continue
-    m = re.search(r"MFUN (?:th=(\d+) tid=([0-9A-Fa-f]+) )?ra=([0-9A-Fa-f]+) n=(\d+)", l)
+    m = re.search(r"MFUN (?:hsm=567560 )?(?:th=(\d+) (?:tid=([0-9A-Fa-f]+) )?)?ra=([0-9A-Fa-f]+) n=(\d+)", l)
+    if 'MFUN hsm=' in l and 'hsm=567560' not in l: m = None
+    if m and os.environ.get('HILO') is not None and (m.group(1) or '0') != os.environ['HILO']: m = None
     if m and off is not None: agg[(int(m.group(3), 16) - off, m.group(2) or "0")] += int(m.group(4))
 tot = sum(agg.values()) or 1
 nombres = collections.Counter()
@@ -29,4 +31,4 @@ for (a, tid), n in agg.items():
         if m: fn = m.group(1); break
     nombres[("[%s] " % tid if tid != "0" else "") + (fn or (pares[-1][0] if pares else "?"))] += n
 print("muestras de juego=%d (fase 27), otras fases=%d; top funciones (%% de las muestras de juego atribuidas):" % (juego, otras))
-for fn, n in nombres.most_common(40): print("%5.1f%%  %6d  %s" % (100.0 * n / tot, n, fn))
+for fn, n in nombres.most_common(int(os.environ.get("TOP", "40"))): print("%5.1f%%  %6d  %s" % (100.0 * n / tot, n, fn))

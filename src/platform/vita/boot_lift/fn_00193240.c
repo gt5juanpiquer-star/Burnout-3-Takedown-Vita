@@ -664,7 +664,7 @@ L_193710: ;
     /* 1938AA: mov eax, 0xff */
     eax = 0xFFu;
     /* 1938AF: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* 1938B4: movss xmm0, dword ptr [esp + 0x20] */
     xm0.u[0] = P_U32((esp + 0x20u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 1938BA: xor esi, esi */

@@ -1,7 +1,7 @@
 /* 0x001756D0 — elevado automáticamente de 281 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_001756D0(uint32_t eax, uint32_t ecx, uint32_t a_s0, uint32_t a_s1)
 {

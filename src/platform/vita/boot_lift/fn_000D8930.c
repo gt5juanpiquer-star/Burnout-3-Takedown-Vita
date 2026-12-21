@@ -2,7 +2,7 @@
 #include <string.h>
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_0001E160(void);
 extern void fn_0001E2B0(void);
 extern void fn_0001E3C0(void);
@@ -357,9 +357,9 @@ L_D8AF7: ;
     { uint32_t lf_v = ebx; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* D8AF8: call 0xd8800 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edx; xb_ho_edx = edx; }
+    {  xb_ho_edx = edx; }
     eax = ((lfs_uint32_t_u)fn_000D8800)(P_U32(esp, 0));
-    { extern uint32_t xb_ho_edx; edx = xb_ho_edx; } /*HIDOUT*/
+    {  edx = xb_ho_edx; } /*HIDOUT*/
     esp += 4;
     /* D8AFD: cmp dword ptr [ebp + 0x10], 2 */
     (void)lf_sub(&fl, U32((ebp + 0x10u), 0), 0x2u, 0xFFFFFFFFu, 0x80000000u);
@@ -849,9 +849,9 @@ L_D8DD7: ;
     eax = ebx;
     /* D8DD9: call 0xd88d0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ecx; xb_ho_ecx = ecx; }
+    {  xb_ho_ecx = ecx; }
     eax = ((lfs_uint32_t_u_u)fn_000D88D0)(eax, edi);
-    { extern uint32_t xb_ho_ecx; ecx = xb_ho_ecx; } /*HIDOUT*/
+    {  ecx = xb_ho_ecx; } /*HIDOUT*/
     /* D8DDE: mov dword ptr [ebx + 0x27c], eax */
     U32((ebx + 0x27Cu), 0) = (uint32_t)(eax);
     /* D8DE4: mov dl, byte ptr [esi + ebx + 0x274] */
@@ -1512,7 +1512,7 @@ L_D91B3: ;
     /* D9250: movss dword ptr [esp + 0x5c], xmm7 */
     P_U32((esp + 0x5Cu), 0) = xm7.u[0];
     /* D9256: movaps xmm0, xmmword ptr [esp + 0x50] */
-    lf_load_ps(&xm0, (esp + 0x50u));
+    lf_load_ps_p(&xm0, (esp + 0x50u));
     /* D925B: movaps xmmword ptr [eax + 0x10], xmm0 */
     lf_store_ps((eax + 0x10u), &xm0);
     /* D925F: movss xmm0, dword ptr [0x3b24ac] */
@@ -2584,9 +2584,9 @@ L_D9ABB: ;
     U32((ebx + 0x714u), 0) = xm0.u[0];
     /* D9ACA: call 0xdad10 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ebx; xb_ho_ebx = ebx; }
+    {  xb_ho_ebx = ebx; }
     eax = ((lfs_uint32_t_u_u_u_u_u_u_u)fn_000DAD10)(esi, P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8), P_U32(esp, 12), P_U32(esp, 16), P_U32(esp, 20));
-    { extern uint32_t xb_ho_ebx; ebx = xb_ho_ebx; } /*HIDOUT*/
+    {  ebx = xb_ho_ebx; } /*HIDOUT*/
     esp += 4;   /* ret 4 del llamado: stdcall limpia sus argumentos */
     /* D9ACF: push 0 */
     esp -= 4;

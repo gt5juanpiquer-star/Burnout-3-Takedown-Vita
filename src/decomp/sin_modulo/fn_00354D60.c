@@ -4,6 +4,14 @@
  * cursor >= límite; avanza el cursor 8 bytes y guarda v en 0x00360168.
  * Convención: v en la pila (ret 4). */
 #include "decomp/decomp.h"
+extern uint32_t d3d_r[0x800];
+#ifndef D3R_SUCIO
+extern uint8_t d3d_r_sucio[256]; extern uint32_t d3d_r_algo;
+extern uint8_t d3d_r_lista[256]; extern uint32_t d3d_r_nl;
+static inline void d3r_sucio_(uint32_t b) { b &= 255u; if (!d3d_r_sucio[b]) { d3d_r_sucio[b] = 1u; d3d_r_lista[d3d_r_nl++ & 255u] = (uint8_t)b; } d3d_r_algo++; }
+#define D3R_SUCIO(i) d3r_sucio_((uint32_t)(i) >> 3)      /* (14-dic) bloque de 8 registros escrito (nativo.c nat_pr_tomar) */
+#endif
+
 #include "decomp/protos.h"
 
 void fn_00354D60(uint32_t v)
@@ -16,6 +24,7 @@ void fn_00354D60(uint32_t v)
     }
     U32(eax, 0) = 0x41E6C;
     U32(eax, 4) = v - 0x200;
+    d3d_r[0x79Bu] = v - 0x200; D3R_SUCIO(0x79Bu); /* d3d_r: estado propio */
     eax += 8;
     U32(esi, 0) = eax;
     U32(0x00360168, 0) = v;

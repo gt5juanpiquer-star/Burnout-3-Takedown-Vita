@@ -1343,7 +1343,7 @@ L_ACF00: ;
     /* ADDDB: movss dword ptr [esp + 0x3c], xmm2 */
     P_U32((esp + 0x3Cu), 0) = xm2.u[0];
     /* ADDE1: movaps xmm1, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm1, (esp + 0x30u));
+    lf_load_ps_p(&xm1, (esp + 0x30u));
     /* ADDE6: movaps xmmword ptr [esi + 0xc60], xmm1 */
     lf_store_ps((esi + 0xC60u), &xm1);
     /* ADDED: mov edx, dword ptr [0x464a5c] */

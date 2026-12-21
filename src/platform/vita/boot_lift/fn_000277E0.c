@@ -1,3 +1,4 @@
+extern int xk_bandera(const char *); extern int xk_bandera_consumir(const char *);
 /* 0x000277E0 — elevado automáticamente de 214 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 /* NOMBRE: (sin nombre) — director, calls `FUN_00027700`) carries a second, much shorter dilation on || per frame: FUN_00026D30 -> FUN_00027700 -> FUN_00027AD0 x2 records */
 #include "decomp/decomp.h"
@@ -172,7 +173,7 @@ L_27889: ;
          * pausa. Con el piloto IA de pruebas (ux0:data/burnout3/piloto_ia.on) nadie toca el mando y la pausa salía siempre hacia el final de la
          * carrera (parecía la pantalla de fin de carrera). Con el piloto activo no se pide. */
         static int pia_ = -1; static unsigned n_;
-        if (pia_ < 0) { SceIoStat st_; pia_ = sceIoGetstat("ux0:data/burnout3/piloto_ia.on", &st_) >= 0; }
+        if (pia_ < 0) { pia_ = xk_bandera("ux0:data/burnout3/piloto_ia.on"); }
         if (pia_) { extern void boot_log(const char *, ...); if (n_++ < 3) boot_log("INACTIVIDAD: pausa por inactividad omitida (piloto IA activo)"); }
         else U32(0x004D5740u, 0) = (uint32_t)(0x0u);
     }

@@ -176,9 +176,9 @@ L_104F8F: ;
     /* 104FB9: lea eax, [esp + 0x10] */
     eax = (esp + 0x10u);
     /* 104FBD: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* 104FC2: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* 104FC7: call 0x3b270 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u)fn_0003B270)(eax);
@@ -223,9 +223,9 @@ L_104FF2: ;
     xb_pila_sp = esp - 16;
     ((lfs_void_u_u_f)fn_000115C0)(eax, ecx, xm0.f[0]);
     /* 105015: movaps xmm1, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm1, (esp + 0x10u));
+    lf_load_ps_p(&xm1, (esp + 0x10u));
     /* 10501A: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* 10501F: addps xmm0, xmm1 */
     xm0.f[0] = xm0.f[0] + xm1.f[0];
     xm0.f[1] = xm0.f[1] + xm1.f[1];
@@ -236,7 +236,7 @@ L_104FF2: ;
     /* 105026: mov ecx, esi */
     ecx = esi;
     /* 105028: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* 10502D: call 0x120870 */
     xb_pila_sp = esp - 16;
     ((lfs_void_u_u)fn_00120870)(ecx, eax);

@@ -391,7 +391,7 @@ L_F1A18: ;
     /* F1A48: movss dword ptr [esp + 0x3c], xmm1 */
     P_U32((esp + 0x3Cu), 0) = xm1.u[0];
     /* F1A4E: movaps xmm1, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm1, (esp + 0x30u));
+    lf_load_ps_p(&xm1, (esp + 0x30u));
     /* F1A53: movaps xmmword ptr [eax], xmm1 */
     lf_store_ps((eax), &xm1);
     /* F1A56: mov eax, dword ptr [esi + ecx*4 + 0x14] */
@@ -893,7 +893,7 @@ L_F1E16: ;
     /* F1E1C: movss dword ptr [esp + 0x3c], xmm0 */
     P_U32((esp + 0x3Cu), 0) = xm0.u[0];
     /* F1E22: movaps xmm0, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm0, (esp + 0x30u));
+    lf_load_ps_p(&xm0, (esp + 0x30u));
     /* F1E27: movaps xmmword ptr [eax + 0x10], xmm0 */
     lf_store_ps((eax + 0x10u), &xm0);
     /* F1E2B: mov ecx, dword ptr [esi + 0xc] */
@@ -1379,7 +1379,7 @@ L_F212E: ;
     /* F215A: movss dword ptr [esp + 0x3c], xmm1 */
     P_U32((esp + 0x3Cu), 0) = xm1.u[0];
     /* F2160: movaps xmm1, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm1, (esp + 0x30u));
+    lf_load_ps_p(&xm1, (esp + 0x30u));
     /* F2165: movaps xmmword ptr [eax], xmm1 */
     lf_store_ps((eax), &xm1);
     /* F2168: mov eax, dword ptr [esi + ecx*4 + 0x14] */
@@ -1427,7 +1427,7 @@ L_F2193: ;
 Lret:
     /* (4-dic) PS Vita sin Live: en el menú principal (cabecera 0x559764, 5 elementos) la opción 3 (VITA LIVE) se ve apagada en gris,
      * como el Online de PS2 sin adaptador de red; se puede marcar pero no entrar (fn_00067D40) */
-    if (U32(yo_ent, 0xC) == 0x559764u && U16(0x559766u, 0) == 5) { uint32_t o_ = U32(yo_ent, 0x14 + 3 * 4);
+    if (U32(yo_ent, 0xC) == 0x559764u && (U16(0x559766u, 0) == 5 || U16(0x559766u, 0) == 6)) { uint32_t o_ = U32(yo_ent, 0x14 + 3 * 4);
         U8(0x559784u, 0) = 1;      /* +4 del elemento 3: bloqueado (fn_00078430 se traga el X sin salir de la página) */
         if (o_) { F32(o_, 0x10) = 0.40f; F32(o_, 0x14) = 0.44f; F32(o_, 0x18) = 0.50f; } }
     xb_local_fin(sp0);

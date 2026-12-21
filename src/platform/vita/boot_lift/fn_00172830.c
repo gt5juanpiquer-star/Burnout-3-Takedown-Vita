@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — * `racecar+0x23C4` = `AI+0x9C4` — written by **`FUN_001724F0`** || ### 9.4 `FUN_001724F0` — the target speed */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_00172F00(void);
 extern void fn_001731C0(void);
 extern void fn_001732E0(void);

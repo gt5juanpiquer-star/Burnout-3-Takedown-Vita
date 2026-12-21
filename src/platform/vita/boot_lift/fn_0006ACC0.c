@@ -117,9 +117,9 @@ L_6AD1A: ;
     esi = 0x55A460u;
     /* 6AD1F: call 0x76280 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ebx; xb_ho_ebx = ebx; }
+    {  xb_ho_ebx = ebx; }
     eax = ((lfs_uint32_t_u)fn_00076280)(esi);
-    { extern uint32_t xb_ho_ebx; ebx = xb_ho_ebx; } /*HIDOUT*/
+    {  ebx = xb_ho_ebx; } /*HIDOUT*/
     /* 6AD24: mov dword ptr [edi + 0x18], ebx */
     U32((edi + 0x18u), 0) = (uint32_t)(ebx);
     /* 6AD27: pop esi */

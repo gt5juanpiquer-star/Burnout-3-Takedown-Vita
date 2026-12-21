@@ -20,6 +20,7 @@ void fn_00035950(uint32_t eax, uint32_t esi)
     U32(esi, 0x3C) = m;
     U32(esi, 0x38) = 0;
     n = U32(m, 0x60);
+    { extern uint32_t xb_fx_cupo(unsigned, uint32_t); n = xb_fx_cupo(eax, n); }      /* (20-dic) colas de humo, polvo y tierra/nieve más grandes en fidelidad */
     U32(esi, 4) = n;
     U32(esi, 8) = 0;
     F32(esi, 0x14) = 0.0f;
@@ -28,6 +29,7 @@ void fn_00035950(uint32_t eax, uint32_t esi)
 
     m = U32(esi, 0x3C);
     n = U32(m, 0x64);
+    { extern uint32_t xb_fx_cupo(unsigned, uint32_t); n = xb_fx_cupo(eax, n); }      /* (20-dic) colas de humo, polvo y tierra/nieve más grandes en fidelidad */
     U32(esi, 0x20) = n;
     U32(esi, 0x24) = 0;
     F32(esi, 0x30) = 0.0f;

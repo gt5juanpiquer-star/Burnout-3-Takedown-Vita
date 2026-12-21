@@ -1,7 +1,7 @@
 /* 0x001CDDB0 — elevado automáticamente de 378 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_00038DD0(void);
 extern void fn_001CA630(void);
 extern void fn_001CB1F0(void);
@@ -99,7 +99,7 @@ L_1CDDB0: ;
     /* 1CDE21: mov eax, dword ptr [eax + 8] */
     eax = U32((eax + 0x8u), 0);
     /* 1CDE24: movaps xmm1, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm1, (esp + 0x20u));
+    lf_load_ps_p(&xm1, (esp + 0x20u));
     /* 1CDE29: add eax, 0x30 */
     eax = lf_add(&fl, eax, 0x30u, 0xFFFFFFFFu, 0x80000000u);
     /* 1CDE2C: mov ecx, dword ptr [eax] */
@@ -127,7 +127,7 @@ L_1CDDB0: ;
     /* 1CDE5E: movss dword ptr [esp + 0x38], xmm0 */
     P_U32((esp + 0x38u), 0) = xm0.u[0];
     /* 1CDE64: movaps xmm0, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm0, (esp + 0x30u));
+    lf_load_ps_p(&xm0, (esp + 0x30u));
     /* 1CDE69: subps xmm1, xmm0 */
     xm1.f[0] = xm1.f[0] - xm0.f[0];
     xm1.f[1] = xm1.f[1] - xm0.f[1];
@@ -136,7 +136,7 @@ L_1CDDB0: ;
     /* 1CDE6C: lea eax, [esp + 0x20] */
     eax = (esp + 0x20u);
     /* 1CDE70: movaps xmmword ptr [esp + 0x20], xmm1 */
-    lf_store_ps((esp + 0x20u), &xm1);
+    lf_store_ps_p((esp + 0x20u), &xm1);
     /* 1CDE75: call 0x38dd0 */
     xb_pila_sp = esp - 16;
     xm0.f[0] = ((lfs_float_u)fn_00038DD0)(eax);

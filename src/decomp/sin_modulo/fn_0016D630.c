@@ -6,6 +6,7 @@
  * Comparaciones con la semántica de comiss (NaN = no). 20-nov, plan 30 fps. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
+#include <string.h>
 
 typedef float (*f_u_t)(uint32_t);
 typedef uint32_t (*u_u_t)(uint32_t);
@@ -25,11 +26,9 @@ uint32_t fn_0016D630(uint32_t eax, uint32_t a_s0)
     v = v * F32(0x003B1C08u, 0);
     v = v * F32(0x003B1BF4u, 0);
     k = (uint32_t)x86_cvtt(v);
-    for (i = 0; i < 0x100u; i++) {
-        U8(esi + 0x140u + i, 0) = 0xFFu;
-        U16(esi + 0x240u + i * 2u, 0) = (uint16_t)(k & 0xFFFFu);
-        U8(esi + 0x40u + i, 0) = 0;
-    }
+    {   uint8_t *t_ = (uint8_t *)xb_ea(esi + 0x40u); uint16_t k16_ = (uint16_t)(k & 0xFFFFu);      /* (17-dic) con punteros directos */
+        memset(t_, 0, 0x100u); memset(t_ + 0x100u, 0xFF, 0x100u);
+        for (i = 0; i < 0x100u; i++) __builtin_memcpy(t_ + 0x200u + i * 2u, &k16_, 2); }
     (void)((f_u_t)fn_001705A0)(esi);
     c = U32(esi, 0x454);
     {

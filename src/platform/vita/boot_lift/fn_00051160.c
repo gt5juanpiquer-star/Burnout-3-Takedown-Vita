@@ -328,7 +328,7 @@ L_511EA: ;
     /* 513A3: movss dword ptr [esp + 0x2c], xmm5 */
     P_U32((esp + 0x2Cu), 0) = xm5.u[0];
     /* 513A9: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* 513AE: movaps xmmword ptr [edx + 0x10], xmm0 */
     lf_store_ps((edx + 0x10u), &xm0);
 L_513B2: ;

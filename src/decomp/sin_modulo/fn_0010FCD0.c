@@ -22,7 +22,7 @@ static void inercia(uint32_t o, const float *c, float *w)
         w[i] = (F32(o, 0x40 + i * 4) * c[0] + F32(o, 0x50 + i * 4) * c[1]) + F32(o, 0x60 + i * 4) * c[2];
 }
 
-extern float xb_xm0_ret;
+
 
 /* devuelve en XMM0 (y en xb_xm0_ret, para los llamadores elevados) j = num / den ANTES de forzar el signo: los llamadores deciden con j > 0 si aplican el impulso */
 float fn_0010FCD0(uint32_t a, uint32_t b, uint32_t pa, uint32_t pb, uint32_t v, uint32_t pn, float e, uint32_t out)

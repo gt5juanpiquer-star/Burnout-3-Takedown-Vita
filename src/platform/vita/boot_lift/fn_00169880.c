@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — +0x2419` (`FUN_00169540` family, params fully known); `FUN_0016C450` avoidance; || functions, `FUN_00169490`/`FUN_00169540`, and it is now fully recovered. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_00011610(void);
 extern void fn_000116A0(void);
 extern void fn_00013D20(void);
@@ -548,7 +548,7 @@ L_169BCB: ;
     /* 169BDE: lea ecx, [esp + 0x10] */
     ecx = (esp + 0x10u);
     /* 169BE2: movaps xmmword ptr [esp + 0x10], xmm1 */
-    lf_store_ps((esp + 0x10u), &xm1);
+    lf_store_ps_p((esp + 0x10u), &xm1);
     /* 169BE7: call 0x13d20 */
     xb_pila_sp = esp - 16;
     xm0.f[0] = ((lfs_float_u_u)fn_00013D20)(eax, ecx);
@@ -591,7 +591,7 @@ L_169BCB: ;
     xm0.f[2] = xm0.f[2] + xm1.f[2];
     xm0.f[3] = xm0.f[3] + xm1.f[3];
     /* 169C43: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* 169C48: movss xmm0, dword ptr [0x47a60c] */
     xm0.u[0] = U32(0x0047A60Cu, 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 169C50: lea eax, [esp + 0x70] */
@@ -784,7 +784,7 @@ L_169D73: ;
     xm0.f[2] = xm0.f[2] + xm1.f[2];
     xm0.f[3] = xm0.f[3] + xm1.f[3];
     /* 169DC7: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* 169DCC: movss xmm0, dword ptr [esp + 0xc] */
     xm0.u[0] = P_U32((esp + 0xCu), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 169DD2: movss dword ptr [esp + 0xc], xmm0 */
@@ -815,7 +815,7 @@ L_169D73: ;
     { uint32_t lf_v = eax; esp -= 4; P_U32(esp, 0) = lf_v; }
 L_169E07: ;
     /* 169E07: movaps xmm0, xmmword ptr [esp + 0x14] */
-    lf_load_ps(&xm0, (esp + 0x14u));
+    lf_load_ps_p(&xm0, (esp + 0x14u));
     /* 169E0C: addps xmm0, xmm1 */
     xm0.f[0] = xm0.f[0] + xm1.f[0];
     xm0.f[1] = xm0.f[1] + xm1.f[1];
@@ -826,7 +826,7 @@ L_169E07: ;
     /* 169E12: lea eax, [esp + 0x24] */
     eax = (esp + 0x24u);
     /* 169E16: movaps xmmword ptr [esp + 0x14], xmm0 */
-    lf_store_ps((esp + 0x14u), &xm0);
+    lf_store_ps_p((esp + 0x14u), &xm0);
     /* 169E1B: call 0x116a0 */
     xb_pila_sp = esp - 16;
     ((lfs_void_u_u_u)fn_000116A0)(ecx, P_U32(esp, 0), eax);

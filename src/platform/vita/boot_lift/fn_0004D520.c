@@ -480,7 +480,7 @@ L_4D863: ;
     /* 4D865: movss dword ptr [esp + 0xbc], xmm1 */
     P_U32((esp + 0xBCu), 0) = xm1.u[0];
     /* 4D86E: movaps xmm0, xmmword ptr [esp + 0xb0] */
-    lf_load_ps(&xm0, (esp + 0xB0u));
+    lf_load_ps_p(&xm0, (esp + 0xB0u));
     /* 4D876: movaps xmmword ptr [eax + 0x10], xmm0 */
     lf_store_ps((eax + 0x10u), &xm0);
     /* 4D87A: movss xmm0, dword ptr [0x3b1a48] */

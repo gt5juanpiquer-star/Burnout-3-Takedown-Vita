@@ -3,9 +3,11 @@
  * (tam << 18) + 0xB00 y copia los datos tras ella; devuelve el puntero de destino
  * avanzado. Convención: dst en EAX, src en pila (s0), count en pila (s1), ret 8. */
 #include "decomp/decomp.h"
+#include "platform/vita/d3d_propio.h"
 
 uint32_t fn_0034F290(uint32_t dst, uint32_t src, uint32_t count)
 {
+    d3d_rec_vp_palabras(src, count);      /* estado propio: memoria de programa */
     do {
         uint32_t chunk = count < 0x20 ? count : 0x20;
         uint32_t bytes = chunk * 4;

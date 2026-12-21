@@ -1,7 +1,7 @@
 /* 0x0017B2F0 — elevado automáticamente de 213 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_0017B170(void);
 extern void fn_0017B260(void);
 extern void fn_0017B3D0(void);

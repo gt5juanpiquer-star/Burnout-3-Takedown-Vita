@@ -195,9 +195,9 @@ L_8F870: ;
     esi = 0x57C0ACu;
     /* 8F89D: call 0x1bdab0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ebx; xb_ho_ebx = ebx; }
+    {  xb_ho_ebx = ebx; }
     eax = ((lfs_uint32_t_u)fn_001BDAB0)(esi);
-    { extern uint32_t xb_ho_ebx; ebx = xb_ho_ebx; } /*HIDOUT*/
+    {  ebx = xb_ho_ebx; } /*HIDOUT*/
     /* 8F8A2: mov esi, eax */
     esi = eax;
     /* 8F8A4: cmp esi, ebx */

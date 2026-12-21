@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — node pair, clamps its factor to `0.4..0.6`, and `FUN_001781C0` returns */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_00011640(void);
 extern void fn_00174C10(void);
 typedef float (*lfs_float_u_u)(uint32_t, uint32_t);
@@ -73,9 +73,9 @@ L_178500: ;
     /* 178539: lea eax, [esp + 0x10] */
     eax = (esp + 0x10u);
     /* 17853D: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* 178542: movaps xmmword ptr [esp + 0x10], xmm1 */
-    lf_store_ps((esp + 0x10u), &xm1);
+    lf_store_ps_p((esp + 0x10u), &xm1);
     /* 178547: call 0x11640 */
     xb_pila_sp = esp - 16;
     ((lfs_void_u)fn_00011640)(eax);
@@ -93,7 +93,7 @@ L_178500: ;
     /* 178561: movss dword ptr [esp + 0xc], xmm0 */
     P_U32((esp + 0xCu), 0) = xm0.u[0];
     /* 178567: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* 17856C: lea ecx, [esp + 0xc] */
     ecx = (esp + 0xCu);
     /* 178570: movss xmm1, dword ptr [ecx] */
@@ -106,7 +106,7 @@ L_178500: ;
     xm0.f[2] = xm0.f[2] * xm1.f[2];
     xm0.f[3] = xm0.f[3] * xm1.f[3];
     /* 17857B: addps xmm0, xmmword ptr [esp + 0x20] */
-    { XMM lf_s; lf_load_ps(&lf_s, (esp + 0x20u));
+    { XMM lf_s; lf_load_ps_p(&lf_s, (esp + 0x20u));
     xm0.f[0] = xm0.f[0] + lf_s.f[0];
     xm0.f[1] = xm0.f[1] + lf_s.f[1];
     xm0.f[2] = xm0.f[2] + lf_s.f[2];

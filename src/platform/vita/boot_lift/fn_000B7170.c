@@ -1,7 +1,7 @@
 /* 0x000B7170 — elevado automáticamente de 190 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_000B7170(uint32_t eax, uint32_t ecx, uint32_t edx, uint32_t esi, uint32_t a_s0, uint32_t a_s1)
 {
@@ -83,7 +83,7 @@ L_B7170: ;
     /* B71EA: mov edx, dword ptr [esp + 4] */
     edx = P_U32((esp + 0x4u), 0);
     /* B71EE: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* B71F3: mov dword ptr [eax + 4], edx */
     U32((eax + 0x4u), 0) = (uint32_t)(edx);
     /* B71F6: mov edx, dword ptr [ecx] */

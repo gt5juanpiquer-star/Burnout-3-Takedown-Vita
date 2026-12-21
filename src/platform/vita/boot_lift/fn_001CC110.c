@@ -102,9 +102,9 @@ L_1CC160: ;
     U32((ebx + 0x8u), 0) = (uint32_t)(eax);
     /* 1CC188: call 0x20c680 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ecx; xb_ho_ecx = ecx; }
+    {  xb_ho_ecx = ecx; }
     eax = ((lfs_uint32_t_u_u)fn_0020C680)(P_U32(esp, 0), P_U32(esp, 4));
-    { extern uint32_t xb_ho_ecx; ecx = xb_ho_ecx; } /*HIDOUT*/
+    {  ecx = xb_ho_ecx; } /*HIDOUT*/
     /* 1CC18D: mov eax, dword ptr [edi + 0x140] */
     eax = U32((edi + 0x140u), 0);
     /* 1CC193: add esp, 0x10 */

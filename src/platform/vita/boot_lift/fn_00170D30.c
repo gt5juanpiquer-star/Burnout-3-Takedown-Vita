@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — `racecar+0x19C0..+0x19DC`, then `FUN_00179760` + `FUN_001709F0` (place the || | 42 | The reset itself | teleport to the nearest route point | `FUN_001714F0`: set node `+0x18D0` (wrapped by `DAT_0073A188`), re-walk the section links, **zero  */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_0018E690(void);
 extern void fn_0018E780(void);
 typedef uint32_t (*lfs_uint32_t_u)(uint32_t);

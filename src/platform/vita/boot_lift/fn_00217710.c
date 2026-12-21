@@ -2331,9 +2331,9 @@ L_21840C: ;
     { uint32_t lf_v = eax; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 21844F: call 0x2143f0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ecx; xb_ho_ecx = ecx; }
+    {  xb_ho_ecx = ecx; }
     eax = ((lfs_uint32_t_u_u_u_u)fn_002143F0)(P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8), P_U32(esp, 12));
-    { extern uint32_t xb_ho_ecx; ecx = xb_ho_ecx; } /*HIDOUT*/
+    {  ecx = xb_ho_ecx; } /*HIDOUT*/
     /* 218454: mov al, byte ptr [esp + 0x1cc] */
     SET_LO8(eax, P_U8((esp + 0x1CCu), 0));
     /* 21845B: add esp, 0x10 */
@@ -3897,9 +3897,9 @@ L_218C7E: ;
     { uint32_t lf_v = esi; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 218CD2: call 0x223210 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ebx; xb_ho_ebx = ebx; }
+    {  xb_ho_ebx = ebx; }
     eax = ((lfs_uint32_t_u_u)fn_00223210)(P_U32(esp, 0), P_U32(esp, 4));
-    { extern uint32_t xb_ho_ebx; ebx = xb_ho_ebx; } /*HIDOUT*/
+    {  ebx = xb_ho_ebx; } /*HIDOUT*/
     /* 218CD7: add esp, 0x18 */
     esp = lf_add(&fl, esp, 0x18u, 0xFFFFFFFFu, 0x80000000u);
     /* 218CDA: test eax, eax */
@@ -4818,9 +4818,9 @@ L_219188: ;
     { uint32_t lf_v = eax; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 21920C: call 0x2141a0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edi; xb_ho_edi = edi; }
+    {  xb_ho_edi = edi; }
     eax = ((lfs_uint32_t_u_u)fn_002141A0)(P_U32(esp, 0), P_U32(esp, 4));
-    { extern uint32_t xb_ho_edi; edi = xb_ho_edi; } /*HIDOUT*/
+    {  edi = xb_ho_edi; } /*HIDOUT*/
     /* 219211: push eax */
     { uint32_t lf_v = eax; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 219212: lea eax, [esp + 0x48] */

@@ -1,5 +1,14 @@
 /* 0x00355C40 — elevado automáticamente de 511 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
+extern volatile uint32_t d3d_kgen, d3d_k_otros;
+extern uint32_t d3d_r[0x800];
+#ifndef D3R_SUCIO
+extern uint8_t d3d_r_sucio[256]; extern uint32_t d3d_r_algo;
+extern uint8_t d3d_r_lista[256]; extern uint32_t d3d_r_nl;
+static inline void d3r_sucio_(uint32_t b) { b &= 255u; if (!d3d_r_sucio[b]) { d3d_r_sucio[b] = 1u; d3d_r_lista[d3d_r_nl++ & 255u] = (uint8_t)b; } d3d_r_algo++; }
+#define D3R_SUCIO(i) d3r_sucio_((uint32_t)(i) >> 3)      /* (14-dic) bloque de 8 registros escrito (nativo.c nat_pr_tomar) */
+#endif
+
 #include "decomp/lift.h"
 extern void fn_00355B10(void);
 typedef uint32_t (*lfs_uint32_t_u_u)(uint32_t, uint32_t);
@@ -8,6 +17,7 @@ int xk_d3d_nat_fn(uint32_t a);
 uint32_t fn_00355C40_nat(uint32_t eax, uint32_t esi);
 uint32_t fn_00355C40(uint32_t eax, uint32_t esi)
 {
+    d3d_kgen++; d3d_k_otros = 1u;      /* (12-dic) constantes propias: hay que volver a tomarlas (d3d_propio.c) */
     /* D3DNAT */ if (__builtin_expect(xk_d3d_nat_fn(0x00355C40U), 0)) return fn_00355C40_nat(eax, esi);
     XB_COV(8584);
     uint32_t sp0 = xb_pila_sp;
@@ -137,6 +147,7 @@ L_355CB5: ;
     U32((edi), 0) = (uint32_t)(0x80394u);
     /* 355D08: fstp dword ptr [edi + 8] */
     U32((edi + 0x8u), 0) = lf_f2u(x87_f32d(fp[0]));
+    d3d_r[0xE5u] = U32((edi + 0x4u), 0); D3R_SUCIO(0xE5u); d3d_r[0xE6u] = U32((edi + 0x8u), 0); D3R_SUCIO(0xE6u); /* d3d_r: estado propio (TODO: de dev+0x1C08..) */
     /* 355D0B: pop edi */
     { uint32_t lf_v = P_U32(esp, 0); esp += 4; edi = lf_v; }
     /* 355D0C: add esp, 0x24 */
@@ -163,6 +174,7 @@ L_355D26: ;
     U32((edi), 0) = (uint32_t)(0x80394u);
     /* 355D3E: fstp dword ptr [edi + 8] */
     U32((edi + 0x8u), 0) = lf_f2u(x87_f32d(fp[0]));
+    d3d_r[0xE5u] = U32((edi + 0x4u), 0); D3R_SUCIO(0xE5u); d3d_r[0xE6u] = U32((edi + 0x8u), 0); D3R_SUCIO(0xE6u); /* d3d_r: estado propio (TODO: de dev+0x1C08..) */
     /* 355D41: pop edi */
     { uint32_t lf_v = P_U32(esp, 0); esp += 4; edi = lf_v; }
     /* 355D42: add esp, 0x24 */
@@ -285,6 +297,7 @@ L_355E1F: ;
     U32((edi), 0) = (uint32_t)(0x80394u);
     /* 355E37: fstp dword ptr [edi + 8] */
     U32((edi + 0x8u), 0) = lf_f2u(x87_f32d(fp[0]));
+    d3d_r[0xE5u] = U32((edi + 0x4u), 0); D3R_SUCIO(0xE5u); d3d_r[0xE6u] = U32((edi + 0x8u), 0); D3R_SUCIO(0xE6u); /* d3d_r: estado propio (TODO: de dev+0x1C08..) */
     /* 355E3A: pop edi */
     { uint32_t lf_v = P_U32(esp, 0); esp += 4; edi = lf_v; }
     /* 355E3B: add esp, 0x24 */

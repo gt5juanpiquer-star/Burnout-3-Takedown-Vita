@@ -123,7 +123,7 @@ L_F2620: ;
     /* F26D0: mulss xmm0, dword ptr [esp + 0x34] */
     xm0.f[0] = xm0.f[0] * P_F32((esp + 0x34u), 0);
     /* F26D6: movaps xmmword ptr [esp + 0x40], xmm1 */
-    lf_store_ps((esp + 0x40u), &xm1);
+    lf_store_ps_p((esp + 0x40u), &xm1);
     /* F26DB: movss dword ptr [esp + 0x1c], xmm0 */
     P_U32((esp + 0x1Cu), 0) = xm0.u[0];
     /* F26E1: movss xmm0, dword ptr [0x3b1a44] */

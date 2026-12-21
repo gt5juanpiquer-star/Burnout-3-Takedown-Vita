@@ -1,3 +1,4 @@
+extern int xk_bandera(const char *); extern int xk_bandera_consumir(const char *);
 #include "efectos_carrera.h"
 #include "menu_depura.h"
 static int pantalla_w = 960, pantalla_h = 544;
@@ -5,23 +6,26 @@ static int pantalla_w = 960, pantalla_h = 544;
 #include <malloc.h>
 /* ancho en pantalla de la imagen de 640x480 de la Xbox: 725 = 4:3 centrado con márgenes, 960 = pantalla completa de la Vita (estirada en horizontal). Se elige con el fichero ux0:data/burnout3/pantalla_completa.on */
 static int gl_ancho_v = -1;
-static int gl_ancho_f(void) { if (gl_ancho_v < 0) { SceIoStat st; gl_ancho_v = sceIoGetstat("ux0:data/burnout3/cuatro_tres.on", &st) >= 0 ? 725 : 960;   /* pantalla completa por defecto (la Vita es 16:9); cuatro_tres.on devuelve las barras laterales */      /* panorámico: el juego dibuja ya en 16:9 anamórfico, se muestra a toda pantalla */ } return gl_ancho_v; }
+static int gl_ancho_f(void) { if (gl_ancho_v < 0) { gl_ancho_v = xk_bandera("ux0:data/burnout3/cuatro_tres.on") ? 725 : 960;   /* pantalla completa por defecto (la Vita es 16:9); cuatro_tres.on devuelve las barras laterales */      /* panorámico: el juego dibuja ya en 16:9 anamórfico, se muestra a toda pantalla */ } return gl_ancho_v; }
 #define GL_ANCHO gl_ancho_f()
 /* franjas negras: el juego dibuja su imagen (HUD incluido) en las filas 16..464 de las 480 y deja ≈16 negras arriba y abajo. Con ux0:data/burnout3/rellenar_alto.on la proyección y los recortes
  * estiran esas 448 filas a toda la altura de la Vita (544). Sin el fichero, comportamiento anterior (480 filas). */
 static int gl_y0_v = -1;
-static int gl_y0_f(void) { if (gl_y0_v < 0) { SceIoStat st; gl_y0_v = sceIoGetstat("ux0:data/burnout3/rellenar_alto.on", &st) >= 0 ? 16 : 0; } return gl_y0_v; }
+static int gl_y0_f(void) { if (gl_y0_v < 0) { gl_y0_v = xk_bandera("ux0:data/burnout3/rellenar_alto.on") ? 16 : 0; } return gl_y0_v; }
 #define GL_Y0 gl_y0_f()
 #define GL_ALTO (480 - 2 * GL_Y0)
 /*
- * nv2a_gl.inc — salida con la GPU real de la Vita (vitaGL sobre libgxm) en lugar del rasterizador por software.
+ * nv2a_gl.inc — salida con la GPU real de la Vita (motor GXM propio, b3gxm.c) en lugar del rasterizador por software.
  * Se incluye desde nv2a.c (comparte su estado). La CPU sigue ejecutando el programa de vértices del NV2A; aquí solo se
  * agrupan los triángulos ya en coordenadas de pantalla de la Xbox (640x480) y los dibuja la SGX543. Las texturas se
  * decodifican a RGBA8 (decodificar_textura) y se guardan en una caché de texturas GL con un hash del contenido.
  * Solo se dibuja con GL la superficie de pantalla (640x480, pitch 0xA00); las demás (render a textura) siguen en software.
  */
-#include <vitaGL.h>
-#include "glring.h"      /* las llamadas GL de este fichero y de nv2a_vp.inc pasan por el anillo de órdenes (hilo de render) cuando está activo */
+#ifdef __vita__
+#include "glring.h"      /* (8-dic) motor GXM propio (b3gxm.c, b3gl.h) */
+#else
+#include "b3gl_mac.h"      /* Mac: gl_mac.c sobre el OpenGL del sistema */
+#endif
 #include <psp2/kernel/threadmgr.h>
 #include <psp2/io/fcntl.h>
 #include <psp2/io/stat.h>
@@ -37,7 +41,7 @@ typedef struct { float x, y, z, u, v; uint8_t c[4]; } glv;
 static glv gl_vb[GL_VMAX]; static int gl_n;
 static GLuint gl_prog_act; static int gl_ff_en = 1; static uint32_t gl_va_en;      /* programa activo, matrices de vértices fijas encendidas y máscara de matrices de atributos encendidas (para no repetir llamadas a GL en cada dibujo) */
 static void gl_usar_prog(GLuint p) { if (p != gl_prog_act) { glUseProgram(p); gl_prog_act = p; } }
-/* (28-nov) vitaGL no respeta la semántica TEXUNITn de los muestreadores: sin fijarlos, tx1..tx3 leían la unidad 0 (nubes del cielo
+/* (28-nov) la semántica TEXUNITn no se respeta de los muestreadores: sin fijarlos, tx1..tx3 leían la unidad 0 (nubes del cielo
  * ausentes: la capa de nubes de la cúpula leía el fondo). Se fijan una vez al enlazar cada programa. */
 static void gl_ligar_muestreadores(GLuint p)
 {
@@ -50,10 +54,10 @@ static void gl_ligar_muestreadores(GLuint p)
 static uint32_t gl_clip_x = 0xFFFFFFFFu, gl_clip_y, gl_clip_wh, gl_clip_wv;
 static int gl_blend = -1, gl_con_tex = -1; static GLuint gl_tex_ligada; static uint32_t gl_bsf, gl_bdf, gl_beq, gl_cull_k = 0xFFFFFFFFu;
 int nv2a_dg_activo(void) { extern int dg_log_ext; return dg_log_ext; }      /*DIAG*/
-static int gl_captura, gl_logtri; static unsigned gl_vd_n; static int dg_log; static unsigned dg_n; /*DIAG*/
+static int gl_captura, gl_logtri; static int dg_log; static unsigned dg_n; /*DIAG*/
 int dg_log_ext;
 static int dg_camdiag_v = -1;      /* ux0:data/burnout3/camdiag.on: línea CAMDIAG por segundo (nv2a_nativo.inc) */
-static int dg_camdiag_ini(void) { SceIoStat st_; dg_camdiag_v = sceIoGetstat("ux0:data/burnout3/camdiag.on", &st_) >= 0; return dg_camdiag_v; }
+static int dg_camdiag_ini(void) { dg_camdiag_v = xk_bandera("ux0:data/burnout3/camdiag.on"); return dg_camdiag_v; }
 #define dg_camdiag (dg_camdiag_v >= 0 ? dg_camdiag_v : dg_camdiag_ini())
 int dg_camdiag_on(void) { return dg_camdiag; }
 void nat_camdiag_emu(void);
@@ -63,6 +67,7 @@ void nat_camdiag_emu(void);
 static unsigned gl_n_estencil[2];
 #ifdef __vita__
 static void gl_vaciar(void);
+static void dpa_vaciar(void);      /* (14-dic) copias con prueba alfa diferidas (nv2a_nativo.inc) */
 static uint32_t ultimo_stencil[9];
 static int stencil_aplicado;
 static void restaurar_stencil(void)
@@ -101,7 +106,7 @@ static int gl_saltar_estencil(void)
 }
 static void gl_orden_log(const char *quien, uint32_t prog, int prim, uint32_t nv_);
 
-static unsigned long long gl_t_swap, gl_t_tex, gl_t_vol, gl_t_flush; static unsigned gl_tris_frame, gl_frames, gl_ult_vol;
+static unsigned long long gl_t_swap, gl_t_tex, gl_t_vol, gl_t_flush; static unsigned gl_tris_frame, gl_frames;
 static unsigned gl_bfr = 0xFFFFFFFFu;      /* último fotograma cuya pantalla se borró a negro (las franjas que el juego no dibuja salían blancas/sucias: el borrado solo ocurría si el juego pedía borrar el color) */
 
 typedef struct { uint32_t off, fm, pal, hash; int puntos, w, h, lineal, video, volteada; GLuint id; unsigned usado; unsigned bytes; unsigned hfr, vgen; unsigned wrp; unsigned hreal, estable; } gl_tex_t;      /* volteada: textura de una superficie de dibujo (se lee boca abajo) */
@@ -120,22 +125,23 @@ static int gl_iniciar(void)
 {
     if (gl_estado) return gl_estado > 0;
     if (ENV_ON("B3_CPU")) { gl_estado = -1; return 0; }
-    { SceIoStat st_; if (sceIoGetstat("ux0:data/burnout3/sin_dibujo.on", &st_) >= 0) { gl_estado = -1; boot_log("GL: sin_dibujo.on: sin vitaGL"); return 0; } }      /* Vita3K: sin GXM */
+    { if (xk_bandera("ux0:data/burnout3/sin_dibujo.on")) { gl_estado = -1; boot_log("GL: sin_dibujo.on: sin GPU"); return 0; } }      /* Vita3K: sin GXM */
     gl_hilo = sceKernelGetThreadId();
     { SceKernelFreeMemorySizeInfo m0, m1; m0.size = m1.size = sizeof m0; sceKernelGetFreeMemorySize(&m0);
-#ifdef B3_VITAGL_CACHE
-    vglSetShaderCachePath("ux0:data/burnout3/shader_cache");      /* shaders ya compilados en disco: sin los parones de la compilación en ejecución desde la segunda vez */
-#endif
-    { extern int xk_mascara_rol(int); int m_ = xk_mascara_rol(2); if (m_) vglSetupGarbageCollector(0x10000100, m_); }      /* recolector de vitaGL al núcleo 0 (fuera del núcleo del juego) */
 #ifdef __vita__
     menu_dep_cargar_resolucion();
 #endif
-    /* (4-dic) sin bloque de la memoria de diálogos (último tamaño 0): si vitaGL se queda una parte, el sistema no puede abrir
+    /* (4-dic) sin bloque de la memoria de diálogos (último tamaño 0): si la GPU se queda una parte, el sistema no puede abrir
      * sus diálogos y la instalación de trofeos fallaba con 0x800204C4 (los trofeos no llegaban a la app de Trofeos) */
-    vglInitWithCustomSizes(4 * 1024 * 1024, 960, 544, 16 * 1024 * 1024, 64 * 1024 * 1024, 4 * 1024 * 1024, 0, SCE_GXM_MULTISAMPLE_NONE);
+#ifdef __vita__
+    if (!b3g_iniciar()) { gl_estado = -1; boot_log("GL: el motor GXM no se pudo iniciar"); return 0; }
+#else
+    b3m_iniciar(4 * 1024 * 1024, 960, 544, 16 * 1024 * 1024, 64 * 1024 * 1024, 4 * 1024 * 1024, 0, SCE_GXM_MULTISAMPLE_NONE);
+#endif
     sceKernelGetFreeMemorySize(&m1); boot_log("GL: memoria libre antes user=%d cdram=%d phycont=%d -> después user=%d cdram=%d phycont=%d", m0.size_user, m0.size_cdram, m0.size_phycont, m1.size_user, m1.size_cdram, m1.size_phycont); }      /* devuelve si hubo que cambiar la resolución, no si salió bien */
-    vglWaitVblankStart(GL_FALSE);
-    vglUseTripleBuffering(GL_FALSE);      /* doble búfer, como el juego original: lo que no se redibuja en un fotograma coincide con el que el juego espera (sin copia extra) */
+#ifndef __vita__
+    b3m_esperar_vblank(GL_FALSE);
+#endif
     glViewport(0, 0, pantalla_w, pantalla_h);
     glDisable(GL_DEPTH_TEST); glDisable(GL_CULL_FACE); glDisable(GL_LIGHTING);
     glMatrixMode(GL_PROJECTION); glLoadIdentity();
@@ -147,8 +153,8 @@ static int gl_iniciar(void)
 #ifdef __vita__
     { extern void trofeos_iniciar(void); trofeos_iniciar(); }      /* (4-dic) trofeos de la Vita (trofeos.c) */
 #endif
-    { SceIoStat sd; if (sceIoGetstat("ux0:data/burnout3/dual.on", &sd) >= 0) { gl_dual = 1; boot_log("GL: modo doble (GL + rasterizador por CPU para capturas en Vita3K)"); } }
-    gl_estado = 1; boot_log("GL: vitaGL iniciado (hilo %X)", (unsigned)gl_hilo);
+    { if (xk_bandera("ux0:data/burnout3/dual.on")) { gl_dual = 1; boot_log("GL: modo doble (GL + rasterizador por CPU para capturas en Vita3K)"); } }
+    gl_estado = 1; boot_log("GL: GPU iniciada (hilo %X)", (unsigned)gl_hilo);
     return 1;
 }
 
@@ -158,7 +164,7 @@ static void gl_vaciar(void)
 {
     nl_vaciar();      /* 20-nov: todo lo que toca GL pasa por aquí antes de poner su estado: el lote pendiente se dibuja primero */
     if (!gl_n) return;
-    {   static int sd = -1; if (sd < 0) { SceIoStat st; sd = sceIoGetstat("ux0:data/burnout3/sin_dibujo.on", &st) >= 0; }   /* prueba de bisección: sin glDrawArrays mientras está la página 5678C8 */
+    {   static int sd = -1; if (sd < 0) { sd = xk_bandera("ux0:data/burnout3/sin_dibujo.on"); }   /* prueba de bisección: sin glDrawArrays mientras está la página 5678C8 */
         if (sd && RD32(0x567534u) == 0x5678C8u) { gl_n = 0; return; } }
     gl_usar_prog(0);      /* el dibujo de triángulos 2D usa el pipeline fijo: sin programa y con sus matrices encendidas */
     { uint32_t j_; for (j_ = 0; j_ < 16; j_++) if ((gl_va_en >> j_) & 1u) glDisableVertexAttribArray((GLuint)j_); gl_va_en = 0; }
@@ -204,6 +210,13 @@ static void gl_tex_liberar_lru(void)
 }
 
 /* cuadro de vídeo NV12 (memoria del decodificador) asociado a la textura de la Xbox que el juego dibuja: la GPU lo convierte a RGB (YUV420P2) sin que la CPU lo lea */
+#ifdef __vita__      /* (8-dic) la GPU solo lee memoria mapeada: los cuadros copiados salen de la memoria del motor GXM */
+#define GL_VALLOC(n) b3g_alloc((uint32_t)(n))
+#define GL_VLIBRE(p) b3g_libre(p)
+#else
+#define GL_VALLOC(n) memalign(256, (n))
+#define GL_VLIBRE(p) free(p)
+#endif
 static struct { uint32_t dst; const void *data; int w, h; unsigned gen, visto; } gl_video;
 /* el juego alterna dos texturas para el vídeo (escribe en una y dibuja la otra): cualquiera de ellas se sustituye por el último cuadro */
 static uint32_t gl_vdst[4]; static unsigned gl_vdst_n;
@@ -215,7 +228,7 @@ static void nv2a_gl_video_real(uint32_t dst, const void *nv12, int w, int h)
     dst &= NV_RAM; { unsigned q; for (q = 0; q < gl_vdst_n && gl_vdst[q] != dst; q++) {} if (q == gl_vdst_n && gl_vdst_n < 4) gl_vdst[gl_vdst_n++] = dst; }
     {   /* el decodificador reutiliza sus búferes mientras la GPU aún lee el cuadro anterior (el vídeo "parpadeaba de arriba abajo"): cada cuadro se copia a un anillo propio de 4 */
         static uint8_t *anillo[4]; static size_t cap[4]; static unsigned sig; size_t n = (size_t)w * (size_t)h * 3u / 2u; unsigned i = sig++ & 3u;
-        if (cap[i] < n) { free(anillo[i]); anillo[i] = (uint8_t *)memalign(256, (n + 255u) & ~255u); cap[i] = anillo[i] ? n : 0; }
+        if (cap[i] < n) { GL_VLIBRE(anillo[i]); anillo[i] = (uint8_t *)GL_VALLOC((n + 255u) & ~255u); cap[i] = anillo[i] ? n : 0; }
         static int copia_ = -1;      /* N1: leer el cuadro de la CDRAM con la CPU cuesta ≈6,6 ms (memoria sin caché); con 8 búferes de salida en el reproductor la GPU lo lee directamente. EXPERIMENTAL (provocó un cierre del sistema de la Vita, 9-nov): video_directo.on lo activa; por defecto se copia */
         if (copia_ < 0) { SceIoStat st_; copia_ = sceIoGetstat("ux0:data/burnout3/video_directo.on", &st_) < 0; }
         if (copia_ && anillo[i]) { memcpy(anillo[i], nv12, n); nv12 = anillo[i]; }
@@ -224,7 +237,7 @@ static void nv2a_gl_video_real(uint32_t dst, const void *nv12, int w, int h)
                                                      * juego con las filas de más en negro. Antes medía lo que el vídeo y el juego, que dibuja con coordenadas en
                                                      * texels del alto completo, estiraba la última fila hacia abajo (tutoriales de la carrera). */
         static uint8_t *rel[4]; static size_t rcap[4]; static unsigned rsig; int H = nv2a_gl_video_alto; size_t n = (size_t)w * (size_t)H * 3u / 2u; unsigned i = rsig++ & 3u;
-        if (rcap[i] < n) { free(rel[i]); rel[i] = (uint8_t *)memalign(256, (n + 255u) & ~255u); rcap[i] = rel[i] ? n : 0; }
+        if (rcap[i] < n) { GL_VLIBRE(rel[i]); rel[i] = (uint8_t *)GL_VALLOC((n + 255u) & ~255u); rcap[i] = rel[i] ? n : 0; }
         if (rel[i]) {
             const uint8_t *s_ = (const uint8_t *)nv12; uint8_t *Y = rel[i], *UV = rel[i] + (size_t)w * H;
             memcpy(Y, s_, (size_t)w * h); memset(Y + (size_t)w * h, 16, (size_t)w * (H - h));      /* Y = 16: negro (rango limitado) */
@@ -249,7 +262,7 @@ void nv2a_gl_video(uint32_t dst, const void *nv12, int w, int h)
     if (vj_estado == 0) {
         SceIoStat st; SceUID id;
         vj_estado = -1;
-        if (sceIoGetstat("ux0:data/burnout3/video_hilo.on", &st) >= 0) {
+        if (xk_bandera("ux0:data/burnout3/video_hilo.on")) {
             vj_go = sceKernelCreateSema("xb_vj_go", 0, 0, 1, NULL); vj_fin = sceKernelCreateSema("xb_vj_fin", 0, 0, 1, NULL);
             id = sceKernelCreateThread("xb_video_copia", vj_hilo, 0xA0, 0x10000, 0, SCE_KERNEL_CPU_MASK_USER_0, NULL);
             if (vj_go >= 0 && vj_fin >= 0 && id >= 0 && sceKernelStartThread(id, 0, NULL) >= 0) { vj_estado = 1; boot_log("VIDEO: copia de cuadros en un hilo auxiliar (núcleo 0)"); }
@@ -311,7 +324,7 @@ static gl_rt_t *gl_rt_crear(uint32_t base, uint32_t pitch)
     boot_log("GL: superficie fuera de pantalla %X (%dx%d, pitch %X) creada, estado=%X", base, r->w, r->h, pitch, (unsigned)st);
     return r;
 }
-/* mapas cúbicos de reflejo: el juego dibuja cada fotograma 6 superficies de 128x128 (pitch 0x200). vitaGL no tiene cubos: las 6 caras son subregiones de una
+/* mapas cúbicos de reflejo: el juego dibuja cada fotograma 6 superficies de 128x128 (pitch 0x200). sin cubos en la capa GL: las 6 caras son subregiones de una
  * textura de 384x256 (3x2) y el shader elige la cara según el vector de reflejo (misma tabla de caras que D3D/GL) */
 #define GL_CARA 128
 /* (3-dic) GARAJE: el juego redibuja en cada fotograma las 6 caras del mapa cúbico del reflejo del coche (el escenario 7 veces por fotograma,
@@ -470,12 +483,12 @@ static void gl_destino(void)
     if (gl_es_cara()) { d = gl_rt_buscar(base); if (!d) d = gl_cara_crear(base); }
     else if (gl_es_rt_gen()) { d = gl_rt_buscar(base); if (!d) d = gl_rt_crear(base, pitch); }
     if (!d && gl_bfr != gl_frames) {      /* primer dibujo del fotograma en pantalla: se borra el búfer entero a negro (una sola vez por fotograma) */
-        gl_bfr = gl_frames; gl_vaciar(); gl_rt_act = 0; glBindFramebuffer(GL_FRAMEBUFFER, 0); glViewport(0, 0, pantalla_w, pantalla_h);
+        dpa_vaciar(); gl_bfr = gl_frames; gl_vaciar(); gl_rt_act = 0; glBindFramebuffer(GL_FRAMEBUFFER, 0); glViewport(0, 0, pantalla_w, pantalla_h);
         glDisable(GL_SCISSOR_TEST); glClearColor(0.f, 0.f, 0.f, 1.f); glClear(GL_COLOR_BUFFER_BIT); gl_clip_x = 0xFFFFFFFFu; return;
     }
     int divisor = d ? escala_fx(d) : 1;
     if (d == gl_rt_act && (!d || d->divisor == divisor)) return;
-    gl_vaciar();
+    dpa_vaciar(); gl_vaciar();
     gl_rt_act = d;
     if (d) { preparar_fx(d, divisor);
         divisor = d->divisor;
@@ -486,6 +499,9 @@ static void gl_destino(void)
 }
 
 unsigned dbg_tex_o, dbg_tex_tam, dbg_tex_f, dbg_tex_p;      /*DIAG: última textura cuyo contenido se resumía (la imprime el manejador de caídas del Mac)*/
+#if defined(__vita__) && !defined(B3_GL_MAC)
+static int gl_dxt_nativo(void) { static int v_ = -1; if (v_ < 0) { SceIoStat st_; v_ = sceIoGetstat("ux0:data/burnout3/dxt_rgba.on", &st_) < 0; } return v_; }      /* dxt_rgba.on: descomprimir como antes */
+#endif
 static gl_tex_t *gl_textura(void)
 {
     unsigned long long tq = PNOW(), t1, t2; gl_tex_t *r;
@@ -544,7 +560,21 @@ static gl_tex_t *gl_textura(void)
             const unsigned long long pico_upload_start = sceKernelGetProcessTimeWide();
             gl_ult_fase = 2; gl_ult_a = tex_p_o; gl_ult_b = ((unsigned)tex_w << 16) | (unsigned)tex_h; glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, tex_w, tex_h, 0, GL_BGRA, GL_UNSIGNED_BYTE, xb_ptr(tex_p_o & NV_RAM)); gl_ult_fase = 0;
             pico_upload_us = sceKernelGetProcessTimeWide() - pico_upload_start;
-        } else {
+        }
+#if defined(__vita__) && !defined(B3_GL_MAC)
+        else if ((cf == 0x0C || cf == 0x0E || cf == 0x0F) && gl_dxt_nativo() && ((tex_p_f >> 20) & 15u) >= 2u && ((tex_p_f >> 24) & 15u) >= 2u && ((tex_p_f >> 20) & 15u) <= 11u && ((tex_p_f >> 24) & 15u) <= 11u) {
+            /* (14-dic) DXT1/3/5 subidas comprimidas (b3g_tex_dxt): la GPU lee 4-8 veces menos memoria y no se descomprime en el hilo de la GPU */
+            tex_w = 1 << ((tex_p_f >> 20) & 15u); tex_h = 1 << ((tex_p_f >> 24) & 15u); tex_lineal = 0;
+            glBindTexture(GL_TEXTURE_2D, e->id);
+            const unsigned long long pico_upload_start = sceKernelGetProcessTimeWide();
+            t2 = GPNOW(); {   /* (14-dic) con sus mipmaps (formato bits 16-19), salvo mipmaps_off.on */
+                static int mo_ = -1; int nv_ = (int)((tex_p_f >> 16) & 15u); if (mo_ < 0) { mo_ = xk_bandera("ux0:data/burnout3/mipmaps_off.on"); }
+                if (mo_ || nv_ < 1) nv_ = 1;
+                b3g_tex_dxt((cf == 0x0C ? 1 : cf == 0x0E ? 3 : 5) | (nv_ << 8), tex_w, tex_h, xb_ptr(tex_p_o & NV_RAM)); } pt_sube += GPNOW() - t2;
+            pico_upload_us = sceKernelGetProcessTimeWide() - pico_upload_start;
+        }
+#endif
+        else {
         const unsigned long long pico_decode_start = sceKernelGetProcessTimeWide();
         t1 = GPNOW(); decodificar_textura(tex_p_o, tex_p_f, tex_p_p); pt_deco += GPNOW() - t1;
         pico_decode_us = sceKernelGetProcessTimeWide() - pico_decode_start;
@@ -612,7 +642,7 @@ static gl_tex_t *gl_ligar_etapa(int s)
     gl_tex_t *e; uint32_t o = tex_p_o, f = tex_p_f, p = tex_p_p; int pend = tex_pend, lin = tex_lineal, w = tex_w, h = tex_h, st = tex_stage; GLuint lig = gl_tex_ligada;
     tex_stage = s; textura_actual();
     if (s) { gl_vaciar(); glActiveTexture(GL_TEXTURE0 + (GLenum)s); }
-    {   static int sc_ = -1; if (sc_ < 0) { SceIoStat st_; sc_ = sceIoGetstat("ux0:data/burnout3/sin_cubo.on", &st_) >= 0; } if (sc_ && ((R(0x1E70) >> (5 * s)) & 31u) == 3u) { gl_rt_t *rr_ = 0; (void)rr_; tex_p_o = 0x7FFFFF0u; } } /*DIAG*/
+    {   static int sc_ = -1; if (sc_ < 0) { sc_ = xk_bandera("ux0:data/burnout3/sin_cubo.on"); } if (sc_ && ((R(0x1E70) >> (5 * s)) & 31u) == 3u) { gl_rt_t *rr_ = 0; (void)rr_; tex_p_o = 0x7FFFFF0u; } } /*DIAG*/
     if (((R(0x1E70) >> (5 * s)) & 31u) == 3u) {      /*DIAG: qué lee la etapa de mapa cúbico*/
         static uint32_t k_[12][3]; static int kn_; int q_; for (q_ = 0; q_ < kn_; q_++) if (k_[q_][0] == tex_p_o && k_[q_][1] == tex_p_f && k_[q_][2] == tex_p_p) break;
         if (q_ == kn_ && kn_ < 12) { k_[kn_][0] = tex_p_o; k_[kn_][1] = tex_p_f; k_[kn_][2] = tex_p_p; kn_++; boot_log("CUBO etapa=%d off=%X fmt=%X pitch=%X %dx%d rt=%d stg=%X", s, tex_p_o, tex_p_f, tex_p_p, tex_w, tex_h, gl_rt_buscar(tex_p_o & NV_RAM) != 0, R(0x1E70)); }
@@ -661,69 +691,14 @@ static void gl_clip(void)
     }
 }
 static int gl_sin_dibujo_act(void)
-{   static int sd = -1; if (sd < 0) { SceIoStat st; sd = sceIoGetstat("ux0:data/burnout3/sin_dibujo.on", &st) >= 0; }
+{   static int sd = -1; if (sd < 0) { sd = xk_bandera("ux0:data/burnout3/sin_dibujo.on"); }
     return sd && RD32(0x567534u) == 0x5678C8u; }
-static void gl_estado_dibujo(void)
-{
-    if (gl_sin_dibujo_act()) { tex_pend = 0; return; }      /* prueba de bisección: ni texturas ni estado GL en la página 5678C8 */
-    xk_donde = 130; nv_sub = 130; gl_destino(); xk_donde = 131; nv_sub = 131;
-    gl_clip(); xk_donde = 132; nv_sub = 132;
-    int con_tex = (R(0x1B0C) & 0x40000000u) && tex_en_comb(), blend = (int)(R(0x304) & 1u);
-    {   static int so = -1; if (so < 0) { SceIoStat st; so = sceIoGetstat("ux0:data/burnout3/solido.on", &st) >= 0; }
-        if (so && con_tex && tex_p_o == 0x2666300u) con_tex = 0; }      /* prueba: letras del teclado como rectángulos de color (¿la geometría llega a la pantalla?) */
-    {   /* descarte de caras traseras: 0x308 activa, 0x39C = cara (FRONT 0x404, BACK 0x405, ambas 0x408), 0x3A0 = orientación de la cara frontal (CW 0x900, CCW 0x901) */
-        uint32_t ce = R(0x308) & 1u, cf = R(0x39C), ff = R(0x3A0), k = ce ? (0x80000000u | (cf & 0xFFFu) << 12 | (ff & 0xFFFu)) : 0u;
-        if (k != gl_cull_k) {
-            gl_vaciar();
-            if (ce) { glEnable(GL_CULL_FACE); glCullFace(cf == 0x404u ? GL_FRONT : cf == 0x408u ? GL_FRONT_AND_BACK : GL_BACK); glFrontFace((ff == 0x901u) != (ENV_ON("B3_FF") != 0) ? GL_CCW : GL_CW); }      /*DIAG: prueba del garaje: orientación de la cara frontal invertida*/
-            else glDisable(GL_CULL_FACE);
-            gl_cull_k = k;
-            { static uint32_t vis[12]; static int nv_; int q; for (q = 0; q < nv_; q++) if (vis[q] == k) break; if (q == nv_ && nv_ < 12) { vis[nv_++] = k; boot_log("GL culling activo=%u cara=%X frontal=%X", ce, cf, ff); } }
-        }
-    }
-    xk_donde = 133; nv_sub = 133;
-    {   uint32_t sf = R(0x344), df = R(0x348);      /* factores de mezcla del NV2A: mismos valores que GL (0, 1, 0x300..0x308, 0x8001..0x8004) */
-        if (blend && (sf > 1u && (sf < 0x300u || sf > 0x308u) && (sf < 0x8001u || sf > 0x8004u))) sf = GL_SRC_ALPHA;
-        if (blend && (df > 1u && (df < 0x300u || df > 0x307u) && (df < 0x8001u || df > 0x8004u))) df = GL_ONE_MINUS_SRC_ALPHA;
-        uint32_t eq = R(0x350); if (eq != 0x8006u && eq != 0x800Au && eq != 0x800Bu && eq != 0x8007u && eq != 0x8008u) eq = 0x8006u;
-        if (blend != gl_blend || (blend && (sf != gl_bsf || df != gl_bdf || eq != gl_beq))) {
-            gl_vaciar();
-            if (blend) { glEnable(GL_BLEND); glBlendEquation(eq); glBlendFunc(sf, df); gl_bsf = sf; gl_bdf = df; gl_beq = eq; { static uint32_t vis[40]; static int nv_; int q; uint32_t k = sf << 16 | df; for (q = 0; q < nv_; q++) if (vis[q] == k) break; if (q == nv_ && nv_ < 40) { vis[nv_++] = k; boot_log("GL mezcla sfactor=%X dfactor=%X ecuacion=%X", sf, df, R(0x350)); } } }
-            else glDisable(GL_BLEND);
-            gl_blend = blend;
-        }
-    }
-    xk_donde = 134; nv_sub = 134;
-    if (con_tex != gl_con_tex) { gl_vaciar(); if (con_tex) glEnable(GL_TEXTURE_2D); else glDisable(GL_TEXTURE_2D); gl_con_tex = con_tex; }
-    if (con_tex) {
-        xk_donde = 135; nv_sub = 135; gl_tex_t *e = gl_textura(); xk_donde = 136; nv_sub = 136;
-        if (e->id != gl_tex_ligada) { gl_vaciar(); glBindTexture(GL_TEXTURE_2D, e->id); gl_tex_ligada = e->id; }
-        tex_pend = 0;
-    }
-}
 
-static void gl_triangulo(const vtx *a, const vtx *b, const vtx *c)
-{
-    const vtx *t[3]; int k, q;
-    float su = 1.f, sv = 1.f;
-    if (!isfinite(a->x) || !isfinite(a->y) || !isfinite(b->x) || !isfinite(b->y) || !isfinite(c->x) || !isfinite(c->y)) return;
-    if (gl_n + 3 > GL_VMAX) gl_vaciar();
-    nv_est_sucio = 1; gl_estado_dibujo();
-    if (gl_con_tex > 0) { gl_tex_t *e = 0; int i; for (i = 0; i < GL_TEX_N; i++) if (gl_tex[i].id == gl_tex_ligada) { e = &gl_tex[i]; break; } if (e && e->lineal) { su = 1.f / (float)e->w; sv = 1.f / (float)e->h; } }
-    t[0] = a; t[1] = b; t[2] = c;
-    for (k = 0; k < 3; k++) {
-        glv *g = &gl_vb[gl_n++];
-        g->x = t[k]->x; g->y = t[k]->y; g->z = 0.f; g->u = t[k]->t.v[0] * su; g->v = t[k]->t.v[1] * sv;
-        for (q = 0; q < 4; q++) g->c[q] = (uint8_t)(clampf(t[k]->d.v[q]) * 255.f + 0.5f);
-    }
-    if (0) boot_log("GL tri f=%u (%g,%g)(%g,%g)(%g,%g) uv0=(%g,%g) c0=%02X%02X%02X%02X tex=%d blend=%d clip=%X,%X", gl_frames, a->x, a->y, b->x, b->y, c->x, c->y, a->t.v[0], a->t.v[1], gl_vb[gl_n-3].c[0], gl_vb[gl_n-3].c[1], gl_vb[gl_n-3].c[2], gl_vb[gl_n-3].c[3], gl_con_tex, gl_blend, R(0x200), R(0x204));
-    if (gl_logtri > 0) { gl_logtri--; boot_log("GLTRI (%.0f,%.0f)(%.0f,%.0f)(%.0f,%.0f) uv0=(%g,%g) c0=%02X%02X%02X%02X tex=%d off=%X fmt=%X blend=%d clip=%X,%X comb=%X ci0=%X ai0=%X sup=%X pitch=%X fmt208=%X z=%X", a->x, a->y, b->x, b->y, c->x, c->y, a->t.v[0], a->t.v[1], gl_vb[gl_n-3].c[0], gl_vb[gl_n-3].c[1], gl_vb[gl_n-3].c[2], gl_vb[gl_n-3].c[3], gl_con_tex, tex_p_o, tex_p_f, gl_blend, R(0x200), R(0x204), R(0x1E60), R(0xAC0), R(0x260), R(0x210), R(0x20C), R(0x208), R(0x214)); }
-    gl_tris_frame++;
-}
 
 static void gl_limpiar(uint32_t v)
 {
     if (gl_cara_saltar()) return;      /* (3-dic) cara del cubo fuera de su turno: conserva lo dibujado */
+    dpa_vaciar();
     nv_est_sucio = 1;
     uint32_t col = R(0x1D90);
 #ifdef __vita__
@@ -792,7 +767,7 @@ static void gl_rafaga_paso(void)
         extern volatile int menu_dep_abierto;
         int modo = xb_efecto(FX_CIELO);
         static int cielo_on = -1;      /* la ráfaga del cielo solo con cielo_rafaga.on: sin ella cada carrera leía 12 pantallas y escribía 2,7 MB en la SD */
-        if (cielo_on < 0) cielo_on = sceIoGetstat("ux0:data/burnout3/cielo_rafaga.on", &st) >= 0;
+        if (cielo_on < 0) cielo_on = xk_bandera("ux0:data/burnout3/cielo_rafaga.on");
         if (!cielo_on || RD32(0x567534u) != 0x567560u || menu_dep_abierto) cielo_espera = 0;
         else if (modo != cielo_ultimo && ++cielo_espera >= 30) {
             cielo_modo = modo; cielo_ultimo = modo; cielo_espera = 0;
@@ -829,11 +804,9 @@ static void gl_rafaga_paso(void)
 }
 
 
-/* ---- pantalla de carga propia: ux0:data/burnout3/cargando.rgba (960x544 RGBA, tools/crear_cargando.py) ----
- * La pantalla de bienvenida de vitaGL (parcheada) la muestra desde el arranque; aquí se mantiene encima de los fotogramas negros del juego
- * hasta que empieza el primer vídeo (o el título si los vídeos se saltan). */
+/* (18-dic) sin pantalla de carga propia (cargando.rgba, quitada a petición del usuario): se ven las pantallas LOADING del propio juego.
+ * b3_cargando solo lo consulta xmv_vita.inc (primer fotograma visible del primer vídeo). */
 volatile int b3_cargando = 1;
-static GLuint b3_tex; static int b3_tex_estado;
 
 void nv2a_gl_pre_iniciar(void)
 {
@@ -890,50 +863,6 @@ static void b3_menu_dibujar(void)
     glMatrixMode(GL_MODELVIEW); glPopMatrix(); glMatrixMode(GL_PROJECTION); glPopMatrix();
     glDisable(GL_BLEND); nv_est_sucio = 1; gl_blend = gl_con_tex = -1; gl_bsf = gl_bdf = gl_beq = 0; gl_tex_ligada = 0;      /* cachés de estado de la emulación: se rehacen */
 }
-static void b3_dibujar_cargando(void)
-{
-    static const float pos[4][3] = { { 0.f, 0.f, 0.f }, { 960.f, 0.f, 0.f }, { 0.f, 544.f, 0.f }, { 960.f, 544.f, 0.f } };
-    static const float uv[4][2] = { { 0.f, 0.f }, { 1.f, 0.f }, { 0.f, 1.f }, { 1.f, 1.f } };
-    static const uint8_t col[4][4] = { { 255, 255, 255, 255 }, { 255, 255, 255, 255 }, { 255, 255, 255, 255 }, { 255, 255, 255, 255 } };
-    extern void *b3_intro_ultimo;
-    if (b3_tex_estado == 0 && b3_cargando && b3_intro_ultimo) {      /* (4-dic) tras el vídeo de apertura (intro_video.c) se mantiene su último cuadro hasta el primer vídeo del juego */
-        glGenTextures(1, &b3_tex); glBindTexture(GL_TEXTURE_2D, b3_tex);
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 960, 544, 0, GL_RGBA, GL_UNSIGNED_BYTE, b3_intro_ultimo);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-        b3_intro_ultimo = 0; b3_tex_estado = 1; { extern char b3_intro_msj[]; boot_log("CARGA: último cuadro del vídeo de apertura (%s)", b3_intro_msj); }
-    }
-    if (b3_tex_estado == 0) {
-        SceUID fd = sceIoOpen("ux0:data/burnout3/cargando.rgba", SCE_O_RDONLY, 0);
-        b3_tex_estado = -1;
-        if (fd >= 0) {
-            size_t n = 960u * 544u * 4u, got = 0; uint8_t *buf = (uint8_t *)malloc(n);
-            if (buf) {
-                while (got < n) { int r = sceIoRead(fd, buf + got, (unsigned)(n - got)); if (r <= 0) break; got += (size_t)r; }
-                if (got == n) {
-                    glGenTextures(1, &b3_tex); glBindTexture(GL_TEXTURE_2D, b3_tex);
-                    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 960, 544, 0, GL_RGBA, GL_UNSIGNED_BYTE, buf);
-                    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-                    b3_tex_estado = 1;
-                }
-                free(buf);
-            }
-            sceIoClose(fd);
-        }
-        boot_log("CARGA: pantalla de carga propia %s", b3_tex_estado > 0 ? "lista" : "no disponible");
-    }
-    if (b3_tex_estado <= 0) return;
-    { static unsigned nd_; static unsigned long long u_; unsigned long long a_ = sceKernelGetProcessTimeWide(); if (nd_++ < 3 || a_ - u_ > 2000000ull) { u_ = a_; boot_log("CARGA: dibujo #%u t=%llu ms hsm=%X", nd_, a_ / 1000u, RD32(0x567534u)); } }
-    gl_usar_prog(0);
-    glDisable(GL_DEPTH_TEST); glDisable(GL_BLEND); glDisable(GL_SCISSOR_TEST); glDisable(GL_CULL_FACE);
-    glEnable(GL_TEXTURE_2D); glBindTexture(GL_TEXTURE_2D, b3_tex);
-    glViewport(0, 0, pantalla_w, pantalla_h);
-    glMatrixMode(GL_PROJECTION); glPushMatrix(); glLoadIdentity(); glOrthof(0.f, 960.f, 544.f, 0.f, -1.f, 1.f);
-    glMatrixMode(GL_MODELVIEW); glPushMatrix(); glLoadIdentity();
-    glVertexPointer(3, GL_FLOAT, 0, pos); glTexCoordPointer(2, GL_FLOAT, 0, uv); glColorPointer(4, GL_UNSIGNED_BYTE, 0, col);
-    glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
-    glMatrixMode(GL_MODELVIEW); glPopMatrix(); glMatrixMode(GL_PROJECTION); glPopMatrix();
-}
-
 /* fin de fotograma de la Xbox (flip): se presenta lo dibujado */
 static void nv2a_gl_flip_i(void);
 void nv2a_gl_flip(void)
@@ -945,6 +874,7 @@ void nv2a_gl_flip(void)
 }
 static void nv2a_gl_flip_i(void)
 {
+    dpa_vaciar();
     nat_ffl_vaciar();      /* (30-nov) lote de la transformación fija en línea pendiente */
     if (gl_estado <= 0) return;
     gl_vaciar();
@@ -955,17 +885,17 @@ static void nv2a_gl_flip_i(void)
 #endif
     gl_rafaga_paso();
     if (gl_logtri > 0) boot_log("GLTRI === flip %u", gl_frames);
-    if ((gl_frames & 15u) == 4) { SceIoStat st3; if (sceIoGetstat("ux0:data/burnout3/crash.on", &st3) >= 0) { sceIoRemove("ux0:data/burnout3/crash.on"); boot_log("CRASH a petición (volcado de pila de todos los hilos)"); *(volatile int *)0 = 1; } }
-    if ((gl_frames & 15u) == 12) { SceIoStat st4; if (sceIoGetstat("ux0:data/burnout3/dump.on", &st4) >= 0) { sceIoRemove("ux0:data/burnout3/dump.on");
+    if ((gl_frames & 15u) == 4) { if (xk_bandera_consumir("ux0:data/burnout3/crash.on")) {  boot_log("CRASH a petición (volcado de pila de todos los hilos)"); *(volatile int *)0 = 1; } }
+    if ((gl_frames & 15u) == 12) { if (xk_bandera_consumir("ux0:data/burnout3/dump.on")) { 
         SceUID fdd = sceIoOpen("ux0:data/burnout3/memdump.bin", SCE_O_WRONLY | SCE_O_CREAT | SCE_O_TRUNC, 0777);
         if (fdd >= 0) { uint32_t off2; for (off2 = 0; off2 < 0x4000000u; off2 += 0x100000u) sceIoWrite(fdd, xb_ptr(off2), 0x100000u); sceIoClose(fdd); boot_log("MEMDUMP escrito"); } } }
-    if ((gl_frames & 15u) == 12) { SceIoStat st5; if (gl_logtri < 1000 && RD32(0x567534) == 0x5678C8 && sceIoGetstat("ux0:data/burnout3/tris_siempre.on", &st5) >= 0) { gl_logtri = 3000000; boot_log("GLTRI --- registro continuo (frame %u)", gl_frames); } }
-    if ((gl_frames & 15u) == 8) { SceIoStat st2; if (sceIoGetstat("ux0:data/burnout3/tris.on", &st2) >= 0) { sceIoRemove("ux0:data/burnout3/tris.on"); gl_logtri = 120; boot_log("GLTRI --- inicio (frame %u)", gl_frames); } }
-    if ((gl_frames & 15u) == 15) { SceIoStat sd; if (sceIoGetstat("ux0:data/burnout3/dibujos.on", &sd) >= 0) { sceIoRemove("ux0:data/burnout3/dibujos.on"); dg_log = 1; dg_log_ext = 1; dg_n = 0; boot_log("DIAGDIB armado en el fotograma %u", gl_frames); } } /*DIAG*/
+    if ((gl_frames & 15u) == 12) { if (gl_logtri < 1000 && RD32(0x567534) == 0x5678C8 && xk_bandera("ux0:data/burnout3/tris_siempre.on")) { gl_logtri = 3000000; boot_log("GLTRI --- registro continuo (frame %u)", gl_frames); } }
+    if ((gl_frames & 15u) == 8) { if (xk_bandera_consumir("ux0:data/burnout3/tris.on")) {  gl_logtri = 120; boot_log("GLTRI --- inicio (frame %u)", gl_frames); } }
+    if ((gl_frames & 15u) == 15) { if (xk_bandera_consumir("ux0:data/burnout3/dibujos.on")) {  dg_log = 1; dg_log_ext = 1; dg_n = 0; boot_log("DIAGDIB armado en el fotograma %u", gl_frames); } } /*DIAG*/
     b3_menu_dibujar();      /* menú de pruebas (SELECT + L): antes de la captura a petición, para que salga en ella */
     if ((gl_frames & 15u) == 0) {      /* captura a petición: crear ux0:data/burnout3/captura.on (se borra al atender) */
         SceIoStat st;
-        if (sceIoGetstat("ux0:data/burnout3/captura.on", &st) >= 0) { sceIoRemove("ux0:data/burnout3/captura.on"); gl_captura = 1; gl_volcar(); gl_captura = 0; gl_rt_volcar(); gl_orden_fr = gl_frames + 2; if (dg_log) boot_log("DIAGDIB fin, %u dibujos", dg_n); dg_log = 0; }
+        if (xk_bandera_consumir("ux0:data/burnout3/captura.on")) {  gl_captura = 1; gl_volcar(); gl_captura = 0; gl_rt_volcar(); gl_orden_fr = gl_frames + 2; if (dg_log) boot_log("DIAGDIB fin, %u dibujos", dg_n); dg_log = 0; }
     }
     if (dg_log) { static unsigned sw; boot_log("DIAGDIB --- swap"); if (++sw >= 3) { sw = 0; dg_log = 0; dg_log_ext = 0; } } /*DIAG*/
 #ifdef __vita__
@@ -975,25 +905,13 @@ static void nv2a_gl_flip_i(void)
     { static unsigned nl; if (++nl % 120u == 1u) { char pb[200]; int o = 0, q; for (q = 0; q < 16; q++) if (gl_prim_hist[q]) o += snprintf(pb + o, 20, "%d:%u ", q, gl_prim_hist[q]); pb[o] = 0; boot_log("GL: primitivas (tipo:veces) %s | lineal=%u indices=%u arrays=%u", pb, gl_dib_np, gl_dib_ni, gl_dib_arr); } }
     { static unsigned nl; if (++nl % 120u == 1u && nl < 2000u) boot_log("GL: tris GL=%u CPU=%u (ult. superficie CPU %X pitch %X clip %X) fotograma %u triángulos=%u texturas=%u KB us: swap=%llu tex=%llu volcado=%llu vaciar=%llu", gl_n_tri, gl_n_cpu, gl_cpu_sup, gl_cpu_pitch, gl_cpu_clip, gl_frames, gl_tris_frame, gl_tex_bytes >> 10, gl_t_swap, gl_t_tex, gl_t_vol, gl_t_flush); }
     gl_tris_frame = 0; gl_tex_reloj++;
-    if (b3_cargando) {      /* se quita al empezar el primer vídeo (xmv_vita.inc) o, si no hay vídeos, al llegar al título; tope de seguridad: 150 s */
-        uint32_t hsm_ = RD32(0x567534u);
-        if (hsm_ == 0x567A58u || hsm_ == 0x5675F0u || sceKernelGetProcessTimeWide() > 150000000ull) { b3_cargando = 0; boot_log("CARGA: pantalla de carga retirada (hsm=%X)", hsm_); }
-        else b3_dibujar_cargando();
-    }
-    if (!b3_cargando) {      /* cargas posteriores (tras elegir coche, hacia la carrera): el juego omite su vídeo de carga y quedaba la pantalla negra; se muestra la misma imagen mientras dura el estado de carga */
-        static int c2_; uint32_t h2_ = RD32(0x567534u);
-        if (h2_ == 0x567548u) { if (!c2_) { c2_ = 1; if (b3_tex_estado == -2) b3_tex_estado = 0; boot_log("CARGA: pantalla de carga de partida (hsm=%X)", h2_); } b3_dibujar_cargando(); }
-        else c2_ = 0;
-    }
-    if (!b3_cargando && b3_tex_estado > 0 && RD32(0x567534u) != 0x567548u) { glDeleteTextures(1, &b3_tex); b3_tex_estado = -2; boot_log("CARGA: imagen retirada t=%llu ms hsm=%X", sceKernelGetProcessTimeWide() / 1000u, RD32(0x567534u)); }
     { unsigned long long q = sceKernelGetProcessTimeWide(); gl_ult_fase = 3;
 #ifdef __vita__
         uint32_t estado = RD32(0x567534u);
         int modo = (estado == 0x567560u || estado == 0x5675C0u) ? menu_dep_resolucion() : 0;
         const b3_modo_pantalla *res = &b3_resoluciones[modo];
         if (pantalla_w != res->w) {
-            rg_esperar_vacio();
-            if (vglSwapResolution(res->w, res->h)) {
+            if (b3g_resolucion(res->w, res->h)) {
                 pantalla_w = res->w;
                 pantalla_h = res->h;
                 boot_log("RES: carrera %dx%d estado=%X", pantalla_w, pantalla_h, estado);
@@ -1003,13 +921,20 @@ static void nv2a_gl_flip_i(void)
 #ifdef __vita__
         {   /* (3-dic) sin esperar al barrido vertical, el siguiente fotograma empieza (borrado a negro) en el búfer que la pantalla aún muestra: franja negra
              * que recorre la imagen (garaje). Fuera de carrera el juego va a 30 fps fijos: se espera al vblank. En carrera, libre (vsync_carrera.on la pone también) */
-            static int vs_ = -1, vc_ = -1; int q_;
-            if (vc_ < 0) { SceIoStat st_; vc_ = sceIoGetstat("ux0:data/burnout3/vsync_carrera.on", &st_) >= 0; }
+            static int vs_ = -1, vc_ = -1, f30_ = -1; int q_;
+            if (vc_ < 0) { SceIoStat st_; vc_ = sceIoGetstat("ux0:data/burnout3/vsync_carrera.on", &st_) >= 0; f30_ = sceIoGetstat("ux0:data/burnout3/fps30.on", &st_) >= 0; { extern int xb_modo_grafico(void); const int m_ = xb_modo_grafico(); if (m_ == 1) f30_ = 1; else if (m_ == 2) f30_ = 0; } }      /* (18-dic) OPCIONES GRÁFICAS: fidelidad = carrera a 30 fps; rendimiento = libre (tope 60) */
             q_ = vc_ || RD32(0x567534u) != 0x567560u;
-            if (q_ != vs_) { vglWaitVblankStart(q_ ? GL_TRUE : GL_FALSE); vs_ = q_; boot_log("GL: espera al vblank %s (estado %X)", q_ ? "SÍ" : "no", RD32(0x567534u)); }
+            { extern volatile int b3_fps30_carrera; b3_fps30_carrera = f30_ && RD32(0x567534u) == 0x567560u; }
+            if (f30_ && RD32(0x567534u) == 0x567560u) q_ = 2;      /* (13-dic) carrera a 30 fps estables (fps30.on) */
+            if (q_ != vs_) { b3g_vblank(q_); vs_ = q_; boot_log("GL: espera al vblank %s (estado %X)", q_ ? "SÍ" : "no", RD32(0x567534u)); }
         }
 #endif
-        vglSwapBuffers(GL_FALSE); gl_ult_fase = 0; glDisable(GL_SCISSOR_TEST);
+#ifdef __vita__
+        b3g_presentar(0);
+#else
+        b3m_presentar(GL_FALSE);
+#endif
+        gl_ult_fase = 0; glDisable(GL_SCISSOR_TEST);
         { extern volatile unsigned dib_sb; if (dib_sb) { glClearColor(0.f, 0.f, 0.f, 1.f); glClear(GL_COLOR_BUFFER_BIT); } }      /*DIAG: con una prueba de 'k' activa el fotograma parte de negro (los dibujos saltados no dejan restos)*/
         glEnable(GL_DEPTH_TEST); glDepthMask(GL_TRUE); glClear(GL_DEPTH_BUFFER_BIT); glDisable(GL_DEPTH_TEST); gl_t_swap += sceKernelGetProcessTimeWide() - q; }
     gl_blend = gl_con_tex = -1; gl_bsf = gl_bdf = gl_beq = 0; gl_cull_k = 0xFFFFFFFFu; gl_tex_ligada = 0; gl_clip_x = 0xFFFFFFFFu;
@@ -1028,6 +953,6 @@ void gl_esperar_gpu(void)
 }
 void nv2a_gl_servir(void) { if (gl_fin_pedido) { glFinish(); gl_fin_pedido = 0; } }
 
-/* GPU en su propio hilo: vitaGL/GXM se inicia en el hilo principal (iniciar en otro hilo apaga la consola) y después el hilo de GPU pasa a ser el dueño del contexto */
+/* GPU en su propio hilo: GXM se inicia en el hilo principal (iniciar en otro hilo apaga la consola) y después el hilo de GPU pasa a ser el dueño del contexto */
 int nv2a_gl_hilo_preparar(void) { return gl_iniciar(); }
-void nv2a_gl_hilo_tomar(void) { if (gl_estado > 0) { gl_hilo = sceKernelGetThreadId(); boot_log("GL: contexto en el hilo de GPU %X", (unsigned)gl_hilo); rg_arrancar(); } }
+void nv2a_gl_hilo_tomar(void) { if (gl_estado > 0) { gl_hilo = sceKernelGetThreadId(); boot_log("GL: contexto en el hilo de GPU %X", (unsigned)gl_hilo); } }

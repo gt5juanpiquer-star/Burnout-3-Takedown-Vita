@@ -121,13 +121,13 @@ L_317D0: ;
     /* 3185C: mov ecx, 0x60 */
     ecx = 0x60u;
     /* 31861: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* 31866: movaps xmmword ptr [esp + 0x20], xmm1 */
-    lf_store_ps((esp + 0x20u), &xm1);
+    lf_store_ps_p((esp + 0x20u), &xm1);
     /* 3186B: movaps xmmword ptr [esp + 0x30], xmm2 */
-    lf_store_ps((esp + 0x30u), &xm2);
+    lf_store_ps_p((esp + 0x30u), &xm2);
     /* 31870: movaps xmmword ptr [esp + 0x40], xmm3 */
-    lf_store_ps((esp + 0x40u), &xm3);
+    lf_store_ps_p((esp + 0x40u), &xm3);
     /* 31875: call 0x34fc90 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u)fn_0034FC90)(ecx, edx);

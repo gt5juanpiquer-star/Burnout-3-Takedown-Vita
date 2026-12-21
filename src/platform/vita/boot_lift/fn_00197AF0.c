@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — └─ FUN_00197750(record, score) stores the record at score+0x308 || `FUN_00197750(record, score)`, which copies it to **`score+0x308` = */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_0017AF50(void);
 extern void fn_001977D0(void);
 typedef float (*lfs_float_u_u)(uint32_t, uint32_t);

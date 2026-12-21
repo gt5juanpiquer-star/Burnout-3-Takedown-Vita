@@ -2,7 +2,7 @@
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
 typedef uint32_t (*lfv2)(uint32_t, uint32_t);
-extern float xb_xm0_ret;
+
 extern void fn_0001B5B0(void);
 extern void fn_0001D3D0(void);
 typedef uint32_t (*lfn1)(uint32_t);

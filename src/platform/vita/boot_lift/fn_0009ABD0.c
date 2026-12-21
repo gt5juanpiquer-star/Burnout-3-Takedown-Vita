@@ -254,9 +254,9 @@ L_9ACD5: ;
     U32((esi + 0x6ECu), 0) = (uint32_t)(ebx);
     /* 9ACE1: call 0x9af40 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edx; xb_ho_edx = edx; }
+    {  xb_ho_edx = edx; }
     eax = ((lfs_uint32_t_v)fn_0009AF40)();
-    { extern uint32_t xb_ho_edx; edx = xb_ho_edx; } /*HIDOUT*/
+    {  edx = xb_ho_edx; } /*HIDOUT*/
     /* 9ACE6: mov dword ptr [esi + 0x120], eax */
     U32((esi + 0x120u), 0) = (uint32_t)(eax);
     /* 9ACEC: mov dword ptr [esi + 0x124], edx */

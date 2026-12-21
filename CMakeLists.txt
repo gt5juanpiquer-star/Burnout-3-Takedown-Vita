@@ -82,7 +82,7 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Generic" AND DEFINED VITASDK)
     # Las cabeceras de FFmpeg exigen enums de 4 bytes (ver scripts/compilar_ffmpeg_wma.sh)
     set_source_files_properties(src/platform/xbox/xwma.c PROPERTIES COMPILE_OPTIONS "-fno-short-enums")
     # (18-nov) código frío a -Os: el segmento de código está al límite (vita-elf-create: «segment 1 overlaps»)
-    set_source_files_properties(src/platform/vita/boot_config_ui.c src/platform/vita/boot_shims_banco_sd.c src/platform/vita/boot_shims_depura_red.c src/platform/xbox/xdsound_selftest.c src/platform/vita/boot_main.c src/platform/vita/boot_shims_traza.c src/platform/vita/boot_shims_xmv.c src/platform/vita/xkernel_tabla.c PROPERTIES COMPILE_OPTIONS "-Os")
+    set_source_files_properties(src/platform/vita/boot_shims_banco_sd.c src/platform/vita/boot_shims_depura_red.c src/platform/xbox/xdsound_selftest.c src/platform/vita/boot_main.c src/platform/vita/boot_shims_traza.c src/platform/vita/boot_shims_xmv.c src/platform/vita/xkernel_tabla.c PROPERTIES COMPILE_OPTIONS "-Os")
     target_link_libraries(b3xapi PUBLIC ${FFMPEG_DIR}/lib/libavformat.a ${FFMPEG_DIR}/lib/libavcodec.a ${FFMPEG_DIR}/lib/libavutil.a pthread m)
 
     add_executable(${PROJECT_NAME}
@@ -123,7 +123,7 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Generic" AND DEFINED VITASDK)
     # aún sin decompilar son topes que avisan (faltan.c). Se activa copiando default.xbe a ux0:data/burnout3/.
     file(GLOB BOOT_SHIMS CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/src/platform/vita/boot_shims*.c
          ${CMAKE_SOURCE_DIR}/src/platform/vita/boot_adapt_this.c ${CMAKE_SOURCE_DIR}/src/platform/vita/boot_opciones.c
-    ${CMAKE_SOURCE_DIR}/src/platform/vita/cobertura_tab.c ${CMAKE_SOURCE_DIR}/src/platform/vita/boot_config_ui.c ${CMAKE_SOURCE_DIR}/src/platform/vita/parches_tab.c ${CMAKE_SOURCE_DIR}/src/platform/vita/boot_lift/fn_*.c)
+    ${CMAKE_SOURCE_DIR}/src/platform/vita/cobertura_tab.c ${CMAKE_SOURCE_DIR}/src/platform/vita/parches_tab.c ${CMAKE_SOURCE_DIR}/src/platform/vita/boot_lift/fn_*.c)
     list(FILTER BOOT_SHIMS EXCLUDE REGEX " [0-9]+\\.c$")      # copias de conflicto de iCloud ("fn_X 2.c")
     enable_language(ASM)
     add_custom_command(
@@ -148,10 +148,16 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Generic" AND DEFINED VITASDK)
         src/platform/vita/boot_prep.c
         src/platform/vita/xkernel_tabla.c
         src/platform/vita/nv2a.c
-        src/platform/vita/glring.c
+        src/platform/vita/b3gxm.c
+        src/platform/vita/b3shacc.c
+        src/platform/vita/b3cola.c
+        src/platform/vita/b3par.c
+        src/platform/vita/relleno_sce.c
         src/platform/vita/trofeos.c
         src/platform/vita/intro_video.c
         src/platform/vita/nativo.c
+        src/platform/vita/d3d_propio.c
+        src/platform/vita/relleno_texto.S
         src/platform/vita/menu_depura.c
         src/platform/vita/heapprof.c
         ${BOOT_SHIMS}
@@ -165,6 +171,13 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Generic" AND DEFINED VITASDK)
         ${GEN}/tabla_fn.c
         ${GEN}/xb_defsyms.S)
     target_include_directories(b3boot PRIVATE src src/platform/xbox ${FFMPEG_DIR}/include)
+    # (8-dic) motor GXM en su propio hilo (núcleo 0) con cola de órdenes: b3cola.c delante de b3gxm.c (B3_COLA=OFF lo quita)
+    option(B3_COLA "motor GXM en el hilo xb_gxm con cola de órdenes" ON)
+    if(B3_COLA)
+        set_property(SOURCE src/platform/vita/b3gxm.c src/platform/vita/b3cola.c APPEND PROPERTY COMPILE_DEFINITIONS B3_COLA)
+    else()
+        set_property(SOURCE src/platform/vita/b3cola.c APPEND PROPERTY COMPILE_DEFINITIONS B3_COLA_FUERA)
+    endif()
     target_compile_definitions(b3boot PRIVATE XB_EN_VITA XB_ESTATICO)
     # Funciones "frías" (docs/decomp/frias.txt: las elevadas en bloque sin que el arranque las haya usado): se compilan para tamaño (-Os);
     # el código total de la Vita no puede pasar de unos 32 MB (con -O2 en todo se llega a 55 MB y la aplicación no arranca).
@@ -243,52 +256,21 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Generic" AND DEFINED VITASDK)
     if(B3_PERFIL)
         target_compile_definitions(b3boot PRIVATE B3_PERFIL)
     endif()
+    set(B3_RELLENO_SCE 8192 CACHE STRING "bytes de relleno al final del código (vita-elf-create: segment 1 overlaps)")
+    set_source_files_properties(src/platform/vita/relleno_sce.c PROPERTIES COMPILE_DEFINITIONS B3_RELLENO_SCE=${B3_RELLENO_SCE})
     option(B3_SIN_ANILLO "sin anillo de retornos por hilo (rápido)" OFF)
     if(B3_SIN_ANILLO)
         target_compile_definitions(b3boot PRIVATE B3_SIN_ANILLO)
     endif()
     target_link_options(b3boot PRIVATE -Wl,--wrap=malloc -Wl,--wrap=calloc -Wl,--wrap=realloc -Wl,--wrap=free -Wl,--no-enum-size-warning -Wl,-z,noexecstack -Wl,-z,max-page-size=0x10000 -Wl,-z,common-page-size=0x10000)
-# vitaGL con caché de shaders en disco (scripts/compilar_vitagl.sh); si no existe se usa la del SDK
-if(EXISTS "${CMAKE_SOURCE_DIR}/third_party/vitaGL_cache/libvitaGL.a")
-    set(B3_VITAGL "${CMAKE_SOURCE_DIR}/third_party/vitaGL_cache/libvitaGL.a")
-    target_compile_definitions(b3boot PRIVATE B3_VITAGL_CACHE=1)
-else()
-    set(B3_VITAGL vitaGL)
-endif()
-    target_link_libraries(b3boot SceNet_stub ${B3_VITAGL} mathneon stdc++ vitashark SceShaccCgExt SceShaccCg_stub taihen_stub SceKernelDmacMgr_stub SceAppMgr_stub SceCommonDialog_stub SceNpTrophy_stub SceAppUtil_stub SceGxm_stub m c SceDisplay_stub SceCtrl_stub SceTouch_stub SceAvPlayer_stub SceSysmodule_stub SceAudio_stub ScePower_stub ${FFMPEG_DIR}/lib/libavformat.a ${FFMPEG_DIR}/lib/libavcodec.a ${FFMPEG_DIR}/lib/libavutil.a pthread m)
+    target_link_libraries(b3boot SceNet_stub mathneon stdc++ SceShaccCg_stub taihen_stub SceKernelDmacMgr_stub SceAppMgr_stub SceCommonDialog_stub SceNpTrophy_stub SceAppUtil_stub SceGxm_stub m c SceDisplay_stub SceCtrl_stub SceTouch_stub SceAvPlayer_stub SceSysmodule_stub SceAudio_stub ScePower_stub ${FFMPEG_DIR}/lib/libavformat.a ${FFMPEG_DIR}/lib/libavcodec.a ${FFMPEG_DIR}/lib/libavutil.a pthread m)
     vita_create_self(b3boot.self b3boot)
     vita_create_vpk(b3boot.vpk BRNV00004 b3boot.self
         VERSION 00.01
         NAME "Burnout3 Vita (arranque decomp)"
     )
 
-    # Núcleo de RenderWare: librw (third_party/librw-vita + patches/) con la plataforma NULL, compilada
-    # en build/librw-null (ver docs/07-renderware.md). El dibujo lo hace nuestro backend GXM.
-    enable_language(CXX)
-    set(LIBRW ${CMAKE_SOURCE_DIR}/third_party/librw-vita)
-    set(LIBRW_NULL_LIB ${CMAKE_SOURCE_DIR}/build/librw-null/librw.a)
-    add_executable(rwtest tests/vita/rwtest.cpp)
-    target_include_directories(rwtest PRIVATE ${LIBRW} ${LIBRW}/src)
-    target_compile_definitions(rwtest PRIVATE PSP2 RW_NULL)
-    target_compile_options(rwtest PRIVATE -fno-short-enums -include psp2/kernel/clib.h)
-    target_link_libraries(rwtest ${LIBRW_NULL_LIB} mathneon stdc++ pthread m c)
-    # librw también se compila con -fno-short-enums (ver la nota del ejecutable principal)
-    target_link_options(rwtest PRIVATE -Wl,--no-enum-size-warning)
-    vita_create_self(rwtest.self rwtest)
-    vita_create_vpk(rwtest.vpk BRNV00098 rwtest.self VERSION 00.01 NAME "librw test")
 
-    add_executable(vgltest tests/vita/vgltest.c src/platform/vita/logred.c)
-    # VGLTEST_VITAGL: ruta a un libvitaGL.a de depuración (LOG_ERRORS con -DsceClibPrintf=vgltest_printf)
-    set(VGLTEST_VITAGL vitaGL CACHE STRING "vitaGL con el que se enlaza vgltest")
-    if(NOT VGLTEST_VITAGL STREQUAL "vitaGL")
-        target_compile_definitions(vgltest PRIVATE VGLTEST_LOG_VITAGL)
-    endif()
-    target_link_libraries(vgltest
-        ${VGLTEST_VITAGL} vitashark SceShaccCgExt mathneon taihen_stub SceShaccCg_stub SceKernelDmacMgr_stub
-        SceGxm_stub SceDisplay_stub SceCtrl_stub SceAppMgr_stub SceCommonDialog_stub SceIme_stub
-        SceSysmodule_stub SceAppUtil_stub SceAudio_stub SceTouch_stub SceMotion_stub SceNet_stub stdc++ pthread m c)
-    vita_create_self(vgltest.self vgltest UNSAFE)
-    vita_create_vpk(vgltest.vpk BRNV00099 vgltest.self VERSION 00.01 NAME "vitaGL test")
 
 else()
     # ---------------- Mac (host) ----------------

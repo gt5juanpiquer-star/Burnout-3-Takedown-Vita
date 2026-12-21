@@ -1,7 +1,7 @@
 /* 0x001B1020 — elevado automáticamente de 540 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_001B1020(uint32_t eax, uint32_t ecx, uint32_t a_s0, uint32_t a_s1)
 {
@@ -55,7 +55,7 @@ L_1B1020: ;
     /* 1B103C: movaps xmm1, xmmword ptr [eax + edi - 0x10] */
     lf_load_ps(&xm1, (eax + edi + 0xFFFFFFF0u));
     /* 1B1041: movaps xmmword ptr [esp + 0x40], xmm1 */
-    lf_store_ps((esp + 0x40u), &xm1);
+    lf_store_ps_p((esp + 0x40u), &xm1);
     /* 1B1046: movaps xmm0, xmm6 */
     xm0 = xm6;
     /* 1B1049: mulps xmm0, xmm1 */
@@ -154,7 +154,7 @@ L_1B10B0: ;
     /* 1B10DD: comiss xmm5, xmm2 */
     lf_comiss(&fl, xm5.f[0], xm2.f[0]);
     /* 1B10E0: movaps xmmword ptr [esp + 0x30], xmm3 */
-    lf_store_ps((esp + 0x30u), &xm3);
+    lf_store_ps_p((esp + 0x30u), &xm3);
     /* 1B10E5: jbe 0x1b10eb */
     if (CC_BE(fl)) goto L_1B10EB;
     /* 1B10E7: xor ebx, ebx */
@@ -227,11 +227,11 @@ L_1B10F0: ;
     xm0.f[3] = xm0.f[3] + lf_s.f[3];
     }
     /* 1B1140: movaps xmmword ptr [esp + 0x50], xmm0 */
-    lf_store_ps((esp + 0x50u), &xm0);
+    lf_store_ps_p((esp + 0x50u), &xm0);
     /* 1B1145: mov esi, dword ptr [esp + 0x50] */
     esi = P_U32((esp + 0x50u), 0);
     /* 1B1149: movaps xmm3, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm3, (esp + 0x30u));
+    lf_load_ps_p(&xm3, (esp + 0x30u));
     /* 1B114E: mov dword ptr [ecx], esi */
     U32((ecx), 0) = (uint32_t)(esi);
     /* 1B1150: mov esi, dword ptr [esp + 0x54] */
@@ -277,7 +277,7 @@ L_1B1173: ;
     /* 1B1181: movaps xmm4, xmm5 */
     xm4 = xm5;
     /* 1B1184: movaps xmmword ptr [esp + 0x40], xmm3 */
-    lf_store_ps((esp + 0x40u), &xm3);
+    lf_store_ps_p((esp + 0x40u), &xm3);
     /* 1B1189: mov dword ptr [esp + 0x14], edi */
     P_U32((esp + 0x14u), 0) = (uint32_t)(edi);
     /* 1B118D: mov dword ptr [esp + 0x18], ecx */
@@ -298,7 +298,7 @@ L_1B11A2: ;
     /* 1B11A7: movaps xmm0, xmmword ptr [edx + edi] */
     lf_load_ps(&xm0, (edx + edi));
     /* 1B11AB: movaps xmmword ptr [esp + 0x30], xmm0 */
-    lf_store_ps((esp + 0x30u), &xm0);
+    lf_store_ps_p((esp + 0x30u), &xm0);
     /* 1B11B0: je 0x1b121d */
     if (CC_E(fl)) goto L_1B121D;
     /* 1B11B2: mov esi, dword ptr [ebp + 0xc] */
@@ -359,7 +359,7 @@ L_1B11A2: ;
     xm0.f[3] = xm0.f[3] + lf_s.f[3];
     }
     /* 1B11FD: movaps xmmword ptr [esp + 0x50], xmm0 */
-    lf_store_ps((esp + 0x50u), &xm0);
+    lf_store_ps_p((esp + 0x50u), &xm0);
     /* 1B1202: mov edx, dword ptr [esp + 0x50] */
     edx = P_U32((esp + 0x50u), 0);
     /* 1B1206: mov dword ptr [ecx], edx */
@@ -384,7 +384,7 @@ L_1B121D: ;
     /* 1B1222: mov esi, dword ptr [ebp + 0xc] */
     esi = U32((ebp + 0xCu), 0);
     /* 1B1225: movaps xmm0, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm0, (esp + 0x30u));
+    lf_load_ps_p(&xm0, (esp + 0x30u));
     /* 1B122A: mov ecx, eax */
     ecx = eax;
     /* 1B122C: shl ecx, 4 */

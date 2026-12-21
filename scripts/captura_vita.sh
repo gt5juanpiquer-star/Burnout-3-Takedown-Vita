@@ -1,5 +1,5 @@
 #!/bin/bash
-# captura_vita.sh [fichero.png] — pide a la Vita real una captura de lo que dibuja el juego (vitaGL) y la descarga a PNG
+# captura_vita.sh [fichero.png] — pide a la Vita real una captura de lo que dibuja el juego y la descarga a PNG
 V=${VITA_IP:-192.168.1.141}; OUT=${1:-/tmp/captura_vita.png}
 printf 'x' > /tmp/captura.on && curl -s --max-time 20 -T /tmp/captura.on ftp://$V:1337/ux0:/data/burnout3/captura.on
 for i in $(seq 1 20); do sleep 2; curl -s --max-time 20 ftp://$V:1337/ux0:/data/burnout3/ -o /tmp/capdir.txt; grep -q "captura.on" /tmp/capdir.txt || break; done

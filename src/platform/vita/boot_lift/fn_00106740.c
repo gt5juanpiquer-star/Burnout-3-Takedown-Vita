@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — ### 17.1 The per-vehicle block — `FUN_00106370` `[C-disasm]` || `FUN_00105BD0` (@`0x00104AA1`) then `FUN_00106370` (@`0x00104AA6`). */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_001945A0(void);
 typedef uint32_t (*lfs_uint32_t_u_u)(uint32_t, uint32_t);
 

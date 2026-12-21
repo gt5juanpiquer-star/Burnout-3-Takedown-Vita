@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — `FUN_000F0EA0(84.0f, 240.0f, 30.0f, 40.0f, ...)` after resolving */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_000F1560(void);
 extern void fn_000F1720(void);
 extern void fn_001C6C10(void);

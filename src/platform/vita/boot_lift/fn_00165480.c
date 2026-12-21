@@ -1,7 +1,7 @@
 /* 0x00165480 — elevado automáticamente de 606 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_00165480(uint32_t edx, uint32_t a_s0, uint32_t a_s1, uint32_t a_s2)
 {
@@ -141,13 +141,13 @@ L_165504: ;
     /* 16552D: addss xmm1, xmm4 */
     xm1.f[0] = xm1.f[0] + xm4.f[0];
     /* 165531: movaps xmmword ptr [esp + 0x40], xmm1 */
-    lf_store_ps((esp + 0x40u), &xm1);
+    lf_store_ps_p((esp + 0x40u), &xm1);
     /* 165536: sqrtss xmm1, xmm1 */
     xm1.f[0] = sse_sqrt(xm1.f[0]);
     /* 16553A: movss dword ptr [esp + 0x40], xmm1 */
     P_U32((esp + 0x40u), 0) = xm1.u[0];
     /* 165540: movaps xmm1, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm1, (esp + 0x40u));
+    lf_load_ps_p(&xm1, (esp + 0x40u));
     /* 165545: movaps xmm3, xmm1 */
     xm3 = xm1;
     /* 165548: mov ebx, 0x38364c */
@@ -197,7 +197,7 @@ L_165504: ;
     /* 165591: movss xmm0, dword ptr [esp + 0x24] */
     xm0.u[0] = P_U32((esp + 0x24u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 165597: movaps xmmword ptr [esp + 0x60], xmm2 */
-    lf_store_ps((esp + 0x60u), &xm2);
+    lf_store_ps_p((esp + 0x60u), &xm2);
     /* 16559C: movss dword ptr [esp + 0x30], xmm0 */
     P_U32((esp + 0x30u), 0) = xm0.u[0];
     /* 1655A2: movss xmm0, dword ptr [esp + 0x30] */
@@ -248,15 +248,15 @@ L_165504: ;
     /* 1655F0: addss xmm0, xmm2 */
     xm0.f[0] = xm0.f[0] + xm2.f[0];
     /* 1655F4: movaps xmmword ptr [esp + 0x40], xmm0 */
-    lf_store_ps((esp + 0x40u), &xm0);
+    lf_store_ps_p((esp + 0x40u), &xm0);
     /* 1655F9: sqrtss xmm0, xmm0 */
     xm0.f[0] = sse_sqrt(xm0.f[0]);
     /* 1655FD: movss dword ptr [esp + 0x40], xmm0 */
     P_U32((esp + 0x40u), 0) = xm0.u[0];
     /* 165603: movaps xmm0, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm0, (esp + 0x40u));
+    lf_load_ps_p(&xm0, (esp + 0x40u));
     /* 165608: movaps xmmword ptr [esp + 0x50], xmm3 */
-    lf_store_ps((esp + 0x50u), &xm3);
+    lf_store_ps_p((esp + 0x50u), &xm3);
     /* 16560D: movss xmm1, dword ptr [esp + 0x54] */
     xm1.u[0] = P_U32((esp + 0x54u), 0); xm1.u[1] = xm1.u[2] = xm1.u[3] = 0;
     /* 165613: subss xmm1, dword ptr [esp + 0x64] */

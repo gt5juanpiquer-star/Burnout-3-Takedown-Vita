@@ -2,7 +2,7 @@
 #include <string.h>
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_ecx; /*HIDOUT*/
+ /*HIDOUT*/
 extern void fn_000FC760(void);
 extern void fn_000FCFF0(void);
 extern void fn_000FD090(void);

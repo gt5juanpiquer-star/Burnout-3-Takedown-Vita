@@ -59,9 +59,9 @@ L_E1280: ;
     esi = lf_add(&fl, esi, 0x8u, 0xFFFFFFFFu, 0x80000000u);
     /* E1294: call 0xda4b0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edi; xb_ho_edi = edi; }
+    {  xb_ho_edi = edi; }
     eax = ((lfs_uint32_t_u)fn_000DA4B0)(P_U32(esp, 0));
-    { extern uint32_t xb_ho_edi; edi = xb_ho_edi; } /*HIDOUT*/
+    {  edi = xb_ho_edi; } /*HIDOUT*/
     esp += 4;   /* ret 4 del llamado: stdcall limpia sus argumentos */
     /* E1299: push edi */
     { uint32_t lf_v = edi; esp -= 4; P_U32(esp, 0) = lf_v; }

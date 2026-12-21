@@ -123,9 +123,9 @@ L_25C90: ;
     ecx = edi;
     /* 25CBF: call 0x261b0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ebx; xb_ho_ebx = ebx; }
+    {  xb_ho_ebx = ebx; }
     eax = ((lfs_uint32_t_u_u_u)fn_000261B0)(eax, ecx, P_U32(esp, 0));
-    { extern uint32_t xb_ho_ebx; ebx = xb_ho_ebx; } /*HIDOUT*/
+    {  ebx = xb_ho_ebx; } /*HIDOUT*/
     esp += 4;
 L_25CC4: ;
     /* 25CC4: mov ecx, dword ptr [ebx + 0x13f4] */

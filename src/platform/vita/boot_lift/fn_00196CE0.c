@@ -3,7 +3,7 @@
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
 extern volatile int xk_diagp;      /* interruptor de diagnósticos (ux0:data/burnout3/diag.on) */
-extern float xb_xm0_ret;
+
 typedef uint32_t (*lfs_uint32_t_u_u_u_u_u_u_u)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 extern void fn_00011510(void);
 extern void fn_000173D0(void);

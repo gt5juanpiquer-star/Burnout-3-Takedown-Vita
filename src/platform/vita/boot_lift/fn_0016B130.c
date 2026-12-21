@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — -> FUN_0016ADF0 / FUN_0016AE20 commit AI+0x770, AI+0x784 || | **+0x470** | **+0x720** | +0x2120 | the avoidance **direction** — what `FUN_0016ADF0` commits | */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_0016B130(uint32_t eax)
 {

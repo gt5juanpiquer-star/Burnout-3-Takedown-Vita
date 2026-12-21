@@ -98,7 +98,7 @@ L_174180: ;
     /* 1741DE: movaps xmm2, xmmword ptr [edi] */
     lf_load_ps(&xm2, (edi));
     /* 1741E1: movaps xmm1, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm1, (esp + 0x20u));
+    lf_load_ps_p(&xm1, (esp + 0x20u));
     /* 1741E6: shl eax, 4 */
     eax = lf_shl(&fl, eax, 0x4u, 0xFFFFFFFFu, 0x80000000u);
     /* 1741E9: movaps xmm0, xmmword ptr [eax + ecx] */
@@ -173,7 +173,7 @@ L_17422D: ;
     /* 174253: movaps xmm2, xmmword ptr [edi] */
     lf_load_ps(&xm2, (edi));
     /* 174256: movaps xmm1, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm1, (esp + 0x20u));
+    lf_load_ps_p(&xm1, (esp + 0x20u));
     /* 17425B: shl ecx, 4 */
     ecx = lf_shl(&fl, ecx, 0x4u, 0xFFFFFFFFu, 0x80000000u);
     /* 17425E: movaps xmm0, xmmword ptr [ecx + edx] */
@@ -243,7 +243,7 @@ L_17429A: ;
     /* 1742BF: movaps xmm2, xmmword ptr [edi] */
     lf_load_ps(&xm2, (edi));
     /* 1742C2: movaps xmm1, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm1, (esp + 0x20u));
+    lf_load_ps_p(&xm1, (esp + 0x20u));
     /* 1742C7: shl edx, 4 */
     edx = lf_shl(&fl, edx, 0x4u, 0xFFFFFFFFu, 0x80000000u);
     /* 1742CA: movaps xmm0, xmmword ptr [edx + eax] */
@@ -310,7 +310,7 @@ L_174306: ;
     /* 17432B: movaps xmm2, xmmword ptr [ecx] */
     lf_load_ps(&xm2, (ecx));
     /* 17432E: movaps xmm1, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm1, (esp + 0x20u));
+    lf_load_ps_p(&xm1, (esp + 0x20u));
     /* 174333: shl edx, 4 */
     edx = lf_shl(&fl, edx, 0x4u, 0xFFFFFFFFu, 0x80000000u);
     /* 174336: movaps xmm0, xmmword ptr [edx + eax] */

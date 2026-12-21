@@ -5,10 +5,12 @@
  * y valor c) en el buffer apuntado por D_0035FEE8; si se ha alcanzado el límite (+4), reserva
  * espacio llamando a fn_00351C80. Convención: argumentos en la pila (ret 12). */
 #include "decomp/decomp.h"
+void d3d_rec_relieve(uint32_t a, uint32_t b, uint32_t v);
 #include "decomp/protos.h"
 
 void fn_003558A0(uint32_t a, uint32_t b, uint32_t c)
 {
+    d3d_rec_relieve(a, b, c);      /* estado propio (d3d_propio.c) */
     uint32_t edi, ebx, p;
 
     edi = U32(0x0035FEE8, 0);

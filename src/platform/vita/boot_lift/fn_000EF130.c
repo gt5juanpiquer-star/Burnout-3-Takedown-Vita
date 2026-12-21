@@ -105,7 +105,7 @@ L_EF177: ;
     /* EF19D: mov eax, dword ptr [esi + 0xc] */
     eax = U32((esi + 0xCu), 0);
     /* EF1A0: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* EF1A5: movaps xmmword ptr [eax + 0x10], xmm0 */
     lf_store_ps((eax + 0x10u), &xm0);
     /* EF1A9: pop esi */
@@ -138,7 +138,7 @@ L_EF1B0: ;
     /* EF1D7: mov eax, dword ptr [esi + 0xc] */
     eax = U32((esi + 0xCu), 0);
     /* EF1DA: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* EF1DF: movaps xmmword ptr [eax + 0x10], xmm0 */
     lf_store_ps((eax + 0x10u), &xm0);
     /* EF1E3: pop esi */
@@ -202,14 +202,14 @@ L_EF254: ;
     /* EF257: movss dword ptr [esp + 0x2c], xmm0 */
     P_U32((esp + 0x2Cu), 0) = xm0.u[0];
     /* EF25D: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* EF262: movaps xmmword ptr [edx + 0x10], xmm0 */
     lf_store_ps((edx + 0x10u), &xm0);
 L_EF266: ;
     /* EF266: mov eax, dword ptr [esi + 0xc] */
     eax = U32((esi + 0xCu), 0);
     /* EF269: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* EF26E: movaps xmmword ptr [eax + 0x10], xmm0 */
     lf_store_ps((eax + 0x10u), &xm0);
     /* EF272: pop esi */

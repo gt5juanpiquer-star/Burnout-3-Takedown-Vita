@@ -1,7 +1,7 @@
 /* 0x00056EF0 — elevado automáticamente de 188 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 typedef uint32_t (*lfs_uint32_t_u_u_u)(uint32_t, uint32_t, uint32_t);
 extern void fn_001C6C80(void);
 typedef float (*lfs_float_u_u_u)(uint32_t, uint32_t, uint32_t);
@@ -100,11 +100,11 @@ L_56F38: ;
     /* 56F69: mulss xmm1, dword ptr [0x3a3110] */
     xm1.f[0] = xm1.f[0] * F32(0x003A3110u, 0);
     /* 56F71: movaps xmmword ptr [esp + 0x10], xmm3 */
-    lf_store_ps((esp + 0x10u), &xm3);
+    lf_store_ps_p((esp + 0x10u), &xm3);
     /* 56F76: movss dword ptr [esp + 0x1c], xmm1 */
     P_U32((esp + 0x1Cu), 0) = xm1.u[0];
     /* 56F7C: movaps xmm1, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm1, (esp + 0x10u));
+    lf_load_ps_p(&xm1, (esp + 0x10u));
     /* 56F81: movaps xmmword ptr [eax + 0x10], xmm1 */
     lf_store_ps((eax + 0x10u), &xm1);
     /* 56F85: jmp 0x56f99 */

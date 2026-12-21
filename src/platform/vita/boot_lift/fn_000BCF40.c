@@ -2,7 +2,7 @@
 /* NOMBRE: WorldMgr_Callback [shipa-2:community] */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_000114E0(void);
 extern void fn_000BE130(void);
 extern void fn_000F6CE0(void);
@@ -323,7 +323,7 @@ L_BD11C: ;
     /* BD11C: movaps xmm0, xmmword ptr [0x557d50] */
     lf_load_ps(&xm0, 0x00557D50u);
     /* BD123: movaps xmmword ptr [esp + 0x60], xmm0 */
-    lf_store_ps((esp + 0x60u), &xm0);
+    lf_store_ps_p((esp + 0x60u), &xm0);
 L_BD128: ;
     /* BD128: movsx ecx, byte ptr [edi - 1] */
     ecx = SX8(U8((edi + 0xFFFFFFFFu), 0));
@@ -393,7 +393,7 @@ L_BD175: ;
     /* BD19D: movaps xmm1, xmmword ptr [0x557d50] */
     lf_load_ps(&xm1, 0x00557D50u);
     /* BD1A4: movaps xmmword ptr [esp + 0x70], xmm1 */
-    lf_store_ps((esp + 0x70u), &xm1);
+    lf_store_ps_p((esp + 0x70u), &xm1);
     /* BD1A9: jmp 0xbd1ee */
     goto L_BD1EE;
 L_BD1AB: ;

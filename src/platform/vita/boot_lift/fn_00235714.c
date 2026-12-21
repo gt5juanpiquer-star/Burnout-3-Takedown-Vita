@@ -94,9 +94,9 @@ L_235714: ;
     P_U32((esp + 0x8u), 0) = (uint32_t)(edx);
     /* 235771: call 0x23da70 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edi; xb_ho_edi = edi; }
+    {  xb_ho_edi = edi; }
     eax = ((lfs_uint32_t_u_u_u)fn_0023DA70)(P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8));
-    { extern uint32_t xb_ho_edi; edi = xb_ho_edi; } /*HIDOUT*/
+    {  edi = xb_ho_edi; } /*HIDOUT*/
 L_235776: ;
     /* 235776: lea eax, [esi + ebp*8] */
     eax = (esi + ebp * 8);

@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — with FUN_00197F90 and FUN_0019A050 live, and src/burnout3_td_rules.c || * the type is FUN_00197F90's geometry, 0 glance / 1 rear / 2,3 the two */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 typedef uint32_t (*lfs_uint32_t_u_u)(uint32_t, uint32_t);
 extern void fn_00011640(void);
 extern void fn_000FF560(void);
@@ -91,7 +91,7 @@ L_198330: ;
     /* 19837D: lea eax, [esp + 0x20] */
     eax = (esp + 0x20u);
     /* 198381: movaps xmmword ptr [esp + 0x20], xmm1 */
-    lf_store_ps((esp + 0x20u), &xm1);
+    lf_store_ps_p((esp + 0x20u), &xm1);
     /* 198386: call 0xff560 */
     xb_pila_sp = esp - 16;
     { (void)((lfs_uint32_t_u_u)fn_000FF560)(eax, ecx); xm0.f[0] = xb_xm0_ret; }
@@ -147,7 +147,7 @@ L_1983B4: ;
     /* 1983DC: lea eax, [esp + 0x20] */
     eax = (esp + 0x20u);
     /* 1983E0: movaps xmmword ptr [esp + 0x20], xmm1 */
-    lf_store_ps((esp + 0x20u), &xm1);
+    lf_store_ps_p((esp + 0x20u), &xm1);
     /* 1983E5: call 0x11640 */
     xb_pila_sp = esp - 16;
     ((lfs_void_u)fn_00011640)(eax);
@@ -179,7 +179,7 @@ L_1983B4: ;
     /* 198411: movss dword ptr [edx], xmm0 */
     U32((edx), 0) = xm0.u[0];
     /* 198415: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* 19841A: movss xmm2, dword ptr [esp + 0x10] */
     xm2.u[0] = P_U32((esp + 0x10u), 0); xm2.u[1] = xm2.u[2] = xm2.u[3] = 0;
     /* 198420: mulps xmm0, xmm1 */

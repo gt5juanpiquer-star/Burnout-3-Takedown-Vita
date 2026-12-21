@@ -52,7 +52,7 @@ L_17FA10: ;
     /* 17FA2E: movss xmm0, dword ptr [0x3b1bb8] */
     xm0.u[0] = U32(0x003B1BB8u, 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 17FA36: movaps xmm1, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm1, (esp + 0x10u));
+    lf_load_ps_p(&xm1, (esp + 0x10u));
     /* 17FA3B: movss dword ptr [esp + 0xc], xmm0 */
     P_U32((esp + 0xCu), 0) = xm0.u[0];
     /* 17FA41: lea ecx, [esp + 0xc] */

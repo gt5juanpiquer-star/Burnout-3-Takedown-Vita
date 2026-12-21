@@ -514,9 +514,9 @@ L_1FAB1C: ;
     { uint32_t lf_v = esi; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 1FAB2C: call 0x1fa550 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ebx; xb_ho_ebx = ebx; }
+    {  xb_ho_ebx = ebx; }
     eax = ((lfs_uint32_t_u)fn_001FA550)(P_U32(esp, 0));
-    { extern uint32_t xb_ho_ebx; ebx = xb_ho_ebx; } /*HIDOUT*/
+    {  ebx = xb_ho_ebx; } /*HIDOUT*/
     /* 1FAB31: add esp, 0x10 */
     esp = lf_add(&fl, esp, 0x10u, 0xFFFFFFFFu, 0x80000000u);
     /* 1FAB34: test eax, eax */

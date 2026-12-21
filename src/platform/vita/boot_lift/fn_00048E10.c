@@ -2,9 +2,9 @@
 /* NOMBRE: (sin nombre) — ... tier-change flash FUN_00048C00 + sparks table 0x003FCB60 ... */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_ebx; /*HIDOUT*/
-extern uint32_t xb_ho_edi; /*HIDOUT*/
-extern uint32_t xb_ho_esi; /*HIDOUT*/
+ /*HIDOUT*/
+ /*HIDOUT*/
+ /*HIDOUT*/
 extern void fn_001C8580(void);
 typedef uint32_t (*lfs_uint32_t_u_u_u_u_u)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 
@@ -79,13 +79,13 @@ L_48E10: ;
     /* 48E4C: push ebx */
     { uint32_t lf_v = ebx; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 48E4D: movaps xmmword ptr [esp + 0x48], xmm0 */
-    lf_store_ps((esp + 0x48u), &xm0);
+    lf_store_ps_p((esp + 0x48u), &xm0);
     /* 48E52: movss xmm0, dword ptr [eax + 8] */
     xm0.u[0] = U32((eax + 0x8u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 48E57: mulss xmm0, dword ptr [0x3b1af0] */
     xm0.f[0] = xm0.f[0] * F32(0x003B1AF0u, 0);
     /* 48E5F: movaps xmmword ptr [esp + 0x38], xmm1 */
-    lf_store_ps((esp + 0x38u), &xm1);
+    lf_store_ps_p((esp + 0x38u), &xm1);
     /* 48E64: movss xmm1, dword ptr [0x3b1dc8] */
     xm1.u[0] = U32(0x003B1DC8u, 0); xm1.u[1] = xm1.u[2] = xm1.u[3] = 0;
     /* 48E6C: push esi */
@@ -993,7 +993,7 @@ L_49479: ;
     xm0.f[3] = xm0.f[3] + lf_s.f[3];
     }
     /* 497EA: movaps xmmword ptr [esp + 0x1c0], xmm0 */
-    lf_store_ps((esp + 0x1C0u), &xm0);
+    lf_store_ps_p((esp + 0x1C0u), &xm0);
     /* 497F2: mov edx, dword ptr [esp + 0x1c0] */
     edx = P_U32((esp + 0x1C0u), 0);
     /* 497F9: mov eax, dword ptr [esp + 0x1c4] */
@@ -1014,9 +1014,9 @@ L_49479: ;
     goto L_49839;
 L_4982C: ;
     /* 4982C: movaps xmm0, xmmword ptr [esp + 0x50] */
-    lf_load_ps(&xm0, (esp + 0x50u));
+    lf_load_ps_p(&xm0, (esp + 0x50u));
     /* 49831: movaps xmmword ptr [esp + 0x190], xmm0 */
-    lf_store_ps((esp + 0x190u), &xm0);
+    lf_store_ps_p((esp + 0x190u), &xm0);
 L_49839: ;
     /* 49839: movss xmm0, dword ptr [esp + 0x4c] */
     xm0.u[0] = P_U32((esp + 0x4Cu), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;

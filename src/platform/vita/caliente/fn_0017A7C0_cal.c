@@ -1,3 +1,4 @@
+extern int xk_bandera(const char *); extern int xk_bandera_consumir(const char *);
 /* 0x0017A7C0 — elevado automáticamente de 1339 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 /* NOMBRE: (sin nombre) — ## 4. The level — `FUN_0017A480`'s tail [C] || * **Drain/stop** (`FUN_0017A480` head, EAX=racecar, ECX=record): while */
 #include "decomp/decomp.h"
@@ -176,7 +177,7 @@ extern void boot_log(const char *, ...);
 static int cmp_on_(void) { static int v = -1; if (v < 0) v = getenv("B3_CMPNAT") != 0; return v; }
 #else
 #include <psp2/io/stat.h>
-static int cmp_on_(void) { static int v; static unsigned c; if ((c++ & 0xFFFu) == 0) { SceIoStat s; v = sceIoGetstat("ux0:data/burnout3/comparar_nat.on", &s) >= 0; } return v; }
+static int cmp_on_(void) { static int v; static unsigned c; if ((c++ & 0xFFFu) == 0) { v = xk_bandera("ux0:data/burnout3/comparar_nat.on"); } return v; }
 #endif
 uint32_t fn_0017A7C0(uint32_t eax, uint32_t ecx, uint32_t edi, uint32_t a_s0, uint32_t a_s1, uint32_t a_s2, uint32_t a_s3, uint32_t a_s4, uint32_t a_s5)
 {

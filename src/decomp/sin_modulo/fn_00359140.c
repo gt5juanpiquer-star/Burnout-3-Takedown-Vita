@@ -11,6 +11,8 @@
  *    (0x3005C0/0x300600/0x300640).
  * Deja el cursor en ctx+0. 28-nov: 6 % del hilo principal en carrera (con sus hojas 352C10/352D10). */
 #include "decomp/decomp.h"
+void d3d_rec_matriz(uint32_t cab, uint32_t m);
+void d3d_rec_copia(uint32_t cab, uint32_t src, uint32_t n);
 #include "decomp/protos.h"
 uint32_t fn_00352C10(uint32_t d, uint32_t a, uint32_t b);
 uint32_t fn_00352D10(uint32_t eax, uint32_t edx, uint32_t a_s0);
@@ -34,32 +36,34 @@ void fn_00359140(uint32_t fl, uint32_t ctx)
     p = U32(ctx, 0);
     if (p >= U32(ctx, 4)) p = reservar_();
     fn_00352C10(A, ctx + 0xDE0, ctx + 0xC60);
-    fn_00352030(p, A, 0x00400480u); p += 0x44;
+    fn_00352030(p, A, 0x00400480u); d3d_rec_matriz(0x00400480u, A); p += 0x44;
     if (U32(ctx, 0x950) || U32(0x00360090u, 0)) {
         fn_00352D10(A, B, U32(0x00360130u, 0) == 0);
         U32(p, 0) = 0x00300580u;
         { int k_; for (k_ = 0; k_ < 12; k_++) U32(p, 4 + 4 * k_) = U32(B, 4 * k_); }
+        d3d_rec_copia(0x00300580u, B, 12);
         p += 0x34;
     }
     if (!U32(0x0036011Cu, 0)) {
         fn_00352C10(C, A, ctx + 0x980);
-        fn_00352030(p, C, 0x00400680u);
+        fn_00352030(p, C, 0x00400680u); d3d_rec_matriz(0x00400680u, C);
         U32(ctx, 0) = p + 0x44;
         xb_local_fin(sp0);
         return;
     }
-    fn_00352030(p, ctx + 0x980, 0x00400680u);
+    fn_00352030(p, ctx + 0x980, 0x00400680u); d3d_rec_matriz(0x00400680u, ctx + 0x980);
     p += 0x44;
     U32(ctx, 0) = p;
     if (p >= U32(ctx, 4)) p = reservar_();
     for (e = 0x004004C0u; e < 0x00400580u; e += 0x40) {
         fn_00352C10(C, ctx + e - 0x003FF6A0u, ctx + 0xC60);
-        fn_00352030(p, C, e);
+        fn_00352030(p, C, e); d3d_rec_matriz(e, C);
         p += 0x44;
         if (U32(ctx, 0x950) || U32(0x00360090u, 0)) {
             fn_00352D10(C, B, U32(0x00360130u, 0) == 0);
             U32(p, 0) = e + 0xFFF00100u;
             { int k_; for (k_ = 0; k_ < 12; k_++) U32(p, 4 + 4 * k_) = U32(B, 4 * k_); }
+            d3d_rec_copia(e + 0xFFF00100u, B, 12);
             p += 0x34;
         }
     }

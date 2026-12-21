@@ -91,13 +91,13 @@ L_163BD3: ;
     /* 163BFD: addss xmm2, xmm5 */
     xm2.f[0] = xm2.f[0] + xm5.f[0];
     /* 163C01: movaps xmmword ptr [esp + 0x10], xmm2 */
-    lf_store_ps((esp + 0x10u), &xm2);
+    lf_store_ps_p((esp + 0x10u), &xm2);
     /* 163C06: sqrtss xmm2, xmm2 */
     xm2.f[0] = sse_sqrt(xm2.f[0]);
     /* 163C0A: movss dword ptr [esp + 0x10], xmm2 */
     P_U32((esp + 0x10u), 0) = xm2.u[0];
     /* 163C10: movaps xmm2, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm2, (esp + 0x10u));
+    lf_load_ps_p(&xm2, (esp + 0x10u));
     /* 163C15: mov edx, 0x38364c */
     edx = 0x38364Cu;
     /* 163C1A: movss xmm3, dword ptr [edx] */
@@ -128,13 +128,13 @@ L_163BD3: ;
     /* 163C41: addss xmm2, xmm6 */
     xm2.f[0] = xm2.f[0] + xm6.f[0];
     /* 163C45: movaps xmmword ptr [esp + 0x10], xmm2 */
-    lf_store_ps((esp + 0x10u), &xm2);
+    lf_store_ps_p((esp + 0x10u), &xm2);
     /* 163C4A: sqrtss xmm2, xmm2 */
     xm2.f[0] = sse_sqrt(xm2.f[0]);
     /* 163C4E: movss dword ptr [esp + 0x10], xmm2 */
     P_U32((esp + 0x10u), 0) = xm2.u[0];
     /* 163C54: movaps xmm2, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm2, (esp + 0x10u));
+    lf_load_ps_p(&xm2, (esp + 0x10u));
     /* 163C59: divss xmm3, xmm2 */
     xm3.f[0] = xm3.f[0] / xm2.f[0];
     /* 163C5D: movaps xmm2, xmm3 */
@@ -184,13 +184,13 @@ L_163BD3: ;
     /* 163C92: addss xmm0, xmm3 */
     xm0.f[0] = xm0.f[0] + xm3.f[0];
     /* 163C96: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* 163C9B: sqrtss xmm0, xmm0 */
     xm0.f[0] = sse_sqrt(xm0.f[0]);
     /* 163C9F: movss dword ptr [esp + 0x10], xmm0 */
     P_U32((esp + 0x10u), 0) = xm0.u[0];
     /* 163CA5: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* 163CAA: movaps xmm2, xmm0 */
     xm2 = xm0;
     /* 163CAD: movss xmm0, dword ptr [edx] */

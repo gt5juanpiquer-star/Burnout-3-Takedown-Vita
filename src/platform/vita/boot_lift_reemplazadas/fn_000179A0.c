@@ -3,7 +3,7 @@
 /* NOMBRE: ResourceSlot_CheckScrollUp [shipa-2:community] */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_ecx; /*HIDOUT*/
+ /*HIDOUT*/
 extern void fn_00017CC0(void);
 typedef void (*lfs_void_u_u_u)(uint32_t, uint32_t, uint32_t);
 

@@ -2,6 +2,7 @@
 /* 0x0034E550 — elevado automáticamente de 745 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include <string.h>
 #include "decomp/decomp.h"
+void d3d_rec_tijera(uint32_t n, uint32_t excl, uint32_t rc);
 #include "decomp/lift.h"
 extern void fn_00351C80(void);
 extern void fn_00352150(void);
@@ -14,6 +15,7 @@ int xk_d3d_nat_fn(uint32_t a);
 uint32_t fn_0034E550_nat(uint32_t a_s0, uint32_t a_s1, uint32_t a_s2);
 uint32_t fn_0034E550(uint32_t a_s0, uint32_t a_s1, uint32_t a_s2)
 {
+    d3d_rec_tijera(a_s0, a_s1, a_s2);      /* estado propio (d3d_propio.c) */
     /* D3DNAT */ if (__builtin_expect(xk_d3d_nat_fn(0x0034E550U), 0)) return fn_0034E550_nat(a_s0, a_s1, a_s2);
     XB_COV(8449);
     uint32_t sp0 = xb_pila_sp;

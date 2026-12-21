@@ -1,7 +1,7 @@
 /* 0x000CB0A0 — elevado automáticamente de 141 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_000C9C10(void);
 /* s3 es float en la pila x86 y en S0 bajo AAPCS-VFP. */
 typedef uint32_t (*lfs_ticker_float)(uint32_t, uint32_t, uint32_t, uint32_t, float);

@@ -1,5 +1,13 @@
 /* 0x0034D290 — elevado automáticamente de 361 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
+extern uint32_t d3d_r[0x800];
+#ifndef D3R_SUCIO
+extern uint8_t d3d_r_sucio[256]; extern uint32_t d3d_r_algo;
+extern uint8_t d3d_r_lista[256]; extern uint32_t d3d_r_nl;
+static inline void d3r_sucio_(uint32_t b) { b &= 255u; if (!d3d_r_sucio[b]) { d3d_r_sucio[b] = 1u; d3d_r_lista[d3d_r_nl++ & 255u] = (uint8_t)b; } d3d_r_algo++; }
+#define D3R_SUCIO(i) d3r_sucio_((uint32_t)(i) >> 3)      /* (14-dic) bloque de 8 registros escrito (nativo.c nat_pr_tomar) */
+#endif
+
 #include "decomp/lift.h"
 extern void fn_0034CBA0(void);
 extern void fn_00351C80(void);
@@ -7,7 +15,7 @@ typedef uint32_t (*lfs_uint32_t_u)(uint32_t);
 typedef uint32_t (*lfs_uint32_t_u_u)(uint32_t, uint32_t);
 typedef void (*lfs_void_u)(uint32_t);
 
-uint32_t fn_0034D290(uint32_t ebx, uint32_t a_s0)
+static uint32_t fn_0034D290_cuerpo(uint32_t ebx, uint32_t a_s0)
 {
     XB_COV(8431);
     uint32_t sp0 = xb_pila_sp;
@@ -145,20 +153,24 @@ L_34D330: ;
     U32((eax), 0) = (uint32_t)(0x40210u);
     /* 34D33B: mov dword ptr [eax + 4], ecx */
     U32((eax + 0x4u), 0) = (uint32_t)(ecx);
+    d3d_r[0x84u] = (uint32_t)(ecx); D3R_SUCIO(0x84u); /* d3d_r: estado propio */
     /* 34D33E: mov dword ptr [eax + 8], 0x40210 */
     U32((eax + 0x8u), 0) = (uint32_t)(0x40210u);
     /* 34D345: mov dword ptr [eax + 0xc], ecx */
     U32((eax + 0xCu), 0) = (uint32_t)(ecx);
+    d3d_r[0x84u] = (uint32_t)(ecx); D3R_SUCIO(0x84u); /* d3d_r: estado propio */
     /* 34D348: jne 0x34d363 */
     if (CC_NE(fl)) goto L_34D363;
     /* 34D34A: mov dword ptr [eax + 0x10], 0x4030c */
     U32((eax + 0x10u), 0) = (uint32_t)(0x4030Cu);
     /* 34D351: mov dword ptr [eax + 0x14], esi */
     U32((eax + 0x14u), 0) = (uint32_t)(esi);
+    d3d_r[0xC3u] = (uint32_t)(esi); D3R_SUCIO(0xC3u); /* d3d_r: estado propio */
     /* 34D354: mov dword ptr [eax + 0x18], 0x4032c */
     U32((eax + 0x18u), 0) = (uint32_t)(0x4032Cu);
     /* 34D35B: mov dword ptr [eax + 0x1c], esi */
     U32((eax + 0x1Cu), 0) = (uint32_t)(esi);
+    d3d_r[0xCBu] = (uint32_t)(esi); D3R_SUCIO(0xCBu); /* d3d_r: estado propio */
     /* 34D35E: add eax, 0x20 */
     eax = lf_add(&fl, eax, 0x20u, 0xFFFFFFFFu, 0x80000000u);
     /* 34D361: jmp 0x34d3cc */
@@ -219,6 +231,7 @@ L_34D388: ;
     U32((eax + 0xFFFFFFF8u), 0) = (uint32_t)(0x4032Cu);
     /* 34D3C9: mov dword ptr [eax - 4], ecx */
     U32((eax + 0xFFFFFFFCu), 0) = (uint32_t)(ecx);
+    d3d_r[0xCBu] = (uint32_t)(ecx); D3R_SUCIO(0xCBu); /* d3d_r: estado propio */
 L_34D3CC: ;
     /* 34D3CC: mov ecx, dword ptr [edi + 8] */
     ecx = U32((edi + 0x8u), 0);
@@ -255,4 +268,13 @@ Lret:
     xb_local_fin(sp0);
     (void)esp;
     return eax;
+}
+
+/* (11-dic) estado propio al salir (d3d_propio.c) */
+void d3d_rec_destino(int rapida);
+uint32_t fn_0034D290(uint32_t ebx, uint32_t a_s0)
+{
+    uint32_t r_ = fn_0034D290_cuerpo(ebx, a_s0);
+    d3d_rec_destino(1);
+    return r_;
 }

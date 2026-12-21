@@ -465,7 +465,7 @@ L_123692: ;
     xm2.f[2] = xm2.f[2] * xm0.f[2];
     xm2.f[3] = xm2.f[3] * xm0.f[3];
     /* 1236FB: movaps xmmword ptr [esp + 0x50], xmm2 */
-    lf_store_ps((esp + 0x50u), &xm2);
+    lf_store_ps_p((esp + 0x50u), &xm2);
     /* 123700: movss xmm0, dword ptr [esp + 0x50] */
     xm0.u[0] = P_U32((esp + 0x50u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 123706: movss dword ptr [edi + 0xb0], xmm0 */
@@ -501,9 +501,9 @@ L_123746: ;
     esi = edi;
     /* 12375B: call 0x1260f0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edi; xb_ho_edi = edi; }
+    {  xb_ho_edi = edi; }
     eax = ((lfs_uint32_t_u_u)fn_001260F0)(esi, P_U32(esp, 0));
-    { extern uint32_t xb_ho_edi; edi = xb_ho_edi; } /*HIDOUT*/
+    {  edi = xb_ho_edi; } /*HIDOUT*/
     esp += 4;
     /* 123760: test al, al */
     (void)lf_logic(&fl, LO8(eax) & LO8(eax), 0xFFu, 0x80u);
@@ -551,7 +551,7 @@ L_123772: ;
     xm4.f[2] = xm4.f[2] * xm0.f[2];
     xm4.f[3] = xm4.f[3] * xm0.f[3];
     /* 1237B9: movaps xmmword ptr [esp + 0x60], xmm4 */
-    lf_store_ps((esp + 0x60u), &xm4);
+    lf_store_ps_p((esp + 0x60u), &xm4);
     /* 1237BE: movss xmm0, dword ptr [esp + 0x60] */
     xm0.u[0] = P_U32((esp + 0x60u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 1237C4: movss dword ptr [edi + 0xb0], xmm0 */

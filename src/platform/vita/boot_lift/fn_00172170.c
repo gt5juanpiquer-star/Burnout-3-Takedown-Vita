@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — * `racecar+0x23C0` = `AI+0x9C0` — written by **`FUN_00171E30`** || FUN_00171E30 -> AI+0x9C0 target steering angle */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_00011640(void);
 typedef void (*lfs_void_u)(uint32_t);
 
@@ -122,9 +122,9 @@ L_1721D9: ;
     /* 17220D: mov dword ptr [esp + 0x2c], edx */
     P_U32((esp + 0x2Cu), 0) = (uint32_t)(edx);
     /* 172211: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* 172216: movaps xmmword ptr [esp + 0x30], xmm5 */
-    lf_store_ps((esp + 0x30u), &xm5);
+    lf_store_ps_p((esp + 0x30u), &xm5);
     /* 17221B: je 0x172220 */
     if (CC_E(fl)) goto L_172220;
     /* 17221D: addps xmm0, xmm5 */
@@ -134,7 +134,7 @@ L_1721D9: ;
     xm0.f[3] = xm0.f[3] + xm5.f[3];
 L_172220: ;
     /* 172220: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* 172225: mulps xmm0, xmm0 */
     xm0.f[0] = xm0.f[0] * xm0.f[0];
     xm0.f[1] = xm0.f[1] * xm0.f[1];
@@ -173,9 +173,9 @@ L_17225A: ;
     xb_pila_sp = esp - 16;
     ((lfs_void_u)fn_00011640)(eax);
     /* 172263: movaps xmm4, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm4, (esp + 0x20u));
+    lf_load_ps_p(&xm4, (esp + 0x20u));
     /* 172268: movaps xmm5, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm5, (esp + 0x30u));
+    lf_load_ps_p(&xm5, (esp + 0x30u));
 L_17226D: ;
     /* 17226D: movaps xmm0, xmmword ptr [esi + 0x7b0] */
     lf_load_ps(&xm0, (esi + 0x7B0u));
@@ -386,14 +386,14 @@ L_1723BA: ;
     /* 1723DF: lea eax, [esp + 0x20] */
     eax = (esp + 0x20u);
     /* 1723E3: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* 1723E8: call 0x11640 */
     xb_pila_sp = esp - 16;
     ((lfs_void_u)fn_00011640)(eax);
     /* 1723ED: movaps xmm1, xmmword ptr [esi + 0x7b0] */
     lf_load_ps(&xm1, (esi + 0x7B0u));
     /* 1723F4: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* 1723F9: xorps xmm4, xmm4 */
     xm4.u[0] = xm4.u[0] ^ xm4.u[0];
     xm4.u[1] = xm4.u[1] ^ xm4.u[1];
@@ -656,7 +656,7 @@ L_1725B6: ;
     /* 172614: mov dword ptr [esp + 0x2c], ecx */
     P_U32((esp + 0x2Cu), 0) = (uint32_t)(ecx);
     /* 172618: movaps xmm2, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm2, (esp + 0x20u));
+    lf_load_ps_p(&xm2, (esp + 0x20u));
     /* 17261D: shufps xmm0, xmm0, 0 */
     lf_shufps(&xm0, &xm0, 0x0);
     /* 172621: mulps xmm2, xmm0 */
@@ -672,12 +672,12 @@ L_1725B6: ;
     /* 172627: lea eax, [esp + 0x20] */
     eax = (esp + 0x20u);
     /* 17262B: movaps xmmword ptr [esp + 0x20], xmm2 */
-    lf_store_ps((esp + 0x20u), &xm2);
+    lf_store_ps_p((esp + 0x20u), &xm2);
     /* 172630: call 0x11640 */
     xb_pila_sp = esp - 16;
     ((lfs_void_u)fn_00011640)(eax);
     /* 172635: movaps xmm1, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm1, (esp + 0x20u));
+    lf_load_ps_p(&xm1, (esp + 0x20u));
     /* 17263A: movaps xmm0, xmmword ptr [esi + 0x7b0] */
     lf_load_ps(&xm0, (esi + 0x7B0u));
     /* 172641: mulps xmm0, xmm1 */

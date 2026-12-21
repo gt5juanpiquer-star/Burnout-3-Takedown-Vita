@@ -73,14 +73,14 @@ L_1170B0: ;
     /* 1170F4: movss dword ptr [esp + 0x20], xmm0 */
     P_U32((esp + 0x20u), 0) = xm0.u[0];
     /* 1170FA: movaps xmm0, xmmword ptr [esp + 0x14] */
-    lf_load_ps(&xm0, (esp + 0x14u));
+    lf_load_ps_p(&xm0, (esp + 0x14u));
     /* 1170FF: push 0x739b78 */
     esp -= 4;
     P_U32(esp, 0) = 0x739B78u;
     /* 117104: mov dword ptr [0x4a2164], 0 */
     U32(0x004A2164u, 0) = (uint32_t)(0x0u);
     /* 11710E: movaps xmmword ptr [esp + 0x28], xmm0 */
-    lf_store_ps((esp + 0x28u), &xm0);
+    lf_store_ps_p((esp + 0x28u), &xm0);
     /* 117113: call 0x1ad840 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u)fn_001AD840)(P_U32(esp, 0), P_U32(esp, 4));

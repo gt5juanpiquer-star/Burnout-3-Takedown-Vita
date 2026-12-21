@@ -230,7 +230,7 @@ L_A3043: ;
     /* A3081: movss dword ptr [esp + 0x1c], xmm0 */
     P_U32((esp + 0x1Cu), 0) = xm0.u[0];
     /* A3087: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* A308C: mov dword ptr [ecx + 0x1a0], edx */
     U32((ecx + 0x1A0u), 0) = (uint32_t)(edx);
     /* A3092: mov dword ptr [ecx + 0x1a4], edx */

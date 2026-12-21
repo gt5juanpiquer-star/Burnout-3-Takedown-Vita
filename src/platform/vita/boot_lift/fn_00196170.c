@@ -46,7 +46,7 @@ L_196170: ;
     xm1.f[2] = xm1.f[2] - xm0.f[2];
     xm1.f[3] = xm1.f[3] - xm0.f[3];
     /* 19618D: movaps xmmword ptr [esp + 0x40], xmm1 */
-    lf_store_ps((esp + 0x40u), &xm1);
+    lf_store_ps_p((esp + 0x40u), &xm1);
     /* 196192: movss xmm0, dword ptr [esp + 0x44] */
     xm0.u[0] = P_U32((esp + 0x44u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 196198: comiss xmm0, dword ptr [0x3b1a50] */

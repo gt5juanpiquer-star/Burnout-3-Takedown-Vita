@@ -66,7 +66,7 @@ L_BDAD0: ;
     /* BDB2C: movaps xmm0, xmmword ptr [esp] */
     lf_load_ps(&xm0, (esp));
     /* BDB30: movaps xmm1, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm1, (esp + 0x10u));
+    lf_load_ps_p(&xm1, (esp + 0x10u));
     /* BDB35: jne 0xbdb92 */
     if (CC_NE(fl)) goto L_BDB92;
     /* BDB37: mov eax, dword ptr [edx + 0x238] */

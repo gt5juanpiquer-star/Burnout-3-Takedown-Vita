@@ -1,7 +1,7 @@
 /* 0x001B3240 — elevado automáticamente de 68 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_edi; /*HIDOUT*/
+ /*HIDOUT*/
 
 uint32_t fn_001B3240(uint32_t eax, uint32_t ecx, uint32_t a_s0)
 {

@@ -91,9 +91,9 @@ L_77748: ;
     U32(0x00557E24u, 0) = (uint32_t)(0x2u);
     /* 7776F: call 0x15560 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ebx; xb_ho_ebx = ebx; }
+    {  xb_ho_ebx = ebx; }
     eax = ((lfs_uint32_t_u)fn_00015560)(edi);
-    { extern uint32_t xb_ho_ebx; ebx = xb_ho_ebx; } /*HIDOUT*/
+    {  ebx = xb_ho_ebx; } /*HIDOUT*/
     /* 77774: mov eax, dword ptr [0x4d56ec] */
     eax = U32(0x004D56ECu, 0);
     /* 77779: mov ecx, dword ptr [eax + 0xc] */

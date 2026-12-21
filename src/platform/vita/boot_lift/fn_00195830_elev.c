@@ -256,7 +256,7 @@ L_19594B: ;
     /* 1959A5: lea eax, [esp + 0x30] */
     eax = (esp + 0x30u);
     /* 1959A9: movaps xmmword ptr [esp + 0x30], xmm1 */
-    lf_store_ps((esp + 0x30u), &xm1);
+    lf_store_ps_p((esp + 0x30u), &xm1);
     /* 1959AE: call 0x13cd0 */
     xb_pila_sp = esp - 16;
     xm0.f[0] = ((lfs_float_u)fn_00013CD0)(eax);
@@ -402,13 +402,13 @@ L_195A40: ;
     /* 195AD9: addss xmm0, xmm3 */
     xm0.f[0] = xm0.f[0] + xm3.f[0];
     /* 195ADD: movaps xmmword ptr [esp + 0x30], xmm0 */
-    lf_store_ps((esp + 0x30u), &xm0);
+    lf_store_ps_p((esp + 0x30u), &xm0);
     /* 195AE2: sqrtss xmm0, xmm0 */
     xm0.f[0] = sse_sqrt(xm0.f[0]);
     /* 195AE6: movss dword ptr [esp + 0x30], xmm0 */
     P_U32((esp + 0x30u), 0) = xm0.u[0];
     /* 195AEC: movaps xmm0, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm0, (esp + 0x30u));
+    lf_load_ps_p(&xm0, (esp + 0x30u));
     /* 195AF1: lea edx, [esp + 0x10] */
     edx = (esp + 0x10u);
     /* 195AF5: movss dword ptr [edx], xmm0 */

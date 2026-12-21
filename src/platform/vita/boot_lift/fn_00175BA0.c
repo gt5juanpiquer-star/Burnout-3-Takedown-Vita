@@ -1,7 +1,7 @@
 /* 0x00175BA0 — elevado automáticamente de 206 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_00011640(void);
 extern void fn_00174A80(void);
 typedef uint32_t (*lfs_uint32_t_u_u_u)(uint32_t, uint32_t, uint32_t);
@@ -93,7 +93,7 @@ L_175BCD: ;
     /* 175BF9: movaps xmm2, xmmword ptr [eax] */
     lf_load_ps(&xm2, (eax));
     /* 175BFC: movaps xmm1, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm1, (esp + 0x10u));
+    lf_load_ps_p(&xm1, (esp + 0x10u));
     /* 175C01: shl ecx, 4 */
     ecx = lf_shl(&fl, ecx, 0x4u, 0xFFFFFFFFu, 0x80000000u);
     /* 175C04: movaps xmm0, xmmword ptr [ecx + edx] */

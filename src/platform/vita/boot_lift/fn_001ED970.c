@@ -194,13 +194,13 @@ L_1EDA5E: ;
     xm0 = xm1;
 L_1EDA66: ;
     /* 1EDA66: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* 1EDA6B: sqrtss xmm0, xmm0 */
     xm0.f[0] = sse_sqrt(xm0.f[0]);
     /* 1EDA6F: movss dword ptr [esp + 0x10], xmm0 */
     P_U32((esp + 0x10u), 0) = xm0.u[0];
     /* 1EDA75: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* 1EDA7A: lea eax, [esp + 0xc] */
     eax = (esp + 0xCu);
     /* 1EDA7E: movss dword ptr [eax], xmm0 */

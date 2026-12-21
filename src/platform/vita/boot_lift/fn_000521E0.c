@@ -236,7 +236,7 @@ L_522D0: ;
     xm0.f[3] = xm0.f[3] + lf_s.f[3];
     }
     /* 5233A: movaps xmmword ptr [esp + 0x30], xmm0 */
-    lf_store_ps((esp + 0x30u), &xm0);
+    lf_store_ps_p((esp + 0x30u), &xm0);
     /* 5233F: mov ecx, dword ptr [esp + 0x34] */
     ecx = P_U32((esp + 0x34u), 0);
     /* 52343: mov eax, dword ptr [esp + 0x30] */

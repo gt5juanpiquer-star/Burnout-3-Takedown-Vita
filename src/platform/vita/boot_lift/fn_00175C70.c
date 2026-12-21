@@ -1,8 +1,8 @@
 /* 0x00175C70 — elevado automáticamente de 196 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_ecx; /*HIDOUT*/
-extern float xb_xm0_ret;
+ /*HIDOUT*/
+
 extern void fn_00011640(void);
 extern void fn_00174C10(void);
 typedef float (*lfs_float_u_u)(uint32_t, uint32_t);
@@ -79,9 +79,9 @@ L_175C70: ;
     /* 175CB1: lea eax, [esp + 0x10] */
     eax = (esp + 0x10u);
     /* 175CB5: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* 175CBA: movaps xmmword ptr [esp + 0x10], xmm1 */
-    lf_store_ps((esp + 0x10u), &xm1);
+    lf_store_ps_p((esp + 0x10u), &xm1);
     /* 175CBF: call 0x11640 */
     xb_pila_sp = esp - 16;
     ((lfs_void_u)fn_00011640)(eax);
@@ -90,14 +90,14 @@ L_175C70: ;
     /* 175CC7: movaps xmm0, xmmword ptr [edx] */
     lf_load_ps(&xm0, (edx));
     /* 175CCA: subps xmm0, xmmword ptr [esp + 0x20] */
-    { XMM lf_s; lf_load_ps(&lf_s, (esp + 0x20u));
+    { XMM lf_s; lf_load_ps_p(&lf_s, (esp + 0x20u));
     xm0.f[0] = xm0.f[0] - lf_s.f[0];
     xm0.f[1] = xm0.f[1] - lf_s.f[1];
     xm0.f[2] = xm0.f[2] - lf_s.f[2];
     xm0.f[3] = xm0.f[3] - lf_s.f[3];
     }
     /* 175CCF: movaps xmm1, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm1, (esp + 0x10u));
+    lf_load_ps_p(&xm1, (esp + 0x10u));
     /* 175CD4: movss xmm4, dword ptr [ebp + 0xc] */
     xm4.u[0] = U32((ebp + 0xCu), 0); xm4.u[1] = xm4.u[2] = xm4.u[3] = 0;
     /* 175CD9: mulps xmm0, xmm1 */

@@ -1,7 +1,7 @@
 /* 0x000581A0 — elevado automáticamente de 933 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_000342F0(void);
 extern void fn_000585B0(void);
 extern void fn_0005AB20(void);
@@ -209,14 +209,14 @@ L_5826E: ;
     esp -= 4;
     P_U32(esp, 0) = 0x3FA00000u;
     /* 5829A: movaps xmmword ptr [esp + 0x3c], xmm0 */
-    lf_store_ps((esp + 0x3Cu), &xm0);
+    lf_store_ps_p((esp + 0x3Cu), &xm0);
     /* 5829F: movaps xmm0, xmmword ptr [0x54fde0] */
     lf_load_ps(&xm0, 0x0054FDE0u);
     /* 582A6: push 0x41e00000 */
     esp -= 4;
     P_U32(esp, 0) = 0x41E00000u;
     /* 582AB: movaps xmmword ptr [esp + 0x30], xmm0 */
-    lf_store_ps((esp + 0x30u), &xm0);
+    lf_store_ps_p((esp + 0x30u), &xm0);
     /* 582B0: movss xmm0, dword ptr [0x3b1a44] */
     xm0.u[0] = U32(0x003B1A44u, 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 582B8: lea eax, [esp + 0x30] */

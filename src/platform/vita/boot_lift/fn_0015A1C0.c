@@ -1,7 +1,7 @@
 /* 0x0015A1C0 — elevado automáticamente de 424 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_00013D60(void);
 extern void fn_00159FD0(void);
 extern void fn_0015A370(void);
@@ -240,7 +240,7 @@ L_15A339: ;
     /* 15A339: movaps xmm0, xmmword ptr [eax] */
     lf_load_ps(&xm0, (eax));
     /* 15A33C: movaps xmmword ptr [esp + 0x14], xmm0 */
-    lf_store_ps((esp + 0x14u), &xm0);
+    lf_store_ps_p((esp + 0x14u), &xm0);
     /* 15A341: movss xmm0, dword ptr [edi + 0xa4] */
     xm0.u[0] = U32((edi + 0xA4u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 15A349: addss xmm0, dword ptr [esp + 0x18] */

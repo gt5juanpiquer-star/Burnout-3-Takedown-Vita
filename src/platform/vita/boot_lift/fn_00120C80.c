@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — [0x0039B3E8]` (>100°) -> `FUN_00120880`; and on the kingpin branch */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_00120C80(uint32_t eax, uint32_t ecx)
 {

@@ -1,7 +1,7 @@
 /* 0x0003C4B0 — elevado automáticamente de 238 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_ecx; /*HIDOUT*/
+ /*HIDOUT*/
 extern void fn_001DAF60(void);
 extern void fn_001DAF90(void);
 typedef uint32_t (*lfs_uint32_t_u)(uint32_t);

@@ -2,8 +2,8 @@
 /* NOMBRE: (sin nombre) — `FUN_001891F0` rebuilds a 64×32 RT per frame (CreateTexture @0x001A9FFD → || | The LUT is regenerated per frame by `FUN_001891F0` from the 32×32 `gradients` source (pass 1 = a stretched column, pass 2 = a sun-glow band, pass 3 = a second co */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_edi; /*HIDOUT*/
-extern float xb_xm0_ret;
+ /*HIDOUT*/
+
 extern void fn_00032A20(void);
 extern void fn_00189A00(void);
 extern void fn_001C6D80(void);

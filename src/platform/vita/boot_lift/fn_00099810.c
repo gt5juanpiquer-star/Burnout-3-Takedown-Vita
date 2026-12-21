@@ -2,7 +2,7 @@
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
 
-void fn_00099810(uint32_t eax)
+uint32_t fn_00099810(uint32_t eax)
 {
     XB_COV(2256);
     uint32_t sp0 = xb_pila_sp;
@@ -149,5 +149,5 @@ L_998D8: ;
 Lret:
     xb_local_fin(sp0);
     (void)esp;
-    return;
+    return eax;      /* (21-dic) el x86 deja un valor en EAX que los llamadores leen */
 }

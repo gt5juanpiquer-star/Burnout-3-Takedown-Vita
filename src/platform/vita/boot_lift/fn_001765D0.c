@@ -309,7 +309,7 @@ L_176765: ;
     xm0.f[2] = xm0.f[2] + xm1.f[2];
     xm0.f[3] = xm0.f[3] + xm1.f[3];
     /* 1767B5: movaps xmmword ptr [esp + 0x30], xmm0 */
-    lf_store_ps((esp + 0x30u), &xm0);
+    lf_store_ps_p((esp + 0x30u), &xm0);
     /* 1767BA: movss xmm0, dword ptr [0x3b1af0] */
     xm0.u[0] = U32(0x003B1AF0u, 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 1767C2: lea eax, [esp + 0x40] */
@@ -320,7 +320,7 @@ L_176765: ;
     xb_pila_sp = esp - 16;
     ((lfs_void_u_u_f)fn_000115C0)(eax, ecx, xm0.f[0]);
     /* 1767CF: movaps xmm0, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm0, (esp + 0x30u));
+    lf_load_ps_p(&xm0, (esp + 0x30u));
     /* 1767D4: mov edx, dword ptr [esp + 0x1c] */
     edx = P_U32((esp + 0x1Cu), 0);
     /* 1767D8: movaps xmm1, xmmword ptr [esi + 0x40] */
@@ -339,7 +339,7 @@ L_176765: ;
     /* 1767E8: push edx */
     { uint32_t lf_v = edx; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 1767E9: movaps xmmword ptr [esp + 0x38], xmm1 */
-    lf_store_ps((esp + 0x38u), &xm1);
+    lf_store_ps_p((esp + 0x38u), &xm1);
     /* 1767EE: call 0x174a30 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u)fn_00174A30)(P_U32(esp, 0), P_U32(esp, 4));

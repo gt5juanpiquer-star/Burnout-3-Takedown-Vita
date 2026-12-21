@@ -58,7 +58,7 @@ L_18F2B0: ;
     /* 18F2DC: mov edx, dword ptr [ebp + 8] */
     edx = U32((ebp + 0x8u), 0);
     /* 18F2DF: movaps xmmword ptr [esp + 8], xmm0 */
-    lf_store_ps((esp + 0x8u), &xm0);
+    lf_store_ps_p((esp + 0x8u), &xm0);
     /* 18F2E4: mov ecx, dword ptr [ecx + 0x40] */
     ecx = U32((ecx + 0x40u), 0);
     /* 18F2E7: movss xmm0, dword ptr [ecx + 0xe84] */

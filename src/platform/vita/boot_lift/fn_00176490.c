@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — * `FUN_00176150` then produces `AI+0x1D0` as || | 3a | corner brake law | `FUN_00176150` | `AI+0x1D0` from `Dist to brake speed factor` | planner `u16 +6` is direct native m/s; the recovered interpolation is live, with `FUN_00174AF0`'s exac */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_00174DD0(void);
 extern void fn_00174E30(void);
 typedef float (*lfs_float_u_u_u)(uint32_t, uint32_t, uint32_t);

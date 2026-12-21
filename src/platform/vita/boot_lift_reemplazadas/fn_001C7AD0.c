@@ -3,8 +3,8 @@
 /* NOMBRE: (sin nombre) — `FUN_001C7430` (rect batch) and `FUN_001C7710` (strip batch) call || 0x000501C0) call the strip batcher `FUN_001C7710`, batch kind 2, whose */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_ecx; /*HIDOUT*/
-extern float xb_xm0_ret;
+ /*HIDOUT*/
+
 extern void fn_001C6CE0(void);
 extern void fn_001C6D80(void);
 extern void fn_001C6DE0(void);

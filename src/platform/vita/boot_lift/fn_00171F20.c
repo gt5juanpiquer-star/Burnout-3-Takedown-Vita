@@ -84,7 +84,7 @@ L_171F20: ;
     /* 171F87: movaps xmm1, xmmword ptr [0x40ac90] */
     lf_load_ps(&xm1, 0x0040AC90u);
     /* 171F8E: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* 171F93: shufps xmm0, xmm0, 0xc9 */
     lf_shufps(&xm0, &xm0, 0xC9);
     /* 171F97: shufps xmm1, xmm1, 0xd2 */
@@ -117,7 +117,7 @@ L_171F20: ;
     /* 171FB5: lea eax, [esp + 0x20] */
     eax = (esp + 0x20u);
     /* 171FB9: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* 171FBE: call 0x13d20 */
     xb_pila_sp = esp - 16;
     xm0.f[0] = ((lfs_float_u_u)fn_00013D20)(eax, ecx);
@@ -167,7 +167,7 @@ L_171FEC: ;
     /* 172033: shufps xmm0, xmm0, 0xc9 */
     lf_shufps(&xm0, &xm0, 0xC9);
     /* 172037: movaps xmmword ptr [esp + 0x10], xmm1 */
-    lf_store_ps((esp + 0x10u), &xm1);
+    lf_store_ps_p((esp + 0x10u), &xm1);
     /* 17203C: shufps xmm1, xmm1, 0xd2 */
     lf_shufps(&xm1, &xm1, 0xD2);
     /* 172040: movaps xmm3, xmm0 */
@@ -198,7 +198,7 @@ L_171FEC: ;
     /* 17205A: lea eax, [esp + 0x20] */
     eax = (esp + 0x20u);
     /* 17205E: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* 172063: call 0x13d20 */
     xb_pila_sp = esp - 16;
     xm0.f[0] = ((lfs_float_u_u)fn_00013D20)(eax, ecx);

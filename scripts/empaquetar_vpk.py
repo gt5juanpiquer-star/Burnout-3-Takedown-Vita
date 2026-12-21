@@ -23,12 +23,12 @@ if os.path.isdir(man):      # el sistema muestra la carpeta del idioma de la con
     print("manual:", n, "páginas")
 dfe = os.path.join(R, "src", "platform", "vita", "defecto")      # ajustes del primer arranque: el juego copia a ux0:data/burnout3 los que falten (boot_main.c)
 nd = 0
-for d, _, fs in os.walk(dfe):      # con subcarpetas: shader_cache/v2 (caché de shaders compilados de vitaGL; sin ella la primera carrera da tirones)
+for d, _, fs in os.walk(dfe):      # con subcarpetas
     for f in sorted(fs):
         if f.startswith("."): continue
         z.write(os.path.join(d, f), "defecto/" + os.path.relpath(os.path.join(d, f), dfe), zipfile.ZIP_STORED if f.endswith((".mp4", ".rgba")) else zipfile.ZIP_DEFLATED); nd += 1
 print("defecto:", nd, "ficheros")
-lic = os.path.join(R, "src", "platform", "vita", "licencias")      # (5-dic) avisos y licencias de vitaGL, vitaShaRK y FFmpeg (LGPL): obligatorios al distribuir el ejecutable
+lic = os.path.join(R, "src", "platform", "vita", "licencias")      # (5-dic) avisos y licencias de terceros (FFmpeg, LGPL; math-neon): obligatorios al distribuir el ejecutable
 for f in sorted(os.listdir(lic)):
     if f.endswith(".txt"): z.write(os.path.join(lic, f), "licenses/" + f)
 z.close(); print(out, os.path.getsize(out), "bytes")

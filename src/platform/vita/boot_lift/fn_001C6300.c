@@ -72,7 +72,7 @@ L_1C6300: ;
     /* 1C6339: movss xmm0, dword ptr [edx] */
     xm0.u[0] = U32((edx), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 1C633D: movaps xmmword ptr [esp + 0x10], xmm2 */
-    lf_store_ps((esp + 0x10u), &xm2);
+    lf_store_ps_p((esp + 0x10u), &xm2);
     /* 1C6342: fld dword ptr [esp + 0x10] */
     fp[0] = x87_ld(xb_u2f(P_U32((esp + 0x10u), 0)));
     /* 1C6346: shufps xmm0, xmm0, 0 */
@@ -83,7 +83,7 @@ L_1C6300: ;
     xm1.f[2] = xm1.f[2] * xm0.f[2];
     xm1.f[3] = xm1.f[3] * xm0.f[3];
     /* 1C634D: movaps xmmword ptr [esp + 0x20], xmm1 */
-    lf_store_ps((esp + 0x20u), &xm1);
+    lf_store_ps_p((esp + 0x20u), &xm1);
     /* 1C6352: call 0x2451a0 */
     { uint64_t t = x87_ftol64(fp[0]); eax = (uint32_t)t; edx = (uint32_t)(t >> 32); }
     /* 1C6357: fld dword ptr [esp + 0x14] */

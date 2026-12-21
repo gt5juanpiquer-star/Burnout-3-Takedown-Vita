@@ -2,8 +2,9 @@
 /* 0x0034FD40 — elevado automáticamente de 208 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include <string.h>
 #include "decomp/decomp.h"
+extern volatile uint32_t d3d_kgen, d3d_k_otros; extern uint64_t d3d_k_masc;
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_00351DC0(void);
 typedef uint32_t (*lfs_uint32_t_v)(void);
 
@@ -11,6 +12,8 @@ int xk_d3d_nat_fn(uint32_t a);
 uint32_t fn_0034FD40_nat(uint32_t ecx, uint32_t edx, uint32_t a_s0);
 uint32_t fn_0034FD40(uint32_t ecx, uint32_t edx, uint32_t a_s0)
 {
+    d3d_kgen++; d3d_k_otros = 1u; { uint32_t c0_ = ecx, c1_ = ecx + ((a_s0 + 3u) >> 2), b_; if (c0_ >= 192u || c1_ > 192u) d3d_k_masc = ~0ull; else for (b_ = c0_ >> 2; c1_ > c0_ && b_ <= ((c1_ - 1u) >> 2); b_++) d3d_k_masc |= 1ull << b_; }      /* (14-dic) bloques de constantes que carga */
+         /* (12-dic) constantes propias: hay que volver a tomarlas (d3d_propio.c) */
     /* D3DNAT */ if (__builtin_expect(xk_d3d_nat_fn(0x0034FD40U), 0)) return fn_0034FD40_nat(ecx, edx, a_s0);
     XB_COV(8471);
     uint32_t sp0 = xb_pila_sp;

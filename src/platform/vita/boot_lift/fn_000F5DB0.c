@@ -1,7 +1,7 @@
 /* 0x000F5DB0 — elevado automáticamente de 918 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 typedef uint32_t (*lfs_uint32_t_u)(uint32_t);
 extern void fn_00043E00(void);
 extern void fn_001D8110(void);
@@ -271,14 +271,14 @@ L_F5DB0: ;
     /* F5FDF: movss dword ptr [esp + 0x38], xmm1 */
     P_U32((esp + 0x38u), 0) = xm1.u[0];
     /* F5FE5: movaps xmm6, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm6, (esp + 0x30u));
+    lf_load_ps_p(&xm6, (esp + 0x30u));
     /* F5FEA: addps xmm6, xmm5 */
     xm6.f[0] = xm6.f[0] + xm5.f[0];
     xm6.f[1] = xm6.f[1] + xm5.f[1];
     xm6.f[2] = xm6.f[2] + xm5.f[2];
     xm6.f[3] = xm6.f[3] + xm5.f[3];
     /* F5FED: movaps xmmword ptr [esp + 0x30], xmm6 */
-    lf_store_ps((esp + 0x30u), &xm6);
+    lf_store_ps_p((esp + 0x30u), &xm6);
     /* F5FF2: movss xmm5, dword ptr [esp + 0x30] */
     xm5.u[0] = P_U32((esp + 0x30u), 0); xm5.u[1] = xm5.u[2] = xm5.u[3] = 0;
     /* F5FF8: movss dword ptr [esi + 0x19230], xmm5 */
@@ -302,14 +302,14 @@ L_F5DB0: ;
     /* F6031: movss dword ptr [esp + 0x30], xmm2 */
     P_U32((esp + 0x30u), 0) = xm2.u[0];
     /* F6037: movaps xmm5, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm5, (esp + 0x30u));
+    lf_load_ps_p(&xm5, (esp + 0x30u));
     /* F603C: addps xmm5, xmm3 */
     xm5.f[0] = xm5.f[0] + xm3.f[0];
     xm5.f[1] = xm5.f[1] + xm3.f[1];
     xm5.f[2] = xm5.f[2] + xm3.f[2];
     xm5.f[3] = xm5.f[3] + xm3.f[3];
     /* F603F: movaps xmmword ptr [esp + 0x30], xmm5 */
-    lf_store_ps((esp + 0x30u), &xm5);
+    lf_store_ps_p((esp + 0x30u), &xm5);
     /* F6044: movss xmm3, dword ptr [esp + 0x30] */
     xm3.u[0] = P_U32((esp + 0x30u), 0); xm3.u[1] = xm3.u[2] = xm3.u[3] = 0;
     /* F604A: movss dword ptr [esi + 0x19250], xmm3 */
@@ -333,14 +333,14 @@ L_F5DB0: ;
     /* F6083: movss dword ptr [esp + 0x34], xmm4 */
     P_U32((esp + 0x34u), 0) = xm4.u[0];
     /* F6089: movaps xmm3, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm3, (esp + 0x30u));
+    lf_load_ps_p(&xm3, (esp + 0x30u));
     /* F608E: addps xmm3, xmm0 */
     xm3.f[0] = xm3.f[0] + xm0.f[0];
     xm3.f[1] = xm3.f[1] + xm0.f[1];
     xm3.f[2] = xm3.f[2] + xm0.f[2];
     xm3.f[3] = xm3.f[3] + xm0.f[3];
     /* F6091: movaps xmmword ptr [esp + 0x30], xmm3 */
-    lf_store_ps((esp + 0x30u), &xm3);
+    lf_store_ps_p((esp + 0x30u), &xm3);
     /* F6096: movss xmm0, dword ptr [esp + 0x30] */
     xm0.u[0] = P_U32((esp + 0x30u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* F609C: movss dword ptr [esi + 0x19270], xmm0 */
@@ -364,14 +364,14 @@ L_F5DB0: ;
     /* F60D5: movss dword ptr [esp + 0x34], xmm4 */
     P_U32((esp + 0x34u), 0) = xm4.u[0];
     /* F60DB: movaps xmm1, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm1, (esp + 0x30u));
+    lf_load_ps_p(&xm1, (esp + 0x30u));
     /* F60E0: addps xmm1, xmm0 */
     xm1.f[0] = xm1.f[0] + xm0.f[0];
     xm1.f[1] = xm1.f[1] + xm0.f[1];
     xm1.f[2] = xm1.f[2] + xm0.f[2];
     xm1.f[3] = xm1.f[3] + xm0.f[3];
     /* F60E3: movaps xmmword ptr [esp + 0x30], xmm1 */
-    lf_store_ps((esp + 0x30u), &xm1);
+    lf_store_ps_p((esp + 0x30u), &xm1);
     /* F60E8: movss xmm0, dword ptr [esp + 0x30] */
     xm0.u[0] = P_U32((esp + 0x30u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* F60EE: movss dword ptr [esi + 0x19290], xmm0 */

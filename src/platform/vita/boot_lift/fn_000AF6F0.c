@@ -162,7 +162,7 @@ L_AF77E: ;
     /* AF7DB: je 0xaf824 */
     if (CC_E(fl)) goto L_AF824;
     /* AF7DD: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* AF7E2: jmp 0xaf820 */
     goto L_AF820;
 L_AF7E4: ;
@@ -194,7 +194,7 @@ L_AF7E4: ;
     /* AF815: movss dword ptr [esp + 0x3c], xmm0 */
     P_U32((esp + 0x3Cu), 0) = xm0.u[0];
     /* AF81B: movaps xmm0, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm0, (esp + 0x30u));
+    lf_load_ps_p(&xm0, (esp + 0x30u));
 L_AF820: ;
     /* AF820: movaps xmmword ptr [eax + 0x10], xmm0 */
     lf_store_ps((eax + 0x10u), &xm0);

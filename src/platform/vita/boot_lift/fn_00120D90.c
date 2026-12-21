@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — `FUN_00120AA0` + `FUN_00120990`; impulse magnitude vs `5.0 [0x003B1694]` */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_00120D90(uint32_t eax, uint32_t ecx)
 {

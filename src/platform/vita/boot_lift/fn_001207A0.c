@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — - Class inverse inertia (`FUN_001203A0` [C]): default 0.0008/0.0011/0.0013; || inverse-inertia diagonal** (`FUN_001203A0`, §14) instead of a box formula */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_00109560(void);
 extern void fn_001AF0D0(void);
 extern void fn_00243D60(void);

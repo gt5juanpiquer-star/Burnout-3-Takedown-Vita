@@ -112,7 +112,7 @@ L_26F60: ;
     esp -= 4;
     P_U32(esp, 0) = 0x10u;
     /* 26FE5: movaps xmmword ptr [esp + 0x1c], xmm0 */
-    lf_store_ps((esp + 0x1Cu), &xm0);
+    lf_store_ps_p((esp + 0x1Cu), &xm0);
     /* 26FEA: call 0x125500 */
     xb_pila_sp = esp - 16;
     ((lfs_void_u_u_f_u)fn_00125500)(esi, P_U32(esp, 0), P_F32(esp, 4), P_U32(esp, 8));

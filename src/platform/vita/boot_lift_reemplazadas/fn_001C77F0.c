@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — The quad emitter `FUN_001C7430(EAX=verts, [esp+4]=node, count, uvs)` adds || `FUN_001C7430` (rect batch) and `FUN_001C7710` (strip batch) call */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_001C6CE0(void);
 extern void fn_001C6D80(void);
 extern void fn_001C6DE0(void);

@@ -9,7 +9,7 @@
 #include "decomp/lift.h"
 #include <string.h>
 
-extern float xb_xm0_ret;
+
 void fn_00178E10(uint32_t out, uint16_t idx, uint32_t a, uint32_t obj, float f);
 
 /* o = ((p0·w0 + p1·w1) + p2·w2) + p3·w3 por componente, con p_k = base + 16·(k0 + k) */

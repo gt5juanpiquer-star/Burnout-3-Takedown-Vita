@@ -1,3 +1,4 @@
+extern int xk_bandera(const char *); extern int xk_bandera_consumir(const char *);
 /* 0x001FC4C0 — elevado automáticamente de 611 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 /* NOMBRE: RwaVoiceManagerReInsertVoice [shipa-2:community] */
 #include "decomp/decomp.h"
@@ -440,7 +441,7 @@ static int cmp_on_(void) { static int v = -1; if (v < 0) v = getenv("B3_CMPNAT")
 #else
 #include <psp2/io/stat.h>
 #include <psp2/kernel/processmgr.h>
-static int cmp_on_(void) { static int v; static unsigned long long t; unsigned long long a = sceKernelGetProcessTimeWide(); if (a - t > 2000000ull) { SceIoStat s; t = a; v = sceIoGetstat("ux0:data/burnout3/comparar_nat.on", &s) >= 0; } return v; }
+static int cmp_on_(void) { static int v; static unsigned long long t; unsigned long long a = sceKernelGetProcessTimeWide(); if (a - t > 2000000ull) { t = a; v = xk_bandera("ux0:data/burnout3/comparar_nat.on"); } return v; }
 #endif
 #define VN_ 256
 typedef struct { uint32_t n, nodo[VN_ + 1], sig[VN_ + 1], ant[VN_ + 1], cab[2], voz[7]; } vfoto_t;

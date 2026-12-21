@@ -99,7 +99,7 @@ L_165125: ;
     /* 165154: mov dword ptr [esp + 0x28], ebx */
     P_U32((esp + 0x28u), 0) = (uint32_t)(ebx);
     /* 165158: movaps xmm2, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm2, (esp + 0x20u));
+    lf_load_ps_p(&xm2, (esp + 0x20u));
     /* 16515D: subps xmm2, xmm0 */
     xm2.f[0] = xm2.f[0] - xm0.f[0];
     xm2.f[1] = xm2.f[1] - xm0.f[1];
@@ -157,7 +157,7 @@ L_165125: ;
     /* 1651B2: mov dword ptr [esp + 0x38], ebx */
     P_U32((esp + 0x38u), 0) = (uint32_t)(ebx);
     /* 1651B6: movaps xmm1, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm1, (esp + 0x30u));
+    lf_load_ps_p(&xm1, (esp + 0x30u));
     /* 1651BB: subps xmm1, xmm0 */
     xm1.f[0] = xm1.f[0] - xm0.f[0];
     xm1.f[1] = xm1.f[1] - xm0.f[1];

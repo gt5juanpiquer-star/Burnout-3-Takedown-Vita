@@ -1272,7 +1272,7 @@ L_F0C6E: ;
     /* F0C9A: movss dword ptr [esp + 0x4c], xmm1 */
     P_U32((esp + 0x4Cu), 0) = xm1.u[0];
     /* F0CA0: movaps xmm0, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm0, (esp + 0x40u));
+    lf_load_ps_p(&xm0, (esp + 0x40u));
     /* F0CA5: movaps xmmword ptr [eax], xmm0 */
     lf_store_ps((eax), &xm0);
     /* F0CA8: mov eax, dword ptr [esi + ecx*4 + 0x14] */

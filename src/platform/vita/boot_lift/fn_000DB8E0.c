@@ -1,7 +1,7 @@
 /* 0x000DB8E0 — elevado automáticamente de 3815 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_00015290(void);
 extern void fn_000153A0(void);
 extern void fn_00015560(void);
@@ -338,7 +338,7 @@ L_DBAA3: ;
     /* DBB13: movss dword ptr [esp + 0x7c], xmm0 */
     P_U32((esp + 0x7Cu), 0) = xm0.u[0];
     /* DBB19: movaps xmm0, xmmword ptr [esp + 0x70] */
-    lf_load_ps(&xm0, (esp + 0x70u));
+    lf_load_ps_p(&xm0, (esp + 0x70u));
     /* DBB1E: movaps xmmword ptr [eax + 0x10], xmm0 */
     lf_store_ps((eax + 0x10u), &xm0);
 L_DBB22: ;
@@ -570,7 +570,7 @@ L_DBCBA: ;
     /* DBCD5: movss dword ptr [esp + 0x78], xmm4 */
     P_U32((esp + 0x78u), 0) = xm4.u[0];
     /* DBCDB: movaps xmm1, xmmword ptr [esp + 0x70] */
-    lf_load_ps(&xm1, (esp + 0x70u));
+    lf_load_ps_p(&xm1, (esp + 0x70u));
     /* DBCE0: movaps xmmword ptr [edx + 0x10], xmm1 */
     lf_store_ps((edx + 0x10u), &xm1);
     /* DBCE4: mov eax, dword ptr [ebx + 0x27c] */
@@ -1117,9 +1117,9 @@ L_DC12C: ;
     P_U32((esp + 0x64u), 0) = xm4.u[0];
     /* DC1A0: call 0xd7a10 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ecx; xb_ho_ecx = ecx; }
+    {  xb_ho_ecx = ecx; }
     eax = ((lfs_uint32_t_u_u_u_u_u_u_u_u_u_u)fn_000D7A10)(eax, ecx, esi, edi, P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8), P_U32(esp, 12), P_U32(esp, 16), P_U32(esp, 20));
-    { extern uint32_t xb_ho_ecx; ecx = xb_ho_ecx; } /*HIDOUT*/
+    {  ecx = xb_ho_ecx; } /*HIDOUT*/
     esp += 24;
     /* DC1A5: movss xmm0, dword ptr [0x4a2124] */
     xm0.u[0] = U32(0x004A2124u, 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
@@ -1256,7 +1256,7 @@ L_DC2AC: ;
     /* DC2CC: movss dword ptr [esp + 0x7c], xmm3 */
     P_U32((esp + 0x7Cu), 0) = xm3.u[0];
     /* DC2D2: movaps xmm0, xmmword ptr [esp + 0x70] */
-    lf_load_ps(&xm0, (esp + 0x70u));
+    lf_load_ps_p(&xm0, (esp + 0x70u));
     /* DC2D7: movaps xmmword ptr [ebx + 0x10], xmm0 */
     lf_store_ps((ebx + 0x10u), &xm0);
     /* DC2DB: pop edi */

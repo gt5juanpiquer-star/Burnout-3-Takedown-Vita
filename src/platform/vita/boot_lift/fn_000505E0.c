@@ -374,7 +374,7 @@ L_5078C: ;
     xm0.f[3] = xm0.f[3] + lf_s.f[3];
     }
     /* 50821: movaps xmmword ptr [esp + 0x40], xmm0 */
-    lf_store_ps((esp + 0x40u), &xm0);
+    lf_store_ps_p((esp + 0x40u), &xm0);
     /* 50826: mov eax, dword ptr [esp + 0x40] */
     eax = P_U32((esp + 0x40u), 0);
     /* 5082A: mov edx, dword ptr [esp + 0x48] */
@@ -495,7 +495,7 @@ L_5078C: ;
     xm0.f[3] = xm0.f[3] + lf_s.f[3];
     }
     /* 508F4: movaps xmmword ptr [esp + 0x40], xmm0 */
-    lf_store_ps((esp + 0x40u), &xm0);
+    lf_store_ps_p((esp + 0x40u), &xm0);
     /* 508F9: mov edx, dword ptr [esp + 0x40] */
     edx = P_U32((esp + 0x40u), 0);
     /* 508FD: mov ecx, dword ptr [esp + 0x44] */

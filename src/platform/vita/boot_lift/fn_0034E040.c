@@ -1,5 +1,6 @@
 /* 0x0034E040 — elevado automáticamente de 436 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
+void d3d_rec_settexture(uint32_t s, uint32_t tx);
 #include "decomp/lift.h"
 extern void fn_0034CAF0(void);
 extern void fn_00351C80(void);
@@ -10,6 +11,7 @@ int xk_d3d_nat_fn(uint32_t a);
 uint32_t fn_0034E040_nat(uint32_t p0, uint32_t p1);
 uint32_t fn_0034E040(uint32_t a_s0, uint32_t a_s1)
 {
+    d3d_rec_settexture(a_s0, a_s1);      /* estado propio (d3d_propio.c) */
     /* D3DNAT */ if (__builtin_expect(xk_d3d_nat_fn(0x0034E040U), 0)) return fn_0034E040_nat(a_s0, a_s1);
     XB_COV(8440);
     uint32_t sp0 = xb_pila_sp;

@@ -1085,13 +1085,13 @@ L_95E94: ;
     /* 95F19: subss xmm0, dword ptr [0x571cbc] */
     xm0.f[0] = xm0.f[0] - F32(0x00571CBCu, 0);
     /* 95F21: movaps xmmword ptr [esp + 0x30], xmm1 */
-    lf_store_ps((esp + 0x30u), &xm1);
+    lf_store_ps_p((esp + 0x30u), &xm1);
     /* 95F26: jne 0x95f34 */
     if (CC_NE(fl)) goto L_95F34;
     /* 95F28: movaps xmm1, xmmword ptr [0x557c60] */
     lf_load_ps(&xm1, 0x00557C60u);
     /* 95F2F: movaps xmmword ptr [esp + 0x30], xmm1 */
-    lf_store_ps((esp + 0x30u), &xm1);
+    lf_store_ps_p((esp + 0x30u), &xm1);
 L_95F34: ;
     /* 95F34: mov eax, dword ptr [0x550fac] */
     eax = U32(0x00550FACu, 0);
@@ -1150,7 +1150,7 @@ L_95F34: ;
     /* 95FC6: mov edx, dword ptr [esp + 0x1c] */
     edx = P_U32((esp + 0x1Cu), 0);
     /* 95FCA: movaps xmm0, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm0, (esp + 0x30u));
+    lf_load_ps_p(&xm0, (esp + 0x30u));
     /* 95FCF: mov dword ptr [eax + 4], edx */
     U32((eax + 0x4u), 0) = (uint32_t)(edx);
     /* 95FD2: movss dword ptr [esp + 0x18], xmm1 */

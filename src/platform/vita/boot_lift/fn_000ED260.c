@@ -320,7 +320,7 @@ L_ED372: ;
     /* ED449: movss dword ptr [esp + 0x5c], xmm2 */
     P_U32((esp + 0x5Cu), 0) = xm2.u[0];
     /* ED44F: movaps xmm0, xmmword ptr [esp + 0x50] */
-    lf_load_ps(&xm0, (esp + 0x50u));
+    lf_load_ps_p(&xm0, (esp + 0x50u));
     /* ED454: mov dword ptr [eax + 4], edx */
     U32((eax + 0x4u), 0) = (uint32_t)(edx);
     /* ED457: mov dword ptr [eax + 8], esi */

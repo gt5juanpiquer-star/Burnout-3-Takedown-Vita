@@ -362,9 +362,9 @@ L_8D4A8: ;
     if (CC_NE(fl)) goto L_8D4DE;
     /* 8D4BE: call 0x9af40 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edx; xb_ho_edx = edx; }
+    {  xb_ho_edx = edx; }
     eax = ((lfs_uint32_t_v)fn_0009AF40)();
-    { extern uint32_t xb_ho_edx; edx = xb_ho_edx; } /*HIDOUT*/
+    {  edx = xb_ho_edx; } /*HIDOUT*/
     /* 8D4C3: mov dword ptr [ebp + 0xf0], eax */
     U32((ebp + 0xF0u), 0) = (uint32_t)(eax);
     /* 8D4C9: mov dword ptr [ebp + 0xf4], edx */
@@ -382,9 +382,9 @@ L_8D4DE: ;
     P_U32((esp + 0x30u), 0) = (uint32_t)(eax);
     /* 8D4EA: call 0x9b0b0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edx; xb_ho_edx = edx; }
+    {  xb_ho_edx = edx; }
     eax = ((lfs_uint32_t_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u)fn_0009B0B0)(P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8), P_U32(esp, 12), P_U32(esp, 16), P_U32(esp, 20), P_U32(esp, 24), P_U32(esp, 28), P_U32(esp, 32), P_U32(esp, 36), P_U32(esp, 40), P_U32(esp, 44), P_U32(esp, 48), P_U32(esp, 52), P_U32(esp, 56), P_U32(esp, 60), P_U32(esp, 64), P_U32(esp, 68));
-    { extern uint32_t xb_ho_edx; edx = xb_ho_edx; } /*HIDOUT*/
+    {  edx = xb_ho_edx; } /*HIDOUT*/
     esp += 4;
     /* 8D4EF: mov dword ptr [ebp + 0xf0], eax */
     U32((ebp + 0xF0u), 0) = (uint32_t)(eax);

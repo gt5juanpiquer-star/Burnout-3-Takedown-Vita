@@ -47,7 +47,7 @@ L_CDB70: ;
     /* CDB86: push esi */
     { uint32_t lf_v = esi; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* CDB87: movaps xmmword ptr [esp + 0x10], xmm1 */
-    lf_store_ps((esp + 0x10u), &xm1);
+    lf_store_ps_p((esp + 0x10u), &xm1);
     /* CDB8C: mov dword ptr [esp + 0xc], edx */
     P_U32((esp + 0xCu), 0) = (uint32_t)(edx);
     /* CDB90: mov dword ptr [esp + 8], 1 */

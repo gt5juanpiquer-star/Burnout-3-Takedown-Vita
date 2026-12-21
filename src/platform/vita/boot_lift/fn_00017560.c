@@ -1,9 +1,10 @@
+#include "platform/vita/efectos_carrera.h"
 /* 0x00017560 — elevado automáticamente de 745 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 /* NOMBRE: (sin nombre) — * `FUN_00017450` (record pump) publishes the request to a global block: */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
 typedef uint32_t (*lfv1)(uint32_t);
-extern float xb_xm0_ret;
+
 extern void fn_001AB050(void);
 extern void fn_001AB1D0(void);
 extern void fn_00243C30(void);
@@ -48,6 +49,7 @@ L_17560: ;
     (void)lf_logic(&fl, LO8(eax) & LO8(eax), 0xFFu, 0x80u);
     /* 1756E: je 0x17822 */
     if (CC_E(fl)) goto L_17822;
+    if (!xb_int(INT_RIVALES)) U32((esi + 0xACu), 0) = 0;      /* (13-dic) banco de ablación: carrera sin rivales de la IA */
     /* 17574: mov eax, dword ptr [esi + 0xa8] */
     eax = U32((esi + 0xA8u), 0);
     /* 1757A: mov ecx, dword ptr [esi + 0xb0] */

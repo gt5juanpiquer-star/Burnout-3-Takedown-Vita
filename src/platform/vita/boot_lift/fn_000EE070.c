@@ -97,7 +97,7 @@ L_EE0AA: ;
     /* EE0C7: movss dword ptr [esp + 0x1c], xmm4 */
     P_U32((esp + 0x1Cu), 0) = xm4.u[0];
     /* EE0CD: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* EE0D2: movaps xmmword ptr [edi + 0x10], xmm0 */
     lf_store_ps((edi + 0x10u), &xm0);
     /* EE0D6: movss xmm0, dword ptr [0x3b1a58] */

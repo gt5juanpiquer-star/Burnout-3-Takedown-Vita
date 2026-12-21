@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — `FUN_001049A0` (physics setup) is a virtual method; its function pointer sits at || Call chain: `FUN_001049A0` → `FUN_0011A8F0` → `FUN_0011A810` */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 typedef uint32_t (*lfs_uint32_t_u_u)(uint32_t, uint32_t);
 extern void fn_0011ACF0(void);
 typedef float (*lfs_float_u_u)(uint32_t, uint32_t);

@@ -1,3 +1,4 @@
+extern int xk_bandera(const char *); extern int xk_bandera_consumir(const char *);
 /*
  * nv2a_nativo.inc — renderizador propio (lado del hilo de la GPU). Se incluye al final de nv2a.c (usa sus cachés: texturas
  * gl_textura, búferes de vértices vbc_obtener, superficie gl_destino). Ver nativo.c y docs/decomp/renderizador_propio.md.
@@ -10,6 +11,23 @@
 static GLuint nat_prog; static GLint nat_u_m0, nat_u_m1, nat_u_m2, nat_u_m3, nat_u_tex, nat_u_tinte, nat_u_aref; static int nat_prog_ok, nat_tinte = -1;
 static unsigned nat_n_dib, nat_n_mal;
 
+#ifdef __vita__      /* (8-dic) motor GXM propio: los mismos programas en Cg */
+static const char nat_vs[] =
+    "void main(float3 aPos, float4 aCol, float2 aUV, uniform float4 uM0, uniform float4 uM1, uniform float4 uM2, uniform float4 uM3,\n"
+    " float4 out gl_Position : POSITION, float4 out vCol : COLOR0, float2 out vUV : TEXCOORD0) {\n"
+    "  float4 p = float4(aPos, 1.0);\n"
+    "  float4 c = float4(dot(uM0, p), dot(uM1, p), dot(uM2, p), dot(uM3, p));\n"
+    "  c.z = 2.0 * c.z - c.w;\n"
+    "  gl_Position = c; vCol = aCol.zyxw; vUV = aUV;\n"
+    "}\n";
+static const char nat_fs[] =
+    "float4 main(float4 vCol : COLOR0, float2 vUV : TEXCOORD0, uniform sampler2D uTex : TEXUNIT0, uniform float4 uTinte, uniform float uAref) : COLOR {\n"
+    "  float4 t = tex2D(uTex, vUV);\n"
+    "  float a = t.a * vCol.a;\n"
+    "  if (a <= uAref) discard;\n"
+    "  return float4(t.rgb * vCol.rgb * 2.0, a) * uTinte;\n"
+    "}\n";
+#else
 static const char nat_vs[] =
     "attribute vec3 aPos;\n"
     "attribute vec4 aCol;\n"
@@ -33,6 +51,7 @@ static const char nat_fs[] =
     "  if (a <= uAref) discard;\n"
     "  gl_FragColor = vec4(t.rgb * vCol.rgb * 2.0, a) * uTinte;\n"
     "}\n";
+#endif
 
 static int nat_preparar(void)
 {
@@ -46,7 +65,7 @@ static int nat_preparar(void)
     nat_u_m0 = glGetUniformLocation(nat_prog, "uM0"); nat_u_m1 = glGetUniformLocation(nat_prog, "uM1");
     nat_u_m2 = glGetUniformLocation(nat_prog, "uM2"); nat_u_m3 = glGetUniformLocation(nat_prog, "uM3");
     nat_u_tex = glGetUniformLocation(nat_prog, "uTex"); nat_u_tinte = glGetUniformLocation(nat_prog, "uTinte"); nat_u_aref = glGetUniformLocation(nat_prog, "uAref");
-    { SceIoStat st_; nat_tinte = sceIoGetstat("ux0:data/burnout3/nativo_tinte.on", &st_) >= 0; }      /* prueba: lo nativo sale teñido de rojo */
+    { nat_tinte = xk_bandera("ux0:data/burnout3/nativo_tinte.on"); }      /* prueba: lo nativo sale teñido de rojo */
     nat_prog_ok = 1; boot_log("NATIVO: programa de la pista listo");
     return 1;
 }
@@ -114,6 +133,29 @@ static GLenum nat_prim(uint32_t p) { return p == 5 ? GL_TRIANGLES : p == 6 ? GL_
 static GLint nat_i_v58, nat_i_v59, nat_i_sc, nat_i_zp;
 static GLuint nat_pi; static GLint nat_i_m0, nat_i_m1, nat_i_m2, nat_i_m3, nat_i_fz, nat_i_tex, nat_i_col, nat_i_fc, nat_i_fp, nat_i_tinte, nat_i_aref; static int nat_pi_ok;
 static unsigned nat_i_dib, nat_i_raro;
+#ifdef __vita__
+static const char nat_vs_i[] =
+    "void main(float3 aPos, float2 aUV, uniform float4 uM0, uniform float4 uM1, uniform float4 uM2, uniform float4 uM3, uniform float uFZ,\n"
+    " uniform float4 uV58, uniform float4 uV59, uniform float4 uSC, uniform float4 uZP,\n"
+    " float4 out gl_Position : POSITION, float2 out vUV : TEXCOORD0, float out vFog : TEXCOORD1) {\n"
+    "  float4 p = float4(aPos, 1.0);\n"
+    "  float4 c = float4(dot(uM0, p), dot(uM1, p), dot(uM2, p), dot(uM3, p));\n"
+    "  vFog = min(c.z, uFZ);\n"
+    "  c.xyz = c.xyz * uV58.xyz + uV59.xyz * c.w;\n"
+    "  float pw = c.w;\n"
+    "  gl_Position = float4(c.x * uSC.x + uSC.y * pw, c.y * uSC.z + uSC.w * pw, c.z * uZP.x + uZP.y * pw, pw);\n"
+    "  vUV = aUV;\n"
+    "}\n";
+static const char nat_fs_i[] =
+    "float4 main(float2 vUV : TEXCOORD0, float vFog : TEXCOORD1, uniform sampler2D uTex : TEXUNIT0, uniform float4 uCol, uniform float4 uFC, uniform float4 uFP,\n"
+    " uniform float4 uTinte, uniform float uAref) : COLOR {\n"
+    "  float4 t = tex2D(uTex, vUV);\n"
+    "  if (t.a <= uAref) discard;\n"
+    "  float f = uFP.z > 0.5 ? clamp(uFP.x + vFog * uFP.y - 1.0, 0.0, 1.0) : 1.0;\n"
+    "  float3 c = lerp(uFC.rgb, t.rgb * uCol.rgb, f);\n"
+    "  return float4(c, t.a) * uTinte;\n"
+    "}\n";
+#else
 static const char nat_vs_i[] =
     "attribute vec3 aPos;\n attribute vec2 aUV;\n"
     "uniform vec4 uM0;\n uniform vec4 uM1;\n uniform vec4 uM2;\n uniform vec4 uM3;\n uniform float uFZ;\n uniform vec4 uV58;\n uniform vec4 uV59;\n uniform vec4 uSC;\n uniform vec4 uZP;\n"
@@ -137,6 +179,7 @@ static const char nat_fs_i[] =
     "  vec3 c = mix(uFC.rgb, t.rgb * uCol.rgb, f);\n"
     "  gl_FragColor = vec4(c, t.a) * uTinte;\n"
     "}\n";
+#endif
 
 static int nat_preparar_i(void)
 {
@@ -175,7 +218,7 @@ static void nat_inst_ejecutar(const nat_reg_t *r)
     glUniform4fv(nat_i_m0, 1, r->m); glUniform4fv(nat_i_m1, 1, r->m + 4); glUniform4fv(nat_i_m2, 1, r->m + 8); glUniform4fv(nat_i_m3, 1, r->m + 12);
     glUniform1f(nat_i_fz, nv.k[116].v[2]);
     {   float sc_[4], zp_[4]; nat_sc_zp(sc_, zp_); glUniform4fv(nat_i_v58, 1, nv.k[58].v); glUniform4fv(nat_i_v59, 1, nv.k[59].v); glUniform4fv(nat_i_sc, 1, sc_); glUniform4fv(nat_i_zp, 1, zp_); }
-    nat_argb(col, R(0xA60)); glUniform4fv(nat_i_col, 1, col);
+    nat_argb(col, r->mat_tipo == 1u ? r->mat : R(0xA60)); glUniform4fv(nat_i_col, 1, col);      /* (14-dic) mat_tipo 1: color en el registro (nativo_inst_rap) */
     nat_argb(fc, R(0x2A8)); glUniform4fv(nat_i_fc, 1, fc);
     fp[0] = u2f(R(0x9C0)); fp[1] = u2f(R(0x9C4)); fp[2] = (R(0x2A4) & 1u) ? 1.f : 0.f; fp[3] = 0.f; glUniform4fv(nat_i_fp, 1, fp);
     glUniform1i(nat_i_tex, 0);
@@ -193,21 +236,143 @@ static void nat_inst_ejecutar(const nat_reg_t *r)
         if (a_ - t_ > 10000000ull) { t_ = a_; boot_log("NATIVO/10s: objetos dibujos=%u combinadores_distintos=%u (ult: nidx=%u tex=%X col=%08X niebla=%u)", nat_i_dib, nat_i_raro, r->nidx, r->tex_dato, R(0xA60), R(0x2A4) & 1u); nat_i_dib = nat_i_raro = 0; } }
 }
 
+/* (14-dic) lista de copias (NAT_INSTL, nativo.c nativo_instl): el estado una vez y por copia su matriz mundo·cámara y su color */
+/* (14-dic) COPIAS CON PRUEBA ALFA DIFERIDAS (dpa). Las copias de 3AA50 son sobre todo pinos de follaje recortado (discard): con discard la
+ * GPU de la Vita no descarta los píxeles tapados antes de sombrearlos, y los pinos llegaban de 1 en 1 y en el orden del juego (0,7 ms de
+ * GPU por fotograma). Las que son opacas (sin mezcla), con profundidad (menor / menor o igual) y sin plantilla se apuntan con su estado y
+ * se dibujan juntas, de cerca a lejos, justo antes de lo primero que dependa del orden: un dibujo con mezcla, sin profundidad o con
+ * plantilla, otra superficie, un borrado o la presentación. Al ser opacas y con profundidad el resultado es el mismo, pero llegan después
+ * del resto del mundo opaco y ordenadas. copias_diferidas_off.on lo desactiva. */
+static const uint16_t nl_rk[] = { 0x200, 0x204, 0x208, 0x20C, 0x210, 0x2A4, 0x2A8, 0x300, 0x304, 0x308, 0x30C, 0x32C, 0x33C, 0x340, 0x344, 0x348, 0x350, 0x354, 0x358, 0x35C, 0x364, 0x39C, 0x3A0,
+    0x9C0, 0x9C4, 0x1B00, 0x1B04, 0x1B08, 0x1B0C, 0x1B10, 0x1B14, 0x1B18, 0x1B1C, 0x1E60, 0xAC0, 0x288 };
+#define DPA_NR 36
+#define DPA_N 768u
+typedef struct { uint32_t reg[DPA_NR]; uint32_t tex_dato, tex_fmt, vb, vbn, idx, nidx; float sc[4], zp[4], k58[4], k59[4], fc[4], fp[4], Rm[16], col[4], fz, z; } dpa_t;
+static dpa_t *dpa; static unsigned dpa_n; static int dpa_en, dpa_on = -1; static unsigned dpa_st_n, dpa_st_v;
+static int dpa_sigue(void)
+{
+    if (!dpa_n || dpa_en) return 1;
+    if (RD32(0x567534u) != 0x567560u) return 0;
+    if ((R(0x304) & 1u) || !(R(0x30C) & 1u) || (R(0x32C) & 1u)) return 0;      /* mezcla, sin profundidad, plantilla */
+    { uint32_t f = R(0x354); if (f != 0x201u && f != 0x203u) return 0; }
+    { int k; for (k = 0; k < 5; k++) if (R(nl_rk[k]) != dpa[0].reg[k]) return 0; }      /* superficie (0x200..0x210) */
+    return 1;
+}
+static void dpa_vaciar(void)
+{
+    uint32_t sv[DPA_NR], k, i; static uint16_t ord[DPA_N];
+    if (!dpa_n || dpa_en) return;
+    dpa_en = 1;
+    for (k = 0; k < DPA_NR; k++) sv[k] = R(nl_rk[k]);
+    for (i = 0; i < dpa_n; i++) ord[i] = (uint16_t)i;
+    for (i = 1; i < dpa_n; i++) { uint16_t v = ord[i]; float z = dpa[v].z; uint32_t p = i; while (p > 0 && dpa[ord[p - 1]].z > z) { ord[p] = ord[p - 1]; p--; } ord[p] = v; }
+    for (i = 0; i < dpa_n; i++) {
+        const dpa_t *c = &dpa[ord[i]]; uint32_t off = 0; GLuint vbo; gl_tex_t *t = 0; float ar;
+        for (k = 0; k < DPA_NR; k++) R(nl_rk[k]) = c->reg[k];
+        bat_flush(); gl_vaciar(); gl_destino();
+        vbo = vbc_obtener(c->vb, c->vbn, &off);
+        if (!vbo) continue;
+        if (c->tex_dato) { tex_p_o = c->tex_dato & NV_RAM; tex_p_f = c->tex_fmt; tex_p_p = 0; tex_pend = 1; t = gl_textura(); }
+        ar = nat_estado();
+        glUseProgram(nat_pi); gl_prog_act = nat_pi;
+        glUniform1f(nat_i_fz, c->fz); glUniform4fv(nat_i_v58, 1, c->k58); glUniform4fv(nat_i_v59, 1, c->k59); glUniform4fv(nat_i_sc, 1, c->sc); glUniform4fv(nat_i_zp, 1, c->zp);
+        glUniform4fv(nat_i_fc, 1, c->fc); glUniform4fv(nat_i_fp, 1, c->fp); glUniform1i(nat_i_tex, 0);
+        { static const float tn_[4] = { 1.f, 0.35f, 0.35f, 1.f }, t1_[4] = { 1.f, 1.f, 1.f, 1.f }; glUniform4fv(nat_i_tinte, 1, nat_tinte > 0 ? tn_ : t1_); }
+        glActiveTexture(GL_TEXTURE0); if (t) { glBindTexture(GL_TEXTURE_2D, t->id); gl_tex_ligada = t->id; }
+        nat_atributos(2);
+        glBindBuffer(GL_ARRAY_BUFFER, vbo);
+        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 20, (const void *)(uintptr_t)(off + 0u));
+        glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 20, (const void *)(uintptr_t)(off + 12u));
+        glUniform1f(nat_i_aref, ar);
+        glUniform4fv(nat_i_m0, 1, c->Rm); glUniform4fv(nat_i_m1, 1, c->Rm + 4); glUniform4fv(nat_i_m2, 1, c->Rm + 8); glUniform4fv(nat_i_m3, 1, c->Rm + 12);
+        glUniform4fv(nat_i_col, 1, c->col);
+        glDrawElements(GL_TRIANGLE_STRIP, (GLsizei)c->nidx, GL_UNSIGNED_SHORT, (const uint16_t *)xb_ptr(c->idx));
+        nat_restaurar();
+        nat_i_dib++;
+    }
+    for (k = 0; k < DPA_NR; k++) R(nl_rk[k]) = sv[k];
+    dpa_st_n += dpa_n; dpa_st_v++; dpa_n = 0; dpa_en = 0;
+    {   static unsigned long long t_; unsigned long long a_ = nat_reloj_lento();
+        if (a_ - t_ > 10000000ull) { t_ = a_; boot_log("NATIVO/10s: copias diferidas=%u en %u vaciados", dpa_st_n, dpa_st_v); dpa_st_n = dpa_st_v = 0; } }
+}
+/* apunta las copias del registro si se pueden diferir (1) */
+static int dpa_apuntar(const nat_reg_t *r, uint32_t mx)
+{
+    uint32_t k, q; float sc_[4], zp_[4], fc[4], fp[4];
+    if (dpa_on < 0) { SceIoStat st_; dpa_on = sceIoGetstat("ux0:data/burnout3/copias_diferidas_off.on", &st_) < 0; if (dpa_on) dpa = (dpa_t *)malloc(sizeof(dpa_t) * DPA_N); if (!dpa) dpa_on = 0; boot_log("NATIVO: copias con prueba alfa diferidas %s", dpa_on ? "SÍ" : "no"); }
+    if (!dpa_on || RD32(0x567534u) != 0x567560u) return 0;
+    if (!(R(0x300) & 1u) || (R(0x304) & 1u) || !(R(0x30C) & 1u) || !(R(0x35C) & 1u) || (R(0x32C) & 1u)) return 0;
+    { uint32_t f = R(0x354); if (f != 0x201u && f != 0x203u) return 0; }
+    if (dpa_n && !dpa_sigue()) dpa_vaciar();
+    if (dpa_n + r->mat_tipo > DPA_N) dpa_vaciar();
+    if (r->mat_tipo > DPA_N) return 0;
+    nat_sc_zp(sc_, zp_); nat_argb(fc, R(0x2A8));
+    fp[0] = u2f(R(0x9C0)); fp[1] = u2f(R(0x9C4)); fp[2] = (R(0x2A4) & 1u) ? 1.f : 0.f; fp[3] = 0.f;
+    for (q = 0; q < r->mat_tipo; q++) {
+        dpa_t *c = &dpa[dpa_n++]; const nat_il_t *e = &nat_il[(r->mat + q) % NAT_IL_N]; const float *B = r->m; float w = r->pc1[0]; int a, j;
+        for (k = 0; k < DPA_NR; k++) c->reg[k] = R(nl_rk[k]);
+        c->tex_dato = r->tex_dato; c->tex_fmt = r->tex_fmt; c->vb = r->vb; c->vbn = (mx + 1u) * 20u; c->idx = r->idx; c->nidx = r->nidx;
+        memcpy(c->sc, sc_, 16); memcpy(c->zp, zp_, 16); memcpy(c->k58, nv.k[58].v, 16); memcpy(c->k59, nv.k[59].v, 16); memcpy(c->fc, fc, 16); memcpy(c->fp, fp, 16); c->fz = nv.k[116].v[2];
+        for (a = 0; a < 4; a++) { const float *b = &B[4 * a]; for (j = 0; j < 4; j++) { const float *qq = &e->e[3 * j]; c->Rm[4 * a + j] = (qq[0] * b[0]) + ((qq[1] * b[1]) + ((qq[2] * b[2]) + ((j == 3 ? w : 0.f) * b[3]))); } }
+        nat_argb(c->col, e->col); c->z = c->Rm[15];
+    }
+    return 1;
+}
+static void nat_instl_ejecutar(const nat_reg_t *r)
+{
+    uint32_t i, k, mx = 0, off = 0; GLuint vbo; const uint16_t *ix; gl_tex_t *t = 0; float fc[4], fp[4];
+    if (!nat_il || !r->mat_tipo || !r->nidx || r->nidx > 65535u || !r->vb || !r->idx || r->paso != 20u) { nat_n_mal++; return; }
+    if (!nat_preparar_i()) return;
+    ix = (const uint16_t *)xb_ptr(r->idx);
+    for (i = 0; i < r->nidx; i++) if (ix[i] > mx) mx = ix[i];
+    if (r->tex_dato && dpa_apuntar(r, mx)) return;      /* (14-dic) diferida: se dibuja ordenada en dpa_vaciar */
+    bat_flush(); gl_vaciar(); gl_destino();
+    vbo = vbc_obtener(r->vb, (mx + 1u) * 20u, &off);
+    if (!vbo) { nat_n_mal++; return; }
+    if (r->tex_dato) { tex_p_o = r->tex_dato & NV_RAM; tex_p_f = r->tex_fmt; tex_p_p = 0; tex_pend = 1; t = gl_textura(); }
+    glUseProgram(nat_pi); gl_prog_act = nat_pi;
+    glUniform1f(nat_i_fz, nv.k[116].v[2]);
+    {   float sc_[4], zp_[4]; nat_sc_zp(sc_, zp_); glUniform4fv(nat_i_v58, 1, nv.k[58].v); glUniform4fv(nat_i_v59, 1, nv.k[59].v); glUniform4fv(nat_i_sc, 1, sc_); glUniform4fv(nat_i_zp, 1, zp_); }
+    nat_argb(fc, R(0x2A8)); glUniform4fv(nat_i_fc, 1, fc);
+    fp[0] = u2f(R(0x9C0)); fp[1] = u2f(R(0x9C4)); fp[2] = (R(0x2A4) & 1u) ? 1.f : 0.f; fp[3] = 0.f; glUniform4fv(nat_i_fp, 1, fp);
+    glUniform1i(nat_i_tex, 0);
+    { static const float tn_[4] = { 1.f, 0.35f, 0.35f, 1.f }, t1_[4] = { 1.f, 1.f, 1.f, 1.f }; glUniform4fv(nat_i_tinte, 1, nat_tinte > 0 ? tn_ : t1_); }
+    glActiveTexture(GL_TEXTURE0); if (t) { glBindTexture(GL_TEXTURE_2D, t->id); gl_tex_ligada = t->id; }
+    nat_atributos(2);
+    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 20, (const void *)(uintptr_t)(off + 0u));
+    glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 20, (const void *)(uintptr_t)(off + 12u));
+    glUniform1f(nat_i_aref, nat_estado());
+    for (k = 0; k < r->mat_tipo; k++) {
+        const nat_il_t *e = &nat_il[(r->mat + k) % NAT_IL_N]; const float *B = r->m; float Rm[16], col[4], w = r->pc1[0]; int a, j;
+        for (a = 0; a < 4; a++) {      /* fila a de 4D6AF0 por cada fila j de la matriz de la copia (columna 4 = 0, 0, 0, w), como 3AA50 */
+            const float *b = &B[4 * a];
+            for (j = 0; j < 4; j++) {
+                const float *q = &e->e[3 * j];
+                Rm[4 * a + j] = (q[0] * b[0]) + ((q[1] * b[1]) + ((q[2] * b[2]) + ((j == 3 ? w : 0.f) * b[3])));
+            }
+        }
+        glUniform4fv(nat_i_m0, 1, Rm); glUniform4fv(nat_i_m1, 1, Rm + 4); glUniform4fv(nat_i_m2, 1, Rm + 8); glUniform4fv(nat_i_m3, 1, Rm + 12);
+        nat_argb(col, e->col); glUniform4fv(nat_i_col, 1, col);
+        glDrawElements(GL_TRIANGLE_STRIP, (GLsizei)r->nidx, GL_UNSIGNED_SHORT, ix);
+        nat_i_dib++;
+    }
+    nat_restaurar();
+}
+
 /* ---------------------------------------------------------------- 20-nov: LOTE de copias de objetos (NAT_INST)
- * ~180 copias por fotograma de mallas de 16 índices con su matriz: cada una era un dibujo de vitaGL (~25 µs). Ahora sus vértices se
+ * ~180 copias por fotograma de mallas de 16 índices con su matriz: cada una era un dibujo GL (~25 µs). Ahora sus vértices se
  * transforman en la CPU con su matriz (quedan en coordenadas de recorte) y las copias seguidas con la misma «firma» (textura, color,
  * niebla, constantes, superficie y estado de mezcla/profundidad/cara oculta) se dibujan juntas con un gemelo del sombreador que
  * recibe el vértice ya transformado. El lote se vacía en gl_vaciar (todo lo que toca GL pasa por ahí ANTES de poner su estado) y al
  * cambiar la firma. Para el estado se restauran los registros de la NV2A guardados en la firma y se usa el mismo código que el dibujo
  * suelto. lote_obj_off.on lo desactiva. */
-static const uint16_t nl_rk[] = { 0x200, 0x204, 0x208, 0x20C, 0x210, 0x2A4, 0x2A8, 0x300, 0x304, 0x308, 0x30C, 0x32C, 0x33C, 0x340, 0x344, 0x348, 0x350, 0x354, 0x358, 0x35C, 0x364, 0x39C, 0x3A0,
-    0x9C0, 0x9C4, 0x1B00, 0x1B04, 0x1B08, 0x1B0C, 0x1B10, 0x1B14, 0x1B18, 0x1B1C, 0x1E60, 0xAC0, 0x288 };
 #define NL_NR (sizeof nl_rk / sizeof nl_rk[0])
 typedef struct { uint32_t reg[NL_NR]; uint32_t tex_dato, tex_fmt; float k58[4], k59[4], fz; } nl_firma_t;
 #define NL_VMAX 8192u
 #define NL_IMAX 24576u
-static struct { int activo; nl_firma_t f; uint32_t nv, ni, nobj; float v[NL_VMAX * 7]; uint16_t ix[NL_IMAX]; } nl;      /* (29-nov) vértice intercalado de 28 bytes: posición f4, UV f2, color RGBA (una sola copia de vitaGL por dibujo) */
-#define NL_V(i) (nl.v + 7u * (i))      /* col: color de la copia (0xA60) por vértice: era el 95 % de los cortes. (29-nov) 4 bytes RGBA en vez de 4 floats: vitaGL copia los vértices del lote en cada dibujo */
+static struct { int activo; nl_firma_t f; uint32_t nv, ni, nobj; float v[NL_VMAX * 7]; uint16_t ix[NL_IMAX]; } nl;      /* (29-nov) vértice intercalado de 28 bytes: posición f4, UV f2, color RGBA (una sola copia de GLL por dibujo) */
+#define NL_V(i) (nl.v + 7u * (i))      /* col: color de la copia (0xA60) por vértice: era el 95 % de los cortes. (29-nov) 4 bytes RGBA en vez de 4 floats: los vértices del lote se copiaban en cada dibujo */
 /* ARGB de la NV2A → bytes R, G, B, A en memoria (atributo normalizado: mismo valor que nat_argb) */
 static inline uint32_t nl_rgba(uint32_t v) { return ((v >> 16) & 0xFFu) | (v & 0xFF00u) | ((v & 0xFFu) << 16) | (v & 0xFF000000u); }
 static int nl_on = -1, nl_en; static unsigned nl_st_lotes, nl_st_obj;
@@ -219,6 +384,28 @@ extern int xk_gp_on;
 #endif
 static unsigned long long nl_t[2];      /* preparar la copia, vaciar el lote (dibujo), firma+comparación */
 static GLuint nat_pil; static GLint nat_l_v58, nat_l_v59, nat_l_sc, nat_l_zp, nat_l_fz, nat_l_tex, nat_l_fc, nat_l_fp, nat_l_tinte, nat_l_aref; static int nat_pil_ok;
+#ifdef __vita__
+static const char nat_vs_il[] =
+    "void main(float4 aPos, float2 aUV, float4 aCol, uniform float uFZ, uniform float4 uV58, uniform float4 uV59, uniform float4 uSC, uniform float4 uZP,\n"
+    " float4 out gl_Position : POSITION, float2 out vUV : TEXCOORD0, float out vFog : TEXCOORD1, float4 out vCol : COLOR0) {\n"
+    "  float4 c = aPos;\n"
+    "  vCol = aCol;\n"
+    "  vFog = min(c.z, uFZ);\n"
+    "  c.xyz = c.xyz * uV58.xyz + uV59.xyz * c.w;\n"
+    "  float pw = c.w;\n"
+    "  gl_Position = float4(c.x * uSC.x + uSC.y * pw, c.y * uSC.z + uSC.w * pw, c.z * uZP.x + uZP.y * pw, pw);\n"
+    "  vUV = aUV;\n"
+    "}\n";
+static const char nat_fs_il[] =
+    "float4 main(float2 vUV : TEXCOORD0, float vFog : TEXCOORD1, float4 vCol : COLOR0, uniform sampler2D uTex : TEXUNIT0, uniform float4 uFC, uniform float4 uFP,\n"
+    " uniform float4 uTinte, uniform float uAref) : COLOR {\n"
+    "  float4 t = tex2D(uTex, vUV);\n"
+    "  if (t.a <= uAref) discard;\n"
+    "  float f = uFP.z > 0.5 ? clamp(uFP.x + vFog * uFP.y - 1.0, 0.0, 1.0) : 1.0;\n"
+    "  float3 c = lerp(uFC.rgb, t.rgb * vCol.rgb, f);\n"
+    "  return float4(c, t.a) * uTinte;\n"
+    "}\n";
+#else
 static const char nat_vs_il[] =
     "attribute vec4 aPos;\n attribute vec2 aUV;\n attribute vec4 aCol;\n"
     "uniform float uFZ;\n uniform vec4 uV58;\n uniform vec4 uV59;\n uniform vec4 uSC;\n uniform vec4 uZP;\n"
@@ -242,6 +429,7 @@ static const char nat_fs_il[] =      /* como nat_fs_i, con el color de la copia 
     "  vec3 c = mix(uFC.rgb, t.rgb * vCol.rgb, f);\n"
     "  gl_FragColor = vec4(c, t.a) * uTinte;\n"
     "}\n";
+#endif
 static int nat_preparar_il(void)
 {
     GLuint vs, fs; GLint ok = 0;
@@ -259,8 +447,10 @@ static int nat_preparar_il(void)
     return 1;
 }
 static void nat_ffl_vaciar(void);
+static int dpa_sigue(void);
 static void nl_vaciar(void)
 {
+    if (!dpa_sigue()) dpa_vaciar();      /* (14-dic) lo que viene no es un dibujo opaco con profundidad sobre la misma superficie */
     nat_ffl_vaciar();
     uint32_t sv[NL_NR], k; gl_tex_t *t = 0; float fc[4], fp[4];
     unsigned long long q_;
@@ -309,7 +499,13 @@ static int nl_agregar(const nat_reg_t *r)
 static int nl_agregar_i(const nat_reg_t *r)
 {
     nl_firma_t f; uint32_t k, mx = 0, i, base, n3; const uint16_t *ix; const uint8_t *vb;
-    if (nl_on < 0) { SceIoStat st_; nl_on = sceIoGetstat("ux0:data/burnout3/lote_obj_off.on", &st_) < 0; boot_log("NATIVO: lote de copias de objetos %s", nl_on ? "SÍ" : "no (lote_obj_off.on)"); }
+    if (nl_on < 0) {      /* (8-dic) con el motor en su hilo (cola) un dibujo apenas cuesta al hilo de la GPU y transformar en la CPU sale más caro: 43,0 → 40,4 ms/fot en Crash. lote_obj.on lo fuerza */
+        SceIoStat st_; int c_ = 0;
+#ifdef __vita__
+        c_ = b3g_cola_activa();
+#endif
+        nl_on = sceIoGetstat("ux0:data/burnout3/lote_obj.on", &st_) >= 0 || (!c_ && sceIoGetstat("ux0:data/burnout3/lote_obj_off.on", &st_) < 0);
+        boot_log("NATIVO: lote de copias de objetos %s", nl_on ? "SÍ" : c_ ? "no (motor con cola; lote_obj.on lo pone)" : "no (lote_obj_off.on)"); }
     if (!nl_on || !r->nidx || r->nidx < 3u || r->nidx > 1024u || !r->vb || !r->idx || r->paso != 20u) return 0;
     if (!nat_preparar_i() || !nat_preparar_il()) return 0;
     ix = (const uint16_t *)xb_ptr(r->idx);
@@ -334,7 +530,7 @@ static int nl_agregar_i(const nat_reg_t *r)
     base = nl.nv; vb = (const uint8_t *)xb_ptr(r->vb);
 #if defined(__vita__) && defined(__ARM_NEON)
     {   /* (21-nov) NEON: columnas de la matriz de la copia; 4 multiplicaciones-suma por vértice. Preparar las copias costaba ~42 µs cada una (~6 ms/fot) */
-        float32x4_t c0_, c1_, c2_, c3_; const float *m_ = r->m; const uint32_t cp_ = nl_rgba(R(0xA60));
+        float32x4_t c0_, c1_, c2_, c3_; const float *m_ = r->m; const uint32_t cp_ = nl_rgba(r->mat_tipo == 1u ? r->mat : R(0xA60));
         c0_ = (float32x4_t){ m_[0], m_[4], m_[8], m_[12] }; c1_ = (float32x4_t){ m_[1], m_[5], m_[9], m_[13] };
         c2_ = (float32x4_t){ m_[2], m_[6], m_[10], m_[14] }; c3_ = (float32x4_t){ m_[3], m_[7], m_[11], m_[15] };
         for (i = 0; i <= mx; i++) {
@@ -345,7 +541,7 @@ static int nl_agregar_i(const nat_reg_t *r)
         }
     }
 #else
-    {   const uint32_t cp_ = nl_rgba(R(0xA60)); for (i = 0; i <= mx; i++) memcpy(NL_V(base + i) + 6, &cp_, 4); }
+    {   const uint32_t cp_ = nl_rgba(r->mat_tipo == 1u ? r->mat : R(0xA60)); for (i = 0; i <= mx; i++) memcpy(NL_V(base + i) + 6, &cp_, 4); }
     for (i = 0; i <= mx; i++) {
         float p[5]; float *o = NL_V(base + i);
         memcpy(p, vb + 20u * i, 20);
@@ -659,7 +855,7 @@ static const char nat_vs_929[] =      /* 929A8D0F (escena 2C30000): posición·K
     "  vCol = saturate(aCol.zyxw);\n vCol1 = saturate(aCol1);\n"
     "  vUv = float4(aUV, 0.0, 1.0);\n vUv1 = float4(0.0, 0.0, 0.0, 0.0);\n vUv2 = float4(0.0, 0.0, 0.0, 0.0);\n vUv3 = float4(0.0, 0.0, 0.0, 0.0);\n vFog = 1.0 / aPos.w;\n"
     "}\n";
-static uint8_t nat_929_kmap[15];      /* lo rellena el llamador con las constantes que encontró el analizador (vpa_t.kmap) */
+static uint8_t nat_929_kmap[15] = { 0, 1 };      /* constantes del programa 929A8D0F (el analizador vpa_t siempre encontró c0, c1) */
 static const char nat_vs_arl[] =      /* 7291F35D (coche deformable, 2 huesos): mismas cuentas que el programa del juego; K con 64 de relleno a cada lado (como VPG_RELL);
                                        * aSkin = flujo 1 como ushort4: índices (x, y) y pesos empaquetados (z = w0 | w1<<8, w = w2 | w3<<8); proyección lineal */
     "float4 out gl_Position : POSITION;\n float4 out vCol : COLOR0;\n float4 out vCol1 : COLOR1;\n"
@@ -690,7 +886,92 @@ static const char nat_vs_arl[] =      /* 7291F35D (coche deformable, 2 huesos): 
     "  vCol = saturate(float4(o3, o3, o3, min(r5x, K[175].z)));\n vCol1 = float4(0.0, 0.0, 0.0, 0.0);\n"
     "  vUv = float4(aUV, 0.0, 1.0);\n vUv1 = float4(r4 * r4w - r3, 0.0);\n vUv2 = float4(0.0, 0.0, 0.0, 0.0);\n vUv3 = float4(0.0, 0.0, 0.0, 0.0);\n vFog = 0.0;\n"
     "}\n";
-#define NAT_VAR_N 22
+/* (12-dic, hito 8) PROGRAMAS QUE AÚN IBAN POR LA TRADUCCIÓN, escritos a mano a partir de su microcódigo (volcado vpsrc): vértices de memoria
+ * reunidos en el orden de los vértices en línea (gpu_vp_dibujar) o en línea tal cual. Ranuras genéricas (ngen), constantes en kmap fijo. */
+static const char nat_vs_2da[] =      /* 2DA28DCD (Rockies y otras): posición → c112–115, ·c58, /w, +c59; color ×2 (UB OGL, sin girar); UV tal cual */
+    "float4 out gl_Position : POSITION;\n float4 out vCol : COLOR0;\n float4 out vCol1 : COLOR1;\n"
+    "float4 out vUv : TEXCOORD0;\n float4 out vUv1 : TEXCOORD1;\n float4 out vUv2 : TEXCOORD2;\n float4 out vUv3 : TEXCOORD3;\n float out vFog : TEXCOORD4;\n"
+    "void main(float3 aPos, float4 aCol, float2 aUV, uniform float4 K[15], uniform float4 SC, uniform float4 ZP) {\n"
+    "  float4 p = float4(aPos, 1.0);\n"
+    "  float4 o = float4(dot(p, K[0]), dot(p, K[1]), dot(p, K[2]), dot(p, K[3]));\n"
+    "  o.xyz = o.xyz * K[4].xyz + K[5].xyz * o.w;\n  float pw = o.w;\n"
+    "  gl_Position = float4(o.x * SC.x + SC.y * pw, o.y * SC.z + SC.w * pw, o.z * ZP.x + ZP.y * pw, pw);\n"
+    "  vCol = saturate(aCol + aCol);\n vCol1 = float4(0.0, 0.0, 0.0, 0.0);\n"
+    "  vUv = float4(aUV, 0.0, 1.0);\n vUv1 = float4(0.0, 0.0, 0.0, 0.0);\n vUv2 = float4(0.0, 0.0, 0.0, 0.0);\n vUv3 = float4(0.0, 0.0, 0.0, 0.0);\n vFog = 0.0;\n"
+    "}\n";
+static const uint8_t nat_2da_kmap[15] = { 112, 113, 114, 115, 58, 59, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+static const char nat_vs_580[] =      /* 5803D39E (pista con brillo, material t1): normal CMP 11-11-10; brillo especular (lit) en el alfa; UV + c99; niebla min(z, c120.z) */
+    "float4 out gl_Position : POSITION;\n float4 out vCol : COLOR0;\n float4 out vCol1 : COLOR1;\n"
+    "float4 out vUv : TEXCOORD0;\n float4 out vUv1 : TEXCOORD1;\n float4 out vUv2 : TEXCOORD2;\n float4 out vUv3 : TEXCOORD3;\n float out vFog : TEXCOORD4;\n"
+    "void main(float3 aPos, float4 aNrm, float4 aCol, float2 aUV, uniform float4 K[15], uniform float4 SC, uniform float4 ZP) {\n"
+    "  float4 p = float4(aPos, 1.0);\n"
+    "  float4 bb = floor(aNrm * 255.0 + 0.5); float b1 = floor(bb.y / 8.0); float b2 = floor(bb.z / 64.0); float xr = bb.x + (bb.y - b1 * 8.0) * 256.0; float yr = b1 + (bb.z - b2 * 64.0) * 32.0; float zr = b2 + bb.w * 4.0;\n"
+    "  float3 n = float3((xr - 2048.0 * step(1024.0, xr)) / 1023.0, (yr - 2048.0 * step(1024.0, yr)) / 1023.0, (zr - 1024.0 * step(512.0, zr)) / 511.0);\n"
+    "  float3 r2 = aPos - K[0].xyz;\n  float r5w = dot(n, K[1].xyz);\n  float r1w = rsqrt(abs(dot(r2, r2)));\n"
+    "  float3 r8 = n * r5w * 2.0 - K[1].xyz;\n  float sy = dot(r2 * r1w, r8);\n"
+    "  float lz = (K[2].x > 0.0) ? pow(max(sy, 0.0), clamp(K[2].w, -128.0, 128.0)) : 0.0;\n"
+    "  float4 o = float4(dot(p, K[4]), dot(p, K[5]), dot(p, K[7]), dot(p, K[6]));\n"
+    "  vFog = min(o.z, K[8].z);\n"
+    "  o.xyz = o.xyz * K[9].xyz + K[10].xyz * o.w;\n  float pw = o.w;\n"
+    "  gl_Position = float4(o.x * SC.x + SC.y * pw, o.y * SC.z + SC.w * pw, o.z * ZP.x + ZP.y * pw, pw);\n"
+    "  vCol = saturate(float4(aCol.zyx, lz));\n vCol1 = float4(0.0, 0.0, 0.0, 0.0);\n"
+    "  vUv = float4(aUV + K[3].xy, 0.0, 0.0);\n vUv1 = float4(0.0, 0.0, 0.0, 0.0);\n vUv2 = float4(0.0, 0.0, 0.0, 0.0);\n vUv3 = float4(0.0, 0.0, 0.0, 0.0);\n"
+    "}\n";
+static const uint8_t nat_580_kmap[15] = { 96, 97, 98, 99, 112, 113, 115, 114, 120, 58, 59, 0, 0, 0, 0 };
+static const char nat_vs_c0f[] =      /* C0F4E79D: posición → c112–115; color D3D; UV tal cual; 2.ª coordenada proyectada en pantalla (c100); niebla min(z, c120.z) */
+    "float4 out gl_Position : POSITION;\n float4 out vCol : COLOR0;\n float4 out vCol1 : COLOR1;\n"
+    "float4 out vUv : TEXCOORD0;\n float4 out vUv1 : TEXCOORD1;\n float4 out vUv2 : TEXCOORD2;\n float4 out vUv3 : TEXCOORD3;\n float out vFog : TEXCOORD4;\n"
+    "void main(float3 aPos, float4 aCol, float2 aUV, uniform float4 K[15], uniform float4 SC, uniform float4 ZP) {\n"
+    "  float4 p = float4(aPos, 1.0);\n"
+    "  float4 o = float4(dot(p, K[0]), dot(p, K[1]), dot(p, K[2]), dot(p, K[3]));\n"
+    "  vFog = min(o.z, K[4].z);\n"
+    "  float2 r2 = o.xy * K[5].yw / o.w + K[5].yz;\n"
+    "  vUv1 = float4(r2 * o.w, o.w, o.w);\n"
+    "  o.xyz = o.xyz * K[6].xyz + K[7].xyz * o.w;\n  float pw = o.w;\n"
+    "  gl_Position = float4(o.x * SC.x + SC.y * pw, o.y * SC.z + SC.w * pw, o.z * ZP.x + ZP.y * pw, pw);\n"
+    "  vCol = saturate(aCol.zyxw);\n vCol1 = float4(0.0, 0.0, 0.0, 0.0);\n"
+    "  vUv = float4(aUV, 0.0, 1.0);\n vUv2 = float4(0.0, 0.0, 0.0, 0.0);\n vUv3 = float4(0.0, 0.0, 0.0, 0.0);\n"
+    "}\n";
+static const uint8_t nat_c0f_kmap[15] = { 112, 113, 114, 115, 120, 100, 58, 59, 0, 0, 0, 0, 0, 0, 0 };
+static const char nat_vs_66c[] =      /* 66C2A2A1 (agua/superficie con reflejo, C5): brillo especular en el alfa; color ·c104.x; UV proyectiva del vector
+                                       * reflejado (plano xz con c103, escala c101.x); los productos xzz cuentan z dos veces como el microcódigo */
+    "float4 out gl_Position : POSITION;\n float4 out vCol : COLOR0;\n float4 out vCol1 : COLOR1;\n"
+    "float4 out vUv : TEXCOORD0;\n float4 out vUv1 : TEXCOORD1;\n float4 out vUv2 : TEXCOORD2;\n float4 out vUv3 : TEXCOORD3;\n float out vFog : TEXCOORD4;\n"
+    "void main(float3 aPos, float4 aNrm, float4 aCol, uniform float4 K[15], uniform float4 SC, uniform float4 ZP) {\n"
+    "  float4 p = float4(aPos, 1.0);\n"
+    "  float4 bb = floor(aNrm * 255.0 + 0.5); float b1 = floor(bb.y / 8.0); float b2 = floor(bb.z / 64.0); float xr = bb.x + (bb.y - b1 * 8.0) * 256.0; float yr = b1 + (bb.z - b2 * 64.0) * 32.0; float zr = b2 + bb.w * 4.0;\n"
+    "  float3 n = float3((xr - 2048.0 * step(1024.0, xr)) / 1023.0, (yr - 2048.0 * step(1024.0, yr)) / 1023.0, (zr - 1024.0 * step(512.0, zr)) / 511.0);\n"
+    "  float3 v = aPos - K[0].xyz;\n  float3 r4 = v * rsqrt(abs(dot(v, v)));\n"
+    "  float3 r8 = n * dot(n, K[1].xyz) * 2.0 - K[1].xyz;\n  float sy = dot(r4, r8);\n"
+    "  float lz = (K[2].x > 0.0) ? pow(max(sy, 0.0), clamp(K[2].w, -128.0, 128.0)) : 0.0;\n"
+    "  float3 r2 = n * dot(n, r4) * 2.0 - r4;\n"
+    "  float ty = (r2.y + K[3].w) * K[2].x;\n"
+    "  float2 rx = r2.xz * rsqrt(abs(r2.x * r2.x + 2.0 * r2.z * r2.z));\n"
+    "  float2 kx = K[3].xz * rsqrt(abs(K[3].x * K[3].x + 2.0 * K[3].z * K[3].z));\n"
+    "  float tx = (rx.x * kx.x + 2.0 * rx.y * kx.y + K[3].w) * -K[2].x;\n"
+    "  float4 o = float4(dot(p, K[5]), dot(p, K[6]), dot(p, K[7]), dot(p, K[8]));\n"
+    "  vFog = min(o.z, K[9].z);\n"
+    "  vUv = float4(tx * o.w, ty * o.w, o.w, o.w);\n"
+    "  o.xyz = o.xyz * K[10].xyz + K[11].xyz * o.w;\n  float pw = o.w;\n"
+    "  gl_Position = float4(o.x * SC.x + SC.y * pw, o.y * SC.z + SC.w * pw, o.z * ZP.x + ZP.y * pw, pw);\n"
+    "  vCol = saturate(float4(aCol.zyx * K[4].x, lz));\n vCol1 = float4(0.0, 0.0, 0.0, 0.0);\n"
+    "  vUv1 = float4(0.0, 0.0, 0.0, 0.0);\n vUv2 = float4(0.0, 0.0, 0.0, 0.0);\n vUv3 = float4(0.0, 0.0, 0.0, 0.0);\n"
+    "}\n";
+static const uint8_t nat_66c_kmap[15] = { 96, 97, 101, 103, 104, 112, 113, 114, 115, 120, 58, 59, 0, 0, 0 };
+static const char nat_vs_181[] =      /* 18159644 fuera del camino de las copias (3AA50): posición → c112–115, niebla min(z, c120.z), ·c58, /w, +c59; UV tal cual; sin color */
+    "float4 out gl_Position : POSITION;\n float4 out vCol : COLOR0;\n float4 out vCol1 : COLOR1;\n"
+    "float4 out vUv : TEXCOORD0;\n float4 out vUv1 : TEXCOORD1;\n float4 out vUv2 : TEXCOORD2;\n float4 out vUv3 : TEXCOORD3;\n float out vFog : TEXCOORD4;\n"
+    "void main(float3 aPos, float2 aUV, uniform float4 K[15], uniform float4 SC, uniform float4 ZP) {\n"
+    "  float4 p = float4(aPos, 1.0);\n"
+    "  float4 o = float4(dot(p, K[0]), dot(p, K[1]), dot(p, K[2]), dot(p, K[3]));\n"
+    "  vFog = min(o.z, K[4].z);\n"
+    "  o.xyz = o.xyz * K[5].xyz + K[6].xyz * o.w;\n  float pw = o.w;\n"
+    "  gl_Position = float4(o.x * SC.x + SC.y * pw, o.y * SC.z + SC.w * pw, o.z * ZP.x + ZP.y * pw, pw);\n"
+    "  vCol = float4(0.0, 0.0, 0.0, 0.0);\n vCol1 = float4(0.0, 0.0, 0.0, 0.0);\n"
+    "  vUv = float4(aUV, 0.0, 1.0);\n vUv1 = float4(0.0, 0.0, 0.0, 0.0);\n vUv2 = float4(0.0, 0.0, 0.0, 0.0);\n vUv3 = float4(0.0, 0.0, 0.0, 0.0);\n"
+    "}\n";
+static const uint8_t nat_181_kmap[15] = { 112, 113, 114, 115, 120, 58, 59, 0, 0, 0, 0, 0, 0, 0, 0 };
+#define NAT_VAR_N 27
 static nat_var_t nat_var[NAT_VAR_N] = { { nat_vs_c, "coche", nat_c_kmap, 0x17ED2E70u, 0, 0, { "aPos", "aNrm", "aUV" }, 24, 3, 12, 16, 0 }, { nat_vs_l, "objeto iluminado", nat_l_kmap, 0x0F30E41Du, 0, 0, { "aPos", "aNrm", "aUV" }, 24, 3, 12, 16, 0 },
     { nat_vs_2d, "cuadros 2D", nat_2d_kmap, 0x49376F23u, 0, 0, { "aPos", "aUV", "aCol" }, 20, 3, 8, 16, 0 },
     { nat_vs_cielo, "cielo", nat_cielo_kmap, 0xFBCA2922u, 0, 0, { "aPos", "aNo1", "aNo2" }, 28, 1, 0, 0, 0 },
@@ -711,7 +992,12 @@ static nat_var_t nat_var[NAT_VAR_N] = { { nat_vs_c, "coche", nat_c_kmap, 0x17ED2
     { nat_vs_929, "efecto 929A8D0F", nat_929_kmap, 0x929A8D0Fu, 0, 0, { "aPos", "aCol", "aUV", "aCol1" }, 0, 4, 0, 0, 0, 4, { 0, 3, 9, 4 } },
     { nat_vs_ff, "fija inmediata (369D0)", nat_cero_kmap, 0u, 0, 0, { "aPos", "aCol", "aUV", "aUV1" }, 28, 4, 0, 0, 0 },
     { nat_vs_arl, "coche deformable 7291F35D", nat_cero_kmap, 0x7291F35Du, 0, 0, { "aPos", "aNrm", "aSkin", "aUV" }, 24, 4, 0, 0, 0 },
-    { nat_vs_2d, "cuadros 2D en línea", nat_2d_kmap, 0x49376F23u, 0, 0, { "aPos", "aUV", "aCol", 0 }, 0, 3, 0, 0, 0, 3, { 0, 9, 3 } } };      /* 21: 2D escrito en línea: atributos por ranura (el orden en línea es pos, color, UV) */      /* 19: vértices inmediatos copiados por nat_inm_fin (pos f4, color, UV f2) */
+    { nat_vs_2d, "cuadros 2D en línea", nat_2d_kmap, 0x49376F23u, 0, 0, { "aPos", "aUV", "aCol", 0 }, 0, 3, 0, 0, 0, 3, { 0, 9, 3 } },
+    { nat_vs_2da, "color doble 2DA28DCD", nat_2da_kmap, 0x2DA28DCDu, 0, 0, { "aPos", "aCol", "aUV", 0 }, 0, 3, 0, 0, 0, 3, { 0, 3, 9 } },      /* 22..24: hito 8 */
+    { nat_vs_580, "pista con brillo 5803D39E", nat_580_kmap, 0x5803D39Eu, 0, 0, { "aPos", "aNrm", "aCol", "aUV" }, 0, 4, 0, 0, 0, 4, { 0, 2, 3, 9 } },
+    { nat_vs_c0f, "proyección C0F4E79D", nat_c0f_kmap, 0xC0F4E79Du, 0, 0, { "aPos", "aCol", "aUV", 0 }, 0, 3, 0, 0, 0, 3, { 0, 3, 9 } },
+    { nat_vs_66c, "reflejo 66C2A2A1", nat_66c_kmap, 0x66C2A2A1u, 0, 0, { "aPos", "aNrm", "aCol", 0 }, 0, 3, 0, 0, 0, 3, { 0, 2, 3 } },
+    { nat_vs_181, "copias fuera de lote 18159644", nat_181_kmap, 0x18159644u, 0, 0, { "aPos", "aUV", 0, 0 }, 0, 2, 0, 0, 0, 2, { 0, 9 } } };      /* 21: 2D escrito en línea: atributos por ranura (el orden en línea es pos, color, UV) */      /* 19: vértices inmediatos copiados por nat_inm_fin (pos f4, color, UV f2) */
 #define NAT_CP_N 256      /* (18-nov) con 32 se llenaba (programas=32) y las combinaciones nuevas fallaban: el dibujo se perdía (chispas) */
 typedef struct { fsv_t *f; int var; GLuint prog; GLint lK, lCK, lTS, lFG, lFP, lSC, lZP; int ok; unsigned cv; float cK[15 * 4], cCK[18 * 4], cTS[16], cFG[4], cFP[4], cSC[4], cZP[4]; } nat_cp_t;      /* cv/c*: últimos valores subidos (los uniformes son del programa) */
 static nat_cp_t nat_cp[NAT_CP_N]; static int nat_cp_n;
@@ -741,7 +1027,7 @@ static uint32_t nat_max_idx(uint32_t idx, uint32_t n)
 }
 /* (29-nov) CACHÉ DE ÍNDICES en la memoria de la GPU (renderizador propio, parte GPU; docs/decomp/renderizador_cpu.md): por (dirección,
  * número de índices) se guarda una vez el índice máximo y un IBO con los índices. El dibujo ya no recorre los índices (nat_max_idx) ni
- * vitaGL los copia en cada glDrawElements. Validez como la caché de vértices: firma por muestreo, revisada cada fotograma (o uno sí y
+ * la capa GL los copiaba en cada glDrawElements. Validez como la caché de vértices: firma por muestreo, revisada cada fotograma (o uno sí y
  * otro no si es muy estable); se vacía al cambiar de escena. ibc_off.on la desactiva. */
 #define IBC_N 4096u
 typedef struct { uint32_t idx, n, firma, mx, frf, est, ult; GLuint id; } ibc_t;
@@ -796,6 +1082,45 @@ static fsv_t *nat_fsv(const fsc_t *c)
     return f->ok ? f : 0;
 }
 
+static nat_cp_t *nat_var_prog(int var, fsv_t *f);
+/* (15-dic) programa con el fragmento «simple» (coordenadas de textura sin cuentas, ver fs_gen) si todas las etapas muestreadas tienen
+ * TS identidad (textura en mosaico y no volteada). fs_cuentas.on lo desactiva. */
+/* etapas cuya coordenada de textura sale del sombreador de vértices con la w distinta de 0 (float4(..., w) con w no nula). Con w = 0 el
+ * fragmento general usa q = 1 y la lectura directa dividiría por 0: esas etapas siguen con las cuentas. */
+static unsigned nat_w_bien(int var)
+{
+    static int16_t m_[NAT_VAR_N]; static int ini_; int s;
+    if (!ini_) { for (s = 0; s < NAT_VAR_N; s++) m_[s] = -1; ini_ = 1; }
+    if (var < 0 || var >= NAT_VAR_N) return 0;
+    if (m_[var] < 0) {
+        const char *src = nat_var[var].src; unsigned m = 0;
+        for (s = 0; s < 4; s++) {
+            char nb[16]; const char *q; int bien = 1, hay = 0;
+            snprintf(nb, sizeof nb, s ? "vUv%d = " : "vUv = ", s);
+            for (q = src; (q = strstr(q, nb)); q += strlen(nb)) {
+                const char *fin = strchr(q, ';'), *c; hay = 1;
+                if (q > src && (q[-1] == '.' || ((q[-1] >= '0' && q[-1] <= '9') || (q[-1] >= 'a' && q[-1] <= 'z') || (q[-1] >= 'A' && q[-1] <= 'Z')))) { hay = 0; continue; }
+                if (!fin || strncmp(q + strlen(nb), "float4(", 7)) { bien = 0; break; }
+                for (c = fin - 1; c > q && *c != ','; c--) {}
+                if (c <= q || !strncmp(c, ", 0.0)", 6) || !strncmp(c, ",0.0)", 5)) { bien = 0; break; }
+            }
+            if (hay && bien) m |= 1u << s;
+        }
+        m_[var] = (int16_t)m;
+        boot_log("NATIVO: %s: etapas con w válida %X", nat_var[var].nombre, m);
+    }
+    return (unsigned)m_[var];
+}
+static nat_cp_t *nat_simple(nat_cp_t *p, fsv_t *f, const fsc_t *fc, int var, const float *ts)
+{
+    static int on_ = -1; unsigned es; fsc_t c2; nat_cp_t *q;
+    if (on_ < 0) { SceIoStat st_; on_ = sceIoGetstat("ux0:data/burnout3/fs_cuentas.on", &st_) < 0; boot_log("NATIVO: fragmentos con coordenadas directas %s", on_ ? "SÍ" : "no"); }
+    if (!on_ || f->simple_no) return p;
+    for (es = 0; es < 4; es++) { uint32_t pr = (fc->stg >> (5 * es)) & 31u; if ((pr == 1u || pr == 2u) && (!(nat_w_bien(var) >> es & 1u) || ts[4 * es] != 1.f || ts[4 * es + 1] != 1.f || ts[4 * es + 2] != 0.f || ts[4 * es + 3] != 0.f)) return p; }
+    if (!f->simple) { c2 = *fc; c2.simple = 1; f->simple = nat_fsv(&c2); if (!f->simple || f->simple == f) { f->simple = 0; f->simple_no = 1; return p; } }
+    q = nat_var_prog(var, f->simple);
+    return q ? q : p;
+}
 static nat_cp_t *nat_var_prog(int var, fsv_t *f)
 {
     int i; nat_cp_t *p; GLint ok = 0; nat_var_t *v = &nat_var[var];
@@ -854,6 +1179,7 @@ static void nat_var_ejecutar(const nat_reg_t *r, int var)
     se = fsc_etapas(&fc); nv_sub = 203;
     for (es = 0; es < 4; es++) { ts[4 * es] = ts[4 * es + 1] = 1.f; ts[4 * es + 2] = ts[4 * es + 3] = 0.f; }
     for (es = 0; es < 4; es++) if (se >> es & 1u) { gl_tex_t *e = gl_ligar_etapa((int)es); if (e && e->lineal) { ts[4 * es] = 1.f / (float)e->w; ts[4 * es + 1] = 1.f / (float)e->h; } if (e && e->volteada) ts[4 * es + 2] = 1.f; }
+    p = nat_simple(p, f, &fc, var, ts);
     q3 = NPNOW(); nat_t[1] += q3 - q2;
     nv_sub = 204; fs_const(ck, fg, fp);
     for (i = 0; i < 15; i++) memcpy(kd + 4 * i, nv.k[v->kmap[i]].v, 16);
@@ -901,11 +1227,15 @@ static void nat_ff_inline(const uint32_t *pal, uint32_t n, uint32_t paso, uint32
 }
 void nat_ff_inline_ext(const uint32_t *pal, uint32_t n, uint32_t paso, uint32_t prim) { nat_ff_inline(pal, n, paso, prim); }
 /* (18-nov) variantes nativas para programas que el juego manda con vértices en línea (17 = 76C3A05F, 18 = 929A8D0F); km = constantes del programa */
+/* (12-dic, hito 8) variante propia para un programa de la lista de memoria/en línea; -1 = ninguna */
+int nat_var_hito8(uint32_t h)
+{
+    return h == 0x2DA28DCDu ? 22 : h == 0x5803D39Eu ? 23 : h == 0xC0F4E79Du ? 24 : h == 0x66C2A2A1u ? 25 : h == 0x18159644u ? 26 : -1;
+}
 void nat_var_inline_ext(int var, const uint32_t *pal, uint32_t n, uint32_t paso, uint32_t prim, const uint16_t *km, int nk)
 {
     nat_reg_t r2; int i; memset(&r2, 0, sizeof r2); r2.tipo = NAT_UP; r2.nidx = n; r2.prim = prim; r2.paso = paso; r2.mat_tipo = (uint32_t)var;
-    if (var == 18) { for (i = 0; i < 15; i++) nat_929_kmap[i] = (uint8_t)(i < nk ? km[i] : 0);
-        { static int nl_; if (!nl_++) boot_log("NATIVO: 929A8D0F constantes K0=c%u K1=c%u", nat_929_kmap[0], nat_929_kmap[1]); } }
+    (void)km; (void)nk; (void)i;
     nat_up_dibujar(&r2, (const uint8_t *)pal);
 }
 static struct { int activo; unsigned gen; uint32_t paso, mat_tipo, n, cap, fmt[16]; uint8_t *v; } ffl; static int ffl_en; static unsigned ffl_ap, ffl_dib;
@@ -969,7 +1299,7 @@ static const uint8_t *nat_pano(const uint8_t *d, uint32_t n, uint32_t paso, uint
     if ((size_t)n * paso > cap_) { uint8_t *nb = (uint8_t *)realloc(cp_, (size_t)n * paso + 4096u); if (!nb) return d; cp_ = nb; cap_ = (size_t)n * paso + 4096u; }
     memcpy(cp_, d, (size_t)n * paso);
     W = 960.f * (float)(480 - 2 * GL_Y0) / 544.f; ext = (W - 640.f) / 2.f; k = 640.f / W;
-    {   static int m43_ = -1; if (m43_ < 0) { SceIoStat st_; m43_ = sceIoGetstat("ux0:data/burnout3/menus_4_3.on", &st_) >= 0; }
+    {   static int m43_ = -1; if (m43_ < 0) { m43_ = xk_bandera("ux0:data/burnout3/menus_4_3.on"); }
         /* (4-dic) menús como la Xbox en 16:9: el 2D de 640 se estira a todo el ancho (anamórfico), igual que en la consola; menus_4_3.on vuelve
          * al bloque 4:3 centrado con los bordes alargados */
         if (!m43_ && RD32(0x567534u) != 0x567560u) return d; }
@@ -1045,6 +1375,7 @@ static void nat_up_dibujar(const nat_reg_t *r, const uint8_t *d)
     se = fsc_etapas(&fc);
     for (es = 0; es < 4; es++) { ts[4 * es] = ts[4 * es + 1] = 1.f; ts[4 * es + 2] = ts[4 * es + 3] = 0.f; }
     for (es = 0; es < 4; es++) if (se >> es & 1u) { gl_tex_t *e = gl_ligar_etapa((int)es); if (e && e->lineal) { ts[4 * es] = 1.f / (float)e->w; ts[4 * es + 1] = 1.f / (float)e->h; } if (e && e->volteada) ts[4 * es + 2] = 1.f; }
+    p = nat_simple(p, f, &fc, var, ts);
     fs_const(ck, fg, fp);
     for (i = 0; i < 15; i++) memcpy(kd + 4 * i, nv.k[v->kmap[i]].v, 16);
     if (var == 16 || var == 19) { for (i = 0; i < 16; i++) { uint32_t u_ = R(0x680 + 4u * i); memcpy(kd + i, &u_, 4); } for (i = 0; i < 4; i++) { uint32_t u_ = R(0xA20 + 4u * i); memcpy(kd + 16 + i, &u_, 4); } }      /* matriz compuesta y desplazamiento del viewport */
@@ -1069,6 +1400,7 @@ static void nat_up_dibujar(const nat_reg_t *r, const uint8_t *d)
         nat_atributos(v->ngen);
         for (g = 0; g < v->ngen; g++) { uint32_t t; k = v->sl[g]; t = fa[k].tipo;
             if (!fa[k].tam) { nat_attr_def(g, k); continue; }      /* ranura sin datos: valor por defecto de la NV2A */
+            if (t == 6u && (var == 23 || var == 25) && fa[k].tam == 1u) { glVertexAttribPointer(g, 4, GL_UNSIGNED_BYTE, GL_TRUE, (GLsizei)r->paso, d + offk[k]); continue; }      /* normal CMP: la descomprime el sombreador */
             if (t != 2u && t != 0u && t != 4u) { nat_c_fallo[var]++; nat_ff_mot[2] += var == 16; nat_restaurar(); return; }
             glVertexAttribPointer(g, (GLint)fa[k].tam, t == 2u ? GL_FLOAT : GL_UNSIGNED_BYTE, t == 2u ? GL_FALSE : GL_TRUE, (GLsizei)r->paso, d + offk[k]); }
     }
@@ -1134,53 +1466,14 @@ static void nat_camdiag(int tipo)
     memset(cd_nat, 0, sizeof cd_nat); cd_emu = cd_rt = cd_nan = 0;
 }
 void nat_camdiag_emu(void) { nat_camdiag(-1); }
-/* (18-nov) FASE 2: compara la foto del estado de Direct3D (nativo.c nat_foto_tomar) con los registros emulados en cada dibujo propio.
- * Método NV2A de cada estado simple: tabla de D3D 0x3A8550[estado]. Cada 10 s: diferencias por estado (con un ejemplo foto/registro). */
-typedef struct { uint32_t num, rs[0x5C], tex0_dato, tex0_fmt, rt_dato; } nat_foto_t2;
-extern nat_foto_t2 *nat_foto; extern int nat_foto_on;
-static void nat_foto_comparar(uint32_t num)
-{
-    static unsigned dif_[0x5C + 3], tot_, ej_f[0x5C + 3], ej_r[0x5C + 3]; static unsigned long long t_; uint32_t i;
-    const nat_foto_t2 *f;
-    if (!nat_foto) return;
-    f = &nat_foto[num % 2048u];
-    if (f->num != num) return;
-    tot_++;
-    for (i = 0; i < 0x5Cu; i++) { uint32_t m = RD32(0x3A8550u + 4u * i) & 0x1FFCu, rv;
-        if (m == 0x1D90u || m == 0x17F8u) continue;
-        rv = R(m); if (rv != f->rs[i]) { dif_[i]++; ej_f[i] = f->rs[i]; ej_r[i] = rv; } }
-    if ((R(0x1B00) & NV_RAM) != (f->tex0_dato & NV_RAM)) { dif_[0x5C]++; ej_f[0x5C] = f->tex0_dato; ej_r[0x5C] = R(0x1B00); }
-    if (R(0x1B04) != f->tex0_fmt) { dif_[0x5D]++; ej_f[0x5D] = f->tex0_fmt; ej_r[0x5D] = R(0x1B04); }
-    if ((R(0x210) & NV_RAM) != (f->rt_dato & NV_RAM)) { dif_[0x5E]++; ej_f[0x5E] = f->rt_dato; ej_r[0x5E] = R(0x210); }
-    {   unsigned long long a_ = nat_reloj_lento();
-        if (a_ - t_ > 10000000ull) { char b_[1600]; int o_ = 0; t_ = a_;
-            for (i = 0; i < 0x5Fu; i++) if (dif_[i] && o_ < 1500) o_ += snprintf(b_ + o_, sizeof b_ - o_, " %s%02X(m%X):%u[%X/%X]", i >= 0x5C ? (i == 0x5C ? "tex0" : i == 0x5D ? "fmt0" : "dest") : "rs", i, i < 0x5C ? RD32(0x3A8550u + 4u * i) & 0x1FFCu : 0u, dif_[i], ej_f[i], ej_r[i]);
-            b_[o_] = 0; boot_log("COMPARA/10s dibujos=%u diferencias (estado(método):veces[foto/registro]):%s", tot_, o_ ? b_ : " ninguna");
-            memset(dif_, 0, sizeof dif_); tot_ = 0; } }
-}
-/* (18-nov) FASE 2b: foto de la sombra de registros del hilo del juego (nativo.c nat_sh_tomar) frente a los registros emulados */
-typedef struct { uint32_t num, kgen, v[256]; } nat_shf_t2;
-extern uint32_t (*nat_shk)[192 * 4], nat_shk_gen[2048];
-extern nat_shf_t2 *nat_shf; extern int nat_sh_on; extern uint16_t nat_sh_lista[]; extern int nat_sh_n;
-static void nat_sombra_comparar(uint32_t num)
-{
-    static unsigned dif_[256], tot_, sin_, kperd_, kdib_, kd_[192]; static uint32_t kef_[192], ker_[192]; static uint8_t kco_[192]; static uint32_t ef_[256], er_[256]; static unsigned long long t_; int i;
-    const nat_shf_t2 *f;
-    if (!nat_shf || !nat_shk) return;
-    f = &nat_shf[num % 2048u];
-    if (f->num != num) sin_++;
-    else { tot_++; for (i = 0; i < nat_sh_n; i++) { uint32_t rv = R(nat_sh_lista[i]); if (rv != f->v[i]) { dif_[i]++; ef_[i] = f->v[i]; er_[i] = rv; } }
-        if (nat_shk_gen[f->kgen % 2048u] != f->kgen) kperd_++;
-        else { const uint32_t *k_ = nat_shk[f->kgen % 2048u]; int j_, d_ = 0; for (j_ = 0; j_ < 192 * 4; j_++) { uint32_t kv_; memcpy(&kv_, &nv.k[j_ / 4].v[j_ % 4], 4); if (kv_ != k_[j_]) { d_++; if (kd_[j_ / 4] < 0xFFFFFFFFu) kd_[j_ / 4]++; kef_[j_ / 4] = k_[j_]; ker_[j_ / 4] = kv_; kco_[j_ / 4] = (uint8_t)(j_ % 4); } } if (d_) kdib_++; } }
-    {   unsigned long long a_ = nat_reloj_lento();
-        if (a_ - t_ > 10000000ull) { char b_[1600]; int o_ = 0; t_ = a_;
-            for (i = 0; i < nat_sh_n; i++) if (dif_[i] && o_ < 1500) o_ += snprintf(b_ + o_, sizeof b_ - o_, " %X:%u[%X/%X]", nat_sh_lista[i], dif_[i], ef_[i], er_[i]);
-            b_[o_] = 0; boot_log("SOMBRA/10s dibujos=%u sin_foto=%u diferencias (registro:veces[sombra/emulado]):%s", tot_, sin_, o_ ? b_ : " ninguna");
-            { char c_[1400]; int p_ = 0, j_; for (j_ = 0; j_ < 192 && p_ < 1300; j_++) if (kd_[j_]) p_ += snprintf(c_ + p_, sizeof c_ - p_, " c%d.%c:%u[%X/%X]", j_, "xyzw"[kco_[j_]], kd_[j_], kef_[j_], ker_[j_]); c_[p_] = 0;
-              { static int u_; if (!u_++) { int q_; for (q_ = 0; q_ < 4; q_++) { int c__ = q_ == 0 ? 0 : 59 + q_; uint32_t w_[4]; memcpy(w_, nv.k[c__].v, 16); boot_log("SOMBRA constante de arranque c%d = %08X %08X %08X %08X", c__, w_[0], w_[1], w_[2], w_[3]); } } }
-              boot_log("SOMBRA/10s constantes: dibujos con diferencias=%u copias perdidas=%u por constante:%s", kdib_, kperd_, p_ ? c_ : " ninguna"); }
-            memset(dif_, 0, sizeof dif_); memset(kd_, 0, sizeof kd_); tot_ = sin_ = kperd_ = kdib_ = 0; } }
-}
+/* foto del estado propio (nativo.c nat_pr_tomar) */
+typedef struct { uint32_t num, kgen, prev, nb, pos; } nat_shf_t2;      /* = nat_shf_t (nativo.c) */
+extern uint32_t *nat_shw; extern volatile uint32_t nat_shw_pos; extern int16_t nat_sh_mapa[2048], nat_sh_mapa_k59[4];
+#define NAT_SHW_N2 (1u << 19)      /* = NAT_SHW_N (nativo.c) */
+static uint32_t nat_foto_ult = 0xFFFFFFFFu;      /* (13-dic) última foto cargada entera o por cambios; 0xFFFFFFFF: R() tocado por otro camino */
+extern uint32_t (*nat_shk)[192 * 4], nat_shk_gen[2048]; extern uint64_t nat_shk_m[2048];
+extern nat_shf_t2 *nat_shf; extern uint16_t nat_sh_lista[]; extern int nat_sh_n;
+typedef struct { uint32_t num; uint32_t v[320]; } nat_shkf_t2; extern nat_shkf_t2 *nat_shkf;      /* = nat_shkf_t (nativo.c): foto completa cada 32 */
 /* (18-nov) coche deformable (variante 20): vértices, flujo 1 e índices copiados por el hilo del juego (nativo.c nat_registrar_arl) */
 static void nat_arl_dibujar(const nat_reg_t *r)
 {
@@ -1188,6 +1481,7 @@ static void nat_arl_dibujar(const nat_reg_t *r)
     static float kd[320 * 4]; float ts[16], ck[18 * 4], fg[4], fp[4], sc[4], zp[4]; const uint8_t *d0, *d1; const uint16_t *ix;
     extern uint8_t *nat_arlbuf; extern volatile uint32_t nat_arl_pos, nat_arl_vuelta;
     if (!nat_arlbuf) return;
+    {   extern void par_esperar(uint32_t); uint32_t e_; memcpy(&e_, &r->m[1], 4); par_esperar(e_); }      /* (13-dic) la copia la hace un trabajador (nativo.c) */
     {   /* SEGURIDAD (18-nov): el anillo no ha pasado por encima de estos datos y los offsets caben (si no, no se dibuja) */
         uint32_t vu_ = nat_arl_vuelta, po_ = nat_arl_pos, fin_; static unsigned nd_; memcpy(&b1, &r->m[0], 4);
         fin_ = r->idx + r->nidx * 2u;
@@ -1207,6 +1501,7 @@ static void nat_arl_dibujar(const nat_reg_t *r)
     se = fsc_etapas(&fc);
     for (es = 0; es < 4; es++) { ts[4 * es] = ts[4 * es + 1] = 1.f; ts[4 * es + 2] = ts[4 * es + 3] = 0.f; }
     for (es = 0; es < 4; es++) if (se >> es & 1u) { gl_tex_t *e = gl_ligar_etapa((int)es); if (e && e->lineal) { ts[4 * es] = 1.f / (float)e->w; ts[4 * es + 1] = 1.f / (float)e->h; } if (e && e->volteada) ts[4 * es + 2] = 1.f; }
+    p = nat_simple(p, f, &fc, 20, ts);
     fs_const(ck, fg, fp);
     for (i = 0; i < 64u; i++) { memcpy(kd + 4u * i, nv.k[0].v, 16); memcpy(kd + 4u * (256u + i), nv.k[191].v, 16); }
     for (i = 0; i < 192u; i++) memcpy(kd + 4u * (64u + i), nv.k[i].v, 16);
@@ -1216,7 +1511,7 @@ static void nat_arl_dibujar(const nat_reg_t *r)
     glUniform4fv(p->lK, 320, kd); glUniform4fv(p->lCK, 18, ck); glUniform4fv(p->lTS, 4, ts); glUniform4fv(p->lFG, 1, fg); glUniform4fv(p->lFP, 1, fp);
     glUniform4fv(p->lSC, 1, sc); glUniform4fv(p->lZP, 1, zp); p->cv = 0;      /* subidos sin la caché de NAT_UNI: invalidarla */
     glBindBuffer(GL_ARRAY_BUFFER, 0); nat_atributos(4);
-    /* (29-nov) un solo flujo intercalado de 32 bytes: vitaGL trata los arrays de cliente como intercalados si los atributos 0 y 1 lo
+    /* (29-nov) un solo flujo intercalado de 32 bytes: la capa GL de entonces trataba los arrays de cliente como intercalados si los atributos 0 y 1 lo
      * parecen, y lee los demás a (puntero − puntero del 0) de cada vértice (con flujos separados la GPU leía fuera de la copia y se colgaba) */
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 32, d0); glVertexAttribPointer(1, 4, GL_UNSIGNED_BYTE, GL_TRUE, 32, d0 + 12);
     glVertexAttribPointer(2, 4, GL_UNSIGNED_SHORT, GL_FALSE, 32, d0 + 24); glVertexAttribPointer(3, 2, GL_FLOAT, GL_FALSE, 32, d0 + 16);
@@ -1229,21 +1524,70 @@ static void nat_arl_dibujar(const nat_reg_t *r)
 /* (18-nov) FASE 3 (foto_estado.on, necesita sombra_estado.on): el dibujo propio toma su estado de la FOTO del hilo del juego
  * (registros + constantes) en lugar de lo que dejó el descodificador. Hoy coinciden (fase 2), así que la imagen debe ser idéntica;
  * en la fase 4 el descodificador dejará de escribir estado y la foto será la única fuente. */
-static unsigned nat_fe_n, nat_fe_cambios, nat_fe_k, nat_fe_sin;
+static unsigned nat_fe_n, nat_fe_cambios, nat_fe_k, nat_fe_sin, nat_fe_dif_n; static uint32_t nat_fe_dif[64][3];
+/* (17-dic) aplica los bloques en crudo de una foto (nativo.c nat_pr_tomar): 0 si el anillo ya los pisó */
+static int nat_foto_aplicar(const nat_shf_t2 *g, uint32_t num, int pr_, int *cambio)
+{
+    uint32_t p = g->pos, k, w, n = g->nb;
+    if (nat_shw_pos - p > NAT_SHW_N2 - 4096u || nat_shw[p & (NAT_SHW_N2 - 1u)] != num) return 0;
+    p++;
+    for (k = 0; k < n; k++) { uint32_t b = nat_shw[p++ & (NAT_SHW_N2 - 1u)];
+        if (b == 0xFFFFu) {      /* A20..A2C: de c59 */
+            for (w = 0; w < 8u; w++) { uint32_t v = nat_shw[p++ & (NAT_SHW_N2 - 1u)]; int i_; if (w >= 4u || (i_ = nat_sh_mapa_k59[w]) < 0) continue;
+                { uint32_t m = nat_sh_lista[i_]; if (R(m) != v) { if (!*cambio) nat_ffl_vaciar(); R(m) = v; *cambio = 1; } } }
+            continue; }
+        for (w = 0; w < 8u; w++) { uint32_t v = nat_shw[p++ & (NAT_SHW_N2 - 1u)]; int i_ = nat_sh_mapa[(b * 8u + w) & 2047u]; uint32_t m;
+            if (i_ < 0) continue;
+            m = nat_sh_lista[i_]; if (pr_ && m == 0x310u) continue;
+            if (R(m) != v) { if (!*cambio) nat_ffl_vaciar(); R(m) = v; *cambio = 1; } } }      /* (18-dic) el lote pendiente se pinta con SU estado, antes de cambiarlo */
+    return nat_shw_pos - g->pos <= NAT_SHW_N2 - 4096u;
+}
 static int nat_foto_cargar(uint32_t num)
 {
     static int on_ = -1; static unsigned long long t_; static uint32_t kult_ = 0xFFFFFFFFu; static unsigned nq_; unsigned long long a_ = (on_ < 0 || !(++nq_ & 255u)) ? sceKernelGetProcessTimeWide() : 0ull;      /* (21-nov) la hora solo cada 256 dibujos */
     const nat_shf_t2 *f; int i, cambio = 0;
-    if (a_ && a_ - t_ > 2000000ull) { SceIoStat st_; t_ = a_; on_ = sceIoGetstat("ux0:data/burnout3/foto_estado.on", &st_) >= 0;
-        if (nat_fe_n) { boot_log("FOTO/2s dibujos=%u con_cambios=%u constantes_cargadas=%u sin_foto=%u", nat_fe_n, nat_fe_cambios, nat_fe_k, nat_fe_sin); nat_fe_n = nat_fe_cambios = nat_fe_k = nat_fe_sin = 0; } }
-    if (!on_ || !nat_sh_on) return 0;
+    if (a_ && a_ - t_ > 2000000ull) { SceIoStat st_; t_ = a_; on_ = 0;
+        if (nat_fe_n) { char b_[400]; int o_ = 0; unsigned q_; for (q_ = 0; q_ < nat_fe_dif_n && q_ < 12u; q_++) o_ += snprintf(b_ + o_, sizeof b_ - o_, " %X[%X/%X]", nat_fe_dif[q_][0], nat_fe_dif[q_][1], nat_fe_dif[q_][2]); b_[o_] = 0;
+            boot_log("FOTO/2s dibujos=%u con_cambios=%u constantes_cargadas=%u sin_foto=%u ejemplos(reg[foto/registro]):%s", nat_fe_n, nat_fe_cambios, nat_fe_k, nat_fe_sin, b_); nat_fe_n = nat_fe_cambios = nat_fe_k = nat_fe_sin = nat_fe_dif_n = 0; } }
+    {   extern int nat_pr_on; if (!(nat_pr_on > 0)) return 0; }      /* (12-dic) estado propio (nativo.c nat_pr_tomar) */
     if (!nat_shf || !nat_shk) return 0;
     f = &nat_shf[num % 2048u];
     if (f->num != num) { nat_fe_sin++; return 0; }
     nat_fe_n++;
-    for (i = 0; i < nat_sh_n; i++) { uint32_t m = nat_sh_lista[i]; if (R(m) != f->v[i]) { R(m) = f->v[i]; cambio = 1; } }
-    if (f->kgen != kult_ && nat_shk_gen[f->kgen % 2048u] == f->kgen) { memcpy(nv.k, nat_shk[f->kgen % 2048u], sizeof nv.k); kult_ = f->kgen; nat_fe_k++; }
-    if (cambio) { nat_fe_cambios++; nv_est_sucio = 1; tex_pend = 1; }
+    {   extern int nat_pr_on; int pr_ = nat_pr_on > 0;
+        /* (17-dic) FOTO EN CRUDO (nativo.c): cada foto lleva los bloques de 8 registros que D3D escribió desde la anterior, tal cual; aquí
+         * se aplican los de la lista (nat_sh_mapa). Si no se viene de la anterior, o en cada clave (cada 32: red por si alguna escritura no
+         * se marcó), la foto completa de la clave y los bloques de las siguientes hasta esta. */
+        if (!(num % 32u) || (!(f->prev == nat_foto_ult && nat_foto_ult != 0xFFFFFFFFu) && f->prev != 0xFFFFFFFFu)) {
+            uint32_t cl_ = num - num % 32u, q_; const nat_shkf_t2 *c_ = nat_shkf ? &nat_shkf[(cl_ / 32u) % 64u] : 0;
+            if (!c_ || c_->num != cl_) { if (!(num % 32u) && f->prev == nat_foto_ult && nat_foto_ult != 0xFFFFFFFFu) goto sola_; nat_fe_sin++; nat_foto_ult = 0xFFFFFFFFu; return 0; }
+            for (i = 0; i < nat_sh_n; i++) { uint32_t m = nat_sh_lista[i];
+                if (pr_ && m == 0x310u) continue;
+                if (R(m) != c_->v[i]) { if (nat_fe_dif_n < 64u) { nat_fe_dif[nat_fe_dif_n][0] = m; nat_fe_dif[nat_fe_dif_n][1] = c_->v[i]; nat_fe_dif[nat_fe_dif_n][2] = R(m); nat_fe_dif_n++; } R(m) = c_->v[i]; cambio = 1; } }
+            for (q_ = cl_ + 1u; q_ != num + 1u; q_++) { const nat_shf_t2 *g_ = &nat_shf[q_ % 2048u];
+                if (g_->num != q_ || !nat_foto_aplicar(g_, q_, pr_, &cambio)) { nat_fe_sin++; nat_foto_ult = 0xFFFFFFFFu; return 0; } }
+            goto hecha_; }
+    sola_:
+        if (!nat_foto_aplicar(f, num, pr_, &cambio)) { nat_fe_sin++; nat_foto_ult = 0xFFFFFFFFu; return 0; }
+    hecha_:
+        nat_foto_ult = num; }
+    {   extern int nat_corte; extern uint32_t (*nat_vpk)[136][4], nat_vpk_gen[], nat_shvp[]; static uint32_t vpu_;      /* (12-dic, hito 6) programa de vértices de la foto */
+        if (nat_corte > 0 && nat_vpk) { uint32_t g = nat_shvp[num % 2048u]; if (g != vpu_ && nat_vpk_gen[g % 512u] == g) { memcpy(nv.vp, nat_vpk[g % 512u], sizeof nv.vp); vpu_ = g; vsh_ver++; cambio = 1; } } }
+    if (f->kgen != kult_ && nat_shk_gen[f->kgen % 2048u] == f->kgen) {
+        /* (14-dic) las fotos de constantes son diferencias (nativo.c, d3d_k_tomar_dif) con una entera cada 32: se aplican en orden desde la
+         * última cargada; si la cadena no está (la primera vez, o un hueco), desde la entera anterior más cercana */
+        uint32_t g0_ = kult_ + 1u, g_, kg_ = f->kgen;
+        if (kult_ == 0xFFFFFFFFu || kg_ < g0_ || kg_ - g0_ > 1500u) g0_ = 0xFFFFFFFFu;
+        else for (g_ = g0_; g_ <= kg_; g_++) if (nat_shk_gen[g_ % 2048u] != g_) { g0_ = 0xFFFFFFFFu; break; }
+        if (g0_ == 0xFFFFFFFFu) {      /* desde la entera: la múltiplo de 32 o una marcada entera */
+            for (g_ = kg_; ; g_--) { if (nat_shk_gen[g_ % 2048u] != g_) { g_ = kg_; break; } if (nat_shk_m[g_ % 2048u] == ~0ull || kg_ - g_ > 1500u || !g_) break; }
+            g0_ = g_; }
+        for (g_ = g0_; g_ <= kg_; g_++) {
+            const uint32_t *s_ = nat_shk[g_ % 2048u]; uint64_t m_ = nat_shk_m[g_ % 2048u];
+            if (m_ == ~0ull) memcpy(nv.k, s_, sizeof nv.k);
+            else { m_ &= 0xFFFFFFFFFFFFull; while (m_) { unsigned b_ = (unsigned)__builtin_ctzll(m_); m_ &= m_ - 1u; memcpy(&nv.k[b_ * 4u], s_ + b_ * 16u, 64u); } } }
+        kult_ = kg_; nat_fe_k++; }
+    if (cambio) { nat_fe_cambios++; nv_est_sucio = 1; tex_pend = 1; nv_gen_est++; }      /* (18-dic) nv_gen_est separa los lotes de la transformación fija: desde el hito 8 nadie lo subía y se juntaban dibujos con otra textura o mezcla (llamas del turbo pintadas con el estado del brillo) */
     return 1;
 }
 static unsigned long long nat_te[6];      /* (19-nov, gpu_perf.on) foto, instancias, UP, variantes, pista, total */
@@ -1266,7 +1610,13 @@ static uint32_t nat_pack_c(const float *f, int red)
     for (k = 0; k < 4; k++) { float v = f[k]; uint32_t b; v = v < 0.f ? 0.f : v > 1.f ? 1.f : v; b = red ? (uint32_t)(v * 255.f + 0.5f) : (uint32_t)(v * 255.f); o |= (b & 255u) << sh_[k]; }
     return o;
 }
-static inline int nat_rec_vivo(uint32_t reg) { return reg == 0x308u || reg == 0x39Cu || reg == 0x3A0u; }      /* cara oculta: depende de la pasada (reflejos), no del material: valor en vivo */
+static inline int nat_rec_vivo(uint32_t reg) { return reg == 0x308u || reg == 0x39Cu || reg == 0x3A0u; }
+/* (8-dic) materiales de dos caras (vegetación, tipo 6): el material quita la cara oculta (bit 2 de [+0x24] → estado de RW 0xB) y la receta
+ * lo guarda (0x308 = 0). Antes el camino directo usaba el valor en vivo del dibujo anterior: las hojas que miran hacia atrás se
+ * descartaban y la copa de los árboles del fondo desaparecía o parpadeaba según lo que se hubiera dibujado antes. Si la receta la quita,
+ * se quita; si la pone, sigue en vivo (el sentido depende de la pasada). */
+static int nat_rec_i308 = -1;
+static inline int nat_rec_sin_cara(const nat_rec_t *e) { if (nat_rec_i308 < 0) { int i; for (i = 0; i < nat_rec_n; i++) if (nat_rec_lista[i] == 0x308u) break; nat_rec_i308 = i; } return nat_rec_i308 < nat_rec_n && !(e->r[nat_rec_i308] & 1u); }      /* cara oculta: depende de la pasada (reflejos), no del material: valor en vivo */
 static inline int nat_rec_etapa_libre(const nat_rec_t *e, uint32_t reg)      /* registros de una etapa de textura que la receta no muestrea */
 {   uint32_t st; static int k = -1; if (reg < 0x1B00u || reg >= 0x1C00u) return 0;
     if (k < 0) { for (k = 0; k < nat_rec_n; k++) if (nat_rec_lista[k] == 0x1E70u) break; }      /* (3-dic) posición de 0x1E70 calculada una vez: se buscaba en las 174 entradas
@@ -1350,6 +1700,7 @@ static void nat_rc_compilar(nat_rc_t *c, const nat_rec_t *e, int var)
         if (!t || t < &gl_tex[0] || t >= &gl_tex[GL_TEX_N]) return;      /* superficie de dibujo u otra textura fuera de la caché: sin compilar */
         c->t[es] = t; c->toff[es] = t->off; c->tfm[es] = t->fm; c->twrp[es] = t->wrp; c->tid[es] = t->id;
         if (t->lineal) { c->ts[4 * es] = 1.f / (float)t->w; c->ts[4 * es + 1] = 1.f / (float)t->h; } if (t->volteada) c->ts[4 * es + 2] = 1.f; }
+    c->p = nat_simple(c->p, f, &fc, var, c->ts);
     fs_const(c->ck, fg, fp);
     for (j = 0; j < 56; j++) if (nat_rec_esc1(e, j)) { if (j < 16) c->ckc[c->nckc++] = 4 * j; else if (j == 32) c->ckc[c->nckc++] = 64; else if (j == 33) c->ckc[c->nckc++] = 68; }
     c->r304 = R(0x304); c->r344 = R(0x344); c->r348 = R(0x348); c->r350 = R(0x350); c->r30c = R(0x30C); c->r354 = R(0x354); c->r35c = R(0x35C); c->r2a4 = R(0x2A4); c->r340 = R(0x340);
@@ -1376,7 +1727,8 @@ static int nat_rc_dibujar(const nat_reg_t *r, const nat_rec_t *e, nat_rc_t *c, i
     fs_argb(fg, R(0x2A8)); fg[3] = 1.f;
     fp[0] = u2f(R(0x9C0)); fp[1] = u2f(R(0x9C4)); fp[2] = (c->r2a4 & 1u) ? 1.f : 0.f; fp[3] = (float)(c->r340 & 255u);
     for (i = 0; i < 15; i++) { uint8_t k = v->kmap[i];
-        if (k == 99u) { kd[4 * i] = r->k99[0]; kd[4 * i + 1] = 0.f; kd[4 * i + 2] = 0.f; kd[4 * i + 3] = e->k99w; }
+        if (r->tipo != NAT_DIRECTO) memcpy(kd + 4 * i, nv.k[k].v, 16);      /* (19-dic) receta de coche: todas las constantes de vértices en vivo */
+        else if (k == 99u) { kd[4 * i] = r->k99[0]; kd[4 * i + 1] = 0.f; kd[4 * i + 2] = 0.f; kd[4 * i + 3] = e->k99w; }
         else if (k == 98u) memcpy(kd + 4 * i, e->k96[2], 16);      /* (1-dic) c98 de la receta: ver nat_directo_ejecutar */
         else memcpy(kd + 4 * i, nv.k[k].v, 16); }
     gl_usar_prog(p->prog);
@@ -1396,7 +1748,7 @@ static int nat_rc_dibujar(const nat_reg_t *r, const nat_rec_t *e, nat_rc_t *c, i
         if (blend != gl_blend || (blend && (sf != gl_bsf || df != gl_bdf || eq != gl_beq))) {
             if (blend) { glEnable(GL_BLEND); glBlendEquation(eq); glBlendFunc(sf, df); gl_bsf = sf; gl_bdf = df; gl_beq = eq; } else glDisable(GL_BLEND);
             gl_blend = blend; }
-        {   uint32_t ce = R(0x308) & 1u, cf = R(0x39C), ff = R(0x3A0), k = ce ? (0x80000000u | (cf & 0xFFFu) << 12 | (ff & 0xFFFu)) : 0u;
+        {   uint32_t ce = (R(0x308) & 1u) && !nat_rec_sin_cara(e), cf = R(0x39C), ff = R(0x3A0), k = ce ? (0x80000000u | (cf & 0xFFFu) << 12 | (ff & 0xFFFu)) : 0u;
             if (k != gl_cull_k) { if (ce) { glEnable(GL_CULL_FACE); glCullFace(cf == 0x404u ? GL_FRONT : cf == 0x408u ? GL_FRONT_AND_BACK : GL_BACK); glFrontFace(ff == 0x901u ? GL_CCW : GL_CW); } else glDisable(GL_CULL_FACE); gl_cull_k = k; } }
         if (c->r30c & 1u) { uint32_t zf = c->r354; glEnable(GL_DEPTH_TEST); glDepthFunc(zf >= 0x200u && zf <= 0x207u ? zf : GL_LEQUAL); glDepthMask((c->r35c & 1u) ? GL_TRUE : GL_FALSE); }
     }
@@ -1421,6 +1773,7 @@ static void nat_directo_ejecutar(const nat_reg_t *r)
         if (rc->ok == -1 && gl_frames_diag() - rc->gen < 64u) rc = 0; }      /* no compilable: camino con registros sin reintentar cada vez */
     nat_rc_lento++;
     for (i = 0; i < nat_rec_n; i++) { uint32_t a = nat_rec_lista[i] >> 2; sv[i] = nv.r[a]; if (!nat_rec_vivo(nat_rec_lista[i])) nv.r[a] = e->r[i]; }
+    if (nat_rec_sin_cara(e)) nv.r[0x308 >> 2] = 0;      /* (8-dic) material de dos caras */
     col = nat_pack_c(r->pc1, (int)((e->c1m[1] >> 31) & 1u));
     for (i = 0; i < 56; i++) if (nat_rec_esc1(e, i)) nv.r[nat_rec_lista[54 + i] >> 2] = col;
     memcpy(s99, nv.k[99].v, 16); nv.k[99].v[0] = r->k99[0]; nv.k[99].v[1] = 0.f; nv.k[99].v[2] = 0.f; nv.k[99].v[3] = e->k99w;
@@ -1437,25 +1790,154 @@ static void nat_directo_ejecutar(const nat_reg_t *r)
     nat_dir_n++;
     nat_rec_resumen();
 }
+/* (19-dic) RECETAS de las piezas de coche (nativo.c nativo_coche_receta). La clave ya incluye textura, sombreador de píxeles, constantes
+ * de píxel y programa de vértices: la receta son los registros resueltos de un dibujo por el camino de siempre (NAT_COCHE con r->mat =
+ * clave). Validación: los dibujos por el camino de siempre se comparan; si algo difiere (textura de otra etapa, mezcla…), se vuelve a
+ * capturar (estado 1: el hilo principal manda la pieza por el camino de siempre hasta tenerla). Constantes de vértices en vivo (foto). */
+static unsigned nat_crec_capt, nat_crec_val, nat_crec_dif, nat_crec_dir, nat_crec_falta, nat_crec_rap, nat_crec_len;
+static void nat_crec_resumen(void)
+{
+    static unsigned long long t_; unsigned long long a_ = nat_reloj_lento();
+    if (a_ - t_ > 10000000ull) { t_ = a_; boot_log("RECETAS-COCHE/10s directos=%u (compilados %u, con registros %u) sin_receta=%u capturas=%u validaciones=%u con_diferencias=%u", nat_crec_dir, nat_crec_rap, nat_crec_len, nat_crec_falta, nat_crec_capt, nat_crec_val, nat_crec_dif); nat_crec_dir = nat_crec_rap = nat_crec_len = nat_crec_falta = nat_crec_capt = nat_crec_val = nat_crec_dif = 0; }
+}
+static void nat_crec_mirar(const nat_reg_t *r)
+{
+    nat_rec_t *e; int i; uint32_t rt_ = R(0x210) & NV_RAM;
+    nat_crec_resumen();
+    if (!r->mat || !nat_rec || !(e = nat_rec_buscar(r->mat, 0))) return;
+    if (e->estado == 2u && e->rt != rt_) { nat_rec_t *p_ = e; if (!(e = nat_rec_alt(r->mat, rt_, 1))) return; if (e->estado == 1u) p_->falta_alt = 0u; }
+    if (e->estado == 1u) {
+        e->rt = rt_;
+        for (i = 0; i < nat_rec_n; i++) e->r[i] = nv.r[nat_rec_lista[i] >> 2];
+        e->c1m[0] = e->c1m[1] = 0; e->k99w = 0.f; memcpy(e->k96, &nv.k[96], sizeof e->k96); e->var = 0; e->tex = 0;
+        __sync_synchronize(); e->estado = 2u; nat_crec_capt++;
+        nat_rc_invalidar((int)(e - nat_rec));
+        { static unsigned nl_; if (nl_++ < 40) boot_log("RECETA-COCHE captura clave=%X rt=%X mezcla=%u tex0=%X", r->mat, rt_, nv.r[0x304 >> 2] & 1u, nv.r[0x1B00 >> 2]); }
+    } else if (e->estado == 2u) {
+        int d = 0;
+        nat_crec_val++; e->valid++;
+        for (i = 0; i < nat_rec_n; i++) { uint32_t rg_ = nat_rec_lista[i], ahora;
+            if (nat_rec_vivo(rg_) || nat_rec_etapa_libre(e, rg_) || rg_ == 0x310u || (rg_ >= 0x1B00u && rg_ < 0x1C00u && ((rg_ & 0x3Fu) == 0x1Cu || (rg_ & 0x3Fu) == 0x20u))) continue;
+            ahora = nv.r[rg_ >> 2];
+            if (ahora != e->r[i]) { static unsigned nl_; d++; if (nl_++ < 80) boot_log("RECETA-COCHE difiere clave=%X reg=%X receta=%08X ahora=%08X", r->mat, rg_, e->r[i], ahora); } }
+        if (d) { e->difs++; nat_crec_dif++; e->estado = 1u; nat_crec_mirar(r); }      /* se vuelve a capturar con este dibujo */
+    }
+}
+static void nat_cdir_ejecutar(const nat_reg_t *r)
+{
+    nat_rec_t *e = nat_rec ? &nat_rec[r->mat_tipo % NAT_REC_N] : 0; nat_rc_t *rc = 0; uint32_t sv[NAT_REC_NREG]; int i;
+    static int rc_on = -1;
+    if (!e || e->estado != 2u || e->mat != r->mat) { nat_crec_falta++; nat_crec_resumen(); return; }
+    {   uint32_t rt_ = R(0x210) & NV_RAM;
+        if (e->rt != rt_) { nat_rec_t *a_ = nat_rec_alt(r->mat, rt_, 0); if (a_ && a_->estado == 2u) e = a_; else { e->falta_alt = 1u; nat_crec_falta++; nat_crec_resumen(); return; } } }
+    if (rc_on < 0) { SceIoStat st_; rc_on = sceIoGetstat("ux0:data/burnout3/receta_regs.on", &st_) < 0; if (rc_on && !nat_rc) nat_rc = (nat_rc_t *)calloc(2u * NAT_REC_N, sizeof(nat_rc_t)); if (!nat_rc) rc_on = 0; }
+    if (rc_on) { rc = &nat_rc[e - nat_rec];
+        if (rc->ok == 1 && gl_frames_diag() - rc->gen < 64u && nat_rc_dibujar(r, e, rc, 0)) { nat_crec_rap++; nat_crec_dir++; nat_crec_resumen(); return; }
+        if (rc->ok == -1 && gl_frames_diag() - rc->gen < 64u) rc = 0; }
+    nat_crec_len++;
+    for (i = 0; i < nat_rec_n; i++) { uint32_t a = nat_rec_lista[i] >> 2; sv[i] = nv.r[a]; if (!nat_rec_vivo(nat_rec_lista[i])) nv.r[a] = e->r[i]; }
+    if (nat_rec_sin_cara(e)) nv.r[0x308 >> 2] = 0;
+    if (rc) nat_rc_compilar(rc, e, 0);
+    if (!gl_saltar_estencil()) nat_var_ejecutar(r, 0);
+    for (i = 0; i < nat_rec_n; i++) nv.r[nat_rec_lista[i] >> 2] = sv[i];
+    nat_crec_dir++;
+    nat_crec_resumen();
+}
+/* (8-dic) DIFERIDO (nativo.h): los vértices se generan aquí, en el hilo de la GPU, con la foto que dejó el hilo principal */
+static unsigned nat_dif_n[2], nat_dif_v;
+static void nat_dif_ejecutar(const nat_reg_t *r, const nat_gen_t *g)
+{
+    uint32_t n, per, off; nat_reg_t rr;
+    if (g->ejec) { nat_ffl_vaciar(); g->ejec(g->ctx); nat_dif_n[1]++; return; }
+    if (gl_saltar_estencil()) return;
+    n = g->gen(g->ctx, nat_vbuf + r->vb, r->nidx);
+    if (n > r->nidx) n = r->nidx;
+    nat_dif_n[0]++; nat_dif_v += n;
+    {   static unsigned long long t_; unsigned long long a_ = nat_reloj_lento();
+        if (a_ - t_ > 10000000ull) { t_ = a_; boot_log("DIFERIDO/10s generadores=%u vértices=%u trabajos=%u", nat_dif_n[0], nat_dif_v, nat_dif_n[1]); nat_dif_n[0] = nat_dif_n[1] = nat_dif_v = 0; } }
+    if (!n) return;
+    per = r->prim == 8u ? 4096u : r->prim == 5u ? 4095u : 4096u;
+    if (n > per && r->prim != 8u && r->prim != 5u) n = per;
+    rr = *r;
+    for (off = 0; off < n; off += per) { rr.vb = r->vb + off * r->paso; rr.nidx = n - off < per ? n - off : per; nat_up_ejecutar(&rr); }
+}
+/* (12-dic) bloque inmediato capturado en la CPU (nativo.c nat_im_end): se dibuja como lo haría el modo inmediato de la GPU
+ * (imm_dibujar), con los vértices del registro en vez de los leídos del búfer de órdenes */
+static void nat_inm_ejecutar(const nat_reg_t *r)
+{
+    uint32_t mask = r->tex_fmt | 1u, k, sv[16], total = r->nidx * (r->paso / 4u), sp_np = nv.np, sp_prim = nv.prim;
+    if (!total) return;
+    if (total > nv.cap) { uint32_t nc = nv.cap ? nv.cap : 4096u; uint32_t *np_; while (nc < total) nc *= 2u; np_ = (uint32_t *)realloc(nv.palabras, (size_t)nc * 4u); if (!np_) return; nv.palabras = np_; nv.cap = nc; }
+    memcpy(nv.palabras, nat_vbuf + r->vb, (size_t)total * 4u);
+    nv.np = total; nv.prim = r->prim;
+    for (k = 0; k < 16u; k++) { sv[k] = R(0x1760 + 4u * k); R(0x1760 + 4u * k) = (mask >> k & 1u) ? ((4u << 4) | 2u) : 0u; }
+    bat_flush();
+    dibujar_en_linea();
+    for (k = 0; k < 16u; k++) R(0x1760 + 4u * k) = sv[k];
+    nv.np = sp_np; nv.prim = sp_prim;
+}
+/* (12-dic) dibujos genéricos (nativo.c nativo_gen_*): flujos del registro, luego el camino de dibujo de siempre sin leer órdenes */
+static void nat_gen_ejecutar(const nat_reg_t *r)
+{
+    const uint8_t *b = nat_vbuf + r->vb; uint32_t sv[32], k, sp_prim = nv.prim;
+    for (k = 0; k < 32u; k++) sv[k] = R(0x1720 + 4u * k);
+    memcpy(&R(0x1720), b, 128);
+    nv.prim = r->prim;
+    bat_flush();
+    if (r->tipo == NAT_SEC) dibujar_arrays(r->idx, r->nidx);
+    else if (r->tipo == NAT_IDX) {
+        uint32_t n = r->nidx, i; const uint16_t *ix = (const uint16_t *)(b + 128);
+        if (n > nv.icap) { uint32_t nc = nv.icap ? nv.icap : 4096u; uint32_t *ni_; while (nc < n) nc *= 2u; ni_ = (uint32_t *)realloc(nv.indices, (size_t)nc * 4u); if (!ni_) goto fin; nv.indices = ni_; nv.icap = nc; }
+        for (i = 0; i < n; i++) nv.indices[i] = ix[i];
+        nv.ni = n; dibujar_indices(); nv.ni = 0;
+    } else {
+        uint32_t total = (r->paso - 128u) / 4u, sp_np = nv.np;
+        if (total > nv.cap) { uint32_t nc = nv.cap ? nv.cap : 4096u; uint32_t *np_; while (nc < total) nc *= 2u; np_ = (uint32_t *)realloc(nv.palabras, (size_t)nc * 4u); if (!np_) goto fin; nv.palabras = np_; nv.cap = nc; }
+        memcpy(nv.palabras, b + 128, (size_t)total * 4u); nv.np = total;
+        dibujar_en_linea(); nv.np = sp_np;
+    }
+fin:
+    for (k = 0; k < 32u; k++) R(0x1720 + 4u * k) = sv[k];
+    nv.prim = sp_prim;
+}
+/* (12-dic, hito 5) Clear de D3D desde su registro (nativo.c nat_clr_end): los pares método/valor como los aplicaría el descodificador */
+static void nat_clr_ejecutar(const nat_reg_t *r)
+{
+    const uint32_t *p = (const uint32_t *)(nat_vbuf + r->vb); uint32_t i;
+    /* (20-dic) C2 del usuario en los menús (hilo de la GPU, aquí): un par con método basura (0x10C3AFC8) salía del array de registros.
+     * nat_clr_end solo graba 0x208 y 0x1D8C-0x1D9C, así que el registro o su trozo de nat_vbuf se pisó antes de llegar aquí (causa sin
+     * confirmar). Se valida todo antes de aplicar nada; si no cuadra, el Clear se descarta y queda en el log. */
+    if (r->vb > NAT_VB_BYTES - 8u || r->nidx > 64u || r->vb + r->nidx * 8u > NAT_VB_BYTES) i = 0xFFFFFFFFu;
+    else for (i = 0; i < r->nidx; i++) { const uint32_t m = p[2u * i]; if (!(m == 0x208u || (m >= 0x1D8Cu && m <= 0x1D9Cu && !(m & 3u)))) break; }
+    if (i != r->nidx) { static unsigned n_; if (n_++ < 20u) boot_log("NATCLR corrupto #%u: vb=%u nidx=%u par=%u m=%08X (descartado)", n_, r->vb, r->nidx, i, i < r->nidx ? p[2u * i] : 0u); return; }
+    for (i = 0; i < r->nidx; i++) { uint32_t m = p[2u * i], v = p[2u * i + 1u];
+        if (m == 0x1D94u) { nat_ffl_vaciar(); bat_flush(); if (!nv2a_sin_dibujo) { xk_donde = 104; nv_sub = 104; limpiar(v); xk_donde = 3; } }
+        else { if (R(m) != v) { nat_ffl_vaciar(); bat_flush(); nv_est_sucio = 1; nv_gen_est++; } R(m) = v; } }
+    nat_foto_ult = 0xFFFFFFFFu;      /* (13-dic) registros cambiados fuera de la foto: la siguiente se carga entera */
+}
 static void nativo_ejecutar_i(uint32_t num, unsigned long long q0)
 {
     const nat_reg_t *r = &nat_regs[num % NAT_N];
     if (r->tipo != NAT_UP) nat_ffl_vaciar();      /* otro dibujo propio: el lote pendiente va antes */
     if (r->tipo == NAT_DIRECTO) { nat_directo_ejecutar(r); return; }
-    {   static int sc_ = -1; static unsigned long long st_; static unsigned nq_; unsigned long long sa_ = (sc_ < 0 || !(++nq_ & 255u)) ? sceKernelGetProcessTimeWide() : 0ull;      /* 20-nov: la hora solo cada 256 dibujos */
-        if (sa_ && (sc_ < 0 || sa_ - st_ > 2000000ull)) { SceIoStat s_; st_ = sa_; sc_ = sceIoGetstat("ux0:data/burnout3/sombra_comparar.on", &s_) >= 0; }
-        if (nat_sh_on && sc_) nat_sombra_comparar(num); }      /* comparador aparte (caro: 1024 valores por dibujo) */
-    if (nat_foto_on) nat_foto_comparar(num);
+    if (r->tipo == NAT_DOBLAR) { extern void b3g_doblar(void); bat_flush(); b3g_doblar(); return; }      /* (13-dic) pantalla ×2 */
+    {   const nat_gen_t *g_ = &nat_gen[num % NAT_N];      /* (8-dic) diferido: generador o trabajo propio con la foto del hilo principal */
+        if (g_->num1 == num + 1u) { nat_dif_ejecutar(r, g_); if (q0) nat_te[2] += NPNOW() - q0; return; } }
     if (dg_camdiag) nat_camdiag((int)r->tipo);
-    if (r->tipo != NAT_VERIF && r->tipo != NAT_SONDA && gl_saltar_estencil()) return;      /* solo stencil o con test de stencil: no se pinta (como la emulación) */
+    if (r->tipo != NAT_SONDA && gl_saltar_estencil()) return;      /* solo stencil o con test de stencil: no se pinta (como la emulación) */
     {   static const char *nom_[16] = { "?", "nat-pista", "sonda", "nat-inst", "nat-coche", "nat-luz", "nat-up", "verif", "nat-cielo", "nat-pistaS", "nat-pistaN", "nat-pistaR", "nat-pistaL", "nat-prof", "nat-env1", "nat-env2" }; gl_orden_log(r->tipo < 16 ? nom_[r->tipo] : "nat?", r->mat_tipo, (int)r->prim, r->nidx); }
     GLenum md = nat_prim(r->prim); uint32_t i, mx = 0, off = 0; GLuint vbo; const uint16_t *ix; gl_tex_t *t = 0;
     if (r->tipo == NAT_SONDA) { nat_sonda_sig = r->mat_tipo; return; }
     nv_sub = 210u + r->tipo;
+    if (r->tipo == NAT_INSTL) { nat_instl_ejecutar(r); if (q0) nat_te[1] += NPNOW() - q0; return; }
     if (r->tipo == NAT_INST) { if (!nl_agregar(r)) nat_inst_ejecutar(r); if (q0) nat_te[1] += NPNOW() - q0; return; }
-    if (r->tipo == NAT_COCHE) { nat_var_ejecutar(r, 0); if (q0) nat_te[3] += NPNOW() - q0; return; }
+    if (r->tipo == NAT_COCHE_DIR) { nat_cdir_ejecutar(r); if (q0) nat_te[3] += NPNOW() - q0; return; }
+    if (r->tipo == NAT_COCHE) { if (r->mat) nat_crec_mirar(r); nat_var_ejecutar(r, 0); if (q0) nat_te[3] += NPNOW() - q0; return; }
     if (r->tipo == NAT_LUZ) { nat_var_ejecutar(r, 1); if (q0) nat_te[3] += NPNOW() - q0; return; }
     if (r->tipo == NAT_UP) { nat_up_ejecutar(r); if (q0) nat_te[2] += NPNOW() - q0; return; }
+    if (r->tipo == NAT_INM) { nat_inm_ejecutar(r); if (q0) nat_te[2] += NPNOW() - q0; return; }
+    if (r->tipo == NAT_CLR) { nat_clr_ejecutar(r); if (q0) nat_te[2] += NPNOW() - q0; return; }
+    if (r->tipo == NAT_SEC || r->tipo == NAT_IDX || r->tipo == NAT_UPG) { nat_gen_ejecutar(r); if (q0) nat_te[2] += NPNOW() - q0; return; }
     if (r->tipo == NAT_CIELO) { nat_var_ejecutar(r, 3); if (q0) nat_te[3] += NPNOW() - q0; return; }
     if (r->tipo == NAT_PISTA_S) { nat_var_ejecutar(r, 4); if (q0) nat_te[3] += NPNOW() - q0; return; }
     if (r->tipo == NAT_PISTA_N) { if (r->mat) nat_rec_mirar(r, 5); nat_var_ejecutar(r, 5); if (q0) nat_te[3] += NPNOW() - q0; return; }
@@ -1464,7 +1946,6 @@ static void nativo_ejecutar_i(uint32_t num, unsigned long long q0)
     if (r->tipo == NAT_PROF) { nat_var_ejecutar(r, 8); if (q0) nat_te[3] += NPNOW() - q0; return; }
     if (r->tipo == NAT_ENV1) { nat_var_ejecutar(r, 11); if (q0) nat_te[3] += NPNOW() - q0; return; }
     if (r->tipo == NAT_ENV2) { nat_var_ejecutar(r, 12); if (q0) nat_te[3] += NPNOW() - q0; return; }
-    if (r->tipo == NAT_VERIF) { nat_verif_pend = r->mat_tipo; return; }
     if (r->tipo != NAT_PISTA || !md || !r->nidx || r->nidx > 65535u || !r->vb || !r->idx) { nat_n_mal++; return; }
     if (!nat_preparar()) return;
     bat_flush(); gl_vaciar(); gl_destino();

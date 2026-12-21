@@ -1,7 +1,7 @@
 /* 0x00076280 — elevado automáticamente de 253 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_ebx; /*HIDOUT*/
+ /*HIDOUT*/
 extern void fn_00017CC0(void);
 extern void fn_00063870(void);
 extern void fn_00076380(void);

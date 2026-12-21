@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — `FUN_00174960` → `FUN_00175570` ribbon walk, and uses the selected A/B/C || That byte starts at `0xFF`, while `FUN_00174960`'s nearest-route fallback */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_00173AD0(void);
 extern void fn_00173E20(void);
 extern void fn_00175030(void);

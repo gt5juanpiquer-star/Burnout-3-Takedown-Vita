@@ -3,7 +3,7 @@
 #include <string.h>
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_000315F0(uint32_t eax, uint32_t ecx)
 {

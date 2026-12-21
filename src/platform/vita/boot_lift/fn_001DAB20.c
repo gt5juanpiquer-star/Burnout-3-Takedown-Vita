@@ -1,8 +1,8 @@
 /* 0x001DAB20 — elevado automáticamente de 2184 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_ebp; /*HIDOUT*/
-extern uint32_t xb_ho_ebx; /*HIDOUT*/
+ /*HIDOUT*/
+ /*HIDOUT*/
 extern void fn_001D9D30(void);
 extern void fn_001D9E10(void);
 extern void fn_001D9EB0(void);

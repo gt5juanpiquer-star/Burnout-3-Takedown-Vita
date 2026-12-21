@@ -1,7 +1,7 @@
 /*
  * render3d.h — 3D con la GPU de la Vita reutilizando los shaders precompilados de vita2d.
  *
- * vitaGL necesita libshacccg.suprx (compilador de shaders de Sony, que cada usuario
+ * Compilar shaders en la consola necesita libshacccg.suprx (compilador de Sony, que cada usuario
  * extrae de su consola), así que se evita: vita2d carga su matriz global
  * _vita2d_ortho_matrix (convenio OpenGL) en el shader en cada dibujo. Durante la
  * escena 3D se sustituye por proyección*vista y se activa el test de profundidad.

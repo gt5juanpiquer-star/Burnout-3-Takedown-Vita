@@ -1,5 +1,13 @@
 /* 0x0034CF90 — elevado automáticamente de 768 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
+extern uint32_t d3d_r[0x800];
+#ifndef D3R_SUCIO
+extern uint8_t d3d_r_sucio[256]; extern uint32_t d3d_r_algo;
+extern uint8_t d3d_r_lista[256]; extern uint32_t d3d_r_nl;
+static inline void d3r_sucio_(uint32_t b) { b &= 255u; if (!d3d_r_sucio[b]) { d3d_r_sucio[b] = 1u; d3d_r_lista[d3d_r_nl++ & 255u] = (uint8_t)b; } d3d_r_algo++; }
+#define D3R_SUCIO(i) d3r_sucio_((uint32_t)(i) >> 3)      /* (14-dic) bloque de 8 registros escrito (nativo.c nat_pr_tomar) */
+#endif
+
 #include "decomp/lift.h"
 extern void fn_0034CBA0(void);
 extern void fn_0034CDB0(void);
@@ -8,6 +16,7 @@ extern void fn_003522D0(void);
 extern void fn_003523E0(void);
 extern void fn_003551C0(void);
 extern void fn_00355FD0(void);
+typedef uint32_t (*lfs_uint32_t_u_u_u_u)(uint32_t, uint32_t, uint32_t, uint32_t);
 typedef uint32_t (*lfs_uint32_t_u)(uint32_t);
 typedef uint32_t (*lfs_uint32_t_u_u)(uint32_t, uint32_t);
 typedef uint32_t (*lfs_uint32_t_u_u_u_u_u_u_u_u)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
@@ -15,7 +24,7 @@ typedef void (*lfs_void_u_u_u_u)(uint32_t, uint32_t, uint32_t, uint32_t);
 typedef void (*lfs_void_u_u)(uint32_t, uint32_t);
 typedef void (*lfs_void_u)(uint32_t);
 
-uint32_t fn_0034CF90(uint32_t a_s0, uint32_t a_s1)
+static uint32_t fn_0034CF90_cuerpo(uint32_t a_s0, uint32_t a_s1)
 {
     XB_COV(8430);
     uint32_t sp0 = xb_pila_sp;
@@ -316,6 +325,7 @@ L_34D116: ;
     ecx = lf_logic(&fl, ecx | edx, 0xFFFFFFFFu, 0x80000000u);
     /* 34D12E: mov dword ptr [eax + 0xc], ecx */
     U32((eax + 0xCu), 0) = (uint32_t)(ecx);
+    d3d_r[0x83u] = (uint32_t)(ecx); D3R_SUCIO(0x83u); /* d3d_r: estado propio */
     /* 34D131: mov edx, dword ptr [esp + 0x18] */
     edx = P_U32((esp + 0x18u), 0);
     /* 34D135: mov dword ptr [eax + 0x10], esi */
@@ -338,6 +348,7 @@ L_34D116: ;
     U32((eax + 0x8u), 0) = (uint32_t)(0x40210u);
     /* 34D155: mov dword ptr [eax + 0xc], edx */
     U32((eax + 0xCu), 0) = (uint32_t)(edx);
+    d3d_r[0x84u] = (uint32_t)(edx); D3R_SUCIO(0x84u); /* d3d_r: estado propio */
     /* 34D158: mov edx, dword ptr [esp + 0x10] */
     edx = P_U32((esp + 0x10u), 0);
     /* 34D15C: mov dword ptr [eax + 0x10], esi */
@@ -358,6 +369,7 @@ L_34D116: ;
     U32((eax + 0x8u), 0) = (uint32_t)(0x40214u);
     /* 34D177: mov dword ptr [eax + 0xc], edx */
     U32((eax + 0xCu), 0) = (uint32_t)(edx);
+    d3d_r[0x85u] = (uint32_t)(edx); D3R_SUCIO(0x85u); /* d3d_r: estado propio */
     /* 34D17A: mov dword ptr [eax + 0x10], esi */
     U32((eax + 0x10u), 0) = (uint32_t)(esi);
     /* 34D17D: mov dword ptr [eax + 0x14], edi */
@@ -426,6 +438,7 @@ L_34D1E1: ;
     U32((eax), 0) = (uint32_t)(0x40290u);
     /* 34D1E7: mov dword ptr [eax + 4], edx */
     U32((eax + 0x4u), 0) = (uint32_t)(edx);
+    d3d_r[0xA4u] = (uint32_t)(edx); D3R_SUCIO(0xA4u); /* d3d_r: estado propio */
     /* 34D1EA: mov ecx, dword ptr [0x360134] */
     ecx = U32(0x00360134u, 0);
     /* 34D1F0: add eax, 8 */
@@ -450,6 +463,7 @@ L_34D208: ;
     U32((eax), 0) = (uint32_t)(0x4030Cu);
     /* 34D20E: mov dword ptr [eax + 4], ecx */
     U32((eax + 0x4u), 0) = (uint32_t)(ecx);
+    d3d_r[0xC3u] = (uint32_t)(ecx); D3R_SUCIO(0xC3u); /* d3d_r: estado propio */
     /* 34D211: cmp dword ptr [0x360138], edi */
     (void)lf_sub(&fl, U32(0x00360138u, 0), edi, 0xFFFFFFFFu, 0x80000000u);
     /* 34D217: je 0x34d228 */
@@ -470,6 +484,7 @@ L_34D22A: ;
     U32((eax + 0x8u), 0) = (uint32_t)(0x4032Cu);
     /* 34D231: mov dword ptr [eax + 0xc], ecx */
     U32((eax + 0xCu), 0) = (uint32_t)(ecx);
+    d3d_r[0xCBu] = (uint32_t)(ecx); D3R_SUCIO(0xCBu); /* d3d_r: estado propio */
     /* 34D234: mov ecx, dword ptr [ebx + 8] */
     ecx = U32((ebx + 0x8u), 0);
     /* 34D237: add eax, 0x10 */
@@ -501,7 +516,7 @@ L_34D25C: ;
     U32((ebx), 0) = (uint32_t)(eax);
     /* 34D264: call 0x3522d0 */
     xb_pila_sp = esp - 16;
-    ((lfs_void_u_u_u_u)fn_003522D0)(ecx, ebx, esi, ebp);
+    eax = ((lfs_uint32_t_u_u_u_u)fn_003522D0)(ecx, ebx, esi, ebp);      /* (11-dic) formato en EAX */
     /* 34D269: mov dword ptr [ebx + 0x1a0c], eax */
     U32((ebx + 0x1A0Cu), 0) = (uint32_t)(eax);
     /* 34D26F: push 0x35c294 */
@@ -536,4 +551,13 @@ Lret:
     xb_local_fin(sp0);
     (void)esp;
     return eax;
+}
+
+/* (11-dic) estado propio al salir (d3d_propio.c) */
+void d3d_rec_destino(int rapida);
+uint32_t fn_0034CF90(uint32_t a_s0, uint32_t a_s1)
+{
+    uint32_t r_ = fn_0034CF90_cuerpo(a_s0, a_s1);
+    d3d_rec_destino(0);
+    return r_;
 }

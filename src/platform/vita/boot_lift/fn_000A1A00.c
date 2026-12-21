@@ -1,7 +1,7 @@
 /* 0x000A1A00 — elevado automáticamente de 399 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_000A2E00(void);
 typedef float (*lfs_float_u_u_u)(uint32_t, uint32_t, uint32_t);
 typedef uint32_t (*lfs_uint32_t_u_u_u)(uint32_t, uint32_t, uint32_t);
@@ -289,7 +289,7 @@ L_A1B17: ;
     /* A1B5E: movss dword ptr [esp + 0x1c], xmm0 */
     P_U32((esp + 0x1Cu), 0) = xm0.u[0];
     /* A1B64: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* A1B69: mov dword ptr [ecx + 0x1a0], esi */
     U32((ecx + 0x1A0u), 0) = (uint32_t)(esi);
     /* A1B6F: mov dword ptr [ecx + 0x1a4], esi */

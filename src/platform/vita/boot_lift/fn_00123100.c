@@ -14,6 +14,7 @@ typedef void (*lfs_void_u)(uint32_t);
 uint32_t fn_00123100(uint32_t ecx)
 {
     XB_COV(3128);
+    uint32_t tc_;
     uint32_t sp0 = xb_pila_sp;
     uint32_t lf_base = xb_local(96), esp;
     uint32_t eax = 0;
@@ -54,15 +55,17 @@ L_123100: ;
     /* 12311A: jne 0x1233f0 */
     if (CC_NE(fl)) goto L_1233F0;
     /* 123120: mov dword ptr [esi + 0x200], 0x5a3e50 */
-    U32((esi + 0x200u), 0) = (uint32_t)(0x5A3E50u);
+    {   extern uint32_t par_tabla_5A3E50[];      /* (13-dic, multinúcleo) tabla de contactos 0x5A3E50 (+0x10: búfer de 0x1800) propia de cada hilo de b3par.c */
+        tc_ = par_tabla_5A3E50[xb_ctx()->trabajador]; }
+    U32((esi + 0x200u), 0) = (uint32_t)(tc_);
     /* 12312A: mov edi, esi */
     edi = esi;
     /* 12312C: mov dword ptr [0x5a3e50], 0 */
-    U32(0x005A3E50u, 0) = (uint32_t)(0x0u);
+    U32(tc_, 0) = (uint32_t)(0x0u);
     /* 123136: mov dword ptr [0x5a3e54], 0x5a3e60 */
-    U32(0x005A3E54u, 0) = (uint32_t)(0x5A3E60u);
+    U32(tc_, 4) = (uint32_t)(tc_ + 0x10u);
     /* 123140: mov dword ptr [0x5a3e58], 0x5a5660 */
-    U32(0x005A3E58u, 0) = (uint32_t)(0x5A5660u);
+    U32(tc_, 8) = (uint32_t)(tc_ + 0x1810u);
     /* 12314A: call 0x10a0f0 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u)fn_0010A0F0)(edi);

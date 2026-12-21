@@ -2,7 +2,7 @@
 #include <string.h>
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_001A48E0(uint32_t eax, uint32_t a_s0, uint32_t a_s1)
 {
@@ -102,9 +102,9 @@ L_1A48E0: ;
     xm0.u[3] = xm0.u[3] ^ lf_s.u[3];
     }
     /* 1A495E: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* 1A4963: movaps xmm3, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm3, (esp + 0x10u));
+    lf_load_ps_p(&xm3, (esp + 0x10u));
     /* 1A4968: movss dword ptr [esp + 8], xmm2 */
     P_U32((esp + 0x8u), 0) = xm2.u[0];
     /* 1A496E: movss dword ptr [esp + 0xc], xmm1 */
@@ -151,13 +151,13 @@ L_1A48E0: ;
     xm2.f[2] = xm2.f[2] * xm0.f[2];
     xm2.f[3] = xm2.f[3] * xm0.f[3];
     /* 1A49B3: movaps xmmword ptr [esp + 0x10], xmm3 */
-    lf_store_ps((esp + 0x10u), &xm3);
+    lf_store_ps_p((esp + 0x10u), &xm3);
     /* 1A49B8: movaps xmm0, xmm1 */
     xm0 = xm1;
     /* 1A49BB: subss xmm0, dword ptr [esp + 0x10] */
     xm0.f[0] = xm0.f[0] - P_F32((esp + 0x10u), 0);
     /* 1A49C1: movaps xmmword ptr [esp + 0x20], xmm2 */
-    lf_store_ps((esp + 0x20u), &xm2);
+    lf_store_ps_p((esp + 0x20u), &xm2);
     /* 1A49C6: movss xmm3, dword ptr [esp + 0x24] */
     xm3.u[0] = P_U32((esp + 0x24u), 0); xm3.u[1] = xm3.u[2] = xm3.u[3] = 0;
     /* 1A49CC: movss xmm2, dword ptr [esp + 0x28] */
@@ -215,7 +215,7 @@ L_1A48E0: ;
     /* 1A4A3A: movss dword ptr [esp + 0x58], xmm1 */
     P_U32((esp + 0x58u), 0) = xm1.u[0];
     /* 1A4A40: movaps xmmword ptr [esp + 0x60], xmm0 */
-    lf_store_ps((esp + 0x60u), &xm0);
+    lf_store_ps_p((esp + 0x60u), &xm0);
     /* 1A4A45: rep movsd dword ptr es:[edi], dword ptr [esi] */
     { extern void xb_rep_enorme(const char *, uint32_t, uint32_t, uint32_t); if (ecx > 0x100000u || (edi <= 0x4D573Cu && edi + ecx * 4u > 0x4D573Cu)) xb_rep_enorme(__func__, ecx, edi, esi); }
     if (!lf_df && ecx >= 4u && ecx < 0x400000u && (((edi) & 0x7FFFFFFFu) + (ecx) * 4 < 0x4000000u && (edi) < 0xF0000000u) && (((esi) & 0x7FFFFFFFu) + (ecx) * 4 < 0x4000000u && (esi) < 0xF0000000u)) { uint8_t *d_ = (uint8_t *)xb_ea(edi), *s_ = (uint8_t *)xb_ea(esi); uint32_t n_ = ecx * 4; if (!(d_ > s_ && d_ < s_ + n_)) { memmove(d_, s_, n_); edi += n_; esi += n_; ecx = 0; XB_PUNTO(); } }

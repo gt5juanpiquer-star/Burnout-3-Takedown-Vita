@@ -193,7 +193,7 @@ L_C4941: ;
     /* C4955: mov edx, dword ptr [esp + 4] */
     edx = P_U32((esp + 0x4u), 0);
     /* C4959: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* C495E: mov dword ptr [ecx + 0xc], edx */
     U32((ecx + 0xCu), 0) = (uint32_t)(edx);
     /* C4961: mov eax, dword ptr [eax + 0x14] */

@@ -1,7 +1,7 @@
 /* 0x001C33E0 — elevado automáticamente de 653 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_001C2CA0(void);
 /* El ancho en XMM3 atraviesa 1C2CA0 hasta 1C1420. */
 typedef uint32_t (*lfs_text_layout_xmm3)(uint32_t, uint32_t, float, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, float);

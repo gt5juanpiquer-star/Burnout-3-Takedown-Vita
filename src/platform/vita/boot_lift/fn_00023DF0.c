@@ -9,7 +9,7 @@ extern void fn_0012B680(void);
 typedef uint32_t (*lfs_uint32_t_u_u_u_u_u_u_u_u)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 typedef uint32_t (*lfs_uint32_t_u_u_u_u_u_u)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 
-void fn_00023DF0(uint32_t eax)
+uint32_t fn_00023DF0(uint32_t eax)
 {
     uint32_t sp0 = xb_pila_sp;
     uint32_t lf_base = xb_local(160), esp;
@@ -208,5 +208,5 @@ L_23ED8: ;
 Lret:
     xb_local_fin(sp0);
     (void)esp;
-    return;
+    return eax;      /* (21-dic) el x86 deja un valor en EAX que los llamadores leen */
 }

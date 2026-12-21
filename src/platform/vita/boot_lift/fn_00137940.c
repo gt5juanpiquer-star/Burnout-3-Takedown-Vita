@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — (`0x003AD3DC`), are the **chained-boost stings** `FUN_00137600` picks between */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_001AEE40(void);
 extern void fn_001CA210(void);
 extern void fn_001CDC90(void);

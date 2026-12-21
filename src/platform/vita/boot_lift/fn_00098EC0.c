@@ -1,7 +1,7 @@
 /* 0x00098EC0 — elevado automáticamente de 347 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_00099020(void);
 extern void fn_000FB130(void);
 extern void fn_001C2B50(void);

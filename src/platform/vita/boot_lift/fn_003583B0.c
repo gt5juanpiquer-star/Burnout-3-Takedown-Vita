@@ -1,5 +1,6 @@
 /* 0x003583B0 — elevado automáticamente de 482 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
+void d3d_rec_niebla(void);
 #include "decomp/lift.h"
 extern void fn_0034F950(void);
 extern void fn_00351C80(void);
@@ -8,6 +9,7 @@ typedef uint32_t (*lfs_uint32_t_u_u)(uint32_t, uint32_t);
 
 uint32_t fn_003583B0(uint32_t eax)
 {
+    d3d_rec_niebla();      /* estado propio (d3d_propio.c) */
     XB_COV(8622);
     uint32_t sp0 = xb_pila_sp;
     uint32_t lf_base = xb_local(112), esp;

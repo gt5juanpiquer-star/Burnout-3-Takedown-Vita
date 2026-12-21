@@ -1,7 +1,7 @@
 /* 0x000D6470 — elevado automáticamente de 122 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 typedef uint32_t (*lfs_uint32_t_u)(uint32_t);
 extern void fn_000D6330(void);
 typedef float (*lfs_float_u)(uint32_t);
@@ -96,7 +96,7 @@ L_D64D0: ;
     /* D64D0: mov ecx, dword ptr [esi + 0xc] */
     ecx = U32((esi + 0xCu), 0);
     /* D64D3: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* D64D8: movaps xmmword ptr [ecx + 0x10], xmm0 */
     lf_store_ps((ecx + 0x10u), &xm0);
     /* D64DC: mov edx, dword ptr [esi + 0x10] */

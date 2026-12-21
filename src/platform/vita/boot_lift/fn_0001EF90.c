@@ -42,9 +42,9 @@ L_1EF90: ;
     edi = eax;
     /* 1EF94: call 0x1f790 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ebx; xb_ho_ebx = ebx; }
+    {  xb_ho_ebx = ebx; }
     eax = ((lfs_uint32_t_u)fn_0001F790)(eax);
-    { extern uint32_t xb_ho_ebx; ebx = xb_ho_ebx; } /*HIDOUT*/
+    {  ebx = xb_ho_ebx; } /*HIDOUT*/
     /* 1EF99: test ebx, ebx */
     (void)lf_logic(&fl, ebx & ebx, 0xFFFFFFFFu, 0x80000000u);
     /* 1EF9B: mov dword ptr [0x44da30], 3 */

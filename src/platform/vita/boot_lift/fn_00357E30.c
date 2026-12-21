@@ -1,5 +1,13 @@
 /* 0x00357E30 — elevado automáticamente de 893 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
+extern uint32_t d3d_r[0x800];
+#ifndef D3R_SUCIO
+extern uint8_t d3d_r_sucio[256]; extern uint32_t d3d_r_algo;
+extern uint8_t d3d_r_lista[256]; extern uint32_t d3d_r_nl;
+static inline void d3r_sucio_(uint32_t b) { b &= 255u; if (!d3d_r_sucio[b]) { d3d_r_sucio[b] = 1u; d3d_r_lista[d3d_r_nl++ & 255u] = (uint8_t)b; } d3d_r_algo++; }
+#define D3R_SUCIO(i) d3r_sucio_((uint32_t)(i) >> 3)      /* (14-dic) bloque de 8 registros escrito (nativo.c nat_pr_tomar) */
+#endif
+
 #include "decomp/lift.h"
 extern void fn_00351C80(void);
 typedef uint32_t (*lfs_uint32_t_u_u)(uint32_t, uint32_t);
@@ -685,6 +693,7 @@ L_35819D: ;
     U32((eax), 0) = (uint32_t)(0x41E70u);
     /* 3581A3: mov dword ptr [eax + 4], esi */
     U32((eax + 0x4u), 0) = (uint32_t)(esi);
+    d3d_r[0x79Cu] = (uint32_t)(esi); D3R_SUCIO(0x79Cu); /* d3d_r: estado propio */
     /* 3581A6: add eax, 8 */
     eax = lf_add(&fl, eax, 0x8u, 0xFFFFFFFFu, 0x80000000u);
     /* 3581A9: mov dword ptr [edi], eax */

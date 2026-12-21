@@ -113,11 +113,11 @@ L_CBE84: ;
     /* CBE9B: movaps xmm0, xmmword ptr [eax + 0x10] */
     lf_load_ps(&xm0, (eax + 0x10u));
     /* CBE9F: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* CBEA4: movss dword ptr [esp + 0x1c], xmm1 */
     P_U32((esp + 0x1Cu), 0) = xm1.u[0];
     /* CBEAA: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* CBEAF: movaps xmmword ptr [eax + 0x10], xmm0 */
     lf_store_ps((eax + 0x10u), &xm0);
     /* CBEB3: cmp byte ptr [ecx + 0x31], dl */
@@ -132,7 +132,7 @@ L_CBEC4: ;
     /* CBEC4: mov eax, dword ptr [ecx + 0x14] */
     eax = U32((ecx + 0x14u), 0);
     /* CBEC7: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* CBECC: movaps xmmword ptr [eax + 0x10], xmm0 */
     lf_store_ps((eax + 0x10u), &xm0);
     /* CBED0: cmp byte ptr [ecx + 0x31], 3 */
@@ -203,13 +203,13 @@ L_CBF2C: ;
     /* CBF33: mulss xmm0, dword ptr [0x570efc] */
     xm0.f[0] = xm0.f[0] * F32(0x00570EFCu, 0);
     /* CBF3B: movaps xmmword ptr [esp + 0x10], xmm2 */
-    lf_store_ps((esp + 0x10u), &xm2);
+    lf_store_ps_p((esp + 0x10u), &xm2);
     /* CBF40: movss dword ptr [esp + 8], xmm0 */
     P_U32((esp + 0x8u), 0) = xm0.u[0];
     /* CBF46: movss dword ptr [esp + 0x1c], xmm0 */
     P_U32((esp + 0x1Cu), 0) = xm0.u[0];
     /* CBF4C: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* CBF51: movaps xmmword ptr [eax + 0x10], xmm0 */
     lf_store_ps((eax + 0x10u), &xm0);
     /* CBF55: cmp byte ptr [ecx + 0x31], dl */
@@ -222,7 +222,7 @@ L_CBF60: ;
     /* CBF60: mov edx, dword ptr [ecx + 0x14] */
     edx = U32((ecx + 0x14u), 0);
     /* CBF63: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* CBF68: movaps xmmword ptr [edx + 0x10], xmm0 */
     lf_store_ps((edx + 0x10u), &xm0);
     /* CBF6C: cmp byte ptr [ecx + 0x31], 1 */
@@ -249,7 +249,7 @@ L_CBF70: ;
     /* CBF90: movss dword ptr [esp + 0x1c], xmm0 */
     P_U32((esp + 0x1Cu), 0) = xm0.u[0];
     /* CBF96: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* CBF9B: movaps xmmword ptr [esi], xmm0 */
     lf_store_ps((esi), &xm0);
     /* CBF9E: pop esi */

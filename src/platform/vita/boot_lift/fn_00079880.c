@@ -273,9 +273,9 @@ L_799BB: ;
     if (CC_NE(fl)) goto L_79A0C;
     /* 799D1: call 0x79ee0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edx; xb_ho_edx = edx; }
+    {  xb_ho_edx = edx; }
     eax = ((lfs_uint32_t_v)fn_00079EE0)();
-    { extern uint32_t xb_ho_edx; edx = xb_ho_edx; } /*HIDOUT*/
+    {  edx = xb_ho_edx; } /*HIDOUT*/
     /* 799D6: mov dword ptr [ebp + 0xf0], eax */
     U32((ebp + 0xF0u), 0) = (uint32_t)(eax);
     /* 799DC: mov dword ptr [ebp + 0xf4], edx */
@@ -323,9 +323,9 @@ L_79A0C: ;
     P_U32((esp + 0x20u), 0) = (uint32_t)(eax);
     /* 79A22: call 0x7a0a0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edx; xb_ho_edx = edx; }
+    {  xb_ho_edx = edx; }
     eax = ((lfs_uint32_t_u)fn_0007A0A0)(P_U32(esp, 0));
-    { extern uint32_t xb_ho_edx; edx = xb_ho_edx; } /*HIDOUT*/
+    {  edx = xb_ho_edx; } /*HIDOUT*/
     esp += 4;
     /* 79A27: mov dword ptr [ebp + 0xf0], eax */
     U32((ebp + 0xF0u), 0) = (uint32_t)(eax);

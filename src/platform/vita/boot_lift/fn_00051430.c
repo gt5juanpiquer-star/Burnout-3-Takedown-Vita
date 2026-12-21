@@ -490,7 +490,7 @@ L_516DD: ;
     /* 51771: movss dword ptr [esp + 0x4c], xmm1 */
     P_U32((esp + 0x4Cu), 0) = xm1.u[0];
     /* 51777: movaps xmm0, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm0, (esp + 0x40u));
+    lf_load_ps_p(&xm0, (esp + 0x40u));
     /* 5177C: mov dword ptr [eax + 0xc], ecx */
     U32((eax + 0xCu), 0) = (uint32_t)(ecx);
     /* 5177F: movaps xmmword ptr [eax + 0x10], xmm0 */
@@ -524,9 +524,9 @@ L_5178A: ;
     ecx = edi;
     /* 517B6: call 0x1c6c10 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ecx; xb_ho_ecx = ecx; }
+    {  xb_ho_ecx = ecx; }
     eax = ((lfs_uint32_t_u_u_u)fn_001C6C10)(eax, ecx, P_U32(esp, 0));
-    { extern uint32_t xb_ho_ecx; ecx = xb_ho_ecx; } /*HIDOUT*/
+    {  ecx = xb_ho_ecx; } /*HIDOUT*/
     esp += 4;
     /* 517BB: movss xmm0, dword ptr [0x3b2470] */
     xm0.u[0] = U32(0x003B2470u, 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;

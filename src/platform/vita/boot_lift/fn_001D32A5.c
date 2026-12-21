@@ -111,9 +111,9 @@ L_1D32A5: ;
     P_U32(esp, 0) = 0x2u;
     /* 1D32EE: call 0x1d56a3 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edi; xb_ho_edi = edi; }
+    {  xb_ho_edi = edi; }
     eax = ((lfs_uint32_t_u_u_u_u_u_u_u_u_u_u_u_u)fn_001D56A3)(P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8), P_U32(esp, 12), P_U32(esp, 16), P_U32(esp, 20), P_U32(esp, 24), P_U32(esp, 28), P_U32(esp, 32), P_U32(esp, 36), P_U32(esp, 40), P_U32(esp, 44));
-    { extern uint32_t xb_ho_edi; edi = xb_ho_edi; } /*HIDOUT*/
+    {  edi = xb_ho_edi; } /*HIDOUT*/
     /* 1D32F3: cmp eax, edi */
     (void)lf_sub(&fl, eax, edi, 0xFFFFFFFFu, 0x80000000u);
     /* 1D32F5: mov dword ptr [0x755154], eax */

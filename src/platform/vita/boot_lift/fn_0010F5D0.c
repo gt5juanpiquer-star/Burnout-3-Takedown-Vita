@@ -59,15 +59,15 @@ L_10F5D0: ;
     /* 10F5E3: movaps xmm0, xmmword ptr [eax] */
     lf_load_ps(&xm0, (eax));
     /* 10F5E6: movaps xmmword ptr [esp + 8], xmm0 */
-    lf_store_ps((esp + 0x8u), &xm0);
+    lf_store_ps_p((esp + 0x8u), &xm0);
     /* 10F5EB: movaps xmm0, xmmword ptr [eax + 0x10] */
     lf_load_ps(&xm0, (eax + 0x10u));
     /* 10F5EF: movaps xmmword ptr [esp + 0x18], xmm0 */
-    lf_store_ps((esp + 0x18u), &xm0);
+    lf_store_ps_p((esp + 0x18u), &xm0);
     /* 10F5F4: movaps xmm0, xmmword ptr [eax + 0x20] */
     lf_load_ps(&xm0, (eax + 0x20u));
     /* 10F5F8: movaps xmmword ptr [esp + 0x28], xmm0 */
-    lf_store_ps((esp + 0x28u), &xm0);
+    lf_store_ps_p((esp + 0x28u), &xm0);
     /* 10F5FD: movaps xmm0, xmmword ptr [eax + 0x30] */
     lf_load_ps(&xm0, (eax + 0x30u));
     /* 10F601: mov eax, dword ptr [ebx + 0x1550] */
@@ -81,7 +81,7 @@ L_10F5D0: ;
     /* 10F60E: mov esi, ebx */
     esi = ebx;
     /* 10F610: movaps xmmword ptr [esp + 0x40], xmm0 */
-    lf_store_ps((esp + 0x40u), &xm0);
+    lf_store_ps_p((esp + 0x40u), &xm0);
     /* 10F615: call 0x10f2c0 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u)fn_0010F2C0)(eax, esi);

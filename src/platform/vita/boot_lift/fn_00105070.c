@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — → full brake via FUN_00104CA0(1.0); otherwise coast (all inputs zero). || * **FUN_00104CA0** (brake helper): with v+0x14C8 = -1 (reverse gear) the */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_00105070(uint32_t ecx, uint32_t a_s0)
 {

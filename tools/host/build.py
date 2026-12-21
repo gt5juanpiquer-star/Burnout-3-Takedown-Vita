@@ -4,7 +4,7 @@ con plat.h (pthread) en lugar de sceKernel*. Compilación incremental y en paral
 import concurrent.futures, glob, os, re, subprocess, sys
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ASAN = bool(os.environ.get("B3_ASAN"))
-GLMAC = bool(os.environ.get("B3_GLMAC"))      # variante con dibujo por GL (vgl_mac.c: OpenGL de CGL sin ventana) -> build/host/b3host_gl
+GLMAC = bool(os.environ.get("B3_GLMAC"))      # variante con dibujo por GL (gl_mac.c: OpenGL de CGL sin ventana) -> build/host/b3host_gl
 B = os.path.join(R, "build", "host_asan" if ASAN else "host"); G = os.path.join(B, "generated"); O = os.path.join(B, "obj")
 os.makedirs(G, exist_ok=True); os.makedirs(O, exist_ok=True)
 DATOS = os.path.expanduser("~/Library/Application Support/Vita3K/Vita3K/fs/ux0/data/burnout3/")
@@ -28,7 +28,7 @@ if not os.path.exists(asm) or open(asm).read() != nuevo: open(asm, "w").write(nu
 # 3) fuentes
 fuentes = [os.path.join(R, "src/platform/vita", x) for x in ("boot_main.c", "xkernel.c", "boot_prep.c", "xkernel_tabla.c", "nv2a.c")]
 fuentes += [os.path.join(R, "src/platform/vita", x) for x in ("boot_adapt_this.c", "boot_opciones.c", "boot_config_ui.c", "parches_tab.c", "nativo.c", "host_simbolos.c", "col_tri.c", "menu_depura.c")]
-if GLMAC: fuentes += [os.path.join(R, "src/platform/vita/vgl_mac.c")]
+if GLMAC: fuentes += [os.path.join(R, "src/platform/vita/gl_mac.c")]
 fuentes += glob.glob(os.path.join(R, "src/platform/vita/boot_shims*.c")) + glob.glob(os.path.join(R, "src/platform/vita/boot_lift/fn_*.c"))
 fuentes += [os.path.join(R, "src/platform/xbox/xespacio.c"), os.path.join(R, "src/platform/xbox/xdsound.c")] + glob.glob(os.path.join(R, "src/decomp/sin_modulo/*.c")) + glob.glob(os.path.join(R, "src/decomp/d3d_nat/*.c"))
 fuentes += glob.glob(os.path.join(R, "src/platform/vita/caliente/*.c"))      # (19-nov) selector en caliente, como en la Vita
@@ -59,7 +59,7 @@ def compilar(f):
     extra = ["-Dweak=weak_import"] if f.endswith("xkernel_tabla.c") else []
     if "/sin_modulo/" in f: extra += ["-DB3_NATIVA=1"]
     if "/sin_modulo/" in f and os.path.basename(f)[3:11] in CALIENTE: extra += ["-Dfn_%s=fn_%s_nat" % (os.path.basename(f)[3:11], os.path.basename(f)[3:11])]      # protos de las nativas (protos_nativas.h), como en la compilación de la Vita
-    if GLMAC and (f.endswith("nv2a.c") or f.endswith("vgl_mac.c")): extra += ["-DB3_GL_MAC", "-I" + os.path.join(R, "src/platform/vita/mac_gl")]
+    if GLMAC and (f.endswith("nv2a.c") or f.endswith("gl_mac.c")): extra += ["-DB3_GL_MAC", "-I" + os.path.join(R, "src/platform/vita/mac_gl")]
     if f.endswith("boot_shims_ventana.c"): extra += SDL_CFLAGS          # importaciones del núcleo sin implementar: NULL en tiempo de carga
     flags = FLAGS
     if os.environ.get("B3_DBGFN") and os.environ["B3_DBGFN"] in f: flags = [x for x in FLAGS if x != "-g0"] + ["-g1"]

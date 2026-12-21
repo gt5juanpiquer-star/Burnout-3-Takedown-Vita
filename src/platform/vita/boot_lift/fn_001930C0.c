@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — category tier that **FUN_00192D20** maintains against the "Score/BP || The record is the 0x1C-byte `B3CatRecord` FUN_00192D20 maintains */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_ecx; /*HIDOUT*/
+ /*HIDOUT*/
 
 void fn_001930C0(uint32_t eax, float xmm0)
 {

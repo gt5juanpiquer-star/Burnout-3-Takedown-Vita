@@ -71,7 +71,7 @@ L_4A050: ;
     /* 4A08D: mov edx, eax */
     edx = eax;
     /* 4A08F: movaps xmmword ptr [esp + 0x30], xmm0 */
-    lf_store_ps((esp + 0x30u), &xm0);
+    lf_store_ps_p((esp + 0x30u), &xm0);
     /* 4A094: movss xmm3, dword ptr [esp + 0x3c] */
     xm3.u[0] = P_U32((esp + 0x3Cu), 0); xm3.u[1] = xm3.u[2] = xm3.u[3] = 0;
     /* 4A09A: shl edx, 4 */
@@ -106,7 +106,7 @@ L_4A050: ;
     /* 4A0CE: movss xmm2, dword ptr [0x3b1a44] */
     xm2.u[0] = U32(0x003B1A44u, 0); xm2.u[1] = xm2.u[2] = xm2.u[3] = 0;
     /* 4A0D6: movaps xmmword ptr [esp + 0x30], xmm0 */
-    lf_store_ps((esp + 0x30u), &xm0);
+    lf_store_ps_p((esp + 0x30u), &xm0);
     /* 4A0DB: mulss xmm1, xmm2 */
     xm1.f[0] = xm1.f[0] * xm2.f[0];
     /* 4A0DF: addss xmm1, xmm2 */

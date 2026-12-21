@@ -1,10 +1,10 @@
 /* intro_video.c — vídeo de apertura al arrancar (4-dic).
  *
  * Si existe ux0:data/burnout3/intro.mp4 (960x544, H.264 + AAC 48 kHz estéreo; no va en el repositorio), se reproduce a pantalla completa
- * en lugar de la imagen de carga del arranque, antes de iniciar vitaGL: sceAvPlayer decodifica, la CPU (dos núcleos) pasa cada cuadro
- * NV12 a RGBA en dos búferes de pantalla propios (convertirlo en la GPU con vitaGL tumbaba el proceso hacia el segundo 13) y un hilo saca
+ * en lugar de la imagen de carga del arranque, antes de iniciar el motor GXM: sceAvPlayer decodifica, la CPU (dos núcleos) pasa cada cuadro
+ * NV12 a RGBA en dos búferes de pantalla propios (convertirlo en la GPU tumbaba el proceso hacia el segundo 13) y un hilo saca
  * el audio por sceAudioOut. X, O o START lo saltan. Después, el último cuadro se queda en pantalla (también en la bienvenida de
- * vitaGL) hasta el primer vídeo del juego (nv2a_gl.inc). Toda la memoria del vídeo se libera antes de iniciar vitaGL: el juego queda como sin él.
+ * el motor GXM) hasta el primer vídeo del juego (nv2a_gl.inc). Toda la memoria del vídeo se libera antes de iniciar el motor GXM: el juego queda como sin él.
  * Preparar el fichero:
  *   ffmpeg -i ENTRADA.mp4 -vf "scale=960:540,pad=960:544:0:2:black,fps=30,format=yuv420p" -c:v libx264 -profile:v main -level 3.1 -crf 18 \
  *          -c:a aac -ar 48000 -ac 2 -b:a 160k -movflags +faststart intro.mp4 */
@@ -113,14 +113,14 @@ static int iv_ayudante(SceSize as, void *ap)      /* la mitad de abajo de cada c
 
 static SceUID iv_fb_id[2] = { -1, -1 };
 void *b3_intro_ultimo;      /* último cuadro (RGBA 960x544): nv2a_gl.inc lo mantiene en pantalla mientras sigue la carga del arranque */
-void *b3_splash_img;        /* el mismo, para la pantalla de bienvenida de vitaGL (patches/vitaGL-burnout3.patch) en lugar de cargando.rgba */
+void *b3_splash_img;        /* el mismo (lo usaba la bienvenida antigua) */
 static void iv_liberar(void)
 {
     int i;
     for (i = 0; i < 2; i++) if (iv_fb_id[i] >= 0) { sceKernelFreeMemBlock(iv_fb_id[i]); iv_fb_id[i] = -1; }
 }
 
-/* se llama al principio de main(), antes de iniciar vitaGL, con el bloque de pantalla de la imagen de carga (960x544 RGBA en CDRAM):
+/* se llama al principio de main(), antes de iniciar el motor GXM, con el bloque de pantalla de la imagen de carga (960x544 RGBA en CDRAM):
  * al acabar deja ahí el último cuadro, en pantalla, y libera todo lo demás. Devuelve 0 si no hay vídeo (sigue la imagen de siempre) */
 int b3_intro_video(void *pantalla)
 {

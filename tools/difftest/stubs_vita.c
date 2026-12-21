@@ -5,7 +5,7 @@ void xb_sin_ent(const char *n) { (void)n; }
 int xk_colcnt(void) { return 0; }      /* diagnóstico de la Vita (fn_00113D60): en el banco, apagado */
 uint64_t sceKernelGetProcessTimeWide(void) { return 0; }
 int *__errno(void) { static int e; return &e; }
-float xb_xm0_ret;                 /* retorno XMM0 de las funciones elevadas (fn_0010FCD0 en sin_modulo): en el banco, una variable */
+                 /* retorno XMM0 de las funciones elevadas (fn_0010FCD0 en sin_modulo): en el banco, una variable */
 void xb_traza_cuenta(const char *n) { (void)n; }      /* contador de trazas de la Vita: en el banco, sin uso */
 void xk_cur_chk(const char *d) { (void)d; }
 unsigned long long xk_us(void) { return 0; }

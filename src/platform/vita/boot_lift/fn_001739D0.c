@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — FUN_00173690 AI+0xA08 = Top speed mps (racing) || | 1 | hard speed cap | `FUN_00173690` | `AI+0xA08` = Top speed mps | ported (`b3_ai_params.top_speed_mps`) [C] | */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_00172F00(void);
 extern void fn_00173060(void);
 typedef float (*lfs_float_u)(uint32_t);

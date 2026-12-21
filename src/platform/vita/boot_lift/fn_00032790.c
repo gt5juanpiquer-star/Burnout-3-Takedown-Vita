@@ -1,3 +1,4 @@
+#include "platform/vita/efectos_carrera.h"
 /* 0x00032790 — elevado automáticamente de 644 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 /* NOMBRE: (sin nombre) — 0x001AE3EA FUN_00189040 SKY PASS -> FUN_00032580 with mode 6 <-- before the world || 0x001AE46A FUN_00188E10 SKY PASS -> FUN_00032580 with modes 0, 1 <-- after opaque */
 #include <string.h>
@@ -367,7 +368,7 @@ L_32943: ;
     xb_pila_sp = esp - 16;
     if (xk_diagp) { extern const char *volatile xk_3503_q2; extern uint32_t xk_3503_r2[6]; xk_3503_q2 = "329FB"; xk_3503_r2[0] = eax; xk_3503_r2[1] = ecx; xk_3503_r2[2] = edx; xk_3503_r2[3] = esi; xk_3503_r2[4] = edi; xk_3503_r2[5] = ebx; }   /*DIAG 17-nov*/
     { extern int nativo_env(uint32_t, uint32_t, uint32_t);      /* (18-nov) reflejo del entorno con el renderizador propio */
-      if (nativo_env(P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8))) ; else eax = ((lfs_uint32_t_u_u_u)fn_001D80D0)(P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8)); }
+      if (!xb_sub(INT_REFLEJO, 2) || nativo_env(P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8))) ; else eax = ((lfs_uint32_t_u_u_u)fn_001D80D0)(P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8)); }
     /* 32A00: add esp, 0xc */
     esp = lf_add(&fl, esp, 0xCu, 0xFFFFFFFFu, 0x80000000u);
     /* 32A03: push 0 */

@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — * **Off-world**: `FUN_001712E0` interpolates the road height at the current || `FUN_00170820` also runs `FUN_001711B0`, `FUN_001712E0`, and, after more than */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 typedef uint32_t (*lfs_uint32_t_u)(uint32_t);
 extern void fn_00171830(void);
 extern void fn_00178590(void);

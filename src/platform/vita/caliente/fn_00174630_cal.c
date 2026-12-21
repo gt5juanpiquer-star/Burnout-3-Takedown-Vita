@@ -1,3 +1,4 @@
+extern int xk_bandera(const char *); extern int xk_bandera_consumir(const char *);
 /* 0x00174630 — elevado automáticamente de 502 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
@@ -367,7 +368,7 @@ static int cmp_on_(void) { static int v = -1; if (v < 0) v = getenv("B3_CMPNAT")
 #else
 #include <psp2/io/stat.h>
 #include <psp2/kernel/processmgr.h>
-static int cmp_on_(void) { static int v; static unsigned long long t; unsigned long long a = sceKernelGetProcessTimeWide(); if (a - t > 2000000ull) { SceIoStat s; t = a; v = sceIoGetstat("ux0:data/burnout3/comparar_nat.on", &s) >= 0; } return v; }
+static int cmp_on_(void) { static int v; static unsigned long long t; unsigned long long a = sceKernelGetProcessTimeWide(); if (a - t > 2000000ull) { t = a; v = xk_bandera("ux0:data/burnout3/comparar_nat.on"); } return v; }
 #endif
 float fn_00174630(uint32_t eax, uint32_t a_s0, uint32_t a_s1)
 {

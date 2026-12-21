@@ -1,7 +1,7 @@
 /* 0x001637E0 — elevado automáticamente de 396 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_001637E0(uint32_t edi, float xmm0, uint32_t a_s0, uint32_t a_s1, uint32_t a_s2)
 {

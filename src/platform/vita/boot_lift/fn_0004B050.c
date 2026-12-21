@@ -396,9 +396,9 @@ L_4B2A3: ;
     { uint32_t lf_v = edi; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 4B2B1: call 0x48e10 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ebx, xb_ho_edi, xb_ho_esi; xb_ho_ebx = ebx; xb_ho_edi = edi; xb_ho_esi = esi; }
+    {  xb_ho_ebx = ebx; xb_ho_edi = edi; xb_ho_esi = esi; }
     eax = ((lfs_uint32_t_f_u_u_u)fn_00048E10)(xm2.f[0], P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8));
-    { extern uint32_t xb_ho_ebx, xb_ho_edi, xb_ho_esi; ebx = xb_ho_ebx; edi = xb_ho_edi; esi = xb_ho_esi; } /*HIDOUT*/
+    {  ebx = xb_ho_ebx; edi = xb_ho_edi; esi = xb_ho_esi; } /*HIDOUT*/
     /* 4B2B6: mov edx, dword ptr [ebx + 0x514] */
     edx = U32((ebx + 0x514u), 0);
     /* 4B2BC: add esp, 0xc */

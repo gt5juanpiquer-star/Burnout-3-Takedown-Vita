@@ -1,7 +1,7 @@
 /* 0x00122490 — elevado automáticamente de 82 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_00122490(uint32_t eax, uint32_t edx, uint32_t a_s0)
 {

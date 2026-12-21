@@ -1,7 +1,7 @@
 /* 0x000587B0 — elevado automáticamente de 1066 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_000114E0(void);
 extern void fn_00011510(void);
 extern void fn_000F6CE0(void);
@@ -482,7 +482,7 @@ L_58ACC: ;
     /* 58AFB: movss dword ptr [esp + 0x2c], xmm0 */
     P_U32((esp + 0x2Cu), 0) = xm0.u[0];
     /* 58B01: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* 58B06: movaps xmmword ptr [ecx + 0x10], xmm0 */
     lf_store_ps((ecx + 0x10u), &xm0);
     /* 58B0A: mov ecx, dword ptr [esi + 0x108] */
@@ -585,7 +585,7 @@ L_58B2B: ;
     /* 58BC4: movss dword ptr [esp + 0x2c], xmm0 */
     P_U32((esp + 0x2Cu), 0) = xm0.u[0];
     /* 58BCA: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* 58BCF: movaps xmmword ptr [edx + 0x10], xmm0 */
     lf_store_ps((edx + 0x10u), &xm0);
 L_58BD3: ;

@@ -153,9 +153,9 @@ L_7B67D: ;
     P_U32(esp, 0) = 0x36u;
     /* 7B6B8: call 0x1b3240 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edi; xb_ho_edi = edi; }
+    {  xb_ho_edi = edi; }
     eax = ((lfs_uint32_t_u_u_u)fn_001B3240)(eax, ecx, P_U32(esp, 0));
-    { extern uint32_t xb_ho_edi; edi = xb_ho_edi; } /*HIDOUT*/
+    {  edi = xb_ho_edi; } /*HIDOUT*/
     /* 7B6BD: mov eax, dword ptr [esi + 0xc] */
     eax = U32((esi + 0xCu), 0);
     /* 7B6C0: mov cl, byte ptr [eax + edi + 0x433] */

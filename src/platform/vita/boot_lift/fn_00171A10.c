@@ -71,7 +71,7 @@ L_171A10: ;
     /* 171A3F: movss dword ptr [esp + 0x14], xmm0 */
     P_U32((esp + 0x14u), 0) = xm0.u[0];
     /* 171A45: movaps xmmword ptr [esp + 0x20], xmm1 */
-    lf_store_ps((esp + 0x20u), &xm1);
+    lf_store_ps_p((esp + 0x20u), &xm1);
     /* 171A4A: movss dword ptr [esp + 0x24], xmm0 */
     P_U32((esp + 0x24u), 0) = xm0.u[0];
     /* 171A50: mov dword ptr [esp + 0x18], ecx */
@@ -79,7 +79,7 @@ L_171A10: ;
     /* 171A54: mov dword ptr [esp + 0x1c], edx */
     P_U32((esp + 0x1Cu), 0) = (uint32_t)(edx);
     /* 171A58: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* 171A5D: mulps xmm0, xmm0 */
     xm0.f[0] = xm0.f[0] * xm0.f[0];
     xm0.f[1] = xm0.f[1] * xm0.f[1];
@@ -113,7 +113,7 @@ L_171A10: ;
     xb_pila_sp = esp - 16;
     ((lfs_void_u)fn_00011640)(eax);
     /* 171A96: movaps xmm1, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm1, (esp + 0x10u));
+    lf_load_ps_p(&xm1, (esp + 0x10u));
     /* 171A9B: jmp 0x171aa0 */
     goto L_171AA0;
 L_171A9D: ;
@@ -121,7 +121,7 @@ L_171A9D: ;
     lf_load_ps(&xm1, (eax));
 L_171AA0: ;
     /* 171AA0: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* 171AA5: mulps xmm0, xmm1 */
     xm0.f[0] = xm0.f[0] * xm1.f[0];
     xm0.f[1] = xm0.f[1] * xm1.f[1];

@@ -1,9 +1,10 @@
+extern int xk_bandera(const char *); extern int xk_bandera_consumir(const char *);
 /* 0x0003AA50 — elevado automáticamente de 640 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include <string.h>
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
 extern volatile int xk_diagp;      /* interruptor de diagnósticos (ux0:data/burnout3/diag.on) */
-extern float xb_xm0_ret;
+
 typedef struct { uint32_t m, L[4], R[16], p1, p2; } aa50_reg_t;
 extern int aa50_modo; extern unsigned aa50_n; extern aa50_reg_t aa50_reg[2][64];
 void aa50_anota(int q, uint32_t m, const uint32_t *Lv, uint32_t R, uint32_t p1, uint32_t p2);
@@ -443,7 +444,7 @@ static int cmp_on_(void) { static int v = -1; if (v < 0) v = getenv("B3_CMPNAT")
 #else
 #include <psp2/io/stat.h>
 #include <psp2/kernel/processmgr.h>
-static int cmp_on_(void) { static int v; static unsigned long long t; unsigned long long a = sceKernelGetProcessTimeWide(); if (a - t > 2000000ull) { SceIoStat s; t = a; v = sceIoGetstat("ux0:data/burnout3/comparar_nat.on", &s) >= 0; } return v; }
+static int cmp_on_(void) { static int v; static unsigned long long t; unsigned long long a = sceKernelGetProcessTimeWide(); if (a - t > 2000000ull) { t = a; v = xk_bandera("ux0:data/burnout3/comparar_nat.on"); } return v; }
 #endif
 uint32_t fn_0003AA50(uint32_t a_s0, uint32_t a_s1, uint32_t a_s2, uint32_t a_s3)
 {

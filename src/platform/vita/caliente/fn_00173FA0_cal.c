@@ -1,3 +1,4 @@
+extern int xk_bandera(const char *); extern int xk_bandera_consumir(const char *);
 /* 0x00173FA0 — elevado automáticamente de 67 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 /* NOMBRE: (sin nombre) — table. `FUN_00173C60` scans its caller-supplied node count and rejects nodes || `FUN_00173C60` type-5 scan before `FUN_00178310`, previously omitted. */
 #include "decomp/decomp.h"
@@ -102,7 +103,7 @@ extern void boot_log(const char *, ...);
 static int cmp_on_(void) { static int v = -1; if (v < 0) v = getenv("B3_CMPNAT") != 0; return v; }
 #else
 #include <psp2/io/stat.h>
-static int cmp_on_(void) { static int v; static unsigned c; if ((c++ & 0xFFFu) == 0) { SceIoStat s; v = sceIoGetstat("ux0:data/burnout3/comparar_nat.on", &s) >= 0; } return v; }
+static int cmp_on_(void) { static int v; static unsigned c; if ((c++ & 0xFFFu) == 0) { v = xk_bandera("ux0:data/burnout3/comparar_nat.on"); } return v; }
 #endif
 uint32_t fn_00173FA0(uint32_t ecx, uint32_t edx, uint32_t edi)
 {

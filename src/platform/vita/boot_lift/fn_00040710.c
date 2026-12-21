@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — the matching `FUN_00040500` / `FUN_000405F0` pair — so this is almost */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 typedef uint32_t (*lfs_uint32_t_u_u)(uint32_t, uint32_t);
 extern void fn_00040020(void);
 extern void fn_001CF513(void);

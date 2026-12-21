@@ -128,7 +128,7 @@ L_16EF34: ;
     xm1.f[2] = xm1.f[2] * xm0.f[2];
     xm1.f[3] = xm1.f[3] * xm0.f[3];
     /* 16EF59: movaps xmmword ptr [esp + 0x10], xmm1 */
-    lf_store_ps((esp + 0x10u), &xm1);
+    lf_store_ps_p((esp + 0x10u), &xm1);
     /* 16EF5E: jne 0x16ef81 */
     if (CC_NE(fl)) goto L_16EF81;
     /* 16EF60: mov edx, dword ptr [eax + 0xb0] */

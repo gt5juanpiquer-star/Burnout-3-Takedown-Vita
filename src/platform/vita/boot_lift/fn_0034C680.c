@@ -9,12 +9,21 @@ static const uint8_t lf_code[2002] = {131,236,60,83,85,139,45,232,254,53,0,139,1
 #define LFC8(a)  (lf_code[(uint32_t)(a) - 0x0034C680u])
 #define LFC16(a) ((uint32_t)lf_code[(uint32_t)(a) - 0x0034C680u] | ((uint32_t)lf_code[(uint32_t)(a) + 1 - 0x0034C680u] << 8))
 #define LFC32(a) ((uint32_t)LFC16(a) | ((uint32_t)LFC16((uint32_t)(a) + 2) << 16))
+typedef uint32_t (*lfs_uint32_t_u_u_u_u)(uint32_t, uint32_t, uint32_t, uint32_t);
 typedef uint32_t (*lfs_uint32_t_u)(uint32_t);
 typedef uint32_t (*lfs_uint32_t_u_u)(uint32_t, uint32_t);
 typedef void (*lfs_void_u_u_u_u)(uint32_t, uint32_t, uint32_t, uint32_t);
 typedef uint32_t (*lfs_uint32_t_f)(float);
 
+static uint32_t fn_0034C680_cuerpo(uint32_t a_s0, uint32_t a_s1, uint32_t a_s2, uint32_t a_s3, uint32_t a_s4, uint32_t a_s5);
+/* (12-dic) Clear de D3D: lo que escribe (0x208, rectángulos 1D98/1D9C, 1D8C/1D90/1D94) pasa a un registro propio (nativo.c nat_clr_end) */
 uint32_t fn_0034C680(uint32_t a_s0, uint32_t a_s1, uint32_t a_s2, uint32_t a_s3, uint32_t a_s4, uint32_t a_s5)
+{
+    extern void nat_clr_end(uint32_t); uint32_t c0_ = U32(0x35DA40u, 0), r_ = fn_0034C680_cuerpo(a_s0, a_s1, a_s2, a_s3, a_s4, a_s5);
+    nat_clr_end(c0_);
+    return r_;
+}
+static uint32_t fn_0034C680_cuerpo(uint32_t a_s0, uint32_t a_s1, uint32_t a_s2, uint32_t a_s3, uint32_t a_s4, uint32_t a_s5)
 {
     XB_COV(8418);
     uint32_t sp0 = xb_pila_sp;
@@ -81,7 +90,7 @@ L_34C680: ;
     ecx = ebx;
     /* 34C6B4: call 0x3522d0 */
     xb_pila_sp = esp - 16;
-    ((lfs_void_u_u_u_u)fn_003522D0)(ecx, ebx, esi, ebp);
+    eax = ((lfs_uint32_t_u_u_u_u)fn_003522D0)(ecx, ebx, esi, ebp);      /* (11-dic) formato en EAX */
     /* 34C6B9: mov ecx, dword ptr [ebp + 4] */
     ecx = U32((ebp + 0x4u), 0);
     /* 34C6BC: mov edi, eax */

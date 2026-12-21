@@ -1,4 +1,5 @@
 // @difftest args=s0:ptr,ecx:ptr,edx:ptr,edi:ptr,s1:ptr ret=u8 calls=fn_001B1380:esi,eax,ecx,s0|fn_00013D20:eax,ecx:f32 mascara=fn_001B1380.0:0,fn_00013D20.0:0,fn_00013D20.1:0 finitos=1 min=200
+extern int xk_bandera(const char *); extern int xk_bandera_consumir(const char *);
 /* 0x001B13F0 — prueba de solapamiento entre una esfera (edi: centro c y w = radio) y un triángulo
  * (A, B, C). Calcula la normal del triángulo con fn_001B1380 y la copia a out; si la distancia del
  * plano al centro supera el radio devuelve 0; si algún vértice está dentro de la esfera devuelve 1;
@@ -119,7 +120,7 @@ static int cmp_on_(void) { static int v = -1; if (v < 0) v = getenv("B3_CMPNAT")
 #elif defined(__vita__)
 #include <psp2/io/stat.h>
 #include <psp2/kernel/processmgr.h>
-static int cmp_on_(void) { static int v; static unsigned long long t; unsigned long long q = sceKernelGetProcessTimeWide(); if (q - t > 2000000ull) { SceIoStat st; t = q; v = sceIoGetstat("ux0:data/burnout3/comparar_nat.on", &st) >= 0; } return v; }
+static int cmp_on_(void) { static int v; static unsigned long long t; unsigned long long q = sceKernelGetProcessTimeWide(); if (q - t > 2000000ull) { t = q; v = xk_bandera("ux0:data/burnout3/comparar_nat.on"); } return v; }
 #else
 static int cmp_on_(void) { return 0; }
 #endif

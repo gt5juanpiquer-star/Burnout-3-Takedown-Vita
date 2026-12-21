@@ -1,7 +1,7 @@
 /* 0x00038E70 — elevado automáticamente de 174 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_00038E70(uint32_t eax, uint32_t ecx)
 {

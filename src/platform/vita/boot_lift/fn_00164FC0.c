@@ -1,7 +1,7 @@
 /* 0x00164FC0 — elevado automáticamente de 297 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_000173D0(void);
 extern void fn_001650F0(void);
 extern void fn_001BFA00(void);
@@ -107,7 +107,7 @@ L_164FC0: ;
     xm0.u[3] = xm0.u[3] ^ lf_s.u[3];
     }
     /* 16502B: movaps xmmword ptr [esp + 0x30], xmm0 */
-    lf_store_ps((esp + 0x30u), &xm0);
+    lf_store_ps_p((esp + 0x30u), &xm0);
     /* 165030: mov edx, dword ptr [esp + 0x34] */
     edx = P_U32((esp + 0x34u), 0);
     /* 165034: mov eax, dword ptr [esp + 0x38] */
@@ -171,7 +171,7 @@ L_165080: ;
     /* 16509D: mov eax, 0x4a7560 */
     eax = 0x4A7560u;
     /* 1650A2: movaps xmmword ptr [esp + 0x30], xmm0 */
-    lf_store_ps((esp + 0x30u), &xm0);
+    lf_store_ps_p((esp + 0x30u), &xm0);
     /* 1650A7: call 0x173d0 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u)fn_000173D0)(eax);

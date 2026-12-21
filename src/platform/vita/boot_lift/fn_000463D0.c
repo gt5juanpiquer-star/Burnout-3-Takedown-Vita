@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — drawn via `FUN_000461c0`/`FUN_000474d0` (dispatcher `FUN_001ae340`), || (`FUN_000461c0` multiplies obj+0x10/+0x14 by the screen dims */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 typedef uint32_t (*lfs_uint32_t_v)(void);
 extern void fn_000460F0(void);
 extern void fn_001D8110(void);

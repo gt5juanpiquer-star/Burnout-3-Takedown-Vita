@@ -1,7 +1,7 @@
 /* 0x000C5EC0 — elevado automáticamente de 2907 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_000F34F0(void);
 extern void fn_001AEE40(void);
 extern void fn_001AF060(void);
@@ -752,7 +752,7 @@ L_C62D4: ;
     /* C63AB: movss dword ptr [esp + 0x4c], xmm0 */
     P_U32((esp + 0x4Cu), 0) = xm0.u[0];
     /* C63B1: movaps xmm2, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm2, (esp + 0x40u));
+    lf_load_ps_p(&xm2, (esp + 0x40u));
     /* C63B6: mov dword ptr [eax + 0xc], edx */
     U32((eax + 0xCu), 0) = (uint32_t)(edx);
     /* C63B9: movaps xmmword ptr [eax + 0x10], xmm2 */
@@ -877,7 +877,7 @@ L_C63D6: ;
     /* C64C7: movss dword ptr [esp + 0x4c], xmm0 */
     P_U32((esp + 0x4Cu), 0) = xm0.u[0];
     /* C64CD: movaps xmm2, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm2, (esp + 0x40u));
+    lf_load_ps_p(&xm2, (esp + 0x40u));
     /* C64D2: mov dword ptr [eax + 0xc], ecx */
     U32((eax + 0xCu), 0) = (uint32_t)(ecx);
     /* C64D5: movaps xmmword ptr [eax + 0x10], xmm2 */
@@ -1192,7 +1192,7 @@ L_C6663: ;
     /* C673F: movss dword ptr [esp + 0x4c], xmm0 */
     P_U32((esp + 0x4Cu), 0) = xm0.u[0];
     /* C6745: movaps xmm2, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm2, (esp + 0x40u));
+    lf_load_ps_p(&xm2, (esp + 0x40u));
     /* C674A: mov dword ptr [eax + 0xc], edx */
     U32((eax + 0xCu), 0) = (uint32_t)(edx);
     /* C674D: movaps xmmword ptr [eax + 0x10], xmm2 */
@@ -1298,7 +1298,7 @@ L_C6758: ;
     /* C6831: mov ecx, dword ptr [esp + 0x24] */
     ecx = P_U32((esp + 0x24u), 0);
     /* C6835: movaps xmm0, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm0, (esp + 0x40u));
+    lf_load_ps_p(&xm0, (esp + 0x40u));
     /* C683A: mov dword ptr [eax], edx */
     U32((eax), 0) = (uint32_t)(edx);
     /* C683C: mov dword ptr [eax + 4], ecx */
@@ -1525,7 +1525,7 @@ L_C6908: ;
     /* C69D6: movss dword ptr [esp + 0x4c], xmm0 */
     P_U32((esp + 0x4Cu), 0) = xm0.u[0];
     /* C69DC: movaps xmm0, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm0, (esp + 0x40u));
+    lf_load_ps_p(&xm0, (esp + 0x40u));
     /* C69E1: movaps xmmword ptr [eax + 0x10], xmm0 */
     lf_store_ps((eax + 0x10u), &xm0);
     /* C69E5: mov ecx, dword ptr [ebx + 0x34] */

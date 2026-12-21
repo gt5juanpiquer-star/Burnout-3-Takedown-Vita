@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — > (`t = 2.5 s`) drive **Mode 1 (Takedown Camera, `FUN_0015EF20` / || | 12 takedown director | **`FUN_0015EF20`, `FUN_0015F0A0`, `FUN_0015F270`, `FUN_0015CDF0`, `FUN_0015D340` executed** + image bytes | `DAT_004CFB20` listener wiring (`0x001 */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_001757F0(void);
 typedef uint32_t (*lfs_uint32_t_u_u_u)(uint32_t, uint32_t, uint32_t);
 

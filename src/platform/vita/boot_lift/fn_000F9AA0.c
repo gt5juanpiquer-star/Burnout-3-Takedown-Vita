@@ -234,13 +234,13 @@ L_F9AF0: ;
     /* F9C1A: lea eax, [esp + 0x40] */
     eax = (esp + 0x40u);
     /* F9C1E: movaps xmmword ptr [esp + 0x60], xmm2 */
-    lf_store_ps((esp + 0x60u), &xm2);
+    lf_store_ps_p((esp + 0x60u), &xm2);
     /* F9C23: movaps xmmword ptr [esp + 0x80], xmm2 */
-    lf_store_ps((esp + 0x80u), &xm2);
+    lf_store_ps_p((esp + 0x80u), &xm2);
     /* F9C2B: movaps xmmword ptr [esp + 0x70], xmm1 */
-    lf_store_ps((esp + 0x70u), &xm1);
+    lf_store_ps_p((esp + 0x70u), &xm1);
     /* F9C30: movaps xmmword ptr [esp + 0x90], xmm1 */
-    lf_store_ps((esp + 0x90u), &xm1);
+    lf_store_ps_p((esp + 0x90u), &xm1);
     /* F9C38: movss dword ptr [esp + 0x10], xmm0 */
     P_U32((esp + 0x10u), 0) = xm0.u[0];
     /* F9C3E: movss dword ptr [esp + 0x14], xmm0 */

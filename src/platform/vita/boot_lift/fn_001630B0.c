@@ -1,7 +1,7 @@
 /* 0x001630B0 — elevado automáticamente de 369 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 typedef uint32_t (*lfs_uint32_t_u_u_u)(uint32_t, uint32_t, uint32_t);
 extern void fn_00011640(void);
 extern void fn_000173D0(void);
@@ -199,18 +199,18 @@ L_16311E: ;
     /* 16319A: lea eax, [esp + 0x10] */
     eax = (esp + 0x10u);
     /* 16319E: movaps xmmword ptr [esp + 0x20], xmm1 */
-    lf_store_ps((esp + 0x20u), &xm1);
+    lf_store_ps_p((esp + 0x20u), &xm1);
     /* 1631A3: movaps xmmword ptr [esp + 0x10], xmm2 */
-    lf_store_ps((esp + 0x10u), &xm2);
+    lf_store_ps_p((esp + 0x10u), &xm2);
     /* 1631A8: call 0x11640 */
     xb_pila_sp = esp - 16;
     ((lfs_void_u)fn_00011640)(eax);
     /* 1631AD: movaps xmm0, xmmword ptr [ebx + 0x30] */
     lf_load_ps(&xm0, (ebx + 0x30u));
     /* 1631B1: movaps xmm2, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm2, (esp + 0x20u));
+    lf_load_ps_p(&xm2, (esp + 0x20u));
     /* 1631B6: movaps xmm3, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm3, (esp + 0x10u));
+    lf_load_ps_p(&xm3, (esp + 0x10u));
     /* 1631BB: mov edx, dword ptr [ebp + 8] */
     edx = U32((ebp + 0x8u), 0);
     /* 1631BE: subps xmm0, xmm2 */

@@ -1,3 +1,4 @@
+extern int xk_bandera(const char *); extern int xk_bandera_consumir(const char *);
 /* 0x00350CF0 — elevado automáticamente de 634 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
@@ -13,7 +14,7 @@ typedef uint32_t (*lfs_uint32_t_v)(void);
 
 uint32_t fn_00350CF0(uint32_t eax)
 {
-    { extern uint32_t nat_vs_hash(void); extern void nat_censo_emu(int, uint32_t, uint32_t, uint32_t); static int ce_ = -1; if (ce_ < 0) { SceIoStat st_; ce_ = sceIoGetstat("ux0:data/burnout3/censo_emu.on", &st_) >= 0; } if (ce_ && U32(0x567534u, 0) == 0x567560u) nat_censo_emu(3, nat_vs_hash(), 1, 0x00350CF0U); }      /* (18-nov) censo: quién escribe dibujos a mano (paso = esta función) */
+    { extern uint32_t nat_vs_hash(void); extern void nat_censo_emu(int, uint32_t, uint32_t, uint32_t); static int ce_ = -1; if (ce_ < 0) { ce_ = xk_bandera("ux0:data/burnout3/censo_emu.on"); } if (ce_ && U32(0x567534u, 0) == 0x567560u) nat_censo_emu(3, nat_vs_hash(), 1, 0x00350CF0U); }      /* (18-nov) censo: quién escribe dibujos a mano (paso = esta función) */
     XB_COV(8490);
     uint32_t sp0 = xb_pila_sp;
     uint32_t lf_base = xb_local(160), esp;

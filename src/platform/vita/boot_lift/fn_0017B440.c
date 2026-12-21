@@ -1,7 +1,7 @@
 /* 0x0017B440 — elevado automáticamente de 1510 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 typedef uint32_t (*lfs_uint32_t_u_u)(uint32_t, uint32_t);
 extern void fn_00031540(void);
 extern void fn_000FF560(void);
@@ -86,7 +86,7 @@ L_17B440: ;
     /* 17B487: mov al, byte ptr [esi + 0x119] */
     SET_LO8(eax, U8((esi + 0x119u), 0));
     /* 17B48D: movaps xmmword ptr [esp + 0x18], xmm4 */
-    lf_store_ps((esp + 0x18u), &xm4);
+    lf_store_ps_p((esp + 0x18u), &xm4);
     /* 17B492: movss xmm3, dword ptr [esp + 0x20] */
     xm3.u[0] = P_U32((esp + 0x20u), 0); xm3.u[1] = xm3.u[2] = xm3.u[3] = 0;
     /* 17B498: movss xmm2, dword ptr [esp + 0x1c] */
@@ -686,7 +686,7 @@ L_17B94E: ;
     xm0.u[3] = xm0.u[3] ^ xm0.u[3];
 L_17B951: ;
     /* 17B951: movaps xmm4, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm4, (esp + 0x10u));
+    lf_load_ps_p(&xm4, (esp + 0x10u));
     /* 17B956: movss dword ptr [esi + ebx*4 + 0x18c], xmm0 */
     U32((esi + ebx * 4 + 0x18Cu), 0) = xm0.u[0];
     /* 17B95F: mov dword ptr [esi + ebx*4 + 0x164], 0 */
@@ -716,7 +716,7 @@ L_17B96A: ;
     /* 17B997: movaps xmm0, xmm4 */
     xm0 = xm4;
     /* 17B99A: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* 17B99F: addss xmm1, dword ptr [esp + 0x10] */
     xm1.f[0] = xm1.f[0] + P_F32((esp + 0x10u), 0);
     /* 17B9A5: movss dword ptr [esi + 0x18c], xmm1 */

@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — forward axes (`FUN_000FF160`, degrees, computed with `rsqrtss` so it is || * `FUN_000FF160`'s exact `rsqrtss` result: the side-impact angle is computed */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_000FF4E0(void);
 typedef float (*lfs_float_u_u)(uint32_t, uint32_t);
 
@@ -63,13 +63,13 @@ L_FF560: ;
     /* FF587: addss xmm0, xmm4 */
     xm0.f[0] = xm0.f[0] + xm4.f[0];
     /* FF58B: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* FF590: rsqrtss xmm0, xmm0 */
     xm0.f[0] = 1.0f / sse_sqrt(xm0.f[0]);
     /* FF594: movss dword ptr [esp + 0x10], xmm0 */
     P_U32((esp + 0x10u), 0) = xm0.u[0];
     /* FF59A: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* FF59F: shufps xmm0, xmm0, 0 */
     lf_shufps(&xm0, &xm0, 0x0);
     /* FF5A3: mulps xmm1, xmm0 */
@@ -89,7 +89,7 @@ L_FF560: ;
     xm0.f[2] = xm0.f[2] * xm2.f[2];
     xm0.f[3] = xm0.f[3] * xm2.f[3];
     /* FF5B4: movaps xmmword ptr [esp + 0x20], xmm1 */
-    lf_store_ps((esp + 0x20u), &xm1);
+    lf_store_ps_p((esp + 0x20u), &xm1);
     /* FF5B9: movaps xmm1, xmm0 */
     xm1 = xm0;
     /* FF5BC: shufps xmm1, xmm0, 0x39 */
@@ -103,13 +103,13 @@ L_FF560: ;
     /* FF5CB: addss xmm0, xmm3 */
     xm0.f[0] = xm0.f[0] + xm3.f[0];
     /* FF5CF: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* FF5D4: rsqrtss xmm0, xmm0 */
     xm0.f[0] = 1.0f / sse_sqrt(xm0.f[0]);
     /* FF5D8: movss dword ptr [esp + 0x10], xmm0 */
     P_U32((esp + 0x10u), 0) = xm0.u[0];
     /* FF5DE: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* FF5E3: shufps xmm0, xmm0, 0 */
     lf_shufps(&xm0, &xm0, 0x0);
     /* FF5E7: lea eax, [esp + 0xc] */
@@ -126,7 +126,7 @@ L_FF560: ;
     /* FF5F6: lea ecx, [esp + 0x20] */
     ecx = (esp + 0x20u);
     /* FF5FA: movaps xmmword ptr [esp + 0x10], xmm2 */
-    lf_store_ps((esp + 0x10u), &xm2);
+    lf_store_ps_p((esp + 0x10u), &xm2);
     /* FF5FF: call 0xff4e0 */
     xb_pila_sp = esp - 16;
     xm0.f[0] = ((lfs_float_u_u)fn_000FF4E0)(eax, ecx);

@@ -1,7 +1,7 @@
 /* 0x000E0840 — elevado automáticamente de 757 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_000E0840(uint32_t esi, uint32_t a_s0)
 {
@@ -99,7 +99,7 @@ L_E0863: ;
     /* E08B8: movss dword ptr [esp + 0x3c], xmm0 */
     P_U32((esp + 0x3Cu), 0) = xm0.u[0];
     /* E08BE: movaps xmm0, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm0, (esp + 0x30u));
+    lf_load_ps_p(&xm0, (esp + 0x30u));
     /* E08C3: movaps xmmword ptr [ecx], xmm0 */
     lf_store_ps((ecx), &xm0);
 L_E08C6: ;
@@ -148,7 +148,7 @@ L_E08C6: ;
     /* E091B: movss dword ptr [esp + 0x4c], xmm0 */
     P_U32((esp + 0x4Cu), 0) = xm0.u[0];
     /* E0921: movaps xmm0, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm0, (esp + 0x40u));
+    lf_load_ps_p(&xm0, (esp + 0x40u));
     /* E0926: movaps xmmword ptr [ecx], xmm0 */
     lf_store_ps((ecx), &xm0);
 L_E0929: ;
@@ -197,7 +197,7 @@ L_E0929: ;
     /* E097D: movss dword ptr [esp + 0x5c], xmm0 */
     P_U32((esp + 0x5Cu), 0) = xm0.u[0];
     /* E0983: movaps xmm0, xmmword ptr [esp + 0x50] */
-    lf_load_ps(&xm0, (esp + 0x50u));
+    lf_load_ps_p(&xm0, (esp + 0x50u));
     /* E0988: movaps xmmword ptr [ecx], xmm0 */
     lf_store_ps((ecx), &xm0);
 L_E098B: ;
@@ -254,7 +254,7 @@ L_E098B: ;
     /* E09ED: movss dword ptr [esp + 0x5c], xmm0 */
     P_U32((esp + 0x5Cu), 0) = xm0.u[0];
     /* E09F3: movaps xmm0, xmmword ptr [esp + 0x50] */
-    lf_load_ps(&xm0, (esp + 0x50u));
+    lf_load_ps_p(&xm0, (esp + 0x50u));
     /* E09F8: movaps xmmword ptr [eax], xmm0 */
     lf_store_ps((eax), &xm0);
 L_E09FB: ;
@@ -303,7 +303,7 @@ L_E09FB: ;
     /* E0A53: movss dword ptr [esp + 0x5c], xmm0 */
     P_U32((esp + 0x5Cu), 0) = xm0.u[0];
     /* E0A59: movaps xmm0, xmmword ptr [esp + 0x50] */
-    lf_load_ps(&xm0, (esp + 0x50u));
+    lf_load_ps_p(&xm0, (esp + 0x50u));
     /* E0A5E: movaps xmmword ptr [eax], xmm0 */
     lf_store_ps((eax), &xm0);
 L_E0A61: ;
@@ -352,7 +352,7 @@ L_E0A61: ;
     /* E0AB9: movss dword ptr [esp + 0x5c], xmm0 */
     P_U32((esp + 0x5Cu), 0) = xm0.u[0];
     /* E0ABF: movaps xmm0, xmmword ptr [esp + 0x50] */
-    lf_load_ps(&xm0, (esp + 0x50u));
+    lf_load_ps_p(&xm0, (esp + 0x50u));
     /* E0AC4: movaps xmmword ptr [eax], xmm0 */
     lf_store_ps((eax), &xm0);
 L_E0AC7: ;
@@ -401,7 +401,7 @@ L_E0AC7: ;
     /* E0B1F: movss dword ptr [esp + 0x5c], xmm0 */
     P_U32((esp + 0x5Cu), 0) = xm0.u[0];
     /* E0B25: movaps xmm0, xmmword ptr [esp + 0x50] */
-    lf_load_ps(&xm0, (esp + 0x50u));
+    lf_load_ps_p(&xm0, (esp + 0x50u));
     /* E0B2A: movaps xmmword ptr [eax], xmm0 */
     lf_store_ps((eax), &xm0);
 L_E0B2D: ;

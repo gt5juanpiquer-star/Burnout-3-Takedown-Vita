@@ -265,7 +265,7 @@ L_ED050: ;
     /* ED0E9: mov edx, dword ptr [esp + 0x2c] */
     edx = P_U32((esp + 0x2Cu), 0);
     /* ED0ED: movaps xmm0, xmmword ptr [esp + 0x50] */
-    lf_load_ps(&xm0, (esp + 0x50u));
+    lf_load_ps_p(&xm0, (esp + 0x50u));
     /* ED0F2: movss dword ptr [eax + 0x24], xmm7 */
     U32((eax + 0x24u), 0) = xm7.u[0];
     /* ED0F7: movss dword ptr [esp + 0x28], xmm4 */

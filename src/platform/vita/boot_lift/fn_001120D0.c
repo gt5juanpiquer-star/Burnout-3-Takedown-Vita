@@ -498,7 +498,7 @@ L_1122DC: ;
     /* 1122F3: lea eax, [esp + 0x30] */
     eax = (esp + 0x30u);
     /* 1122F7: movaps xmmword ptr [esp + 0x30], xmm1 */
-    lf_store_ps((esp + 0x30u), &xm1);
+    lf_store_ps_p((esp + 0x30u), &xm1);
     /* 1122FC: call 0x11640 */
     xb_pila_sp = esp - 16;
     ((lfs_void_u)fn_00011640)(eax);

@@ -1,3 +1,4 @@
+#include <math.h>
 #include "platform/vita/efectos_carrera.h"
 /* 0x00180B60 — elevado automáticamente de 1799 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
@@ -344,7 +345,7 @@ L_180D00: ;
     { uint32_t lf_v = edx; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 180D2B: call 0x180950 */
     xb_pila_sp = esp - 16;
-    ((lfs_void_u_f_f)fn_00180950)(esi, xm1.f[0] * (xb_efecto(FX_RUEDA) * .01f), P_F32(esp, 0));
+    ((lfs_void_u_f_f)fn_00180950)(esi, fminf(xm1.f[0] * (xb_efecto(FX_RUEDA) * .01f) * xb_fx_rueda_opacidad(1), 1.f), P_F32(esp, 0));      /* (19-dic) polvo: más opaco (tope 1 = byte 255) */
     /* 180D30: mov eax, dword ptr [edi + 0x6457c] */
     eax = U32((edi + 0x6457Cu), 0);
     /* 180D36: movss xmm1, dword ptr [esp + 0x20] */
@@ -355,7 +356,7 @@ L_180D00: ;
     { uint32_t lf_v = eax; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 180D43: call 0x180950 */
     xb_pila_sp = esp - 16;
-    ((lfs_void_u_f_f)fn_00180950)(esi, xm1.f[0] * (xb_efecto(FX_RUEDA) * .01f), P_F32(esp, 0));
+    ((lfs_void_u_f_f)fn_00180950)(esi, fminf(xm1.f[0] * (xb_efecto(FX_RUEDA) * .01f) * xb_fx_rueda_opacidad(2), 1.f), P_F32(esp, 0));      /* (19-dic) tierra/nieve: más opaca */
     /* 180D48: mov eax, dword ptr [esp + 0x2c] */
     eax = P_U32((esp + 0x2Cu), 0);
     /* 180D4C: add esp, 0xc */
@@ -428,13 +429,13 @@ L_180D70: ;
     /* 180DB5: addss xmm0, xmm4 */
     xm0.f[0] = xm0.f[0] + xm4.f[0];
     /* 180DB9: movaps xmmword ptr [esp + 0x80], xmm0 */
-    lf_store_ps((esp + 0x80u), &xm0);
+    lf_store_ps_p((esp + 0x80u), &xm0);
     /* 180DC1: sqrtss xmm0, xmm0 */
     xm0.f[0] = sse_sqrt(xm0.f[0]);
     /* 180DC5: movss dword ptr [esp + 0x80], xmm0 */
     P_U32((esp + 0x80u), 0) = xm0.u[0];
     /* 180DCE: movaps xmm0, xmmword ptr [esp + 0x80] */
-    lf_load_ps(&xm0, (esp + 0x80u));
+    lf_load_ps_p(&xm0, (esp + 0x80u));
     /* 180DD6: lea eax, [esp + 0x1c] */
     eax = (esp + 0x1Cu);
     /* 180DDA: movss dword ptr [eax], xmm0 */
@@ -444,9 +445,9 @@ L_180D70: ;
     /* 180DE4: comiss xmm0, dword ptr [0x3a2ce8] */
     lf_comiss(&fl, xm0.f[0], F32(0x003A2CE8u, 0));
     /* 180DEB: movaps xmmword ptr [esp + 0x60], xmm2 */
-    lf_store_ps((esp + 0x60u), &xm2);
+    lf_store_ps_p((esp + 0x60u), &xm2);
     /* 180DF0: movaps xmmword ptr [esp + 0x50], xmm3 */
-    lf_store_ps((esp + 0x50u), &xm3);
+    lf_store_ps_p((esp + 0x50u), &xm3);
     /* 180DF5: movss dword ptr [esp + 0x1c], xmm0 */
     P_U32((esp + 0x1Cu), 0) = xm0.u[0];
     /* 180DFB: jbe 0x180e34 */
@@ -458,7 +459,7 @@ L_180D70: ;
     /* 180E09: movss dword ptr [esp + 0x68], xmm1 */
     P_U32((esp + 0x68u), 0) = xm1.u[0];
     /* 180E0F: movaps xmm2, xmmword ptr [esp + 0x60] */
-    lf_load_ps(&xm2, (esp + 0x60u));
+    lf_load_ps_p(&xm2, (esp + 0x60u));
     /* 180E14: movss dword ptr [esp + 0x50], xmm1 */
     P_U32((esp + 0x50u), 0) = xm1.u[0];
     /* 180E1A: movss dword ptr [esp + 0x54], xmm1 */
@@ -466,7 +467,7 @@ L_180D70: ;
     /* 180E20: movss dword ptr [esp + 0x58], xmm1 */
     P_U32((esp + 0x58u), 0) = xm1.u[0];
     /* 180E26: movaps xmm3, xmmword ptr [esp + 0x50] */
-    lf_load_ps(&xm3, (esp + 0x50u));
+    lf_load_ps_p(&xm3, (esp + 0x50u));
     /* 180E2B: movaps xmm0, xmm1 */
     xm0 = xm1;
     /* 180E2E: movss dword ptr [esp + 0x1c], xmm0 */
@@ -526,7 +527,7 @@ L_180E34: ;
     xm3.f[2] = xm3.f[2] - xm4.f[2];
     xm3.f[3] = xm3.f[3] - xm4.f[3];
     /* 180E9C: movaps xmmword ptr [esp + 0x50], xmm3 */
-    lf_store_ps((esp + 0x50u), &xm3);
+    lf_store_ps_p((esp + 0x50u), &xm3);
     /* 180EA1: jne 0x180ef1 */
     if (CC_NE(fl)) goto L_180EF1;
     /* 180EA3: subss xmm1, dword ptr [edi + 0x6457c] */
@@ -590,13 +591,13 @@ L_180EF1: ;
     /* 180F09: addss xmm1, xmm4 */
     xm1.f[0] = xm1.f[0] + xm4.f[0];
     /* 180F0D: movaps xmmword ptr [esp + 0x80], xmm1 */
-    lf_store_ps((esp + 0x80u), &xm1);
+    lf_store_ps_p((esp + 0x80u), &xm1);
     /* 180F15: sqrtss xmm1, xmm1 */
     xm1.f[0] = sse_sqrt(xm1.f[0]);
     /* 180F19: movss dword ptr [esp + 0x80], xmm1 */
     P_U32((esp + 0x80u), 0) = xm1.u[0];
     /* 180F22: movaps xmm1, xmmword ptr [esp + 0x80] */
-    lf_load_ps(&xm1, (esp + 0x80u));
+    lf_load_ps_p(&xm1, (esp + 0x80u));
     /* 180F2A: lea ecx, [esp + 0x24] */
     ecx = (esp + 0x24u);
     /* 180F2E: movss dword ptr [ecx], xmm1 */
@@ -636,7 +637,7 @@ L_180F6B: ;
     /* 180F76: ja 0x18125e */
     if (CC_A(fl)) goto L_18125E;
     /* 180F7C: movaps xmm1, xmmword ptr [esp + 0x70] */
-    lf_load_ps(&xm1, (esp + 0x70u));
+    lf_load_ps_p(&xm1, (esp + 0x70u));
     /* 180F81: movaps xmm0, xmmword ptr [ebx + 0x10] */
     lf_load_ps(&xm0, (ebx + 0x10u));
     /* 180F85: mov esi, dword ptr [ebp + 0x14] */
@@ -649,14 +650,14 @@ L_180F6B: ;
     xm0.f[2] = xm0.f[2] + xm1.f[2];
     xm0.f[3] = xm0.f[3] + xm1.f[3];
     /* 180F8D: movaps xmmword ptr [esp + 0x30], xmm0 */
-    lf_store_ps((esp + 0x30u), &xm0);
+    lf_store_ps_p((esp + 0x30u), &xm0);
     /* 180F92: subps xmm0, xmm2 */
     xm0.f[0] = xm0.f[0] - xm2.f[0];
     xm0.f[1] = xm0.f[1] - xm2.f[1];
     xm0.f[2] = xm0.f[2] - xm2.f[2];
     xm0.f[3] = xm0.f[3] - xm2.f[3];
     /* 180F95: movaps xmmword ptr [esp + 0x40], xmm0 */
-    lf_store_ps((esp + 0x40u), &xm0);
+    lf_store_ps_p((esp + 0x40u), &xm0);
     /* 180F9A: je 0x180fd3 */
     if (CC_E(fl)) goto L_180FD3;
     /* 180F9C: lea edx, [esp + 0x40] */
@@ -681,7 +682,7 @@ L_180F6B: ;
     /* 180FB7: lea eax, [esp + 0x90] */
     eax = (esp + 0x90u);
     /* 180FBE: movaps xmmword ptr [esp + 0x50], xmm0 */
-    lf_store_ps((esp + 0x50u), &xm0);
+    lf_store_ps_p((esp + 0x50u), &xm0);
     /* 180FC3: call 0x13d60 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u_u)fn_00013D60)(eax, P_U32(esp, 0), P_U32(esp, 4));
@@ -690,7 +691,7 @@ L_180F6B: ;
     /* 180FCB: add esp, 0x10 */
     esp = lf_add(&fl, esp, 0x10u, 0xFFFFFFFFu, 0x80000000u);
     /* 180FCE: movaps xmmword ptr [esp + 0x30], xmm0 */
-    lf_store_ps((esp + 0x30u), &xm0);
+    lf_store_ps_p((esp + 0x30u), &xm0);
 L_180FD3: ;
     /* 180FD3: mov al, byte ptr [ebx + 0xa0] */
     SET_LO8(eax, U8((ebx + 0xA0u), 0));

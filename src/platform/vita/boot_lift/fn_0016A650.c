@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — | 5 | cooldown | on expiry `FUN_0016A310` → idle | */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_0016A650(uint32_t eax)
 {

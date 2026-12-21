@@ -1,7 +1,7 @@
 /* 0x000EEB10 — elevado automáticamente de 1553 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_001C1D60(void);
 extern void fn_001C1EE0(void);
 extern void fn_001C6C10(void);
@@ -163,7 +163,7 @@ L_EEBA7: ;
     /* EEBE2: movss dword ptr [esp + 0x2c], xmm5 */
     P_U32((esp + 0x2Cu), 0) = xm5.u[0];
     /* EEBE8: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* EEBED: movaps xmmword ptr [eax + 0x10], xmm0 */
     lf_store_ps((eax + 0x10u), &xm0);
     /* EEBF1: mov ecx, dword ptr [ebx + 0xc] */

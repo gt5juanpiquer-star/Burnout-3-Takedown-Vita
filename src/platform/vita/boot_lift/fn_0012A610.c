@@ -161,13 +161,13 @@ L_12A64E: ;
     /* 12A6D4: addss xmm0, xmm4 */
     xm0.f[0] = xm0.f[0] + xm4.f[0];
     /* 12A6D8: movaps xmmword ptr [esp + 0x30], xmm0 */
-    lf_store_ps((esp + 0x30u), &xm0);
+    lf_store_ps_p((esp + 0x30u), &xm0);
     /* 12A6DD: sqrtss xmm0, xmm0 */
     xm0.f[0] = sse_sqrt(xm0.f[0]);
     /* 12A6E1: movss dword ptr [esp + 0x30], xmm0 */
     P_U32((esp + 0x30u), 0) = xm0.u[0];
     /* 12A6E7: movaps xmm0, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm0, (esp + 0x30u));
+    lf_load_ps_p(&xm0, (esp + 0x30u));
     /* 12A6EC: lea edx, [esp + 0x1c] */
     edx = (esp + 0x1Cu);
     /* 12A6F0: movss dword ptr [edx], xmm0 */
@@ -566,7 +566,7 @@ L_12A876: ;
     /* 12AA45: lea ecx, [esp + 0x34] */
     ecx = (esp + 0x34u);
     /* 12AA49: movaps xmmword ptr [esp + 0x94], xmm0 */
-    lf_store_ps((esp + 0x94u), &xm0);
+    lf_store_ps_p((esp + 0x94u), &xm0);
     /* 12AA51: movss xmm0, dword ptr [esp + 0x24] */
     xm0.u[0] = P_U32((esp + 0x24u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 12AA57: subss xmm0, dword ptr [esp + 0x48] */
@@ -681,7 +681,7 @@ L_12A876: ;
     /* 12AB27: movaps xmm0, xmmword ptr [eax] */
     lf_load_ps(&xm0, (eax));
     /* 12AB2A: movaps xmm2, xmmword ptr [esp + 0x90] */
-    lf_load_ps(&xm2, (esp + 0x90u));
+    lf_load_ps_p(&xm2, (esp + 0x90u));
     /* 12AB32: movaps xmmword ptr [edx + edi + 0xc40], xmm0 */
     lf_store_ps((edx + edi + 0xC40u), &xm0);
     /* 12AB3A: movaps xmm0, xmmword ptr [eax + 0x10] */
@@ -780,7 +780,7 @@ L_12ABCC: ;
     /* 12ABEC: mov edx, dword ptr [esi + 0x14] */
     edx = U32((esi + 0x14u), 0);
     /* 12ABEF: movaps xmm0, xmmword ptr [esp + 0x50] */
-    lf_load_ps(&xm0, (esp + 0x50u));
+    lf_load_ps_p(&xm0, (esp + 0x50u));
     /* 12ABF4: lea eax, [ebx + 0x12] */
     eax = (ebx + 0x12u);
     /* 12ABF7: shl eax, 7 */
@@ -790,15 +790,15 @@ L_12ABCC: ;
     /* 12ABFC: movaps xmmword ptr [eax], xmm0 */
     lf_store_ps((eax), &xm0);
     /* 12ABFF: movaps xmm0, xmmword ptr [esp + 0x60] */
-    lf_load_ps(&xm0, (esp + 0x60u));
+    lf_load_ps_p(&xm0, (esp + 0x60u));
     /* 12AC04: movaps xmmword ptr [eax + 0x10], xmm0 */
     lf_store_ps((eax + 0x10u), &xm0);
     /* 12AC08: movaps xmm0, xmmword ptr [esp + 0x70] */
-    lf_load_ps(&xm0, (esp + 0x70u));
+    lf_load_ps_p(&xm0, (esp + 0x70u));
     /* 12AC0D: movaps xmmword ptr [eax + 0x20], xmm0 */
     lf_store_ps((eax + 0x20u), &xm0);
     /* 12AC11: movaps xmm0, xmmword ptr [esp + 0x80] */
-    lf_load_ps(&xm0, (esp + 0x80u));
+    lf_load_ps_p(&xm0, (esp + 0x80u));
     /* 12AC19: movaps xmmword ptr [eax + 0x30], xmm0 */
     lf_store_ps((eax + 0x30u), &xm0);
     /* 12AC1D: mov edx, dword ptr [esi + 0x14] */
@@ -822,21 +822,21 @@ L_12ABCC: ;
     /* 12AC3C: mov eax, dword ptr [esi + 0x14] */
     eax = U32((esi + 0x14u), 0);
     /* 12AC3F: movaps xmm0, xmmword ptr [esp + 0x50] */
-    lf_load_ps(&xm0, (esp + 0x50u));
+    lf_load_ps_p(&xm0, (esp + 0x50u));
     /* 12AC44: lea eax, [eax + edi + 0x940] */
     eax = (eax + edi + 0x940u);
     /* 12AC4B: movaps xmmword ptr [eax], xmm0 */
     lf_store_ps((eax), &xm0);
     /* 12AC4E: movaps xmm0, xmmword ptr [esp + 0x60] */
-    lf_load_ps(&xm0, (esp + 0x60u));
+    lf_load_ps_p(&xm0, (esp + 0x60u));
     /* 12AC53: movaps xmmword ptr [eax + 0x10], xmm0 */
     lf_store_ps((eax + 0x10u), &xm0);
     /* 12AC57: movaps xmm0, xmmword ptr [esp + 0x70] */
-    lf_load_ps(&xm0, (esp + 0x70u));
+    lf_load_ps_p(&xm0, (esp + 0x70u));
     /* 12AC5C: movaps xmmword ptr [eax + 0x20], xmm0 */
     lf_store_ps((eax + 0x20u), &xm0);
     /* 12AC60: movaps xmm0, xmmword ptr [esp + 0x80] */
-    lf_load_ps(&xm0, (esp + 0x80u));
+    lf_load_ps_p(&xm0, (esp + 0x80u));
     /* 12AC68: mov edi, 4 */
     edi = 0x4u;
     /* 12AC6D: movaps xmmword ptr [eax + 0x30], xmm0 */

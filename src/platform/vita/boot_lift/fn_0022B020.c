@@ -1,7 +1,7 @@
 /* 0x0022B020 — elevado automáticamente de 221 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_ebx; /*HIDOUT*/
+ /*HIDOUT*/
 
 uint32_t fn_0022B020(uint32_t eax, uint32_t ecx, uint32_t ebx)
 {

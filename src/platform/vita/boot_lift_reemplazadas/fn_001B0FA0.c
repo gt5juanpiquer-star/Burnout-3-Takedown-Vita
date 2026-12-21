@@ -5,7 +5,7 @@
 extern void fn_001B0D60(void);
 typedef uint32_t (*lfs_uint32_t_u_u_u_u)(uint32_t, uint32_t, uint32_t, uint32_t);
 
-extern uint32_t xb_hi_xm6, xb_hi_xm7;
+
 uint32_t fn_001B0FA0(uint32_t eax, uint32_t esi, uint32_t edi)
 {
     uint32_t sp0 = xb_pila_sp;

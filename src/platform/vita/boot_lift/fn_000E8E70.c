@@ -1,7 +1,7 @@
 /* 0x000E8E70 — elevado automáticamente de 251 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_000342F0(void);
 typedef void (*lfs_void_u_u_u_f)(uint32_t, uint32_t, uint32_t, float);
 
@@ -170,11 +170,11 @@ L_E8F18: ;
     xm0.f[3] = xm0.f[3] + lf_s.f[3];
     }
     /* E8F51: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* E8F56: mov edx, dword ptr [ebx + eax*4 + 0x10] */
     edx = U32((ebx + eax * 4 + 0x10u), 0);
     /* E8F5A: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* E8F5F: movaps xmmword ptr [edx + 0x10], xmm0 */
     lf_store_ps((edx + 0x10u), &xm0);
 L_E8F63: ;

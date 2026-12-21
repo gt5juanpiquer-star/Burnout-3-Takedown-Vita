@@ -1,7 +1,7 @@
 /* 0x0009B0B0 — elevado automáticamente de 541 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_edx; /*HIDOUT*/
+ /*HIDOUT*/
 extern void fn_001AF060(void);
 typedef void (*lfs_void_u_u_u)(uint32_t, uint32_t, uint32_t);
 

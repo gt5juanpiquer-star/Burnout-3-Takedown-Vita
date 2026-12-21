@@ -4,10 +4,12 @@
  * el estado D_00360134 y, si el estado previo o el nuevo era 2, ejecuta el vaciado y reinicio del flujo
  * (fn_003562F0, fn_0034F950, fn_00355E40 y fn_00355C40). Convención: argumento en pila (ret 4). */
 #include "decomp/decomp.h"
+void d3d_rec_zprueba(uint32_t v);
 #include "decomp/protos.h"
 
 void fn_00354F20(uint32_t a0)
 {
+    d3d_rec_zprueba(a0);      /* estado propio (d3d_propio.c) */
     uint32_t esi = U32(0x0035FEE8, 0);
     uint32_t eax = U32(esi, 0);
 

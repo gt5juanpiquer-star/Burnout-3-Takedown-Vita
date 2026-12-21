@@ -110,7 +110,7 @@ L_187F80: ;
     /* 187FF3: add ecx, 0xc */
     ecx = lf_add(&fl, ecx, 0xCu, 0xFFFFFFFFu, 0x80000000u);
     /* 187FF6: movaps xmmword ptr [esp + 0x20], xmm1 */
-    lf_store_ps((esp + 0x20u), &xm1);
+    lf_store_ps_p((esp + 0x20u), &xm1);
     /* 187FFB: call 0x42d10 */
     xb_pila_sp = esp - 16;
     if (xb_efecto(FX_CORONA)) eax = ((lfs_uint32_t_u_u_u_u_u_u)fn_00042D10)(ecx, edx, P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8), P_U32(esp, 12));

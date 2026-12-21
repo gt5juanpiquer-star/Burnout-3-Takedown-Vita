@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — Per record, three calls to the pool push `FUN_00042B00`: || `FUN_00042B00` stores `arg3 * 0.5` (`MULSS 0x003B1684` @`0x00042B64`) as the */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_00042D10(uint32_t ecx, uint32_t edx, uint32_t a_s0, uint32_t a_s1, uint32_t a_s2, uint32_t a_s3)
 {
@@ -101,7 +101,7 @@ L_42D10: ;
     /* 42D86: movss dword ptr [eax + 0x14], xmm0 */
     U32((eax + 0x14u), 0) = xm0.u[0];
     /* 42D8B: movaps xmmword ptr [esp + 0x10], xmm1 */
-    lf_store_ps((esp + 0x10u), &xm1);
+    lf_store_ps_p((esp + 0x10u), &xm1);
     /* 42D90: movss xmm0, dword ptr [esp + 0x10] */
     xm0.u[0] = P_U32((esp + 0x10u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 42D96: movss dword ptr [eax + 0x20], xmm0 */

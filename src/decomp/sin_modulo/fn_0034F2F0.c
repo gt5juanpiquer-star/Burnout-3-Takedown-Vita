@@ -2,6 +2,7 @@
 /* 0x0034F2F0 — emite en el buffer de órdenes D3D un bloque con la cabecera (0x00041E9C, s0) seguido de n palabras copiadas de [objeto+0x114] (n = [objeto+0xC], objeto = EAX - 1); antes llama a fn_0034F1E0(objeto, s0) si el bit 4 de [ctx+8] está apagado, y pide espacio con fn_00351C80 si no cabe (n*4+8 bytes más 0x200 de margen). Devuelve el inicio del bloque. Registro: EAX = objeto + 1; s0 en la pila (ret 4). */
 #include "decomp/decomp.h"
 #include "decomp/protos.h"
+#include "platform/vita/d3d_propio.h"
 
 uint32_t fn_0034F2F0(uint32_t eax, uint32_t a)
 {
@@ -26,6 +27,7 @@ uint32_t fn_0034F2F0(uint32_t eax, uint32_t a)
     U32(eax, 4) = a;
     for (i = 0; i < ebx; i++)
         U32(eax + 8 + i * 4, 0) = U32(edi + 0x114 + i * 4, 0);
+    d3d_rec_vp_ranura(a); d3d_rec_vp_bloque(edi + 0x114, ebx);      /* estado propio: memoria de programa */
     U32(esi, 0) = eax + ebx * 4 + 8;
     return eax;
 }

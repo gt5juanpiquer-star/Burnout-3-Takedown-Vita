@@ -133,11 +133,11 @@ L_19A920: ;
     xm0.u[3] = xm0.u[3] ^ lf_s.u[3];
     }
     /* 19A9CB: movaps xmmword ptr [esp + 0x30], xmm0 */
-    lf_store_ps((esp + 0x30u), &xm0);
+    lf_store_ps_p((esp + 0x30u), &xm0);
     /* 19A9D0: imul ecx, ecx, 0x27e0 */
     { int64_t lf_t = (int64_t)(int32_t)ecx * (int64_t)(int32_t)0x27E0u; uint32_t lf_r = (uint32_t)lf_t; ecx = lf_r; fl.cf = fl.of = (lf_t != (int64_t)(int32_t)lf_r); }
     /* 19A9D6: movaps xmm0, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm0, (esp + 0x30u));
+    lf_load_ps_p(&xm0, (esp + 0x30u));
     /* 19A9DB: movaps xmmword ptr [eax + 0x20], xmm0 */
     lf_store_ps((eax + 0x20u), &xm0);
     /* 19A9DF: movsx eax, byte ptr [ecx + 0x73bf3c] */
@@ -195,7 +195,7 @@ L_19AA00: ;
     /* 19AA46: lea edx, [esp + 0x38] */
     edx = (esp + 0x38u);
     /* 19AA4A: movaps xmmword ptr [esp + 0x38], xmm0 */
-    lf_store_ps((esp + 0x38u), &xm0);
+    lf_store_ps_p((esp + 0x38u), &xm0);
     /* 19AA4F: push edx */
     { uint32_t lf_v = edx; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 19AA50: jmp 0x19aa6f */
@@ -213,7 +213,7 @@ L_19AA52: ;
     /* 19AA65: lea ecx, [esp + 0x28] */
     ecx = (esp + 0x28u);
     /* 19AA69: movaps xmmword ptr [esp + 0x28], xmm0 */
-    lf_store_ps((esp + 0x28u), &xm0);
+    lf_store_ps_p((esp + 0x28u), &xm0);
     /* 19AA6E: push ecx */
     { uint32_t lf_v = ecx; esp -= 4; P_U32(esp, 0) = lf_v; }
 L_19AA6F: ;
@@ -348,7 +348,7 @@ L_19AB10: ;
     /* 19AB39: add eax, 0x1360 */
     eax = lf_add(&fl, eax, 0x1360u, 0xFFFFFFFFu, 0x80000000u);
     /* 19AB3E: movaps xmmword ptr [esp + 0x3c], xmm0 */
-    lf_store_ps((esp + 0x3Cu), &xm0);
+    lf_store_ps_p((esp + 0x3Cu), &xm0);
     /* 19AB43: call 0x19ab60 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u_u_u)fn_0019AB60)(eax, P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8));

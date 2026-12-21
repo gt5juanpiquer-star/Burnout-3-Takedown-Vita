@@ -233,9 +233,9 @@ L_F161E: ;
     eax = esi;
     /* F16B0: call 0x5ab20 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ecx; xb_ho_ecx = ecx; }
+    {  xb_ho_ecx = ecx; }
     eax = ((lfs_uint32_t_u_u_u_u)fn_0005AB20)(eax, ecx, P_U32(esp, 0), P_U32(esp, 4));
-    { extern uint32_t xb_ho_ecx; ecx = xb_ho_ecx; } /*HIDOUT*/
+    {  ecx = xb_ho_ecx; } /*HIDOUT*/
     /* F16B5: movss xmm0, dword ptr [0x372eb8] */
     xm0.u[0] = U32(0x00372EB8u, 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* F16BD: mov edi, dword ptr [ebx + edi*4 + 0x38] */

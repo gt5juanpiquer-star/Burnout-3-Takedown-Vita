@@ -144,7 +144,7 @@ L_1593DF: ;
     /* 15947B: movaps xmm0, xmmword ptr [eax + 0xb0] */
     lf_load_ps(&xm0, (eax + 0xB0u));
     /* 159482: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* 159487: movss xmm0, dword ptr [esp + 0x10] */
     xm0.u[0] = P_U32((esp + 0x10u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 15948D: movss dword ptr [esp + 0x34], xmm0 */

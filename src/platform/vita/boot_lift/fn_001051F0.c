@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — driver); else → **FUN_00104E20** (per-grid-slot attract/fallback driver || * FUN_00104E20's per-slot tables at DAT_00478934.. (attract driver). */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_00104C90(void);
 typedef uint32_t (*lfs_uint32_t_u)(uint32_t);
 

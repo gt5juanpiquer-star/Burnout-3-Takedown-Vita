@@ -1,5 +1,6 @@
 /* 0x003581B0 — elevado automáticamente de 497 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
+void d3d_rec_etapas(uint32_t fl);
 #include "decomp/lift.h"
 extern void fn_00351C80(void);
 extern void fn_00352150(void);
@@ -9,6 +10,7 @@ typedef uint32_t (*lfs_uint32_t_f)(float);
 
 uint32_t fn_003581B0(uint32_t a_s0, uint32_t a_s1)
 {
+    d3d_rec_etapas(a_s1);      /* estado propio (d3d_propio.c) */
     XB_COV(8621);
     uint32_t sp0 = xb_pila_sp;
     uint32_t lf_base = xb_local(144), esp;

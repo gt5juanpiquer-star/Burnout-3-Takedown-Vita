@@ -798,7 +798,7 @@ L_B93A3: ;
     /* B93CC: movss dword ptr [esp + 0x3c], xmm0 */
     P_U32((esp + 0x3Cu), 0) = xm0.u[0];
     /* B93D2: movaps xmm0, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm0, (esp + 0x30u));
+    lf_load_ps_p(&xm0, (esp + 0x30u));
     /* B93D7: movaps xmmword ptr [eax], xmm0 */
     lf_store_ps((eax), &xm0);
 L_B93DA: ;

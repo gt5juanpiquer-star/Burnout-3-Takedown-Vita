@@ -1,3 +1,4 @@
+extern int xk_bandera(const char *); extern int xk_bandera_consumir(const char *);
 volatile int xk_av_fase; static long xk_av_ret;   /* marcas de las llamadas de SceAvPlayer en curso (las vuelca perro) */
 /* ---- Vita: sceAvPlayer (H.264 por hardware) sobre la copia .mp4 de cada .xmv (scripts/convertir_videos.sh) ----
  * Se incluye desde boot_shims_xmv.c. El reproductor lleva su propio reloj: devuelve fotogramas cuando toca. */
@@ -39,7 +40,7 @@ static char xv_fallidos[16][96]; static int xv_nfallidos;
 static int xv_es_fallido(const char *r) { int i; for (i = 0; i < xv_nfallidos; i++) if (!strcmp(xv_fallidos[i], r)) return 1; return 0; }
 static xv_vita_t xvv[XV_MAX];
 
-static int xv_falso(void) { static int f = -1; if (f < 0) { SceIoStat st_; f = sceIoGetstat("ux0:data/burnout3/video_falso.on", &st_) >= 0; if (f) boot_log("XMV HLE: video_falso.on: vídeos de 90 fotogramas sin imagen (Vita3K no admite SceAvPlayer)"); } return f; }
+static int xv_falso(void) { static int f = -1; if (f < 0) { f = xk_bandera("ux0:data/burnout3/video_falso.on"); if (f) boot_log("XMV HLE: video_falso.on: vídeos de 90 fotogramas sin imagen (Vita3K no admite SceAvPlayer)"); } return f; }
 static int xvb_abrir(xv_t *v, int w, int h)
 {
     xvv[v - xv].negro = 0; xvv[v - xv].t0 = 0;
@@ -48,7 +49,7 @@ static int xvb_abrir(xv_t *v, int w, int h)
     if (xv_es_fallido(v->ruta)) { xvv[v - xv].h = 0; xvv[v - xv].negro = 1; boot_log("XMV HLE: %s no se decodifica: en negro", v->ruta); return 0; }
     static int modulo; SceAvPlayerInitData d; char ruta[320]; size_t l; xv_vita_t *q = &xvv[v - xv];
     (void)w; (void)h;
-    { SceIoStat stv; if (strstr(v->ruta, "_FEMain") && sceIoGetstat("ux0:data/burnout3/sinfemain.on", &stv) >= 0) { boot_log("XMV HLE: _FEMain desactivado (sinfemain.on)"); return -1; } }      /* prueba: sin el vídeo de fondo del frontend */
+    { if (strstr(v->ruta, "_FEMain") && xk_bandera("ux0:data/burnout3/sinfemain.on")) { boot_log("XMV HLE: _FEMain desactivado (sinfemain.on)"); return -1; } }      /* prueba: sin el vídeo de fondo del frontend */
     if (!modulo) { sceSysmoduleLoadModule(SCE_SYSMODULE_AVPLAYER); modulo = 1; }
     memset(&d, 0, sizeof d);
     d.memoryReplacement.allocate = xv_alloc; d.memoryReplacement.deallocate = xv_libera;

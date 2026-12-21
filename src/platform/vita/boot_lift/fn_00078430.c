@@ -35,6 +35,7 @@ uint32_t fn_00078430(uint32_t eax)
     esp = lf_base + 128 - 4;
     P_U32(esp, 0) = 0;
 L_78430: ;
+    { extern int mg_atras(uint32_t); if (mg_atras(eax)) { eax = 1; goto Lret; } }      /* (18-dic) atrás en la sublista de OPCIONES GRÁFICAS */
     /* 78430: push esi */
     { uint32_t lf_v = esi; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 78431: push edi */

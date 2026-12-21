@@ -2,7 +2,7 @@
 #include "decomp/decomp.h"
 #include "decomp/parches.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_0003DBF0(void);
 extern void fn_00041690(void);
 extern void fn_000420D0(void);

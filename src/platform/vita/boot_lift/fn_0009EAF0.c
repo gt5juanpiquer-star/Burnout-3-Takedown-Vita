@@ -1,7 +1,7 @@
 /* 0x0009EAF0 — elevado automáticamente de 162 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_0009CE10(void);
 extern void fn_001B3000(void);
 extern void fn_00243BC6(void);

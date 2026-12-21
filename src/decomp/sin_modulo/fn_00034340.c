@@ -62,31 +62,42 @@ static inline void seno_coseno(float ang, float *s, float *c)      /* fld / fsin
     *s = x87_f32d(x87_r24(sin(a))); *c = x87_f32d(x87_r24(cos(a)));
 }
 
-/* el bucle de partículas: escribe los vértices en dst (memoria del anfitrión) y devuelve cuántos */
-uint32_t p34340_nucleo(uint32_t edi, uint32_t lista, uint8_t *dst)
+typedef struct {
+    uint8_t e[0x100];      /* copia del sistema de partículas [edi, edi+0x100) */
+    float vm[16], m2f0[12];      /* 0x4D6B50 (vista) y 0x4D6A30 */
+    float c50, cam84, cam88, l68, l6c, l8c, l90, W, H, e0, e1;
+    int32_t ofy; uint32_t ty, n;      /* desplazamiento vertical de pantalla, tipo de cartel, nº de partículas */
+} p34_ctx_t;
+#define edi 0u
+#undef rd
+#undef rd4
+#define rd(a) p34_rdf(cx, (a))
+#define rd4(a) p34_rd4(cx, (a))
+static inline float p34_rdf(const p34_ctx_t *cx, uint32_t o) { float f; memcpy(&f, cx->e + o, 4); return f; }
+static inline v4_t p34_rd4(const p34_ctx_t *cx, uint32_t o) { v4_t r; memcpy(&r, cx->e + o, 16); return r; }
+/* el bucle de partículas: escribe los vértices en dst (memoria del anfitrión) y devuelve cuántos.
+ * (8-dic) Lee una FOTO (p34_ctx_t: bloque del sistema, cámara y matrices; las partículas aparte), así puede correr en el hilo de la GPU
+ * (diferido, nativo.h) con lo que había al llamar: mismas cuentas que antes. edi/rd(edi + x) leen la copia del bloque del sistema. */
+static uint32_t p34_gen_i(const p34_ctx_t *cx, const uint8_t *P0, uint8_t *dst, uint32_t max)
 {
-    const uint32_t cam = U32(0x4D68E0u, 0), L240 = U32(cam + 0x58u, 0);
-    const float c50 = rd(cam + 0x50u);
-    float vm[16], m2f0[12], cerca, lejos, ic, il, W, H, mx, my, nmx, nmy, sx0, sy0;
-    uint32_t i, nv = 0, base = U32(lista, 0);
+    const float c50 = cx->c50;
+    float cerca, lejos, ic, il, W, H, mx, my, nmx, nmy, sx0, sy0;
+    const float *vm = cx->vm, *m2f0 = cx->m2f0;
+    uint32_t i, nv = 0;
     const float tipo_d0 = rd(edi + 0xD0u);
-    memcpy(vm, (const void *)xb_ea(0x4D6B50u), 64);
-    memcpy(m2f0, (const void *)xb_ea(0x4D6A30u), 48);
-    cerca = lf_maxss(rd(cam + 0x84u), (rd(edi + 0xC8u) * c50) * 1.25f);
-    lejos = lf_minss(rd(cam + 0x88u), rd(edi + 0xCCu) * c50);
+    cerca = lf_maxss(cx->cam84, (rd(edi + 0xC8u) * c50) * 1.25f);
+    lejos = lf_minss(cx->cam88, rd(edi + 0xCCu) * c50);
     ic = 1.0f / (rd(edi + 0xC0u) * c50);
     il = 1.0f / (rd(edi + 0xC4u) * c50);
-    W = (float)(int32_t)U32(0x4D6EC8u, 0); H = (float)(int32_t)U32(0x4D6ECCu, 0);
-    {   float h_ = tipo_d0 * 0.5f, e0 = rd(0x4D6ED0u), e1 = rd(0x4D6ED4u);
+    W = cx->W; H = cx->H;
+    {   float h_ = tipo_d0 * 0.5f, e0 = cx->e0, e1 = cx->e1;
         mx = h_ / (e0 * W); my = h_ / (e1 * H);
         sx0 = W / (e0 * 4.0f); sy0 = H / (e1 * 4.0f); }
     nmx = sub0(mx); nmy = sub0(my);
-    {   const uint32_t n_ = U32(lista, 4);
+    {   const uint32_t n_ = cx->n;
         const float ahora = rd(edi + 0xBCu), vida = rd(edi + 0xB4u); const v4_t ac = rd4(edi + 0xA0u);
-        const uint8_t *P0 = (base & 0x7FFFFFFFu) + n_ * 0x30u <= 0x04000000u ? (const uint8_t *)(XB + (base & 0x7FFFFFFFu)) : 0;      /* lista en la RAM normal: puntero directo */
-    for (i = 0; i < n_; i++) {
-        const uint32_t p = base + i * 0x30u;
-        const float *P = P0 ? (const float *)(const void *)(P0 + i * 0x30u) : (const float *)xb_ea(p);
+    for (i = 0; i < n_ && nv + 4u <= max; i++) {
+        const float *P = (const float *)(const void *)(P0 + i * 0x30u);
         float t = ahora - P[3], wp[3], vp[3], tt, ivz, tam, f, sx, sy, fade, scr[2], z, cn[8], col[4];
         uint32_t ty, k;
         if (t >= vida) continue;
@@ -113,10 +124,10 @@ uint32_t p34340_nucleo(uint32_t edi, uint32_t lista, uint8_t *dst)
         fade = lf_minss(lf_minss((vp[2] - cerca) * ic, (lejos - vp[2]) * il), 1.0f);
         if (!(fade > 0.005f)) continue;
         scr[0] = (vp[0] * ivz) * W; scr[1] = (vp[1] * ivz) * H;
-        scr[1] = (float)(int32_t)(int16_t)U16(U32(cam + 0x60u, 0) + 0x1Eu, 0) + scr[1];
-        z = rd(L240 + 0x8Cu) * ivz + rd(L240 + 0x90u);
+        scr[1] = (float)cx->ofy + scr[1];
+        z = cx->l8c * ivz + cx->l90;
         cn[0] = sub0(sx); cn[1] = sub0(sy); cn[2] = sub0(sx); cn[3] = sy; cn[4] = sx; cn[5] = sy; cn[6] = sx; cn[7] = sub0(sy);      /* esquinas (x, y) */
-        ty = U32(edi + 0xB0u, 0);
+        ty = cx->ty;
         if (ty <= 5u) {
             const float pa = P[8], pb = P[9], pal = P[11];
             float s, c, n[4], d[4], ang = (P[7] * t) * 6.2831854820251465f;
@@ -159,8 +170,8 @@ uint32_t p34340_nucleo(uint32_t edi, uint32_t lista, uint8_t *dst)
                     norm3(d); }
                 if (ty != 4) {
                     float g_;
-                    n[0] = ((scr[0] / W) * rd(L240 + 0x68u)) * 2.0f - 1.0f;
-                    n[1] = ((scr[1] / H) * rd(L240 + 0x6Cu)) * 2.0f - 1.0f;
+                    n[0] = ((scr[0] / W) * cx->l68) * 2.0f - 1.0f;
+                    n[1] = ((scr[1] / H) * cx->l6c) * 2.0f - 1.0f;
                     n[2] = 1.0f; n[3] = 0.0f;
                     norm3(n); n[0] = neg(n[0]); n[1] = neg(n[1]); n[2] = neg(n[2]);
                     g_ = dot3(d, n) * pb + pa;
@@ -201,6 +212,50 @@ uint32_t p34340_nucleo(uint32_t edi, uint32_t lista, uint8_t *dst)
     return nv;
 }
 
+#undef edi
+#undef rd
+#undef rd4
+static void p34_foto(p34_ctx_t *cx, uint32_t edi_, uint32_t lista)
+{
+    const uint32_t cam = U32(0x4D68E0u, 0), L240 = U32(cam + 0x58u, 0);
+    memcpy(cx->e, (const void *)xb_ea(edi_), 0x100);
+    memcpy(cx->vm, (const void *)xb_ea(0x4D6B50u), 64);
+    memcpy(cx->m2f0, (const void *)xb_ea(0x4D6A30u), 48);
+    cx->c50 = F32(cam, 0x50); cx->cam84 = F32(cam, 0x84); cx->cam88 = F32(cam, 0x88);
+    cx->l68 = F32(L240, 0x68); cx->l6c = F32(L240, 0x6C); cx->l8c = F32(L240, 0x8C); cx->l90 = F32(L240, 0x90);
+    cx->W = (float)(int32_t)U32(0x4D6EC8u, 0); cx->H = (float)(int32_t)U32(0x4D6ECCu, 0);
+    cx->e0 = F32(0x4D6ED0u, 0); cx->e1 = F32(0x4D6ED4u, 0);
+    cx->ofy = (int32_t)(int16_t)U16(U32(cam + 0x60u, 0) + 0x1Eu, 0);
+    cx->ty = U32(edi_ + 0xB0u, 0); cx->n = U32(lista, 4);
+}
+uint32_t p34340_nucleo(uint32_t edi_, uint32_t lista, uint8_t *dst)
+{
+    p34_ctx_t cx; uint32_t base = U32(lista, 0);
+    p34_foto(&cx, edi_, lista);
+    if (!cx.n) return 0;
+    /* (20-dic) el búfer fijo 0x4D97F0 cabe para la cola más grande del juego (540 partículas, 2160 vértices de 32 B); con colas agrandadas
+     * (partículas «MÁS» de PERSONALIZADO) y sin sitio en el diferido se escribía sin límite y se pisaba memoria del juego: triángulos rotos
+     * en los choques, bajones y probablemente el C2 del Clear corrupto. Mismo resultado que el original mientras quepan. */
+    return p34_gen_i(&cx, (const uint8_t *)xb_ea(base), dst, 2160u);
+}
+#ifndef XB_PRUEBA
+/* (8-dic) diferido: la foto (contexto + partículas) en el anillo de nat_dif_res; los vértices los escribe el hilo de la GPU */
+#include "../../platform/vita/nativo.h"
+static uint32_t p34_gen(const void *c, uint8_t *dst, uint32_t max)
+{
+    const p34_ctx_t *cx = (const p34_ctx_t *)c;
+    return p34_gen_i(cx, (const uint8_t *)(cx + 1), dst, max);
+}
+static int p34_diferir(uint32_t edi_, uint32_t lista)
+{
+    uint32_t n = U32(lista, 4), base = U32(lista, 0); p34_ctx_t *cx;
+    if (!n || n > 16000u || !nat_dif_on(NAT_DIF_EFECTOS)) return 0;
+    if (!(cx = (p34_ctx_t *)nat_dif_res((uint32_t)sizeof *cx + n * 0x30u))) return 0;
+    p34_foto(cx, edi_, lista);
+    memcpy(cx + 1, (const void *)xb_ea(base), n * 0x30u);
+    return nativo_up_dif(-1, 8u, n * 4u, 0x20u, p34_gen, cx);
+}
+#endif
 typedef uint32_t (*p34_fu_t)(uint32_t);
 typedef uint32_t (*p34_fuu_t)(uint32_t, uint32_t);
 typedef void (*p34_fv_t)(void);
@@ -215,8 +270,13 @@ uint32_t fn_00034340(uint32_t edi, uint32_t a_s0)
     ((p34_fuu_t)fn_0034FBE0)(0x62u, l_ + 16u);
     ((p34_fu_t)fn_00035F10)(edi);
     ((p34_fv_t)fn_001D7400)();
+#ifndef XB_PRUEBA
+    if (p34_diferir(edi, a_s0)) ; else
+#endif
+    {
     n = p34340_nucleo(edi, a_s0, (uint8_t *)xb_ea(0x4D97F0u));
     if ((int32_t)n > 0) ((p34_f4_t)fn_001D8110)(8u, n, 0x4D97F0u, 0x20u);
+    }
     n = ((p34_fu_t)fn_000360B0)(edi);
     xb_local_fin(sp0);
     return n;

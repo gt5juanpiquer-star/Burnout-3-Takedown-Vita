@@ -1,10 +1,13 @@
 // @difftest args=ecx:u32,edx:ptr ret=void globales=D_0035DA40:ptr,D_0035DA44:ptr calls=fn_00351DC0: min=100
 /* 0x0034FBE0 — escribe en el buffer de órdenes de la GPU un bloque de 0x1C bytes (cabecera 0x41EA4, índice ECX, 0x100B80 y los 16 bytes apuntados por EDX) y copia esos 16 bytes a la tabla en 0x00360198 + ECX*16. Avanza el cursor [0x0035DA40]; si no hay sitio hasta el límite [0x0035DA44], llama a fn_00351DC0() y reintenta. Convención: ECX = índice, EDX = puntero a 4 palabras. */
 #include "decomp/decomp.h"
+extern volatile uint32_t d3d_kgen, d3d_k_otros; extern uint64_t d3d_k_masc;
 #include "decomp/protos.h"
 
 void fn_0034FBE0_nat(uint32_t ecx, uint32_t edx)
 {
+    d3d_kgen++; d3d_k_otros = 1u; d3d_k_masc |= ecx < 192u ? 1ull << (ecx >> 2) : ~0ull;      /* (14-dic) bloque de 4 constantes escrito */
+         /* (12-dic) constantes propias: hay que volver a tomarlas (d3d_propio.c) */
     uint32_t eax, t, b;
     for (;;) {
         eax = U32(0x0035DA40, 0) + 0x1c;

@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — ### 9.6 `FUN_00170B30` — §4's mover, identified || missed, `FUN_00170B30` (gap `0x00170B29..0x001711B0`), reached through the */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 typedef uint32_t (*lfs_uint32_t_u_u)(uint32_t, uint32_t);
 extern void fn_00011640(void);
 extern void fn_00011900(void);
@@ -234,15 +234,15 @@ L_170F88: ;
     /* 170F8D: movaps xmm0, xmmword ptr [eax] */
     lf_load_ps(&xm0, (eax));
     /* 170F90: movaps xmmword ptr [esp + 0x34], xmm0 */
-    lf_store_ps((esp + 0x34u), &xm0);
+    lf_store_ps_p((esp + 0x34u), &xm0);
     /* 170F95: movaps xmm0, xmmword ptr [eax + 0x10] */
     lf_load_ps(&xm0, (eax + 0x10u));
     /* 170F99: movaps xmmword ptr [esp + 0x44], xmm0 */
-    lf_store_ps((esp + 0x44u), &xm0);
+    lf_store_ps_p((esp + 0x44u), &xm0);
     /* 170F9E: movaps xmm0, xmmword ptr [eax + 0x20] */
     lf_load_ps(&xm0, (eax + 0x20u));
     /* 170FA2: movaps xmmword ptr [esp + 0x54], xmm0 */
-    lf_store_ps((esp + 0x54u), &xm0);
+    lf_store_ps_p((esp + 0x54u), &xm0);
     /* 170FA7: movaps xmm0, xmmword ptr [eax + 0x30] */
     lf_load_ps(&xm0, (eax + 0x30u));
     /* 170FAB: add esp, 4 */
@@ -258,7 +258,7 @@ L_170F88: ;
     /* 170FBA: lea eax, [esp + 0x28] */
     eax = (esp + 0x28u);
     /* 170FBE: movaps xmmword ptr [esp + 0x68], xmm0 */
-    lf_store_ps((esp + 0x68u), &xm0);
+    lf_store_ps_p((esp + 0x68u), &xm0);
     /* 170FC3: call 0x13d60 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u_u)fn_00013D60)(eax, P_U32(esp, 0), P_U32(esp, 4));
@@ -297,7 +297,7 @@ L_170FDF: ;
     /* 170FFC: lea eax, [esp + 0x20] */
     eax = (esp + 0x20u);
     /* 171000: movaps xmmword ptr [esp + 0x20], xmm1 */
-    lf_store_ps((esp + 0x20u), &xm1);
+    lf_store_ps_p((esp + 0x20u), &xm1);
     /* 171005: call 0x11640 */
     xb_pila_sp = esp - 16;
     ((lfs_void_u)fn_00011640)(eax);
@@ -657,7 +657,7 @@ L_171220: ;
     /* 17124C: movaps xmm1, xmmword ptr [esi + 0x30] */
     lf_load_ps(&xm1, (esi + 0x30u));
     /* 171250: movaps xmm2, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm2, (esp + 0x20u));
+    lf_load_ps_p(&xm2, (esp + 0x20u));
     /* 171255: shl edx, 4 */
     edx = lf_shl(&fl, edx, 0x4u, 0xFFFFFFFFu, 0x80000000u);
     /* 171258: movaps xmm0, xmmword ptr [edx + eax] */
@@ -787,7 +787,7 @@ L_171304: ;
     /* 171332: movaps xmm1, xmmword ptr [esi + 0x30] */
     lf_load_ps(&xm1, (esi + 0x30u));
     /* 171336: movaps xmm2, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm2, (esp + 0x20u));
+    lf_load_ps_p(&xm2, (esp + 0x20u));
     /* 17133B: shl eax, 4 */
     eax = lf_shl(&fl, eax, 0x4u, 0xFFFFFFFFu, 0x80000000u);
     /* 17133E: movaps xmm0, xmmword ptr [eax + ecx] */

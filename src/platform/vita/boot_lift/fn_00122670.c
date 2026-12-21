@@ -292,15 +292,15 @@ L_122670: ;
     /* 1227F5: movaps xmm0, xmmword ptr [eax] */
     lf_load_ps(&xm0, (eax));
     /* 1227F8: movaps xmmword ptr [esp + 0x50], xmm0 */
-    lf_store_ps((esp + 0x50u), &xm0);
+    lf_store_ps_p((esp + 0x50u), &xm0);
     /* 1227FD: movaps xmm0, xmmword ptr [eax + 0x10] */
     lf_load_ps(&xm0, (eax + 0x10u));
     /* 122801: movaps xmmword ptr [esp + 0x60], xmm0 */
-    lf_store_ps((esp + 0x60u), &xm0);
+    lf_store_ps_p((esp + 0x60u), &xm0);
     /* 122806: movaps xmm0, xmmword ptr [eax + 0x20] */
     lf_load_ps(&xm0, (eax + 0x20u));
     /* 12280A: movaps xmmword ptr [esp + 0x70], xmm0 */
-    lf_store_ps((esp + 0x70u), &xm0);
+    lf_store_ps_p((esp + 0x70u), &xm0);
     /* 12280F: movss xmm0, dword ptr [esp + 0x50] */
     xm0.u[0] = P_U32((esp + 0x50u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 122815: movss dword ptr [esp + 0x20], xmm0 */
@@ -360,17 +360,17 @@ L_122670: ;
     ((lfs_void_u_u_u)fn_00109410)(eax, edx, P_U32(esp, 0));
     esp += 4;
     /* 1228A0: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* 1228A5: lea esi, [ebx + 0x30] */
     esi = (ebx + 0x30u);
     /* 1228A8: movaps xmmword ptr [esi], xmm0 */
     lf_store_ps((esi), &xm0);
     /* 1228AB: movaps xmm0, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm0, (esp + 0x30u));
+    lf_load_ps_p(&xm0, (esp + 0x30u));
     /* 1228B0: movaps xmmword ptr [esi + 0x10], xmm0 */
     lf_store_ps((esi + 0x10u), &xm0);
     /* 1228B4: movaps xmm0, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm0, (esp + 0x40u));
+    lf_load_ps_p(&xm0, (esp + 0x40u));
     /* 1228B9: push esi */
     { uint32_t lf_v = esi; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 1228BA: lea edx, [esp + 0x54] */
@@ -384,15 +384,15 @@ L_122670: ;
     ((lfs_void_u_u_u)fn_00109410)(eax, edx, P_U32(esp, 0));
     esp += 4;
     /* 1228CB: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* 1228D0: movaps xmmword ptr [esi], xmm0 */
     lf_store_ps((esi), &xm0);
     /* 1228D3: movaps xmm0, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm0, (esp + 0x30u));
+    lf_load_ps_p(&xm0, (esp + 0x30u));
     /* 1228D8: movaps xmmword ptr [esi + 0x10], xmm0 */
     lf_store_ps((esi + 0x10u), &xm0);
     /* 1228DC: movaps xmm0, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm0, (esp + 0x40u));
+    lf_load_ps_p(&xm0, (esp + 0x40u));
     /* 1228E1: movaps xmmword ptr [esi + 0x20], xmm0 */
     lf_store_ps((esi + 0x20u), &xm0);
     /* 1228E5: pop edi */

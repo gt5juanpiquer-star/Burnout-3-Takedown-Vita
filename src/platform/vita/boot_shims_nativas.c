@@ -1,3 +1,4 @@
+extern int xk_bandera(const char *); extern int xk_bandera_consumir(const char *);
 /*
  * boot_shims_nativas.c — funciones calientes del juego reescritas a mano en C nativo (perfil de la carrera, 1-nov).
  * Cada una sustituye a su versión elevada (movida a boot_lift_reemplazadas/) y conserva la dirección original en el
@@ -47,7 +48,7 @@ static int32_t qs_cmp_110ED0(uint32_t a, uint32_t b) { return F32(b, 0) > F32(a,
 #ifdef __vita__
 #include <psp2/io/stat.h>
 #include <psp2/kernel/processmgr.h>
-static int qs8_lento(void) { static int v_ = -1; static unsigned long long t_; unsigned long long a_ = sceKernelGetProcessTimeWide(); if (v_ < 0 || a_ - t_ > 2000000ull) { SceIoStat st_; t_ = a_; v_ = sceIoGetstat("ux0:data/burnout3/qsort_lento.on", &st_) >= 0; } return v_; }
+static int qs8_lento(void) { static int v_ = -1; static unsigned long long t_; unsigned long long a_ = sceKernelGetProcessTimeWide(); if (v_ < 0 || a_ - t_ > 2000000ull) { t_ = a_; v_ = xk_bandera("ux0:data/burnout3/qsort_lento.on"); } return v_; }
 #else
 static int qs8_lento(void) { return 0; }
 #endif
@@ -161,5 +162,5 @@ void lf_espbad(const char *fn, int delta)
 }
 
 /* HIDOUT: registros que un llamado elevado deja modificados y el llamador usa después (salidas ocultas de LTCG); el llamador los pasa en la entrada y los recoge en la salida */
-uint32_t xb_hi_xm6, xb_hi_xm7;
-uint32_t xb_ho_ecx, xb_ho_edx, xb_ho_ebx, xb_ho_esi, xb_ho_edi, xb_ho_ebp;
+
+

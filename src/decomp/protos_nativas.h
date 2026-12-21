@@ -916,7 +916,7 @@ uint32_t fn_00355790(uint32_t idx, uint32_t v);
 void fn_003558A0(uint32_t a, uint32_t b, uint32_t c);
 void fn_00355910(uint32_t a0, uint32_t a1);
 void fn_00355960(uint32_t i, uint32_t v);
-void fn_00355AA0(uint32_t dst, uint32_t src);
+uint32_t fn_00355AA0(uint32_t dst, uint32_t src);
 void fn_00355EF0(void);
 uint32_t fn_00356590(uint32_t eax);
 uint32_t fn_003565BB(uint32_t eax);

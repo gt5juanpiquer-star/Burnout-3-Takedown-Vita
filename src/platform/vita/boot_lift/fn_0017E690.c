@@ -103,7 +103,7 @@ L_17E6D1: ;
     /* 17E702: mov dword ptr [esp + 0x28], ecx */
     P_U32((esp + 0x28u), 0) = (uint32_t)(ecx);
     /* 17E706: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* 17E70B: xor ecx, ecx */
     ecx = lf_logic(&fl, ecx ^ ecx, 0xFFFFFFFFu, 0x80000000u);
     /* 17E70D: test edx, edx */
@@ -156,13 +156,13 @@ L_17E726: ;
     /* 17E73F: addss xmm0, xmm4 */
     xm0.f[0] = xm0.f[0] + xm4.f[0];
     /* 17E743: movaps xmmword ptr [esp + 0x30], xmm0 */
-    lf_store_ps((esp + 0x30u), &xm0);
+    lf_store_ps_p((esp + 0x30u), &xm0);
     /* 17E748: sqrtss xmm0, xmm0 */
     xm0.f[0] = sse_sqrt(xm0.f[0]);
     /* 17E74C: movss dword ptr [esp + 0x30], xmm0 */
     P_U32((esp + 0x30u), 0) = xm0.u[0];
     /* 17E752: movaps xmm0, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm0, (esp + 0x30u));
+    lf_load_ps_p(&xm0, (esp + 0x30u));
     /* 17E757: lea edx, [esp + 0x1c] */
     edx = (esp + 0x1Cu);
     /* 17E75B: movss dword ptr [edx], xmm0 */

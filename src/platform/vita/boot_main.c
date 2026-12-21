@@ -144,8 +144,8 @@ void xk_volcar_seq(void);
 void xk_bt_aqui(void);
 #endif
 #include "decomp/lift.h"
-uint64_t xb_mmx_g[8]; XMM xb_xmg[8]; XMM xb_xment[8]; int xb_xment_activo = 1;      /* MMX/xmm4-7 compartidos entre rutinas que se pasan constantes SIMD en registros (SIMD_COMPARTIDO del elevador) */
-uint32_t xb_xr_ecx, xb_xr_ebx, xb_xr_esi, xb_xr_edi;      /* registros extra devueltos por algunas funciones de biblioteca (ret_extra.json) */
+   int xb_xment_activo = 1;      /* MMX/xmm4-7 compartidos entre rutinas que se pasan constantes SIMD en registros (SIMD_COMPARTIDO del elevador) */
+      /* registros extra devueltos por algunas funciones de biblioteca (ret_extra.json) */
 void *xb_falta_ra;
 const char *xb_fn_quien = "";
 #ifdef XB_HOST
@@ -192,7 +192,7 @@ __attribute__((noinline)) void (*xb_fn_ausente(uint32_t dir))(void)
         if (f) return (void (*)(void))f;
     }
     if (dir == 0x3F800000u || dir == 0x01E7F000u) { /* diagnóstico temporal del bloqueo 5679E8 y de las llamadas a 01E7F000 en la resolución de contactos */
-        static unsigned nbad; if (nbad++ < 6) { char chain[360]; extern void xk_anillo_txt2(char *, int, int, int); extern uint32_t xb_pila_sp;
+        static unsigned nbad; if (nbad++ < 6) { char chain[360]; extern void xk_anillo_txt2(char *, int, int, int); 
             xk_anillo_txt2(chain, sizeof chain, 0, 30);
             uint32_t *stk = (xb_pila_sp >= 0x1000u && xb_pila_sp < 0x04000000u - 64u)
                 ? (uint32_t *)xb_ptr(xb_pila_sp) : NULL;
@@ -325,7 +325,7 @@ static void al_fallo(int sig, siginfo_t *si, void *uc)
 
 #ifdef __vita__
 /* (4-dic, versión pública) primer arranque: copia a ux0:data/burnout3 lo que trae el VPK en app0:defecto y falte (banderas .on estables,
- * coop.txt, veto de shaders, config.ini, imagen de carga, vídeo de apertura y la caché de shaders compilados de vitaGL, con sus
+ * coop.txt, veto de shaders, config.ini, imagen de carga, vídeo de apertura, con sus
  * subcarpetas); lo que ya existe no se toca */
 static void defecto_copiar(const char *o, const char *d)
 {
@@ -364,25 +364,15 @@ int main(void)
             if (n_ > 0) { b_[n_] = 0; if (sscanf(b_, "%u %u", &a_, &c_) >= 1) { if (a_ >= 2 && !(a_ & (a_ - 1))) xb_punto_m = a_ - 1; if (c_ >= 2 && !(c_ & (c_ - 1))) xb_punto_mm = c_ - 1; } } }
     }
 #endif
-    { extern int xb_config_ui_si_toca(void); xb_config_ui_si_toca(); }
 #ifdef __vita__
-    {   /* imagen de carga al instante, con la pantalla del sistema, antes de que vitaGL esté listo (vglInit tarda ≈1-2 s); vitaGL la toma después con su pantalla de bienvenida */
-        extern int sceIoOpen(const char *, int, int), sceIoRead(int, void *, unsigned), sceIoClose(int);
-        extern int sceKernelAllocMemBlock(const char *, unsigned, unsigned, void *), sceKernelGetMemBlockBase(int, void **);
-        extern int sceDisplaySetFrameBuf(const void *, int);
+    {   /* (4-dic) vídeo de apertura ux0:data/burnout3/intro.mp4 (intro_video.c) en un bloque de pantalla 960x544 de CDRAM. (18-dic) Sin imagen
+         * de carga propia (cargando.rgba, quitada a petición del usuario): tras el vídeo se ven las pantallas LOADING del propio juego */
+        extern int sceKernelAllocMemBlock(const char *, unsigned, unsigned, void *), sceKernelGetMemBlockBase(int, void **), sceKernelFreeMemBlock(int);
         extern int b3_intro_video(void *);
         void *base = 0; int mb = sceKernelAllocMemBlock("cargando", 0x09408060u, 0x200000u, 0);      /* USER_CDRAM_RW */
-        if (mb >= 0 && sceKernelGetMemBlockBase(mb, &base) >= 0 && base && !b3_intro_video(base)) {      /* (4-dic) vídeo de apertura ux0:data/burnout3/intro.mp4 (intro_video.c): deja su último cuadro aquí, en lugar de la imagen */
-            int fd = sceIoOpen("ux0:data/burnout3/cargando.rgba", 1, 0);
-            if (fd >= 0) {
-                unsigned got = 0, n = 960u * 544u * 4u; int r;
-                while (got < n && (r = sceIoRead(fd, (char *)base + got, n - got)) > 0) got += (unsigned)r;
-                if (got == n) { struct { unsigned size; void *base; unsigned pitch, pixelformat, width, height; } fb = { sizeof fb, base, 960, 0, 960, 544 }; sceDisplaySetFrameBuf(&fb, 1); }
-                sceIoClose(fd);
-            } else { extern int sceKernelFreeMemBlock(int); sceKernelFreeMemBlock(mb); }
-        }
+        if (mb >= 0 && (sceKernelGetMemBlockBase(mb, &base) < 0 || !base || !b3_intro_video(base))) sceKernelFreeMemBlock(mb);
     }
-    { extern void nv2a_gl_pre_iniciar(void); nv2a_gl_pre_iniciar(); }      /* vitaGL cuanto antes: su pantalla de bienvenida (parcheada) muestra nuestra imagen de carga desde el principio */
+    { extern void nv2a_gl_pre_iniciar(void); nv2a_gl_pre_iniciar(); }      /* el motor de dibujo cuanto antes */
 #endif      /* pantalla de configuración (LiveArea: parámetro «config», o L al arrancar) */
 #ifdef __vita__
     {   /* relojes al máximo: por defecto una aplicación corre a CPU 333 MHz / GPU 166 / bus 166 */
@@ -460,7 +450,7 @@ fin:
 /* Relleno: vita-elf-create necesita sitio tras el segmento de código; si el código acaba justo en el
  * borde de página falla ("Cannot allocate … for SCE data"). */
 unsigned int sceUserMainThreadStackSize = 2 * 1024 * 1024;   /* las funciones elevadas grandes tienen marcos de varios KB; la pila por defecto (256 KB) se desbordaba */
-int _newlib_heap_size_user = 80 * 1024 * 1024;      /* el montón de libc: sin esto reserva uno grande por defecto y no queda RAM para vitaGL */
+int _newlib_heap_size_user = 80 * 1024 * 1024;      /* el montón de libc: sin esto reserva uno grande por defecto y no queda RAM para la GPU */
 __attribute__((used)) const char b3boot_relleno[0x9000] = { 1 };
 #ifndef XB_HOST
 void xk_bt_aqui(void) {}

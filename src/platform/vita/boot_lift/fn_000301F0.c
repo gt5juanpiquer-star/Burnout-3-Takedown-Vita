@@ -91,7 +91,7 @@ L_301F0: ;
     /* 30261: mov edx, dword ptr [ebp + 8] */
     edx = U32((ebp + 0x8u), 0);
     /* 30264: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* 30269: movaps xmm1, xmmword ptr [edx] */
     lf_load_ps(&xm1, (edx));
     /* 3026C: lea eax, [esp + 0x10] */
@@ -109,7 +109,7 @@ L_301F0: ;
     /* 30276: lea ecx, [esp + 0x28] */
     ecx = (esp + 0x28u);
     /* 3027A: movaps xmmword ptr [esp + 0x28], xmm1 */
-    lf_store_ps((esp + 0x28u), &xm1);
+    lf_store_ps_p((esp + 0x28u), &xm1);
     /* 3027F: call 0x1c7980 */
     xb_pila_sp = esp - 16;
     ((lfs_void_u_u_u_u)fn_001C7980)(eax, ecx, P_U32(esp, 0), P_U32(esp, 4));

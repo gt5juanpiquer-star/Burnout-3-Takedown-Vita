@@ -181,9 +181,9 @@ L_2445C9: ;
     { uint32_t lf_v = eax; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 2445DD: call 0x1d6436 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edi, xb_ho_esi; xb_ho_edi = edi; xb_ho_esi = esi; }
+    {  xb_ho_edi = edi; xb_ho_esi = esi; }
     eax = ((lfs_uint32_t_u_u_u_u)fn_001D6436)(P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8), P_U32(esp, 12));
-    { extern uint32_t xb_ho_edi, xb_ho_esi; edi = xb_ho_edi; esi = xb_ho_esi; } /*HIDOUT*/
+    {  edi = xb_ho_edi; esi = xb_ho_esi; } /*HIDOUT*/
     /* 2445E2: mov dword ptr [ebp - 0x1c], eax */
     U32((ebp + 0xFFFFFFE4u), 0) = (uint32_t)(eax);
 L_2445E5: ;
@@ -241,9 +241,9 @@ L_24461D: ;
     { uint32_t lf_v = eax; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 244628: call 0x1d6436 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edi, xb_ho_esi; xb_ho_edi = edi; xb_ho_esi = esi; }
+    {  xb_ho_edi = edi; xb_ho_esi = esi; }
     eax = ((lfs_uint32_t_u_u_u_u)fn_001D6436)(P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8), P_U32(esp, 12));
-    { extern uint32_t xb_ho_edi, xb_ho_esi; edi = xb_ho_edi; esi = xb_ho_esi; } /*HIDOUT*/
+    {  edi = xb_ho_edi; esi = xb_ho_esi; } /*HIDOUT*/
 L_24462D: ;
     /* 24462D: cmp eax, edi */
     (void)lf_sub(&fl, eax, edi, 0xFFFFFFFFu, 0x80000000u);

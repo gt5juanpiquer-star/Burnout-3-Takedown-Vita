@@ -1,3 +1,4 @@
+extern int xk_bandera(const char *); extern int xk_bandera_consumir(const char *);
 /* 0x00351FC0 — elevado automáticamente de 82 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
@@ -14,7 +15,7 @@ int xk_d3d_nat_fn(uint32_t a);
 void fn_00351FC0_nat(uint32_t n);
 uint32_t fn_00351FC0(uint32_t a_s0)
 {
-    { extern uint32_t nat_vs_hash(void); extern void nat_censo_emu(int, uint32_t, uint32_t, uint32_t); extern uint32_t nat_vb_paso; static int ce_ = -1; if (ce_ < 0) { SceIoStat st_; ce_ = sceIoGetstat("ux0:data/burnout3/censo_emu.on", &st_) >= 0; } if (ce_ && U32(0x567534u, 0) == 0x567560u) nat_censo_emu(3, nat_vs_hash(), a_s0, 0); }      /* (18-nov) censo de lo emulado por llamador (censo_emu.on) */
+    { extern uint32_t nat_vs_hash(void); extern void nat_censo_emu(int, uint32_t, uint32_t, uint32_t); extern uint32_t nat_vb_paso; static int ce_ = -1; if (ce_ < 0) { ce_ = xk_bandera("ux0:data/burnout3/censo_emu.on"); } if (ce_ && U32(0x567534u, 0) == 0x567560u) nat_censo_emu(3, nat_vs_hash(), a_s0, 0); }      /* (18-nov) censo de lo emulado por llamador (censo_emu.on) */
     /* D3DNAT */ if (__builtin_expect(xk_d3d_nat_fn(0x00351FC0U), 0)) { fn_00351FC0_nat(a_s0); return U32(U32(0x0035FEE8u, 0), 0); }      /* (21-nov) el x86 deja en EAX el cursor nuevo del búfer de órdenes ([dev+0]) y hay llamadores que siguen escribiendo en él: con 0 escribían en memoria baja (congelado en carrera con d3d_nativo.on) */
     XB_COV(8515);
     uint32_t sp0 = xb_pila_sp;

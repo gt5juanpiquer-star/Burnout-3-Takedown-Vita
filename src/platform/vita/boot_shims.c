@@ -1,3 +1,4 @@
+extern int xk_bandera(const char *); extern int xk_bandera_consumir(const char *);
 /*
  * boot_shims.c — funciones del XBE que NO se decompilan (CRT/XDK) y que la capa de plataforma sustituye.
  * Cada una lleva la dirección original en el nombre (fn_XXXXXXXX) y la convención del original.
@@ -158,7 +159,7 @@ uintptr_t __attribute__((noinline)) xb_ea_lento(uintptr_t a)
              * y reescribía órdenes que aún no había leído: la GPU leía mezclas rotas (dibujos basura, saltos a 0x13C, C2 al final de la vuelta, 16-nov).
              * Ahora, con el hilo de GPU, el juego ve la posición real (la escribe el hilo de GPU en +0x44). get_real.off vuelve a lo anterior. */
             extern int xk_gpu_en_hilo(void); static int gr_ = -1;
-            if (gr_ < 0) { SceIoStat st_; gr_ = sceIoGetstat("ux0:data/burnout3/get_real.on", &st_) >= 0; }      /* APAGADO por defecto (16-nov): con GET real la función que hace sitio en la cola (351C80) acababa dejando el cursor [0x35DA40] con basura (52008/53BA8) y el juego se bloqueaba; con GET = PUT, 8 min y 10.000 fotogramas sin fallos */
+            if (gr_ < 0) { gr_ = xk_bandera("ux0:data/burnout3/get_real.on"); }      /* APAGADO por defecto (16-nov): con GET real la función que hace sitio en la cola (351C80) acababa dejando el cursor [0x35DA40] con basura (52008/53BA8) y el juego se bloqueaba; con GET = PUT, 8 min y 10.000 fotogramas sin fallos */
             if (!gr_ || !xk_gpu_en_hilo()) o -= 4;
         }
         return (uintptr_t)xb_mmio + o;

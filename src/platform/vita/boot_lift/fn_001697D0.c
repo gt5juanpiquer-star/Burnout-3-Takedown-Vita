@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — functions, `FUN_00169490`/`FUN_00169540`, and it is now fully recovered. || exactly the `+0x21`, `+0x22`, `+0x48` fields `FUN_00169490` initialises. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_001697D0(uint32_t eax, uint32_t ecx)
 {

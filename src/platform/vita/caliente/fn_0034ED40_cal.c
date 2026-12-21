@@ -1,7 +1,8 @@
+extern int xk_bandera(const char *); extern int xk_bandera_consumir(const char *);
 /* 0x0034ED40 — elevado automáticamente de 708 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_00351C80(void);
 typedef uint32_t (*lfs_uint32_t_u_u)(uint32_t, uint32_t);
 
@@ -474,7 +475,7 @@ extern void boot_log(const char *, ...);
 static int cmp_on_(void) { static int v = -1; if (v < 0) v = getenv("B3_CMPNAT") != 0; return v; }
 #else
 #include <psp2/io/stat.h>
-static int cmp_on_(void) { static int v; static unsigned c; if ((c++ & 0xFFFu) == 0) { SceIoStat s; v = sceIoGetstat("ux0:data/burnout3/comparar_nat.on", &s) >= 0; } return v; }
+static int cmp_on_(void) { static int v; static unsigned c; if ((c++ & 0xFFFu) == 0) { v = xk_bandera("ux0:data/burnout3/comparar_nat.on"); } return v; }
 #endif
 uint32_t fn_0034ED40(uint32_t eax, uint32_t ecx, uint32_t ebx, uint32_t a_s0)
 {

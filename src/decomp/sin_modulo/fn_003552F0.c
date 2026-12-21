@@ -4,6 +4,14 @@
  * por D_0035FEE8; si se ha alcanzado el límite (+4), reserva espacio llamando a fn_00351C80.
  * Convención: argumento en la pila (ret 4). */
 #include "decomp/decomp.h"
+extern uint32_t d3d_r[0x800];
+#ifndef D3R_SUCIO
+extern uint8_t d3d_r_sucio[256]; extern uint32_t d3d_r_algo;
+extern uint8_t d3d_r_lista[256]; extern uint32_t d3d_r_nl;
+static inline void d3r_sucio_(uint32_t b) { b &= 255u; if (!d3d_r_sucio[b]) { d3d_r_sucio[b] = 1u; d3d_r_lista[d3d_r_nl++ & 255u] = (uint8_t)b; } d3d_r_algo++; }
+#define D3R_SUCIO(i) d3r_sucio_((uint32_t)(i) >> 3)      /* (14-dic) bloque de 8 registros escrito (nativo.c nat_pr_tomar) */
+#endif
+
 #include "decomp/protos.h"
 
 void fn_003552F0(uint32_t a)
@@ -27,5 +35,6 @@ void fn_003552F0(uint32_t a)
     }
     U32(p, 0) = 0x41D84;
     U32(p, 4) = c;
+    d3d_r[0x761u] = c; D3R_SUCIO(0x761u); /* d3d_r: estado propio */
     U32(esi, 0) = p + 8;
 }

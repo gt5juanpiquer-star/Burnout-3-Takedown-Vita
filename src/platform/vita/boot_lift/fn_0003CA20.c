@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — 1c. **`FUN_0003C810`** saves the current render target and re-points it at */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_0034CC00(void);
 extern void fn_0034CF90(void);
 typedef uint32_t (*lfs_uint32_t_u)(uint32_t);

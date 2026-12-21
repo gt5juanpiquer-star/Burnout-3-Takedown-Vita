@@ -141,16 +141,16 @@ L_159E6F: ;
     eax = (esp + 0x64u);
     /* 159E91: call 0x163fd0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ecx; xb_ho_ecx = ecx; }
+    {  xb_ho_ecx = ecx; }
     eax = ((lfs_uint32_t_u_u_u)fn_00163FD0)(eax, edx, P_U32(esp, 0));
-    { extern uint32_t xb_ho_ecx; ecx = xb_ho_ecx; } /*HIDOUT*/
+    {  ecx = xb_ho_ecx; } /*HIDOUT*/
     esp += 4;
     /* 159E96: movaps xmm0, xmmword ptr [eax] */
     lf_load_ps(&xm0, (eax));
     /* 159E99: mov edx, dword ptr [esi + 8] */
     edx = U32((esi + 0x8u), 0);
     /* 159E9C: movaps xmmword ptr [esp + 0x40], xmm0 */
-    lf_store_ps((esp + 0x40u), &xm0);
+    lf_store_ps_p((esp + 0x40u), &xm0);
     /* 159EA1: movss xmm0, dword ptr [esi + 0x34] */
     xm0.u[0] = U32((esi + 0x34u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 159EA6: addss xmm0, dword ptr [esp + 0xc] */
@@ -194,15 +194,15 @@ L_159E6F: ;
     /* 159EEC: mov esi, dword ptr [ebp + 8] */
     esi = U32((ebp + 0x8u), 0);
     /* 159EEF: movaps xmmword ptr [esp + 0x18], xmm0 */
-    lf_store_ps((esp + 0x18u), &xm0);
+    lf_store_ps_p((esp + 0x18u), &xm0);
     /* 159EF4: movaps xmm0, xmmword ptr [eax + 0x10] */
     lf_load_ps(&xm0, (eax + 0x10u));
     /* 159EF8: movaps xmmword ptr [esp + 0x28], xmm0 */
-    lf_store_ps((esp + 0x28u), &xm0);
+    lf_store_ps_p((esp + 0x28u), &xm0);
     /* 159EFD: movaps xmm0, xmmword ptr [eax + 0x20] */
     lf_load_ps(&xm0, (eax + 0x20u));
     /* 159F01: movaps xmmword ptr [esp + 0x38], xmm0 */
-    lf_store_ps((esp + 0x38u), &xm0);
+    lf_store_ps_p((esp + 0x38u), &xm0);
     /* 159F06: movaps xmm0, xmmword ptr [eax + 0x30] */
     lf_load_ps(&xm0, (eax + 0x30u));
     /* 159F0A: add esi, 0x20 */
@@ -214,12 +214,12 @@ L_159E6F: ;
     /* 159F14: mov ecx, esi */
     ecx = esi;
     /* 159F16: movaps xmmword ptr [esp + 0x40], xmm0 */
-    lf_store_ps((esp + 0x40u), &xm0);
+    lf_store_ps_p((esp + 0x40u), &xm0);
     /* 159F1B: call 0x11b10 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u)fn_00011B10)(eax, ecx);
     /* 159F20: movaps xmm0, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm0, (esp + 0x40u));
+    lf_load_ps_p(&xm0, (esp + 0x40u));
     /* 159F25: movaps xmmword ptr [esi + 0x10], xmm0 */
     lf_store_ps((esi + 0x10u), &xm0);
 L_159F29: ;

@@ -172,7 +172,7 @@ L_15A190: ;
     /* 15A193: mov eax, dword ptr [ebp + 0x14] */
     eax = U32((ebp + 0x14u), 0);
     /* 15A196: movaps xmmword ptr [esp + 0x14], xmm0 */
-    lf_store_ps((esp + 0x14u), &xm0);
+    lf_store_ps_p((esp + 0x14u), &xm0);
     /* 15A19B: movss xmm0, dword ptr [edi + 0xa4] */
     xm0.u[0] = U32((edi + 0xA4u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 15A1A3: addss xmm0, dword ptr [esp + 0x18] */

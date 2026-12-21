@@ -1,7 +1,7 @@
 /* 0x0010F450 — elevado automáticamente de 127 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_000116E0(void);
 typedef uint32_t (*lfs_uint32_t_u_u_u)(uint32_t, uint32_t, uint32_t);
 
@@ -66,7 +66,7 @@ L_10F450: ;
     /* 10F482: mov ecx, esi */
     ecx = esi;
     /* 10F484: movaps xmmword ptr [esp + 0x18], xmm0 */
-    lf_store_ps((esp + 0x18u), &xm0);
+    lf_store_ps_p((esp + 0x18u), &xm0);
     /* 10F489: call 0x116e0 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u_u)fn_000116E0)(ecx, P_U32(esp, 0), P_U32(esp, 4));
@@ -82,7 +82,7 @@ L_10F450: ;
     /* 10F4A2: movaps xmm3, xmmword ptr [eax + 0x20] */
     lf_load_ps(&xm3, (eax + 0x20u));
     /* 10F4A6: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* 10F4AB: movaps xmmword ptr [esi], xmm1 */
     lf_store_ps((esi), &xm1);
     /* 10F4AE: movaps xmmword ptr [esi + 0x10], xmm2 */

@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — * If no plan is found, `FUN_00176AF0` traverses forward links, then restarts || then publishes that record's A/B/C node window. `FUN_00176AF0` tests its */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_00013C40(void);
 extern void fn_00174D90(void);
 extern void fn_00175C70(void);

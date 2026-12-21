@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — | 12 | FUN_0018DA00 | slam/aftertouch camera-wobble writer on the racecar object (+0x1930 matrix, +0x54..0x60), gated by slam clocks +0x1598/+0x1690 | [C] STUBBED: differential ablation over 360 frames = 0.0 trajectory delta | || `FUN_0018D */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_000116E0(void);
 extern void fn_00011900(void);
 typedef uint32_t (*lfs_uint32_t_f_u_u)(float, uint32_t, uint32_t);
@@ -183,25 +183,25 @@ L_18DEEF: ;
     /* 18DEFC: movaps xmm0, xmmword ptr [eax] */
     lf_load_ps(&xm0, (eax));
     /* 18DEFF: movaps xmmword ptr [esp + 0x24], xmm0 */
-    lf_store_ps((esp + 0x24u), &xm0);
+    lf_store_ps_p((esp + 0x24u), &xm0);
     /* 18DF04: movaps xmm0, xmmword ptr [eax + 0x10] */
     lf_load_ps(&xm0, (eax + 0x10u));
     /* 18DF08: movaps xmmword ptr [esp + 0x34], xmm0 */
-    lf_store_ps((esp + 0x34u), &xm0);
+    lf_store_ps_p((esp + 0x34u), &xm0);
     /* 18DF0D: movaps xmm0, xmmword ptr [eax + 0x20] */
     lf_load_ps(&xm0, (eax + 0x20u));
     /* 18DF11: movaps xmmword ptr [esp + 0x44], xmm0 */
-    lf_store_ps((esp + 0x44u), &xm0);
+    lf_store_ps_p((esp + 0x44u), &xm0);
     /* 18DF16: movaps xmm0, xmmword ptr [eax + 0x30] */
     lf_load_ps(&xm0, (eax + 0x30u));
     /* 18DF1A: add esp, 4 */
     esp = lf_add(&fl, esp, 0x4u, 0xFFFFFFFFu, 0x80000000u);
     /* 18DF1D: movaps xmmword ptr [esp + 0x50], xmm0 */
-    lf_store_ps((esp + 0x50u), &xm0);
+    lf_store_ps_p((esp + 0x50u), &xm0);
     /* 18DF22: movaps xmm0, xmmword ptr [esi + 0x1960] */
     lf_load_ps(&xm0, (esi + 0x1960u));
     /* 18DF29: subps xmm0, xmmword ptr [esp + 0x60] */
-    { XMM lf_s; lf_load_ps(&lf_s, (esp + 0x60u));
+    { XMM lf_s; lf_load_ps_p(&lf_s, (esp + 0x60u));
     xm0.f[0] = xm0.f[0] - lf_s.f[0];
     xm0.f[1] = xm0.f[1] - lf_s.f[1];
     xm0.f[2] = xm0.f[2] - lf_s.f[2];
@@ -222,25 +222,25 @@ L_18DEEF: ;
     eax = ((lfs_uint32_t_u_u_u)fn_000116E0)(ecx, P_U32(esp, 0), P_U32(esp, 4));
     esp += 8;
     /* 18DF47: movaps xmm0, xmmword ptr [esp + 0x80] */
-    lf_load_ps(&xm0, (esp + 0x80u));
+    lf_load_ps_p(&xm0, (esp + 0x80u));
     /* 18DF4F: movaps xmmword ptr [edi], xmm0 */
     lf_store_ps((edi), &xm0);
     /* 18DF52: movaps xmm0, xmmword ptr [esp + 0x90] */
-    lf_load_ps(&xm0, (esp + 0x90u));
+    lf_load_ps_p(&xm0, (esp + 0x90u));
     /* 18DF5A: movaps xmmword ptr [edi + 0x10], xmm0 */
     lf_store_ps((edi + 0x10u), &xm0);
     /* 18DF5E: movaps xmm0, xmmword ptr [esp + 0xa0] */
-    lf_load_ps(&xm0, (esp + 0xA0u));
+    lf_load_ps_p(&xm0, (esp + 0xA0u));
     /* 18DF66: movaps xmmword ptr [edi + 0x20], xmm0 */
     lf_store_ps((edi + 0x20u), &xm0);
     /* 18DF6A: movaps xmm0, xmmword ptr [esp + 0xb0] */
-    lf_load_ps(&xm0, (esp + 0xB0u));
+    lf_load_ps_p(&xm0, (esp + 0xB0u));
     /* 18DF72: movaps xmmword ptr [edi + 0x30], xmm0 */
     lf_store_ps((edi + 0x30u), &xm0);
     /* 18DF76: movaps xmm0, xmmword ptr [esi + 0x1960] */
     lf_load_ps(&xm0, (esi + 0x1960u));
     /* 18DF7D: addps xmm0, xmmword ptr [esp + 0x60] */
-    { XMM lf_s; lf_load_ps(&lf_s, (esp + 0x60u));
+    { XMM lf_s; lf_load_ps_p(&lf_s, (esp + 0x60u));
     xm0.f[0] = xm0.f[0] + lf_s.f[0];
     xm0.f[1] = xm0.f[1] + lf_s.f[1];
     xm0.f[2] = xm0.f[2] + lf_s.f[2];

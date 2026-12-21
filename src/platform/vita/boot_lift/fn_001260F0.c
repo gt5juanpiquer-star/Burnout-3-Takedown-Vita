@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — * settle pass (FUN_00125CF0 true or +0x20E): `L *= 0.9` (0x3F666666), || - settle @`0x00123372`: speed < 1 AND (`FUN_00125CF0(veh,1)` OR */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_edi; /*HIDOUT*/
+ /*HIDOUT*/
 
 uint32_t fn_001260F0(uint32_t esi, uint32_t a_s0)
 {

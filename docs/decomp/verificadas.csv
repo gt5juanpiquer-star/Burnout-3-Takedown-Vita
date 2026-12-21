@@ -360,6 +360,7 @@ fn_0006F010,ok
 fn_0006F0F0,ok
 fn_0006F2F0,ok
 fn_0006FB10,ok
+fn_000770F0,ok
 fn_00077B90,ok
 fn_000B5360,ok
 fn_000B5540,ok
@@ -846,9 +847,11 @@ fn_00169300,ok
 fn_0016AB70,ok
 fn_0016AD30,ok
 fn_0016B310,ok
+fn_0016C7F0,ok
 fn_00170930,ok
 fn_00174630,falla
 fn_00174C10,ok
+fn_00175030,ok
 fn_00175D40,ok
 fn_00178E10,ok
 fn_00178EC0,ok
@@ -881,6 +884,8 @@ fn_0017EC40,falla
 fn_0017F1A0,ok
 fn_0017F630,ok
 fn_0017F700,falla
+fn_0017FB10,ok
+fn_0017FB80,ok
 fn_0017FEB0,ok
 fn_00180390,ok
 fn_00180760,ok
@@ -1220,6 +1225,7 @@ fn_001C6CE0,falla
 fn_001C6DE0,ok
 fn_001C7AD0,ok
 fn_001C7D20,ok
+fn_001C86A0,ok
 fn_001C8AE0,ok
 fn_001C91E0,falla
 fn_001C9330,ok
@@ -1394,7 +1400,9 @@ fn_001F7B10,ok
 fn_001F7B50,ok
 fn_001F7B90,ok
 fn_001F7BA0,ok
+fn_001F7D40,ok
 fn_001F7E20,ok
+fn_001F7F50,ok
 fn_001F88B0,ok
 fn_001F88E0,ok
 fn_001F8910,ok

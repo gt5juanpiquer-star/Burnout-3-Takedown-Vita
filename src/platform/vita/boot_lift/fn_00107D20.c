@@ -13,7 +13,7 @@ typedef void (*lfs_void_u_u_u)(uint32_t, uint32_t, uint32_t);
 typedef uint32_t (*lfs_uint32_t_u_u_u_u_f_f)(uint32_t, uint32_t, uint32_t, uint32_t, float, float);
 typedef uint32_t (*lfs_uint32_t_u_u_u)(uint32_t, uint32_t, uint32_t);
 
-extern uint32_t xb_hi_xm6, xb_hi_xm7;
+
 unsigned b3_nb[4];
 uint32_t fn_00107D20(uint32_t a_s0, uint32_t a_s1, uint32_t a_s2, uint32_t a_s3, uint32_t a_s4, uint32_t a_s5, uint32_t a_s6, uint32_t a_s7, uint32_t a_s8, uint32_t a_s9)
 {

@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — B = FUN_00172D20() # per-section MAX speed; no section table -> "Top speed */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_000114E0(void);
 extern void fn_00013C40(void);
 typedef uint32_t (*lfn1)(uint32_t);

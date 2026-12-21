@@ -1,7 +1,7 @@
 /* 0x000DA4B0 — elevado automáticamente de 2121 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_edi; /*HIDOUT*/
+ /*HIDOUT*/
 extern void fn_0005AB20(void);
 extern void fn_0005AC60(void);
 extern void fn_001C6C10(void);
@@ -482,7 +482,7 @@ L_DA735: ;
     /* DA7D3: mov ecx, dword ptr [esp + 0x74] */
     ecx = P_U32((esp + 0x74u), 0);
     /* DA7D7: movaps xmm5, xmmword ptr [esp + 0xb0] */
-    lf_load_ps(&xm5, (esp + 0xB0u));
+    lf_load_ps_p(&xm5, (esp + 0xB0u));
     /* DA7DF: mov dword ptr [eax + 4], ecx */
     U32((eax + 0x4u), 0) = (uint32_t)(ecx);
     /* DA7E2: mov dword ptr [eax + 8], edi */
@@ -876,7 +876,7 @@ L_DAA52: ;
     /* DAAD8: mov edx, dword ptr [esp + 0x7c] */
     edx = P_U32((esp + 0x7Cu), 0);
     /* DAADC: movaps xmm5, xmmword ptr [esp + 0xc0] */
-    lf_load_ps(&xm5, (esp + 0xC0u));
+    lf_load_ps_p(&xm5, (esp + 0xC0u));
     /* DAAE4: mov dword ptr [eax + 4], edx */
     U32((eax + 0x4u), 0) = (uint32_t)(edx);
     /* DAAE7: mov dword ptr [eax + 8], ecx */

@@ -77,9 +77,9 @@ L_231128: ;
     P_U32((esp + 0xCu), 0) = (uint32_t)(ebp);
     /* 23115D: call 0x23e250 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ebx; xb_ho_ebx = ebx; }
+    {  xb_ho_ebx = ebx; }
     eax = ((lfs_uint32_t_u_u_u_u)fn_0023E250)(P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8), P_U32(esp, 12));
-    { extern uint32_t xb_ho_ebx; ebx = xb_ho_ebx; } /*HIDOUT*/
+    {  ebx = xb_ho_ebx; } /*HIDOUT*/
     /* 231162: xor eax, eax */
     eax = lf_logic(&fl, eax ^ eax, 0xFFFFFFFFu, 0x80000000u);
     /* 231164: add esp, 0x1c */

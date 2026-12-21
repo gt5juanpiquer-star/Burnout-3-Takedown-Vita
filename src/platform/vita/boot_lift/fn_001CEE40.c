@@ -4,7 +4,7 @@
 extern void fn_002F5B00(void);
 typedef uint32_t (*lfs_uint32_t_u_u_u_u)(uint32_t, uint32_t, uint32_t, uint32_t);
 
-void fn_001CEE40(uint32_t esi)
+uint32_t fn_001CEE40(uint32_t esi)
 {
     XB_COV(4190);
     uint32_t sp0 = xb_pila_sp;
@@ -94,5 +94,5 @@ L_1CEE8D: ;
 Lret:
     xb_local_fin(sp0);
     (void)esp;
-    return;
+    return eax;      /* (21-dic) el x86 deja un valor en EAX que los llamadores leen */
 }

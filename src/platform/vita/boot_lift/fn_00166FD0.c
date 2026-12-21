@@ -132,7 +132,7 @@ L_166FD0: ;
     /* 16706E: movss xmm1, dword ptr [0x387da4] */
     xm1.u[0] = U32(0x00387DA4u, 0); xm1.u[1] = xm1.u[2] = xm1.u[3] = 0;
     /* 167076: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* 16707B: movss xmm0, dword ptr [esi + 4] */
     xm0.u[0] = U32((esi + 0x4u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 167080: subss xmm0, dword ptr [esp + 0x14] */

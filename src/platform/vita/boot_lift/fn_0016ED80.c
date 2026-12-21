@@ -152,7 +152,7 @@ L_16EE16: ;
     /* 16EE6B: neg dl */
     SET_LO8(edx, lf_neg(&fl, LO8(edx), 0xFFu, 0x80u));
     /* 16EE6D: movaps xmmword ptr [esp + 0x14], xmm0 */
-    lf_store_ps((esp + 0x14u), &xm0);
+    lf_store_ps_p((esp + 0x14u), &xm0);
     /* 16EE72: sbb edx, edx */
     edx = lf_sbb(&fl, edx, edx, 0xFFFFFFFFu, 0x80000000u);
     /* 16EE74: add edx, 6 */

@@ -357,7 +357,7 @@ L_D6EAF: ;
     /* D703F: movss dword ptr [esp + 0x2c], xmm5 */
     P_U32((esp + 0x2Cu), 0) = xm5.u[0];
     /* D7045: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* D704A: movaps xmmword ptr [eax + 0x10], xmm0 */
     lf_store_ps((eax + 0x10u), &xm0);
     /* D704E: mov ecx, dword ptr [edi + 0xc] */
@@ -423,7 +423,7 @@ L_D70B5: ;
     /* D70CC: mov edx, dword ptr [esp + 0x24] */
     edx = P_U32((esp + 0x24u), 0);
     /* D70D0: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* D70D5: movss dword ptr [esp + 0x20], xmm2 */
     P_U32((esp + 0x20u), 0) = xm2.u[0];
     /* D70DB: mov ecx, dword ptr [esp + 0x20] */

@@ -1,3 +1,4 @@
+#include "platform/vita/efectos_carrera.h"
 /* 0x0001A7B0 — elevado automáticamente de 385 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
@@ -49,7 +50,7 @@ uint32_t fn_0001A7B0(uint32_t ecx)
     esp = lf_base + 544 - 440;
     P_U32(esp, 0) = 0;
 L_1A7B0: ;
-    {   /*DIAG*/ extern void boot_log(const char *, ...); extern uint32_t xb_cnt; static unsigned dn; if (++dn < 4 || (dn & 0x3Fu) == 0) boot_log("DIAGMODO fn_0001A7B0 llamada#%u xb_cnt=%u", dn, xb_cnt); }
+    {   /*DIAG*/ extern void boot_log(const char *, ...);  static unsigned dn; if (++dn < 4 || (dn & 0x3Fu) == 0) boot_log("DIAGMODO fn_0001A7B0 llamada#%u xb_cnt=%u", dn, xb_cnt); }
     /* 1A7B0: push ebp */
     { uint32_t lf_v = ebp; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 1A7B1: mov ebp, esp */
@@ -162,7 +163,7 @@ L_1A81A: ;
     eax = 0x73A580u;
     /* 1A862: call 0x1a2f0 */
     xb_pila_sp = esp - 16;
-    eax = ((lfs_uint32_t_u)fn_0001A2F0)(eax);
+    if (xb_int(INT_HUD) || U32(0x00567534u, 0) != 0x567560u) eax = ((lfs_uint32_t_u)fn_0001A2F0)(eax);
     /* 1A867: mov eax, dword ptr [0x4a1f5c] */
     eax = U32(0x004A1F5Cu, 0);
     /* 1A86C: test eax, eax */
@@ -183,7 +184,7 @@ L_1A87F: ;
     ebx = 0x54FCC0u;
     /* 1A884: call 0x538c0 */
     xb_pila_sp = esp - 16;
-    eax = ((lfs_uint32_t_u)fn_000538C0)(ebx);
+    if (xb_int(INT_HUD) || U32(0x00567534u, 0) != 0x567560u) eax = ((lfs_uint32_t_u)fn_000538C0)(ebx);
     /* 1A889: call 0x1c76b0 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_v)fn_001C76B0)();
@@ -196,7 +197,7 @@ L_1A87F: ;
     eax = 0x73A580u;
     /* 1A89A: call 0x1a2f0 */
     xb_pila_sp = esp - 16;
-    eax = ((lfs_uint32_t_u)fn_0001A2F0)(eax);
+    if (xb_int(INT_HUD) || U32(0x00567534u, 0) != 0x567560u) eax = ((lfs_uint32_t_u)fn_0001A2F0)(eax);
     /* 1A89F: mov al, byte ptr [0x4a4f52] */
     SET_LO8(eax, U8(0x004A4F52u, 0));
     /* 1A8A4: test al, al */
@@ -270,7 +271,7 @@ L_1A8FC: ;
     ebx = 0x54FCC0u;
     /* 1A906: call 0x538c0 */
     xb_pila_sp = esp - 16;
-    eax = ((lfs_uint32_t_u)fn_000538C0)(ebx);
+    if (xb_int(INT_HUD) || U32(0x00567534u, 0) != 0x567560u) eax = ((lfs_uint32_t_u)fn_000538C0)(ebx);
 L_1A90B: ;
     /* 1A90B: mov ecx, dword ptr [0x4d68e0] */
     ecx = U32(0x004D68E0u, 0);

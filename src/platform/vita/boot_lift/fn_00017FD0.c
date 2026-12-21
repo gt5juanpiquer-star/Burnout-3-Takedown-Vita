@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — Air additionally fires a sound at 0x00196A9F via `FUN_00017EC0`, gated on */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_00018010(void);
 extern void fn_00018070(void);
 typedef void (*lfs_void_u_u_f_f_f_u)(uint32_t, uint32_t, float, float, float, uint32_t);

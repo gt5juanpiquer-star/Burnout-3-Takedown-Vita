@@ -187,9 +187,9 @@ L_1B0117: ;
     /* 1B0125: mov ecx, ebx */
     ecx = ebx;
     /* 1B0127: movaps xmmword ptr [esp + 0x50], xmm0 */
-    lf_store_ps((esp + 0x50u), &xm0);
+    lf_store_ps_p((esp + 0x50u), &xm0);
     /* 1B012C: movaps xmmword ptr [esp + 0x40], xmm1 */
-    lf_store_ps((esp + 0x40u), &xm1);
+    lf_store_ps_p((esp + 0x40u), &xm1);
     /* 1B0131: call 0x162690 */
     xb_pila_sp = esp - 16;
     ((lfs_void_u_u)fn_00162690)(eax, ecx);
@@ -198,7 +198,7 @@ L_1B0117: ;
     /* 1B0139: movss xmm4, dword ptr [0x3b1a5c] */
     xm4.u[0] = U32(0x003B1A5Cu, 0); xm4.u[1] = xm4.u[2] = xm4.u[3] = 0;
     /* 1B0141: movaps xmmword ptr [esp + 0x30], xmm0 */
-    lf_store_ps((esp + 0x30u), &xm0);
+    lf_store_ps_p((esp + 0x30u), &xm0);
     /* 1B0146: movss xmm0, dword ptr [esp + 0x24] */
     xm0.u[0] = P_U32((esp + 0x24u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 1B014C: subss xmm0, xmm4 */

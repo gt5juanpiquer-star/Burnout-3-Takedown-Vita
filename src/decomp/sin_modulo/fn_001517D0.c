@@ -2,6 +2,7 @@
 /* 0x001517D0 — elevado automáticamente de 545 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 /* NOMBRE: (sin nombre) — tail FUN_00151490(&DAT_0040F270, mag) = the FX/sound spawn || | `FUN_00151490` air ram | `AIRRAM` (crashmod) | — | `[S]` | */
 #include "decomp/decomp.h"
+#include "platform/vita/b3par.h"
 #include "decomp/lift.h"
 #include "decomp/protos.h"
 typedef uint32_t (*lfs_uint32_t_u_u_u)(uint32_t, uint32_t, uint32_t);
@@ -10,6 +11,7 @@ typedef void (*lfs_void_u_u)(uint32_t, uint32_t);
 void fn_001517D0(uint32_t eax, uint32_t ecx, uint32_t a_s0, uint32_t a_s1)
 {
     XB_COV(612);
+    PAR_SERIE();      /* (13-dic, multinúcleo) toca estado de fuera del objeto: un hilo cada vez si va en un lote de b3par.c */
     XB_SIN_ENT("fn_001517D0"); /* SINENT */
     uint32_t sp0 = xb_pila_sp;
     uint32_t lf_base = xb_local(240), esp;

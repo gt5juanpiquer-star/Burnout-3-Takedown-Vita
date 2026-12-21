@@ -10,6 +10,12 @@
  *  - fn_00039350(). mundo = [0x739B64] leído al entrar. 29-nov: ~1,5 ms/fot de tiempo propio en carrera (perfil exacto). */
 #include "decomp/decomp.h"
 #include "decomp/protos.h"
+#ifndef XB_PRUEBA
+#include "platform/vita/efectos_carrera.h"
+#else
+#define xb_int(i) 1
+#define xb_sub(i, k) 1
+#endif
 
 extern uint32_t fn_001AD8B0(uint32_t o, uint32_t a1, uint32_t a2, uint32_t a3);
 extern uint32_t fn_001AD3F0(uint32_t ebx, uint32_t a0);
@@ -49,11 +55,11 @@ void fn_001ADB40(uint32_t a)
     cola_(0x0075DD60u, 4u); U32(0x0075DB40u, 0) = 2u;
     for (k = 0; k < 8u; k++) {
         int8_t g = S8(U32(a, 0x1C8) + k, 0x74); uint32_t t; int32_t n, m;
-        if (g < 0 || !U8(0x004D6585u, 0)) continue;
+        if (g < 0 || !U8(0x004D6585u, 0) || !xb_sub(INT_OBJETOS_PISTA, (int)k + 1)) continue;      /* (17-dic) subpaso objetos_pista:N = grupos k < N */
         t = U32(mundo, 0x24) + (uint32_t)((int32_t)g * 8);
         for (m = 0, n = S16(t, 0); m < n; m++, n = S16(t, 0)) fn_001AD3F0(U32(t, 4) + (uint32_t)m * 0x60u, 0x00739B60u);
     }
-    if (U8(0x004D6585u, 0)) {
+    if (U8(0x004D6585u, 0) && xb_int(INT_FONDO)) {
         uint32_t z = U32(a, 0x1C4), lista = 0, fz = 0; int8_t c7e, c7f;
         c7e = S8(z, 0x7E);
         if (c7e >= 0) {

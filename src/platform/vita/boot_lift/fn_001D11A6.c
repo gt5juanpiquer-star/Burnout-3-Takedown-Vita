@@ -2,7 +2,7 @@
 /* NOMBRE: XFindClose [shipa-2:xbsymboldb] */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_001D1DBD(void);
 extern void fn_001D2CD9(void);
 typedef uint32_t (*lfs_uint32_t_u)(uint32_t);

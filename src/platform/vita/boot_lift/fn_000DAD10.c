@@ -1,7 +1,7 @@
 /* 0x000DAD10 — elevado automáticamente de 827 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_ebx; /*HIDOUT*/
+ /*HIDOUT*/
 extern void fn_000E0DF0(void);
 extern void fn_001C6C80(void);
 typedef uint32_t (*lfs_uint32_t_u)(uint32_t);
@@ -211,7 +211,7 @@ L_DAE1A: ;
     /* DAE1E: jle 0xdb04c */
     if (CC_LE(fl)) goto L_DB04C;
     /* DAE24: movaps xmm6, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm6, (esp + 0x40u));
+    lf_load_ps_p(&xm6, (esp + 0x40u));
     /* DAE29: movss xmm1, dword ptr [0x3b1a44] */
     xm1.u[0] = U32(0x003B1A44u, 0); xm1.u[1] = xm1.u[2] = xm1.u[3] = 0;
     /* DAE31: movss xmm4, dword ptr [0x3b1a64] */

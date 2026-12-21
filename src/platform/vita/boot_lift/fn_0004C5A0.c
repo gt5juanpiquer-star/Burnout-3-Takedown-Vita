@@ -1015,9 +1015,9 @@ L_4CE53: ;
     eax = 0x411930u;
     /* 4CE9A: call 0x141130 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ecx; xb_ho_ecx = ecx; }
+    {  xb_ho_ecx = ecx; }
     eax = ((lfs_uint32_t_u)fn_00141130)(eax);
-    { extern uint32_t xb_ho_ecx; ecx = xb_ho_ecx; } /*HIDOUT*/
+    {  ecx = xb_ho_ecx; } /*HIDOUT*/
     /* 4CE9F: movss xmm1, dword ptr [0x3b1b10] */
     xm1.u[0] = U32(0x003B1B10u, 0); xm1.u[1] = xm1.u[2] = xm1.u[3] = 0;
 L_4CEA7: ;
@@ -1051,7 +1051,7 @@ L_4CEA7: ;
     /* 4CEEA: mulss xmm1, dword ptr [0x3b07b4] */
     xm1.f[0] = xm1.f[0] * F32(0x003B07B4u, 0);
     /* 4CEF2: movaps xmmword ptr [esp + 0x24], xmm0 */
-    lf_store_ps((esp + 0x24u), &xm0);
+    lf_store_ps_p((esp + 0x24u), &xm0);
     /* 4CEF7: movss xmm0, dword ptr [0x3b1a78] */
     xm0.u[0] = U32(0x003B1A78u, 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 4CEFF: subss xmm0, xmm1 */

@@ -26,7 +26,7 @@ uint32_t fn_0001A0F0(uint32_t ecx)
     esp = lf_base + 80 - 4;
     P_U32(esp, 0) = 0;
 L_1A0F0: ;
-    {   /*DIAG*/ extern void boot_log(const char *, ...); extern uint32_t xb_cnt; static unsigned dn; if (++dn < 4 || (dn & 0x3Fu) == 0) boot_log("DIAGMODO fn_0001A0F0 llamada#%u xb_cnt=%u", dn, xb_cnt); }
+    {   /*DIAG*/ extern void boot_log(const char *, ...);  static unsigned dn; if (++dn < 4 || (dn & 0x3Fu) == 0) boot_log("DIAGMODO fn_0001A0F0 llamada#%u xb_cnt=%u", dn, xb_cnt); }
     /* 1A0F0: xor eax, eax */
     eax = lf_logic(&fl, eax ^ eax, 0xFFFFFFFFu, 0x80000000u);
     /* 1A0F2: mov byte ptr [ecx + 0x1c0], 1 */

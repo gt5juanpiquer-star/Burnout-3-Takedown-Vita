@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — `FUN_00054700` @ `0x0005494C`: `ecx = kind - 3; if (ecx > 0x14) desc = 0; */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_000173D0(void);
 extern void fn_00053DE0(void);
 extern void fn_00053E90(void);

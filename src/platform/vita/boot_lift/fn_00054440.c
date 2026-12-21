@@ -144,7 +144,7 @@ L_544D0: ;
     /* 544F7: push esi */
     { uint32_t lf_v = esi; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 544F8: movaps xmmword ptr [esp + 0x3c], xmm0 */
-    lf_store_ps((esp + 0x3Cu), &xm0);
+    lf_store_ps_p((esp + 0x3Cu), &xm0);
     /* 544FD: movss xmm0, dword ptr [0x3a59b8] */
     xm0.u[0] = U32(0x003A59B8u, 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 54505: push edi */
@@ -185,7 +185,7 @@ L_544D0: ;
     xm0.f[3] = xm0.f[3] + lf_s.f[3];
     }
     /* 5453A: movaps xmmword ptr [esp + 0x50], xmm0 */
-    lf_store_ps((esp + 0x50u), &xm0);
+    lf_store_ps_p((esp + 0x50u), &xm0);
     /* 5453F: mov eax, dword ptr [esp + 0x50] */
     eax = P_U32((esp + 0x50u), 0);
     /* 54543: mov ecx, dword ptr [esp + 0x54] */
@@ -331,7 +331,7 @@ L_54602: ;
     /* 54645: lea eax, [esp + 0x5c] */
     eax = (esp + 0x5Cu);
     /* 54649: movaps xmmword ptr [esp + 0x4c], xmm0 */
-    lf_store_ps((esp + 0x4Cu), &xm0);
+    lf_store_ps_p((esp + 0x4Cu), &xm0);
     /* 5464E: call 0x342f0 */
     xb_pila_sp = esp - 16;
     ((lfs_void_u_u_u_f)fn_000342F0)(eax, P_U32(esp, 0), P_U32(esp, 4), P_F32(esp, 8));
@@ -340,7 +340,7 @@ L_54602: ;
     /* 54656: add esp, 0xc */
     esp = lf_add(&fl, esp, 0xCu, 0xFFFFFFFFu, 0x80000000u);
     /* 54659: movaps xmmword ptr [esp + 0x30], xmm0 */
-    lf_store_ps((esp + 0x30u), &xm0);
+    lf_store_ps_p((esp + 0x30u), &xm0);
 L_5465E: ;
     /* 5465E: mov cx, word ptr [ebx + 0x38] */
     SET_LO16(ecx, U16((ebx + 0x38u), 0));

@@ -89,7 +89,7 @@ L_162D70: ;
     /* 162DB7: mov eax, esi */
     eax = esi;
     /* 162DB9: movaps xmmword ptr [esp + 0x18], xmm1 */
-    lf_store_ps((esp + 0x18u), &xm1);
+    lf_store_ps_p((esp + 0x18u), &xm1);
     /* 162DBE: call 0x162dd0 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u_u_u)fn_00162DD0)(eax, ecx, P_U32(esp, 0), P_U32(esp, 4));

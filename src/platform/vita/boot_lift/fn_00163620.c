@@ -142,9 +142,9 @@ L_163620: ;
     /* 1636AC: lea eax, [esp + 0x10] */
     eax = (esp + 0x10u);
     /* 1636B0: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* 1636B5: movaps xmmword ptr [esp + 0x10], xmm1 */
-    lf_store_ps((esp + 0x10u), &xm1);
+    lf_store_ps_p((esp + 0x10u), &xm1);
     /* 1636BA: call 0x11640 */
     xb_pila_sp = esp - 16;
     ((lfs_void_u)fn_00011640)(eax);
@@ -153,9 +153,9 @@ L_163620: ;
     /* 1636C2: movaps xmm0, xmmword ptr [eax] */
     lf_load_ps(&xm0, (eax));
     /* 1636C5: movaps xmm2, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm2, (esp + 0x20u));
+    lf_load_ps_p(&xm2, (esp + 0x20u));
     /* 1636CA: movaps xmm3, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm3, (esp + 0x10u));
+    lf_load_ps_p(&xm3, (esp + 0x10u));
     /* 1636CF: subps xmm0, xmm2 */
     xm0.f[0] = xm0.f[0] - xm2.f[0];
     xm0.f[1] = xm0.f[1] - xm2.f[1];

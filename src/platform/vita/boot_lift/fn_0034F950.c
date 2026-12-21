@@ -1,5 +1,7 @@
 /* 0x0034F950 — elevado automáticamente de 285 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
+extern volatile uint32_t d3d_kgen, d3d_k_otros;
+void d3d_rec_c01(void);
 #include "decomp/lift.h"
 extern void fn_0034F290(void);
 extern void fn_00351C80(void);
@@ -8,6 +10,8 @@ typedef uint32_t (*lfs_uint32_t_u_u_u)(uint32_t, uint32_t, uint32_t);
 
 uint32_t fn_0034F950(uint32_t esi)
 {
+    d3d_kgen++; d3d_k_otros = 1u;      /* (12-dic) constantes propias: hay que volver a tomarlas (d3d_propio.c) */
+    d3d_rec_c01();
     XB_COV(8466);
     uint32_t sp0 = xb_pila_sp;
     uint32_t lf_base = xb_local(112), esp;

@@ -1,7 +1,7 @@
 /* 0x000F2970 — elevado automáticamente de 1077 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_001C6D80(void);
 extern void fn_001C77F0(void);
 extern void fn_0034E200(void);
@@ -201,7 +201,7 @@ L_F2ABA: ;
     xm1.f[2] = xm1.f[2] * xm0.f[2];
     xm1.f[3] = xm1.f[3] * xm0.f[3];
     /* F2ACE: movaps xmmword ptr [esp + 0x10], xmm1 */
-    lf_store_ps((esp + 0x10u), &xm1);
+    lf_store_ps_p((esp + 0x10u), &xm1);
     /* F2AD3: movaps xmm1, xmmword ptr [0x557d10] */
     lf_load_ps(&xm1, 0x00557D10u);
     /* F2ADA: mulps xmm1, xmm0 */
@@ -214,7 +214,7 @@ L_F2ABA: ;
     /* F2AE1: addss xmm0, dword ptr [0x754f80] */
     xm0.f[0] = xm0.f[0] + F32(0x00754F80u, 0);
     /* F2AE9: movaps xmmword ptr [esp + 0x20], xmm1 */
-    lf_store_ps((esp + 0x20u), &xm1);
+    lf_store_ps_p((esp + 0x20u), &xm1);
     /* F2AEE: movss xmm1, dword ptr [esi + 4] */
     xm1.u[0] = U32((esi + 0x4u), 0); xm1.u[1] = xm1.u[2] = xm1.u[3] = 0;
     /* F2AF3: movss dword ptr [esp + 8], xmm0 */

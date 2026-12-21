@@ -2,7 +2,7 @@
 /* menu_depura.c — menú de pruebas dentro del juego (18-nov). Se abre y cierra con SELECT + L; arriba/abajo para moverse, X cambia la
  * opción, O cierra. Mientras está abierto el juego no recibe el mando. Cada opción es un fichero ux0:data/burnout3/<nombre>.on que el
  * código ya conocía (se crea o se borra); «al momento» = el código lo relee cada ~2 s, «al reiniciar» = solo se lee al arrancar el juego.
- * El texto se dibuja aquí (CPU) en un búfer RGBA con la fuente de la pantalla de configuración (ui_fuente.h); el hilo de la GPU lo sube
+ * El texto se dibuja aquí (CPU) en un búfer RGBA con la fuente ui_fuente.h; el hilo de la GPU lo sube
  * como textura y lo pinta encima de todo justo antes de presentar el fotograma (nv2a_gl.inc, b3_menu_dibujar). */
 #ifdef __vita__
 #include <stdint.h>
@@ -92,19 +92,6 @@ static const opc_t opc[] = {
     { NULL, "Detalle máximo del coche", 1, 0 },
     { NULL, "Fragmentos de choque", 1, 0 },
     { NULL, "Sombras stencil (prueba)", 1, 0 },
-    { "sin_emulado",   "Prueba: no dibujar nada emulado (en carrera)", 1, 0 },
-    { "emular_pista",  "Pista",                                         1, 1 },
-    { "cielo_emulado", "Cielo",                                         1, 1 },
-    { "emular_obj",    "Objetos",                                       1, 1 },
-    { "emular_coche",  "Coches",                                        1, 1 },
-    { "emular_2d",     "HUD y 2D",                                      1, 1 },
-    { "emular_prof",   "Color como UV (6615A744)",                      1, 1 },
-    { "emular_upfx",   "Efectos en pantalla (UP)",                      1, 1 },
-    { "emular_env",    "Reflejo del entorno del coche",                 1, 1 },
-    { "emular_tiras",  "Marcas de derrape",                             1, 1 },
-    { "ff_emulado",    "Transformación fija (chispas, nitro)",          1, 1 },
-    { "emular_edif",   "Edificios con brillo (26F3EE2B)",               0, 1 },
-    { "nativo_up3",    "Destellos 44D0D7A6 nativos (quema la imagen)",  1, 0 },
     { "piloto_ia",     "Piloto IA (la IA conduce tu coche)",            0, 0 },
     { "camdiag",       "Registro de cámara (CAMDIAG)",                  0, 0 },
 };
@@ -134,13 +121,10 @@ static const char *const desc[] = {
     "Nivel de detalle máximo del modelo de los coches.",
     "Cantidad de piezas que saltan en los choques.",
     "Prueba: sombras por stencil (incompletas).",
-    "Prueba: oculta todo lo que se dibuja por la vía emulada.",
 };
 static const char *desc_de(int i)
 {
     if (i < (int)(sizeof desc / sizeof desc[0])) return desc[i];
-    if (opc[i].invertido) return "NATIVO: dibujo propio. EMULADO: código original (más lento).";
-    if (!strcmp(opc[i].fich, "nativo_up3")) return "Prueba: destellos de luz por la vía nativa.";
     if (!strcmp(opc[i].fich, "piloto_ia")) return "Prueba: la IA conduce tu coche.";
     return "Diagnóstico: registro de la cámara en boot.log.";
 }

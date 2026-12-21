@@ -1,8 +1,9 @@
+extern int xk_bandera(const char *); extern int xk_bandera_consumir(const char *);
 /* 0x00174A80 — elevado automáticamente de 316 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 /* NOMBRE: (sin nombre) — * `FUN_00174740` builds the forward direction from the two-point pairs at || retail graph, uses `FUN_00174740`'s four-pair forward difference for heading, */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_00174A80_elev(uint32_t eax, uint32_t a_s0, uint32_t a_s1)
 {
@@ -286,7 +287,7 @@ extern void boot_log(const char *, ...);
 static int cmp_on_(void) { static int v = -1; if (v < 0) v = getenv("B3_CMPNAT") != 0; return v; }
 #else
 #include <psp2/io/stat.h>
-static int cmp_on_(void) { static int v; static unsigned c; if ((c++ & 0xFFFu) == 0) { SceIoStat s; v = sceIoGetstat("ux0:data/burnout3/comparar_nat.on", &s) >= 0; } return v; }
+static int cmp_on_(void) { static int v; static unsigned c; if ((c++ & 0xFFFu) == 0) { v = xk_bandera("ux0:data/burnout3/comparar_nat.on"); } return v; }
 #endif
 uint32_t fn_00174A80(uint32_t eax, uint32_t a_s0, uint32_t a_s1)
 {

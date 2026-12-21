@@ -367,13 +367,13 @@ L_56A22: ;
     /* 56A49: subss xmm0, xmm1 */
     xm0.f[0] = xm0.f[0] - xm1.f[0];
     /* 56A4D: movaps xmmword ptr [esp + 0x20], xmm2 */
-    lf_store_ps((esp + 0x20u), &xm2);
+    lf_store_ps_p((esp + 0x20u), &xm2);
     /* 56A52: mulss xmm0, xmm4 */
     xm0.f[0] = xm0.f[0] * xm4.f[0];
     /* 56A56: movss dword ptr [esp + 0x2c], xmm0 */
     P_U32((esp + 0x2Cu), 0) = xm0.u[0];
     /* 56A5C: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* 56A61: movaps xmmword ptr [esi + 0x10], xmm0 */
     lf_store_ps((esi + 0x10u), &xm0);
     /* 56A65: jmp 0x56a7c */

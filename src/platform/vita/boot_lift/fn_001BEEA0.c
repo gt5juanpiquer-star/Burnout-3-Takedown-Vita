@@ -1,7 +1,7 @@
 /* 0x001BEEA0 — elevado automáticamente de 296 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_001BF140(void);
 extern void fn_001BF1B0(void);
 typedef float (*lfs_float_u_u_u)(uint32_t, uint32_t, uint32_t);
@@ -85,9 +85,9 @@ L_1BEEC2: ;
     P_U32(esp, 0) = 0x5u;
     /* 1BEEC6: call 0x1bf1b0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ebx; xb_ho_ebx = ebx; }
+    {  xb_ho_ebx = ebx; }
     { (void)((lfs_uint32_t_u_u_u)fn_001BF1B0)(ebx, P_U32(esp, 0), P_U32(esp, 4)); xm0.f[0] = xb_xm0_ret; }
-    { extern uint32_t xb_ho_ebx; ebx = xb_ho_ebx; } /*HIDOUT*/
+    {  ebx = xb_ho_ebx; } /*HIDOUT*/
     esp += 8;
     /* 1BEECB: xorps xmm0, xmm0 */
     xm0.u[0] = xm0.u[0] ^ xm0.u[0];
@@ -241,9 +241,9 @@ L_1BEF64: ;
     U8((ebx + 0x816Au), 0) = (uint8_t)(LO8(ecx));
     /* 1BEF99: call 0x1bf1b0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ebx; xb_ho_ebx = ebx; }
+    {  xb_ho_ebx = ebx; }
     { (void)((lfs_uint32_t_u_u_u)fn_001BF1B0)(ebx, P_U32(esp, 0), P_U32(esp, 4)); xm0.f[0] = xb_xm0_ret; }
-    { extern uint32_t xb_ho_ebx; ebx = xb_ho_ebx; } /*HIDOUT*/
+    {  ebx = xb_ho_ebx; } /*HIDOUT*/
     esp += 8;
     /* 1BEF9E: xorps xmm0, xmm0 */
     xm0.u[0] = xm0.u[0] ^ xm0.u[0];

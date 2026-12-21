@@ -1,7 +1,7 @@
 /* 0x000E16D0 — elevado automáticamente de 2075 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_000D6A00(void);
 extern void fn_000DAD10(void);
 extern void fn_000DDB40(void);
@@ -1006,7 +1006,7 @@ L_E1E20: ;
     /* E1ECC: movss dword ptr [esp + 0x5c], xmm0 */
     P_U32((esp + 0x5Cu), 0) = xm0.u[0];
     /* E1ED2: movaps xmm0, xmmword ptr [esp + 0x50] */
-    lf_load_ps(&xm0, (esp + 0x50u));
+    lf_load_ps_p(&xm0, (esp + 0x50u));
     /* E1ED7: movaps xmmword ptr [esi + 0x10], xmm0 */
     lf_store_ps((esi + 0x10u), &xm0);
     /* E1EDB: pop edi */

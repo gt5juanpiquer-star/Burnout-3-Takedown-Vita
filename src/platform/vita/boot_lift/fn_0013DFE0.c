@@ -134,7 +134,7 @@ L_13DFE0: ;
     xm3.f[2] = xm3.f[2] + xm5.f[2];
     xm3.f[3] = xm3.f[3] + xm5.f[3];
     /* 13E0A3: movaps xmmword ptr [esp + 0x30], xmm3 */
-    lf_store_ps((esp + 0x30u), &xm3);
+    lf_store_ps_p((esp + 0x30u), &xm3);
     /* 13E0A8: lea edx, [esp + 0x18] */
     edx = (esp + 0x18u);
     /* 13E0AC: movss dword ptr [esp + 0x18], xmm4 */
@@ -209,7 +209,7 @@ L_13DFE0: ;
     /* 13E100: lea eax, [esp + 0x40] */
     eax = (esp + 0x40u);
     /* 13E104: movaps xmmword ptr [esp + 0x60], xmm2 */
-    lf_store_ps((esp + 0x60u), &xm2);
+    lf_store_ps_p((esp + 0x60u), &xm2);
     /* 13E109: call 0x13e150 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u_u_u_u_u_u_u_u_u)fn_0013E150)(eax, ecx, P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8), P_U32(esp, 12), P_U32(esp, 16), P_U32(esp, 20), P_U32(esp, 24), P_U32(esp, 28));

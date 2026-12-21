@@ -718,7 +718,7 @@ static int out_main(SceSize args, void *argp)
     if (port < 0) { out_grains = port; return port; }
     while (out_run) {
         {   static unsigned long long tm_, tv_; static unsigned ng_; unsigned long long a_ = sceKernelGetSystemTimeWide();      /* coste del mezclador: µs de mezcla por 10 s */
-            xds_render(buf[k], 256);
+            { extern int xb_int(int); if (xb_int(11)) xds_render(buf[k], 256); else memset(buf[k], 0, 256 * 4); }      /* (13-dic) 11 = INT_SONIDO */
             tm_ += sceKernelGetSystemTimeWide() - a_;
             if (++ng_ >= 1875u) { extern void boot_log(const char *, ...); boot_log("MEZCLA/10s: %llu ms en %u granos (%.1f %% de un núcleo) | búferes %llu ms, flujos %llu ms (%u flujo·grano con datos) | %u muestras·voz, %.0f ns c/u", tm_ / 1000ull, ng_, (double)tm_ / ((double)(a_ - tv_) + 1.0) * 100.0, xds_t_buf / 1000ull, xds_t_str / 1000ull, xds_n_str, xds_n16, xds_n16 ? (double)xds_t_buf * 1000.0 / (double)xds_n16 : 0.0); xds_t_buf = xds_t_str = 0; xds_n_str = 0; xds_n16 = 0; tm_ = 0; ng_ = 0; tv_ = a_; } }
         if (0)

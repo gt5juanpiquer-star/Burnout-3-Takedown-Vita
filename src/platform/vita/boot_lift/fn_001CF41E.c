@@ -2,7 +2,7 @@
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
 
-void fn_001CF41E(uint32_t eax, uint32_t ecx, uint32_t a_s0)
+uint32_t fn_001CF41E(uint32_t eax, uint32_t ecx, uint32_t a_s0)
 {
     XB_COV(4201);
     uint32_t sp0 = xb_pila_sp;
@@ -61,5 +61,5 @@ L_1CF41E: ;
 Lret:
     xb_local_fin(sp0);
     (void)esp;
-    return;
+    return eax;      /* (21-dic) el x86 deja un valor en EAX que los llamadores leen */
 }

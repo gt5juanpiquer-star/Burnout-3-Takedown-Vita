@@ -97,7 +97,7 @@ L_163DD0: ;
     /* 163E50: shufps xmm6, xmm6, 0 */
     lf_shufps(&xm6, &xm6, 0x0);
     /* 163E54: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* 163E59: lea eax, [esi + 0x20] */
     eax = (esi + 0x20u);
     /* 163E5C: lea esp, [esp] */
@@ -198,7 +198,7 @@ L_163E60: ;
     xm1.f[2] = xm1.f[2] - xm7.f[2];
     xm1.f[3] = xm1.f[3] - xm7.f[3];
     /* 163EE0: mulps xmm1, xmmword ptr [esp + 0x20] */
-    { XMM lf_s; lf_load_ps(&lf_s, (esp + 0x20u));
+    { XMM lf_s; lf_load_ps_p(&lf_s, (esp + 0x20u));
     xm1.f[0] = xm1.f[0] * lf_s.f[0];
     xm1.f[1] = xm1.f[1] * lf_s.f[1];
     xm1.f[2] = xm1.f[2] * lf_s.f[2];

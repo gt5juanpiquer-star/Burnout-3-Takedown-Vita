@@ -1,7 +1,7 @@
 /* 0x0017CF50 — elevado automáticamente de 693 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_ebx; /*HIDOUT*/
+ /*HIDOUT*/
 extern void fn_00011F10(void);
 extern void fn_00013F10(void);
 extern void fn_00043B30(void);
@@ -76,7 +76,7 @@ L_17CF50: ;
     /* 17CF87: add eax, 0x4d0150 */
     eax = lf_add(&fl, eax, 0x4D0150u, 0xFFFFFFFFu, 0x80000000u);
     /* 17CF8C: movaps xmmword ptr [esp + 0x14], xmm0 */
-    lf_store_ps((esp + 0x14u), &xm0);
+    lf_store_ps_p((esp + 0x14u), &xm0);
     /* 17CF91: call 0x13f10 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u)fn_00013F10)(eax, P_U32(esp, 0));
@@ -84,7 +84,7 @@ L_17CF50: ;
     /* 17CF96: movaps xmm0, xmmword ptr [eax] */
     lf_load_ps(&xm0, (eax));
     /* 17CF99: movaps xmmword ptr [esp + 0x110], xmm0 */
-    lf_store_ps((esp + 0x110u), &xm0);
+    lf_store_ps_p((esp + 0x110u), &xm0);
     /* 17CFA1: lea esi, [esp + 0x68] */
     esi = (esp + 0x68u);
     /* 17CFA5: mov edi, 6 */
@@ -106,7 +106,7 @@ L_17CFB0: ;
     /* 17CFBE: jne 0x17cfb0 */
     if (CC_NE(fl)) { XB_PUNTO(); goto L_17CFB0; }
     /* 17CFC0: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* 17CFC5: movaps xmm1, xmmword ptr [0x416290] */
     lf_load_ps(&xm1, 0x00416290u);
     /* 17CFCC: movss xmm3, dword ptr [0x392964] */
@@ -123,7 +123,7 @@ L_17CFB0: ;
     xm2.f[2] = xm2.f[2] + xm1.f[2];
     xm2.f[3] = xm2.f[3] + xm1.f[3];
     /* 17CFE5: movaps xmmword ptr [esp + 0x40], xmm2 */
-    lf_store_ps((esp + 0x40u), &xm2);
+    lf_store_ps_p((esp + 0x40u), &xm2);
     /* 17CFEA: movaps xmm2, xmm0 */
     xm2 = xm0;
     /* 17CFED: subps xmm2, xmm1 */
@@ -134,9 +134,9 @@ L_17CFB0: ;
     /* 17CFF0: movss dword ptr [esp + 0xc], xmm3 */
     P_U32((esp + 0xCu), 0) = xm3.u[0];
     /* 17CFF6: movaps xmmword ptr [esp + 0x20], xmm2 */
-    lf_store_ps((esp + 0x20u), &xm2);
+    lf_store_ps_p((esp + 0x20u), &xm2);
     /* 17CFFB: movaps xmm2, xmmword ptr [esp + 0x110] */
-    lf_load_ps(&xm2, (esp + 0x110u));
+    lf_load_ps_p(&xm2, (esp + 0x110u));
     /* 17D003: movss xmm5, dword ptr [esp + 0x28] */
     xm5.u[0] = P_U32((esp + 0x28u), 0); xm5.u[1] = xm5.u[2] = xm5.u[3] = 0;
     /* 17D009: lea ecx, [esp + 0xc] */
@@ -164,7 +164,7 @@ L_17CFB0: ;
     /* 17D027: movss xmm4, dword ptr [esp + 0x24] */
     xm4.u[0] = P_U32((esp + 0x24u), 0); xm4.u[1] = xm4.u[2] = xm4.u[3] = 0;
     /* 17D02D: movaps xmmword ptr [esp + 0x30], xmm1 */
-    lf_store_ps((esp + 0x30u), &xm1);
+    lf_store_ps_p((esp + 0x30u), &xm1);
     /* 17D032: movss dword ptr [esp + 0xc], xmm3 */
     P_U32((esp + 0xCu), 0) = xm3.u[0];
     /* 17D038: movss xmm3, dword ptr [esp + 0x30] */
@@ -192,7 +192,7 @@ L_17CFB0: ;
     /* 17D05C: movss xmm2, dword ptr [esp + 0x48] */
     xm2.u[0] = P_U32((esp + 0x48u), 0); xm2.u[1] = xm2.u[2] = xm2.u[3] = 0;
     /* 17D062: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* 17D067: movss xmm0, dword ptr [esp + 0x40] */
     xm0.u[0] = P_U32((esp + 0x40u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 17D06D: movss dword ptr [esp + 0x50], xmm0 */

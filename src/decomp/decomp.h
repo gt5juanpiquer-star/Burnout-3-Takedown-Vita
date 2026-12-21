@@ -15,6 +15,7 @@
 
 #include <stdint.h>
 #include "decomp/b3_inl.h"
+#include "decomp/xb_ctx.h"
 /* prefijo de los nombres de símbolo en las etiquetas __asm__ (Mach-O antepone un guion bajo a todo símbolo de C) */
 #ifdef __APPLE__
 #define XB_SYM "_"
@@ -60,15 +61,13 @@ static B3_INL void *xb_fn_this(uint32_t dir) { void *p = xb_adapt_this(dir); ret
  * 16 (como el and esp, −16 del original) y xb_local_fin(n) los devuelve, en orden de pila. En el
  * banco de pruebas vive en la zona de pila (0x00D00000–0x00E00000), cuyas escrituras no se comparan;
  * en el port, en un trozo del bloque de 64 MB (xespacio.c). */
-#if defined(XB_EN_VITA) && !defined(XB_PRUEBA)
-extern uint32_t xb_pila_sp;
-#else
-__attribute__((weak)) uint32_t xb_pila_sp = 0x00D80000u;   /* una sola para todas las unidades enlazadas */
+#if !(defined(XB_EN_VITA) && !defined(XB_PRUEBA))
+__attribute__((weak)) xb_ctx_t xb_ctx_principal = { .pila_sp = 0x00D80000u };   /* uno solo para todas las unidades enlazadas (banco de pruebas) */
 #endif
 #if defined(XB_EN_VITA) && !defined(XB_PRUEBA) && !defined(XB_HOST)
 /* En la Vita no hay instrumentación de funciones: los puntos de cesión (reloj/ISR de la GPU emulada y cambio de hilo) se cuentan aquí, en cada
  * función con locales (todas las elevadas), y se ejecutan cada 1024 entradas. */
-extern uint32_t xb_cnt; void xk_punto(void);
+ void xk_punto(void);
 /* (17-nov) cada cuántas entradas cede el hilo principal: máscara configurable con ux0:data/burnout3/cesion.txt (por defecto 128 y 32) */
 extern uint32_t xb_punto_m, xb_punto_mm;
 #define XB_PUNTO() do { if (__builtin_expect((++xb_cnt & xb_punto_m) == 0, 0)) xk_punto(); } while (0)
@@ -87,7 +86,10 @@ extern volatile int xb_trail_on; void xb_trail(uintptr_t a) __attribute__((noinl
 /* cobertura por escena (B3_COBERTURA): cada función marca en xb_cov[n] el bit de la escena en curso; tools/decomp/insertar_cobertura.py pone XB_COV(n) al principio de cada función */
 #if defined(B3_COBERTURA) && defined(XB_EN_VITA) && !defined(XB_HOST) && !defined(XB_PRUEBA)
 extern uint64_t xb_cov[]; extern volatile uint64_t xb_esc_bit;
-#define XB_COV(n) (xb_cov[n] |= xb_esc_bit)
+extern volatile uint32_t xb_fn_actual; extern volatile int xk_diagp;       /* (11-dic) los diagnósticos las usan también con la cobertura */
+static inline __attribute__((always_inline)) void xb_cov_rest(uint32_t *p) { xb_fn_actual = *p; }
+#define XB_COV(n) uint32_t xb_cov_prev_ __attribute__((cleanup(xb_cov_rest), unused)) = xb_fn_actual; xb_fn_actual = (uint32_t)(n); xb_cov[n] |= xb_esc_bit
+#define XB_SIN_ENT(nm) ((void)xb_cnt++)
 #elif defined(XB_EN_VITA) && !defined(XB_HOST) && !defined(XB_PRUEBA)
 /* (17-nov) diagnóstico: número de la última función (nativa o elevada) que entró; lo usan los avisos de acceso inválido y el perro guardián */
 extern volatile uint32_t xb_fn_actual;
@@ -95,7 +97,7 @@ extern volatile uint32_t xb_fn_actual;
 static inline __attribute__((always_inline)) void xb_cov_rest(uint32_t *p) { xb_fn_actual = *p; }
 /* (17-nov) entrada de función nativa al anillo de diagnóstico: solo con diag.on (antes era una llamada en cada entrada) */
 extern volatile int xk_diagp; void xb_sin_ent(const char *);
-extern uint32_t xb_cnt;      /* contador de los puntos de cesión (XB_PUNTO): las nativas también cuentan, como hacía xb_sin_ent */
+      /* contador de los puntos de cesión (XB_PUNTO): las nativas también cuentan, como hacía xb_sin_ent */
 #define XB_SIN_ENT(nm) do { if (__builtin_expect(xk_diagp, 0)) xb_sin_ent(nm); else xb_cnt++; } while (0)
 #define XB_COV(n) uint32_t xb_cov_prev_ __attribute__((cleanup(xb_cov_rest), unused)) = xb_fn_actual; xb_fn_actual = (uint32_t)(n)
 #else
@@ -104,7 +106,7 @@ extern volatile uint32_t xb_fn_actual; extern volatile int xk_diagp;      /* (19
 #define XB_SIN_ENT(nm) ((void)0)
 #endif
 #if defined(XB_EN_VITA) && !defined(XB_PRUEBA)
-extern uint32_t xb_pila_buena; uint32_t xb_pila_mala(uint32_t malo, void *llamador) __attribute__((noinline));
+ uint32_t xb_pila_mala(uint32_t malo, void *llamador) __attribute__((noinline));
 #endif
 #if defined(B3_PERFIL) && defined(XB_EN_VITA) && !defined(XB_PRUEBA) && !defined(XB_HOST)
 /* perfil exacto por funcion (cmake -DB3_PERFIL=ON + perfil.on): cada xb_local abre un tramo y xb_local_fin lo cierra; tiempo exclusivo e inclusivo, hilo principal */
@@ -154,6 +156,9 @@ static B3_INL_DE uintptr_t xb_ea(uintptr_t a)
     if (__builtin_expect(xb_rd_hi != 0, 0) && (a & 0x7FFFFFFFu) >= xb_rd_lo && (a & 0x7FFFFFFFu) < xb_rd_hi) xb_rd_hit(a);
 #endif
     {   uintptr_t r = a & 0x7FFFFFFFu;                              /* camino rápido: RAM normal (y su espejo 0x80000000) */
+#ifdef B3_PAGINAS      /* (12-dic) DIAG multinúcleo: páginas de 4 KB que toca cada fase (xkernel.c pag_*) */
+        { extern volatile uint32_t xb_pag_fase; extern void xb_pag_marca(uint32_t); if (__builtin_expect(xb_pag_fase != 0, 0)) xb_pag_marca(r); }
+#endif
         if (__builtin_expect(r < 0x04000000u, 1)) return XB + r;
     }
     return xb_ea_lento(a);      /* resto de casos (alias, registros de dispositivo, direcciones malas): función aparte, no en línea en cada acceso */
@@ -205,6 +210,9 @@ static B3_INL int32_t x86_cvtt(float x)
 /* cvtss2si de x86 con el MXCSR por defecto: redondeo al más cercano (par); NaN o fuera de rango: 0x80000000 (21-nov) */
 static B3_INL int32_t x86_cvtr(float x)
 {
+#ifdef B3_CVT_FAST
+    if (__builtin_expect(__builtin_fabsf(x) < 0x1p30f, 1)) return b3_vcvtr_f(x);      /* (7-dic) vcvtr en vez de lrintf */
+#endif
     if (!(x >= -2147483648.0f && x < 2147483648.0f)) return (int32_t)0x80000000u;
     return (int32_t)__builtin_lrintf(x);
 }

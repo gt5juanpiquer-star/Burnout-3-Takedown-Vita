@@ -157,9 +157,9 @@ L_16A4B0: ;
     /* 16A4BB: lea eax, [esp + 0x10] */
     eax = (esp + 0x10u);
     /* 16A4BF: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* 16A4C4: movaps xmmword ptr [esp + 0x10], xmm1 */
-    lf_store_ps((esp + 0x10u), &xm1);
+    lf_store_ps_p((esp + 0x10u), &xm1);
     /* 16A4C9: call 0x2c1d0 */
     xb_pila_sp = esp - 16;
     xm0.f[0] = ((lfs_float_u)fn_0002C1D0)(eax);
@@ -285,7 +285,7 @@ L_16A53D: ;
     xm2.f[2] = xm2.f[2] * xm1.f[2];
     xm2.f[3] = xm2.f[3] * xm1.f[3];
     /* 16A5C0: movaps xmm1, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm1, (esp + 0x20u));
+    lf_load_ps_p(&xm1, (esp + 0x20u));
     /* 16A5C5: addps xmm1, xmm2 */
     xm1.f[0] = xm1.f[0] + xm2.f[0];
     xm1.f[1] = xm1.f[1] + xm2.f[1];
@@ -325,7 +325,7 @@ L_16A53D: ;
     /* 16A5FB: mov ecx, dword ptr [esi + 0x44] */
     ecx = U32((esi + 0x44u), 0);
     /* 16A5FE: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* 16A603: mov byte ptr [esi + 0x20], al */
     U8((esi + 0x20u), 0) = (uint8_t)(LO8(eax));
     /* 16A606: mov byte ptr [ecx + 0x1bf1], al */

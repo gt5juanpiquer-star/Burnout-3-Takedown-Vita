@@ -46,7 +46,7 @@ L_1B0BC0: ;
     /* 1B0BD4: push edi */
     { uint32_t lf_v = edi; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 1B0BD5: movaps xmmword ptr [esp + 0x20], xmm3 */
-    lf_store_ps((esp + 0x20u), &xm3);
+    lf_store_ps_p((esp + 0x20u), &xm3);
     /* 1B0BDA: subss xmm5, xmm2 */
     xm5.f[0] = xm5.f[0] - xm2.f[0];
     /* 1B0BDE: mov eax, 2 */
@@ -175,7 +175,7 @@ L_1B0C2C: ;
     xm0.f[2] = xm0.f[2] - xm1.f[2];
     xm0.f[3] = xm0.f[3] - xm1.f[3];
     /* 1B0C9F: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* 1B0CA4: movss xmm1, dword ptr [esp + 0x20] */
     xm1.u[0] = P_U32((esp + 0x20u), 0); xm1.u[1] = xm1.u[2] = xm1.u[3] = 0;
     /* 1B0CAA: comiss xmm1, xmm2 */

@@ -220,9 +220,9 @@ L_21BCA3: ;
     P_U32((esp + 0x40u), 0) = (uint32_t)(eax);
     /* 21BCF3: call 0x213860 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ecx; xb_ho_ecx = ecx; }
+    {  xb_ho_ecx = ecx; }
     eax = ((lfs_uint32_t_u_u)fn_00213860)(P_U32(esp, 0), P_U32(esp, 4));
-    { extern uint32_t xb_ho_ecx; ecx = xb_ho_ecx; } /*HIDOUT*/
+    {  ecx = xb_ho_ecx; } /*HIDOUT*/
     /* 21BCF8: add esp, 0x28 */
     esp = lf_add(&fl, esp, 0x28u, 0xFFFFFFFFu, 0x80000000u);
     /* 21BCFB: xor edi, edi */

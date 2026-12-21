@@ -270,13 +270,13 @@ L_81DB9: ;
     /* 81E06: mov eax, dword ptr [0x554cf4] */
     eax = U32(0x00554CF4u, 0);
     /* 81E0B: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* 81E10: movaps xmmword ptr [eax + 0x10], xmm0 */
     lf_store_ps((eax + 0x10u), &xm0);
     /* 81E14: mov ecx, dword ptr [0x554cf8] */
     ecx = U32(0x00554CF8u, 0);
     /* 81E1A: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* 81E1F: movaps xmmword ptr [ecx + 0x10], xmm0 */
     lf_store_ps((ecx + 0x10u), &xm0);
     /* 81E23: pop esi */
@@ -321,13 +321,13 @@ L_81E28: ;
     /* 81E76: mov edx, dword ptr [0x554cf4] */
     edx = U32(0x00554CF4u, 0);
     /* 81E7C: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* 81E81: movaps xmmword ptr [edx + 0x10], xmm0 */
     lf_store_ps((edx + 0x10u), &xm0);
     /* 81E85: mov eax, dword ptr [0x554cf8] */
     eax = U32(0x00554CF8u, 0);
     /* 81E8A: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* 81E8F: movaps xmmword ptr [eax + 0x10], xmm0 */
     lf_store_ps((eax + 0x10u), &xm0);
 L_81E93: ;

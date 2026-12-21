@@ -232,7 +232,7 @@ L_E40C8: ;
     /* E4118: movaps xmm0, xmmword ptr [ebx + 0x10] */
     lf_load_ps(&xm0, (ebx + 0x10u));
     /* E411C: movaps xmmword ptr [esp + 0x40], xmm0 */
-    lf_store_ps((esp + 0x40u), &xm0);
+    lf_store_ps_p((esp + 0x40u), &xm0);
     /* E4121: movss xmm0, dword ptr [eax] */
     xm0.u[0] = U32((eax), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* E4125: movaps xmm2, xmm0 */

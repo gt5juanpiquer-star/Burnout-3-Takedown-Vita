@@ -1,7 +1,7 @@
 /* 0x00074E60 — elevado automáticamente de 2364 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_000153A0(void);
 extern void fn_00015560(void);
 extern void fn_000178A0(void);
@@ -455,9 +455,9 @@ L_7504C: ;
     edx = 0x4AE5CCu;
     /* 7507D: call 0x179a0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ecx; xb_ho_ecx = ecx; }
+    {  xb_ho_ecx = ecx; }
     eax = ((lfs_uint32_t_u_u)fn_000179A0)(LO8(eax), edx);
-    { extern uint32_t xb_ho_ecx; ecx = xb_ho_ecx; } /*HIDOUT*/
+    {  ecx = xb_ho_ecx; } /*HIDOUT*/
     /* 75082: test al, al */
     (void)lf_logic(&fl, LO8(eax) & LO8(eax), 0xFFu, 0x80u);
     /* 75084: je 0x75795 */

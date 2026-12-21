@@ -5,10 +5,12 @@
  * 16 bytes. Actualiza D_00360144 con a0. Si el búfer no tiene espacio, solicita más
  * llamando a fn_00351C80. Convención: argumento en la pila (ret 4). */
 #include "decomp/decomp.h"
+void d3d_rec_cara(uint32_t v);
 #include "decomp/protos.h"
 
 void fn_00354E00(uint32_t a0)
 {
+    d3d_rec_cara(a0);      /* estado propio (d3d_propio.c) */
     uint32_t esi = U32(0x0035FEE8, 0);
     uint32_t eax = U32(esi, 0);
 

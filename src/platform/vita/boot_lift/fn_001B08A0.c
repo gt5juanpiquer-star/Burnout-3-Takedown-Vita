@@ -220,7 +220,7 @@ L_1B092E: ;
     /* 1B09C5: mov ecx, eax */
     ecx = eax;
     /* 1B09C7: movaps xmmword ptr [esp + 0x10], xmm4 */
-    lf_store_ps((esp + 0x10u), &xm4);
+    lf_store_ps_p((esp + 0x10u), &xm4);
     /* 1B09CC: call 0x13d20 */
     xb_pila_sp = esp - 16;
     xm0.f[0] = ((lfs_float_u_u)fn_00013D20)(eax, ecx);

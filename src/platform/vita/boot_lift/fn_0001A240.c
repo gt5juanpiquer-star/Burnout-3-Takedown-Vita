@@ -38,7 +38,7 @@ uint32_t fn_0001A240(uint32_t ecx, uint32_t a_s0, uint32_t a_s1, uint32_t a_s2, 
     P_U32(esp, 20) = a_s4;
     P_U32(esp, 24) = a_s5;
 L_1A240: ;
-    {   /*DIAG*/ extern void boot_log(const char *, ...); extern uint32_t xb_cnt; static unsigned dn; if (++dn < 4 || (dn & 0x3Fu) == 0) boot_log("DIAGMODO fn_0001A240 llamada#%u xb_cnt=%u", dn, xb_cnt); }
+    {   /*DIAG*/ extern void boot_log(const char *, ...);  static unsigned dn; if (++dn < 4 || (dn & 0x3Fu) == 0) boot_log("DIAGMODO fn_0001A240 llamada#%u xb_cnt=%u", dn, xb_cnt); }
     /* 1A240: mov al, byte ptr [0x4a4f50] */
     SET_LO8(eax, U8(0x004A4F50u, 0));
     /* 1A245: push ebx */

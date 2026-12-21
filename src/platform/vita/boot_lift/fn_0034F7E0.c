@@ -2,7 +2,7 @@
 #include <string.h>
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_001D2C39(void);
 extern void fn_0034F290(void);
 extern void fn_0034F540(void);

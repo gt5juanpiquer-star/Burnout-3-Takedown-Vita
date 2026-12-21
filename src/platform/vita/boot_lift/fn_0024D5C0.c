@@ -62,7 +62,7 @@ L_24D5C0: ;
     ebp = U32((ebp + 0xFFFFFFFCu), 0);
     /* 24D5DE: call 0x244d45 */
     xb_pila_sp = esp - 16;
-    eax = ((lfs_uint32_t_v)fn_00244D45)();
+    ((void (*)(void))fn_00244D45)();      /* (21-dic) __NLG_Notify (244D45) conserva EAX: es la dirección a la que se llama después / el retorno */
     esp += 4;   /* ret 4 del llamado: stdcall limpia sus argumentos */
     /* 24D5E3: push esi */
     { uint32_t lf_v = esi; esp -= 4; P_U32(esp, 0) = lf_v; }
@@ -97,7 +97,7 @@ L_24D5FF: ;
     { uint32_t lf_v = ecx; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 24D600: call 0x244d45 */
     xb_pila_sp = esp - 16;
-    eax = ((lfs_uint32_t_v)fn_00244D45)();
+    ((void (*)(void))fn_00244D45)();      /* (21-dic) __NLG_Notify (244D45) conserva EAX: es la dirección a la que se llama después / el retorno */
     esp += 4;   /* ret 4 del llamado: stdcall limpia sus argumentos */
     /* 24D605: pop ebp */
     { uint32_t lf_v = P_U32(esp, 0); esp += 4; ebp = lf_v; }

@@ -83,7 +83,7 @@ L_1033D0: ;
     /* 103437: add esp, 8 */
     esp = lf_add(&fl, esp, 0x8u, 0xFFFFFFFFu, 0x80000000u);
     /* 10343A: movaps xmmword ptr [esp + 0x30], xmm0 */
-    lf_store_ps((esp + 0x30u), &xm0);
+    lf_store_ps_p((esp + 0x30u), &xm0);
     /* 10343F: fld dword ptr [esp + 8] */
     fp[0] = x87_ld(xb_u2f(P_U32((esp + 0x8u), 0)));
     /* 103443: fsin  */

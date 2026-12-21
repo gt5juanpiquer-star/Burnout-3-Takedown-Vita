@@ -104,7 +104,7 @@ L_103D50: ;
     /* 103DA3: add esp, 0xc */
     esp = lf_add(&fl, esp, 0xCu, 0xFFFFFFFFu, 0x80000000u);
     /* 103DA6: movaps xmmword ptr [esp + 0x60], xmm3 */
-    lf_store_ps((esp + 0x60u), &xm3);
+    lf_store_ps_p((esp + 0x60u), &xm3);
     /* 103DAB: mov dword ptr [esp + 0x18], esi */
     P_U32((esp + 0x18u), 0) = (uint32_t)(esi);
     /* 103DAF: mov dword ptr [esp + 0x1c], eax */
@@ -123,7 +123,7 @@ L_103D50: ;
     xm0.f[3] = lf_maxss(xm0.f[3], lf_s.f[3]);
     }
     /* 103DC1: movaps xmmword ptr [esp + 0x50], xmm0 */
-    lf_store_ps((esp + 0x50u), &xm0);
+    lf_store_ps_p((esp + 0x50u), &xm0);
     /* 103DC6: mov ecx, dword ptr [esp + 0x50] */
     ecx = P_U32((esp + 0x50u), 0);
     /* 103DCA: mov edx, dword ptr [esp + 0x54] */
@@ -154,7 +154,7 @@ L_103D50: ;
     /* 103DF7: mov dword ptr [esp + 0x4c], ecx */
     P_U32((esp + 0x4Cu), 0) = (uint32_t)(ecx);
     /* 103DFB: movaps xmmword ptr [esp + 0x60], xmm3 */
-    lf_store_ps((esp + 0x60u), &xm3);
+    lf_store_ps_p((esp + 0x60u), &xm3);
     /* 103E00: mov dword ptr [esp + 0x1c], edx */
     P_U32((esp + 0x1Cu), 0) = (uint32_t)(edx);
     /* 103E04: mov dword ptr [esp + 0x18], eax */
@@ -173,9 +173,9 @@ L_103D50: ;
     xm0.f[3] = lf_minss(xm0.f[3], lf_s.f[3]);
     }
     /* 103E16: movaps xmmword ptr [esp + 0x50], xmm0 */
-    lf_store_ps((esp + 0x50u), &xm0);
+    lf_store_ps_p((esp + 0x50u), &xm0);
     /* 103E1B: movaps xmm0, xmmword ptr [esp + 0x50] */
-    lf_load_ps(&xm0, (esp + 0x50u));
+    lf_load_ps_p(&xm0, (esp + 0x50u));
     /* 103E20: subps xmm1, xmm2 */
     xm1.f[0] = xm1.f[0] - xm2.f[0];
     xm1.f[1] = xm1.f[1] - xm2.f[1];
@@ -197,7 +197,7 @@ L_103D50: ;
     xm1.u[2] = xm1.u[2] ^ xm1.u[2];
     xm1.u[3] = xm1.u[3] ^ xm1.u[3];
     /* 103E2C: movaps xmmword ptr [esp + 0x40], xmm0 */
-    lf_store_ps((esp + 0x40u), &xm0);
+    lf_store_ps_p((esp + 0x40u), &xm0);
     /* 103E31: movss xmm0, dword ptr [esp + 0x40] */
     xm0.u[0] = P_U32((esp + 0x40u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 103E37: comiss xmm1, xmm0 */
@@ -330,7 +330,7 @@ L_103EF6: ;
     xm0.f[3] = lf_maxss(xm0.f[3], lf_s.f[3]);
     }
     /* 103F17: movaps xmmword ptr [esp + 0x50], xmm0 */
-    lf_store_ps((esp + 0x50u), &xm0);
+    lf_store_ps_p((esp + 0x50u), &xm0);
     /* 103F1C: mov ecx, dword ptr [esp + 0x50] */
     ecx = P_U32((esp + 0x50u), 0);
     /* 103F20: mov edx, dword ptr [esp + 0x54] */
@@ -365,7 +365,7 @@ L_103EF6: ;
     xm0.f[3] = lf_minss(xm0.f[3], lf_s.f[3]);
     }
     /* 103F53: movaps xmmword ptr [esp + 0x50], xmm0 */
-    lf_store_ps((esp + 0x50u), &xm0);
+    lf_store_ps_p((esp + 0x50u), &xm0);
     /* 103F58: mov eax, dword ptr [esp + 0x50] */
     eax = P_U32((esp + 0x50u), 0);
     /* 103F5C: mov ecx, dword ptr [esp + 0x54] */
@@ -396,7 +396,7 @@ L_103EF6: ;
     xm0.f[3] = lf_maxss(xm0.f[3], lf_s.f[3]);
     }
     /* 103F86: movaps xmmword ptr [esp + 0x50], xmm0 */
-    lf_store_ps((esp + 0x50u), &xm0);
+    lf_store_ps_p((esp + 0x50u), &xm0);
     /* 103F8B: mov ecx, dword ptr [esp + 0x50] */
     ecx = P_U32((esp + 0x50u), 0);
     /* 103F8F: mov edx, dword ptr [esp + 0x54] */
@@ -431,7 +431,7 @@ L_103EF6: ;
     xm0.f[3] = lf_minss(xm0.f[3], lf_s.f[3]);
     }
     /* 103FC2: movaps xmmword ptr [esp + 0x50], xmm0 */
-    lf_store_ps((esp + 0x50u), &xm0);
+    lf_store_ps_p((esp + 0x50u), &xm0);
     /* 103FC7: mov eax, dword ptr [esp + 0x50] */
     eax = P_U32((esp + 0x50u), 0);
     /* 103FCB: movss xmm0, dword ptr [esp + 0x20] */

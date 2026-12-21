@@ -33,7 +33,7 @@ float fn_00106AF0(uint32_t o, uint32_t n, uint32_t p, uint32_t v, float e, uint3
     F32(out, 8) = n2 * j;
     F32(out, 0xC) = n3 * j;
 #ifndef XB_PRUEBA
-    { extern float xb_xm0_ret; xb_xm0_ret = js; }
+    {  xb_xm0_ret = js; }
 #endif
     return js;
 }

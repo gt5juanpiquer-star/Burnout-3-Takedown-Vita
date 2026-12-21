@@ -91,9 +91,9 @@ L_25F57: ;
     ecx = edi;
     /* 25F6E: call 0x261b0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ebx; xb_ho_ebx = ebx; }
+    {  xb_ho_ebx = ebx; }
     eax = ((lfs_uint32_t_u_u_u)fn_000261B0)(eax, ecx, P_U32(esp, 0));
-    { extern uint32_t xb_ho_ebx; ebx = xb_ho_ebx; } /*HIDOUT*/
+    {  ebx = xb_ho_ebx; } /*HIDOUT*/
     esp += 4;
 L_25F73: ;
     /* 25F73: mov eax, dword ptr [ebx + 0x1920] */

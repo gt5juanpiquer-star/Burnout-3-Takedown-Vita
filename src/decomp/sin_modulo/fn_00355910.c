@@ -5,10 +5,12 @@
  * puntero en 8 bytes y anota a1 en la tabla D_0035D8AC indexada por a0 << 7.
  * Convención: stdcall, argumentos en pila s0 (a0) y s1 (a1), ret 8. */
 #include "decomp/decomp.h"
+void d3d_rec_borde(uint32_t s, uint32_t v);
 #include "decomp/protos.h"
 
 void fn_00355910(uint32_t a0, uint32_t a1)
 {
+    d3d_rec_borde(a0, a1);      /* estado propio (d3d_propio.c) */
     uint32_t esi = U32(0x0035FEE8, 0);
     uint32_t eax = U32(esi, 0);
 

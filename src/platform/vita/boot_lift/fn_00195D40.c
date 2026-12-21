@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — escape), FUN_001959A0 (tailgating), FUN_00195CE0 (denied), FUN_00197260 || * **Tailgating** (FUN_001959A0) [S logic, C params]: behind a car within 18 m */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 typedef uint32_t (*lfs_uint32_t_u_u)(uint32_t, uint32_t);
 extern void fn_0002C1D0(void);
 extern void fn_00048970(void);
@@ -110,7 +110,7 @@ L_195D80: ;
     /* 195DC3: lea eax, [esp + 0x20] */
     eax = (esp + 0x20u);
     /* 195DC7: movaps xmmword ptr [esp + 0x20], xmm1 */
-    lf_store_ps((esp + 0x20u), &xm1);
+    lf_store_ps_p((esp + 0x20u), &xm1);
     /* 195DCC: call 0x2c1d0 */
     xb_pila_sp = esp - 16;
     xm0.f[0] = ((lfs_float_u)fn_0002C1D0)(eax);
@@ -252,9 +252,9 @@ L_195EE7: ;
     eax = (edi + 0x598u);
     /* 195F06: call 0x1930c0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ecx; xb_ho_ecx = ecx; }
+    {  xb_ho_ecx = ecx; }
     (void)((lfs_uint32_t_u_f)fn_001930C0)(eax, xm0.f[0]);      /* EAXT: fn_001930C0 no escribe EAX en x86 (17-nov) */
-    { extern uint32_t xb_ho_ecx; ecx = xb_ho_ecx; } /*HIDOUT*/
+    {  ecx = xb_ho_ecx; } /*HIDOUT*/
     /* 195F0B: movss xmm0, dword ptr [eax] */
     xm0.u[0] = U32((eax), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 195F0F: comiss xmm0, dword ptr [0x3f7994] */

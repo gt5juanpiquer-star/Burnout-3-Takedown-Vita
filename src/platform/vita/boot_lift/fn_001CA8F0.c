@@ -1,3 +1,4 @@
+#include "platform/vita/efectos_carrera.h"
 /* 0x001CA8F0 — elevado automáticamente de 109 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
@@ -62,7 +63,7 @@ L_1CA901: ;
     eax = U32((ecx), 0);
     /* 1CA90A: call dword ptr [eax] */
     xb_pila_sp = esp - 16;
-    eax = XFNV(lfn1, U32((eax), 0))(ecx);
+    if (xb_sub(INT_SONIDO, 2)) eax = XFNV(lfn1, U32((eax), 0))(ecx);      /* (17-dic) subpaso sonido:2 = emisores (vtable) */
     /* 1CA90C: mov eax, dword ptr [edi + 0x528] */
     eax = U32((edi + 0x528u), 0);
     /* 1CA912: inc esi */
@@ -85,7 +86,7 @@ L_1CA921: ;
     eax = (esi + 0x8u);
     /* 1CA924: call 0x1cbba0 */
     xb_pila_sp = esp - 16;
-    ((lfs_void_u_u_u_u_u_u_u_u_u_f_u_u)fn_001CBBA0)(P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8), P_U32(esp, 12), P_U32(esp, 16), P_U32(esp, 20), P_U32(esp, 24), P_U32(esp, 28), P_U32(esp, 32), P_F32(esp, 36), P_U32(esp, 40), eax);
+    if (xb_sub(INT_SONIDO, 3)) ((lfs_void_u_u_u_u_u_u_u_u_u_f_u_u)fn_001CBBA0)(P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8), P_U32(esp, 12), P_U32(esp, 16), P_U32(esp, 20), P_U32(esp, 24), P_U32(esp, 28), P_U32(esp, 32), P_F32(esp, 36), P_U32(esp, 40), eax);
     /* 1CA929: mov esi, dword ptr [esi] */
     esi = U32((esi), 0);
     /* 1CA92B: test esi, esi */
@@ -97,7 +98,7 @@ L_1CA92F: ;
     ebx = (edi + 0x8u);
     /* 1CA932: call 0x1ce470 */
     xb_pila_sp = esp - 16;
-    eax = ((lfs_uint32_t_u)fn_001CE470)(ebx);
+    eax = xb_sub(INT_SONIDO, 4) ? ((lfs_uint32_t_u)fn_001CE470)(ebx) : 0u;
     /* 1CA937: mov ecx, dword ptr [esp + 0x1c] */
     ecx = P_U32((esp + 0x1Cu), 0);
     /* 1CA93B: mov edx, dword ptr [esp + 0x18] */
@@ -116,7 +117,7 @@ L_1CA92F: ;
     edi = lf_add(&fl, edi, 0x534u, 0xFFFFFFFFu, 0x80000000u);
     /* 1CA952: call 0x1cd9e0 */
     xb_pila_sp = esp - 16;
-    eax = ((lfs_uint32_t_u_f_u_u_u)fn_001CD9E0)(edi, xm0.f[0], P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8));
+    eax = xb_sub(INT_SONIDO, 5) ? ((lfs_uint32_t_u_f_u_u_u)fn_001CD9E0)(edi, xm0.f[0], P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8)) : 0u;
     esp += 12;
     /* 1CA957: pop edi */
     { uint32_t lf_v = P_U32(esp, 0); esp += 4; edi = lf_v; }

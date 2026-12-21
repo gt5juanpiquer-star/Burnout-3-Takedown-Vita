@@ -53,11 +53,11 @@ L_163410: ;
     /* 163433: push esi */
     { uint32_t lf_v = esi; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 163434: movaps xmmword ptr [esp + 0x2c], xmm0 */
-    lf_store_ps((esp + 0x2Cu), &xm0);
+    lf_store_ps_p((esp + 0x2Cu), &xm0);
     /* 163439: movaps xmmword ptr [esp + 0x3c], xmm0 */
-    lf_store_ps((esp + 0x3Cu), &xm0);
+    lf_store_ps_p((esp + 0x3Cu), &xm0);
     /* 16343E: movaps xmmword ptr [esp + 0x1c], xmm0 */
-    lf_store_ps((esp + 0x1Cu), &xm0);
+    lf_store_ps_p((esp + 0x1Cu), &xm0);
     /* 163443: movss xmm0, dword ptr [0x3a7d24] */
     xm0.u[0] = U32(0x003A7D24u, 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 16344B: addss xmm1, xmm0 */

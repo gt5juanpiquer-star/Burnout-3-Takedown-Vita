@@ -1,7 +1,7 @@
 /* 0x000153A0 — elevado automáticamente de 417 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_00153570(void);
 extern void fn_00153D60(void);
 extern void fn_00153D80(void);

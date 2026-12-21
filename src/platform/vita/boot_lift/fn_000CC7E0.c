@@ -1,7 +1,7 @@
 /* 0x000CC7E0 — elevado automáticamente de 2108 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_000CD2F0(void);
 extern void fn_000CD3E0(void);
 extern void fn_000CD490(void);
@@ -839,7 +839,7 @@ L_CCCE5: ;
     /* CCD0D: movss dword ptr [esp + 0x3c], xmm1 */
     P_U32((esp + 0x3Cu), 0) = xm1.u[0];
     /* CCD13: movaps xmm5, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm5, (esp + 0x30u));
+    lf_load_ps_p(&xm5, (esp + 0x30u));
     /* CCD18: jmp 0xccd48 */
     goto L_CCD48;
 L_CCD1A: ;
@@ -868,7 +868,7 @@ L_CCD1A: ;
     /* CCD3D: movss dword ptr [esp + 0x4c], xmm1 */
     P_U32((esp + 0x4Cu), 0) = xm1.u[0];
     /* CCD43: movaps xmm5, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm5, (esp + 0x40u));
+    lf_load_ps_p(&xm5, (esp + 0x40u));
 L_CCD48: ;
     /* CCD48: movaps xmmword ptr [ecx], xmm5 */
     lf_store_ps((ecx), &xm5);
@@ -942,7 +942,7 @@ L_CCD86: ;
     /* CCDAE: movss dword ptr [esp + 0x3c], xmm1 */
     P_U32((esp + 0x3Cu), 0) = xm1.u[0];
     /* CCDB4: movaps xmm5, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm5, (esp + 0x30u));
+    lf_load_ps_p(&xm5, (esp + 0x30u));
     /* CCDB9: jmp 0xccde8 */
     goto L_CCDE8;
 L_CCDBB: ;
@@ -971,7 +971,7 @@ L_CCDBB: ;
     /* CCDDD: movss dword ptr [esp + 0x4c], xmm1 */
     P_U32((esp + 0x4Cu), 0) = xm1.u[0];
     /* CCDE3: movaps xmm5, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm5, (esp + 0x40u));
+    lf_load_ps_p(&xm5, (esp + 0x40u));
 L_CCDE8: ;
     /* CCDE8: movaps xmmword ptr [ecx], xmm5 */
     lf_store_ps((ecx), &xm5);
@@ -1039,7 +1039,7 @@ L_CCE24: ;
     /* CCE4C: movss dword ptr [esp + 0x3c], xmm1 */
     P_U32((esp + 0x3Cu), 0) = xm1.u[0];
     /* CCE52: movaps xmm5, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm5, (esp + 0x30u));
+    lf_load_ps_p(&xm5, (esp + 0x30u));
     /* CCE57: jmp 0xcce87 */
     goto L_CCE87;
 L_CCE59: ;
@@ -1068,7 +1068,7 @@ L_CCE59: ;
     /* CCE7C: movss dword ptr [esp + 0x4c], xmm1 */
     P_U32((esp + 0x4Cu), 0) = xm1.u[0];
     /* CCE82: movaps xmm5, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm5, (esp + 0x40u));
+    lf_load_ps_p(&xm5, (esp + 0x40u));
 L_CCE87: ;
     /* CCE87: movaps xmmword ptr [ecx], xmm5 */
     lf_store_ps((ecx), &xm5);
@@ -1142,7 +1142,7 @@ L_CCEC6: ;
     /* CCEEE: movss dword ptr [esp + 0x3c], xmm1 */
     P_U32((esp + 0x3Cu), 0) = xm1.u[0];
     /* CCEF4: movaps xmm5, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm5, (esp + 0x30u));
+    lf_load_ps_p(&xm5, (esp + 0x30u));
     /* CCEF9: jmp 0xccf29 */
     goto L_CCF29;
 L_CCEFB: ;
@@ -1171,7 +1171,7 @@ L_CCEFB: ;
     /* CCF1E: movss dword ptr [esp + 0x4c], xmm1 */
     P_U32((esp + 0x4Cu), 0) = xm1.u[0];
     /* CCF24: movaps xmm5, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm5, (esp + 0x40u));
+    lf_load_ps_p(&xm5, (esp + 0x40u));
 L_CCF29: ;
     /* CCF29: movaps xmmword ptr [ecx], xmm5 */
     lf_store_ps((ecx), &xm5);
@@ -1265,7 +1265,7 @@ L_CCF93: ;
     /* CCFBA: movss dword ptr [esp + 0x3c], xmm1 */
     P_U32((esp + 0x3Cu), 0) = xm1.u[0];
     /* CCFC0: movaps xmm5, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm5, (esp + 0x30u));
+    lf_load_ps_p(&xm5, (esp + 0x30u));
     /* CCFC5: jmp 0xccff4 */
     goto L_CCFF4;
 L_CCFC7: ;
@@ -1294,7 +1294,7 @@ L_CCFC7: ;
     /* CCFE9: movss dword ptr [esp + 0x4c], xmm1 */
     P_U32((esp + 0x4Cu), 0) = xm1.u[0];
     /* CCFEF: movaps xmm5, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm5, (esp + 0x40u));
+    lf_load_ps_p(&xm5, (esp + 0x40u));
 L_CCFF4: ;
     /* CCFF4: movaps xmmword ptr [eax], xmm5 */
     lf_store_ps((eax), &xm5);

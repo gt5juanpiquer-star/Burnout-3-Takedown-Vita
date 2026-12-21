@@ -84,7 +84,7 @@ L_120AD0: ;
     /* 120B27: mov dword ptr [esp + 0x18], edi */
     P_U32((esp + 0x18u), 0) = (uint32_t)(edi);
     /* 120B2B: movaps xmm1, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm1, (esp + 0x10u));
+    lf_load_ps_p(&xm1, (esp + 0x10u));
     /* 120B30: subps xmm0, xmm1 */
     xm0.f[0] = xm0.f[0] - xm1.f[0];
     xm0.f[1] = xm0.f[1] - xm1.f[1];
@@ -120,7 +120,7 @@ L_120AD0: ;
     xm0.f[2] = xm0.f[2] - xm3.f[2];
     xm0.f[3] = xm0.f[3] - xm3.f[3];
     /* 120B55: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* 120B5A: je 0x120bd1 */
     if (CC_E(fl)) goto L_120BD1;
     /* 120B5C: cmp eax, 1 */

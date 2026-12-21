@@ -2,6 +2,7 @@
 /* 0x0035B8D0 — elevado automáticamente de 1376 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include <string.h>
 #include "decomp/decomp.h"
+void d3d_rec_comb(void);
 #include "decomp/lift.h"
 extern void fn_00351C80(void);
 extern void fn_0035B830(void);
@@ -11,6 +12,7 @@ typedef uint32_t (*lfs_uint32_t_u_u_u)(uint32_t, uint32_t, uint32_t);
 
 uint32_t fn_0035B8D0(uint32_t a_s0, uint32_t a_s1, uint32_t a_s2, uint32_t a_s3, uint32_t a_s4, uint32_t a_s5)
 {
+    d3d_rec_comb();      /* estado propio (d3d_propio.c) */
     XB_COV(8652);
     uint32_t sp0 = xb_pila_sp;
     uint32_t lf_base = xb_local(304), esp;

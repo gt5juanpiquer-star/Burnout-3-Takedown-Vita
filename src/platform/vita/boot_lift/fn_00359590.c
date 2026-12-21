@@ -1,6 +1,14 @@
 #pragma GCC optimize ("O3")   /* caliente (docs/decomp/calientes.txt) */
 /* 0x00359590 — elevado automáticamente de 332 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
+extern uint32_t d3d_r[0x800];
+#ifndef D3R_SUCIO
+extern uint8_t d3d_r_sucio[256]; extern uint32_t d3d_r_algo;
+extern uint8_t d3d_r_lista[256]; extern uint32_t d3d_r_nl;
+static inline void d3r_sucio_(uint32_t b) { b &= 255u; if (!d3d_r_sucio[b]) { d3d_r_sucio[b] = 1u; d3d_r_lista[d3d_r_nl++ & 255u] = (uint8_t)b; } d3d_r_algo++; }
+#define D3R_SUCIO(i) d3r_sucio_((uint32_t)(i) >> 3)      /* (14-dic) bloque de 8 registros escrito (nativo.c nat_pr_tomar) */
+#endif
+
 #include "decomp/lift.h"
 extern void fn_00351C80(void);
 extern void fn_00359350(void);
@@ -121,6 +129,7 @@ L_359610: ;
     ecx = U32((edx + 0x1Cu), 0);
     /* 359625: mov dword ptr [ebp], ecx */
     U32((ebp), 0) = (uint32_t)(ecx);
+    d3d_r[(0x1760u >> 2) + (P_U32((esp + 0xCu), 0) & 15u)] = ecx; D3R_SUCIO((0x1760u >> 2) + (P_U32((esp + 0xCu), 0) & 15u)); /* d3d_r: estado propio */
     /* 359628: add ebp, 4 */
     ebp = lf_add(&fl, ebp, 0x4u, 0xFFFFFFFFu, 0x80000000u);
     /* 35962B: cmp ecx, 2 */

@@ -2,7 +2,7 @@
 /* NOMBRE: WorldMgr_SetMode [shipa-2:community] */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_0002DEF0(void);
 extern void fn_000BCF40(void);
 extern void fn_000BD2F0(void);

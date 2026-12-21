@@ -351,7 +351,7 @@ L_D6C0B: ;
     /* D6D2A: movss dword ptr [esp + 0x2c], xmm5 */
     P_U32((esp + 0x2Cu), 0) = xm5.u[0];
     /* D6D30: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* D6D35: movaps xmmword ptr [edx + 0x10], xmm0 */
     lf_store_ps((edx + 0x10u), &xm0);
     /* D6D39: mov eax, dword ptr [edi + 8] */

@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — records, in this order, each through `FUN_0004D130(EAX=row, EDX=&rec, || in the shipped build. (Negative result, but a firm one: FUN_0004D130 has */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_0004B3D0(void);
 extern void fn_001C6C10(void);
 typedef uint32_t (*lfs_uint32_t_u_u_u)(uint32_t, uint32_t, uint32_t);

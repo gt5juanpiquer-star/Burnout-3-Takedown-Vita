@@ -98,7 +98,7 @@ L_1A4880: ;
     xm5.f[2] = xm5.f[2] - xm3.f[2];
     xm5.f[3] = xm5.f[3] - xm3.f[3];
     /* 1A4897: movaps xmmword ptr [esp + 0x10], xmm5 */
-    lf_store_ps((esp + 0x10u), &xm5);
+    lf_store_ps_p((esp + 0x10u), &xm5);
     /* 1A489C: comiss xmm0, dword ptr [esp + 0x10] */
     lf_comiss(&fl, xm0.f[0], P_F32((esp + 0x10u), 0));
     /* 1A48A1: ja 0x1a48b8 */

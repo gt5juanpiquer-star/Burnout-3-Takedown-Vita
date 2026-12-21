@@ -1,7 +1,7 @@
 /* 0x00055600 — elevado automáticamente de 2177 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_001C5360(void);
 extern void fn_001C6D80(void);
 extern void fn_001C77F0(void);
@@ -86,7 +86,7 @@ L_55600: ;
     xm0.u[2] = xm0.u[2] ^ xm0.u[2];
     xm0.u[3] = xm0.u[3] ^ xm0.u[3];
     /* 55634: movaps xmmword ptr [esp + 0x70], xmm0 */
-    lf_store_ps((esp + 0x70u), &xm0);
+    lf_store_ps_p((esp + 0x70u), &xm0);
     /* 55639: movss xmm0, dword ptr [edi + 0x1c] */
     xm0.u[0] = U32((edi + 0x1Cu), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 5563E: movss dword ptr [esp + 0x7c], xmm0 */

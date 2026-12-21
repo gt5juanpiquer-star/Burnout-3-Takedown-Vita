@@ -392,9 +392,9 @@ L_181640:
     U32((esp + 0x40u), 0) = xm0.u[0];
     /* 181763: call 0x182860 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ecx; xb_ho_ecx = ecx; }
+    {  xb_ho_ecx = ecx; }
     ((lfs_void_u_u_u_u_u_u_u_u_u_u_u)fn_00182860)(eax, ecx, U32(esp, 0), U32(esp, 4), U32(esp, 8), U32(esp, 12), U32(esp, 16), U32(esp, 20), U32(esp, 24), U32(esp, 28), U32(esp, 32));
-    { extern uint32_t xb_ho_ecx; ecx = xb_ho_ecx; } /*HIDOUT*/
+    {  ecx = xb_ho_ecx; } /*HIDOUT*/
     esp += 36;
     /* 181768: movss xmm0, dword ptr [esp + 0x34] */
     xm0.u[0] = U32((esp + 0x34u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;

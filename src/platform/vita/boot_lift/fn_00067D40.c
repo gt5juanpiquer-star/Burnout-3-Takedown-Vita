@@ -65,6 +65,7 @@ L_67D40: ;
     /* 67D65: add esp, 0xc */
     esp = lf_add(&fl, esp, 0xCu, 0xFFFFFFFFu, 0x80000000u);
 L_67D68: ;
+    { extern int mg_aceptar(void); if (mg_aceptar()) { esp += 4; goto Lret; } }      /* (18-dic) OPCIONES GRÁFICAS (entrada 5 y sublista de modos) */
     /* 67D68: mov eax, dword ptr [0x559754] */
     eax = U32(0x00559754u, 0);
     if (U16(0x00559766u, 0) == 4 && eax >= 3) eax++;      /* sin Xbox Live: el elemento 3 de la lista es el antiguo 4 */

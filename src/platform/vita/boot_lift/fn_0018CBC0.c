@@ -3,7 +3,7 @@
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
 typedef uint32_t (*lfv3)(uint32_t, uint32_t, uint32_t);
-extern float xb_xm0_ret;
+
 extern void fn_00053F20(void);
 extern void fn_00170D30(void);
 extern void fn_00179AA0(void);

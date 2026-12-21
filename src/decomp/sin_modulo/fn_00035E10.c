@@ -19,6 +19,8 @@ uint8_t fn_00035E10(uint32_t o, uint32_t p, uint32_t v, float t, float a, float 
     uint32_t n = U32(l, 8) * 0x30 + U32(l, 0);
     float v0, v1, v2, f;
     if (!forzar && F32(l, 0x14) > F32(o, 0xBC) - F32(n, 0xC)) return 0;
+    {   extern unsigned xb_fx_tipo_actual; extern float xb_fx_rueda_escala(unsigned);      /* (20-dic) polvo y tierra/nieve más grandes en fidelidad */
+        if (xb_fx_tipo_actual != 0xFFFFFFFFu) { const float k_ = xb_fx_rueda_escala(xb_fx_tipo_actual); a *= k_; b *= k_; } }
     v0 = F32(v, 0); v1 = F32(v, 4); v2 = F32(v, 8);
     U32(n, 0x0) = U32(p, 0);
     U32(n, 0x4) = U32(p, 4);

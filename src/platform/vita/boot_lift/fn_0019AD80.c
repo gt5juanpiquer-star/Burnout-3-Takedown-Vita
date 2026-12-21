@@ -77,7 +77,7 @@ L_19AD80: ;
     /* 19ADC5: mov esi, dword ptr [eax] */
     esi = U32((eax), 0);
     /* 19ADC7: movaps xmmword ptr [esp + 0x10], xmm2 */
-    lf_store_ps((esp + 0x10u), &xm2);
+    lf_store_ps_p((esp + 0x10u), &xm2);
     /* 19ADCC: jbe 0x19ae16 */
     if (CC_BE(fl)) goto L_19AE16;
     /* 19ADCE: movaps xmm0, xmmword ptr [esi] */
@@ -146,7 +146,7 @@ L_19AE16: ;
     /* 19AE21: movaps xmm0, xmmword ptr [esi] */
     lf_load_ps(&xm0, (esi));
     /* 19AE24: subps xmm0, xmmword ptr [esp + 0x10] */
-    { XMM lf_s; lf_load_ps(&lf_s, (esp + 0x10u));
+    { XMM lf_s; lf_load_ps_p(&lf_s, (esp + 0x10u));
     xm0.f[0] = xm0.f[0] - lf_s.f[0];
     xm0.f[1] = xm0.f[1] - lf_s.f[1];
     xm0.f[2] = xm0.f[2] - lf_s.f[2];

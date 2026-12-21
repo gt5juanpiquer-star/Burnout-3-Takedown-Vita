@@ -201,13 +201,13 @@ L_E3233: ;
     /* E32AD: subss xmm0, dword ptr [0x571cbc] */
     xm0.f[0] = xm0.f[0] - F32(0x00571CBCu, 0);
     /* E32B5: movaps xmmword ptr [esp + 0x20], xmm1 */
-    lf_store_ps((esp + 0x20u), &xm1);
+    lf_store_ps_p((esp + 0x20u), &xm1);
     /* E32BA: jne 0xe32c8 */
     if (CC_NE(fl)) goto L_E32C8;
     /* E32BC: movaps xmm1, xmmword ptr [0x557c60] */
     lf_load_ps(&xm1, 0x00557C60u);
     /* E32C3: movaps xmmword ptr [esp + 0x20], xmm1 */
-    lf_store_ps((esp + 0x20u), &xm1);
+    lf_store_ps_p((esp + 0x20u), &xm1);
 L_E32C8: ;
     /* E32C8: mov eax, dword ptr [esi + 0x30] */
     eax = U32((esi + 0x30u), 0);
@@ -264,7 +264,7 @@ L_E32C8: ;
     /* E3352: mov edx, dword ptr [esp + 0x14] */
     edx = P_U32((esp + 0x14u), 0);
     /* E3356: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* E335B: mov dword ptr [eax + 4], edx */
     U32((eax + 0x4u), 0) = (uint32_t)(edx);
     /* E335E: movss dword ptr [esp + 0x10], xmm1 */

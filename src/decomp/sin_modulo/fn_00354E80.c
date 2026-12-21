@@ -4,10 +4,12 @@
  * cursor >= límite; avanza el cursor 8 bytes, guarda v en 0x00360140 y salta en cola a
  * fn_00354E00 con el valor de 0x00360144. Convención: v en la pila (ret 4). */
 #include "decomp/decomp.h"
+void d3d_rec_frente(uint32_t v);
 #include "decomp/protos.h"
 
 void fn_00354E80(uint32_t v)
 {
+    d3d_rec_frente(v);      /* estado propio (d3d_propio.c) */
     uint32_t esi = U32(0x0035FEE8, 0);
     uint32_t eax = U32(esi, 0);
     if (!(eax < U32(esi, 4))) {

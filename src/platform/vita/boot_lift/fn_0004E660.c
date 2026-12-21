@@ -1,7 +1,7 @@
 /* 0x0004E660 — elevado automáticamente de 1286 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_0004EB70(void);
 extern void fn_0004EF50(void);
 extern void fn_0017B1F0(void);
@@ -240,11 +240,11 @@ L_4E7A7: ;
     xm0.f[3] = xm0.f[3] + lf_s.f[3];
     }
     /* 4E812: movaps xmmword ptr [esp + 0x80], xmm0 */
-    lf_store_ps((esp + 0x80u), &xm0);
+    lf_store_ps_p((esp + 0x80u), &xm0);
     /* 4E81A: movaps xmm0, xmmword ptr [ebx + 0x10] */
     lf_load_ps(&xm0, (ebx + 0x10u));
     /* 4E81E: movaps xmm1, xmmword ptr [esp + 0x80] */
-    lf_load_ps(&xm1, (esp + 0x80u));
+    lf_load_ps_p(&xm1, (esp + 0x80u));
     /* 4E826: mulps xmm1, xmm0 */
     xm1.f[0] = xm1.f[0] * xm0.f[0];
     xm1.f[1] = xm1.f[1] * xm0.f[1];
@@ -256,7 +256,7 @@ L_4E7A7: ;
     xm0.u[2] = xm0.u[2] ^ xm0.u[2];
     xm0.u[3] = xm0.u[3] ^ xm0.u[3];
     /* 4E82C: movaps xmmword ptr [esp + 0x90], xmm0 */
-    lf_store_ps((esp + 0x90u), &xm0);
+    lf_store_ps_p((esp + 0x90u), &xm0);
     /* 4E834: movss xmm0, dword ptr [ebx + 0x1c] */
     xm0.u[0] = U32((ebx + 0x1Cu), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 4E839: movss dword ptr [esp + 0x9c], xmm0 */
@@ -266,7 +266,7 @@ L_4E7A7: ;
     /* 4E84A: mulss xmm3, xmm0 */
     xm3.f[0] = xm3.f[0] * xm0.f[0];
     /* 4E84E: movaps xmmword ptr [esp + 0x80], xmm1 */
-    lf_store_ps((esp + 0x80u), &xm1);
+    lf_store_ps_p((esp + 0x80u), &xm1);
     /* 4E856: movss xmm1, dword ptr [esp + 0x4c] */
     xm1.u[0] = P_U32((esp + 0x4Cu), 0); xm1.u[1] = xm1.u[2] = xm1.u[3] = 0;
     /* 4E85C: movss dword ptr [esp + 0x18], xmm3 */
@@ -673,7 +673,7 @@ L_4EB23: ;
     xm1.f[2] = xm1.f[2] * xm0.f[2];
     xm1.f[3] = xm1.f[3] * xm0.f[3];
     /* 4EB46: movaps xmmword ptr [esp + 0x80], xmm1 */
-    lf_store_ps((esp + 0x80u), &xm1);
+    lf_store_ps_p((esp + 0x80u), &xm1);
     /* 4EB4E: mov dword ptr [esp + 0x24], edx */
     P_U32((esp + 0x24u), 0) = (uint32_t)(edx);
     /* 4EB52: call 0x17b1f0 */

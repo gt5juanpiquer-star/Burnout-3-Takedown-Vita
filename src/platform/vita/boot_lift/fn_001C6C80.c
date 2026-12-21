@@ -1,12 +1,12 @@
 /* 0x001C6C80 — elevado automáticamente de 86 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
 
-void fn_001C6C80(uint32_t eax, uint32_t ecx, uint32_t a_s0)
+
+uint32_t fn_001C6C80(uint32_t eax, uint32_t ecx, uint32_t a_s0)
 {
     XB_COV(4085);
-    if (eax == 0) { static unsigned nz_; extern void boot_log(const char *, ...); if (nz_++ < 10) boot_log("POOLFREE0 liberación de bloque nulo ignorada (tipo=%X) hsm=%X", ecx, U32(0x567534u, 0)); return; }   /* en x86 esto fallaría: el bloque nunca debería ser 0 */
+    if (eax == 0) { static unsigned nz_; extern void boot_log(const char *, ...); if (nz_++ < 10) boot_log("POOLFREE0 liberación de bloque nulo ignorada (tipo=%X) hsm=%X", ecx, U32(0x567534u, 0)); return eax; }   /* en x86 esto fallaría: el bloque nunca debería ser 0 */
     { extern void xk_pool_note(int, void *); xk_pool_note(1, __builtin_return_address(0)); }
     { extern unsigned xk_pool_free; xk_pool_free++; }
     { extern volatile unsigned xk_ui_d; xk_ui_d++; }
@@ -106,5 +106,5 @@ Lret:
     xb_local_fin(sp0);
     (void)esp;
     xb_xm0_ret = xm0.f[0];
-    return;
+    return eax;
 }

@@ -1185,7 +1185,7 @@ L_E9838: ;
     /* E98E0: mov edx, dword ptr [esi + 0x1c] */
     edx = U32((esi + 0x1Cu), 0);
     /* E98E3: movaps xmm0, xmmword ptr [esp + 0x80] */
-    lf_load_ps(&xm0, (esp + 0x80u));
+    lf_load_ps_p(&xm0, (esp + 0x80u));
     /* E98EB: movaps xmmword ptr [edx + 0x10], xmm0 */
     lf_store_ps((edx + 0x10u), &xm0);
     /* E98EF: movss xmm0, dword ptr [edi + 0x13c] */
@@ -1559,11 +1559,11 @@ L_E9C3F: ;
     /* E9C75: movaps xmm3, xmmword ptr [esi + 0x10] */
     lf_load_ps(&xm3, (esi + 0x10u));
     /* E9C79: movaps xmmword ptr [esp + 0x80], xmm3 */
-    lf_store_ps((esp + 0x80u), &xm3);
+    lf_store_ps_p((esp + 0x80u), &xm3);
     /* E9C81: movss dword ptr [esp + 0x8c], xmm0 */
     P_U32((esp + 0x8Cu), 0) = xm0.u[0];
     /* E9C8A: movaps xmm0, xmmword ptr [esp + 0x80] */
-    lf_load_ps(&xm0, (esp + 0x80u));
+    lf_load_ps_p(&xm0, (esp + 0x80u));
     /* E9C92: movaps xmmword ptr [esi + 0x10], xmm0 */
     lf_store_ps((esi + 0x10u), &xm0);
     /* E9C96: jmp 0xe9ca1 */

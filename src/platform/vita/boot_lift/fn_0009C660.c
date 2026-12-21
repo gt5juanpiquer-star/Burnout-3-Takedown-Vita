@@ -1,7 +1,7 @@
 /* 0x0009C660 — elevado automáticamente de 1063 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 typedef uint32_t (*lfs_uint32_t_u_u_f_u_u)(uint32_t, uint32_t, float, uint32_t, uint32_t);
 extern void fn_00063870(void);
 extern void fn_0009E480(void);

@@ -1,7 +1,7 @@
 /* 0x0015B660 — elevado automáticamente de 539 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_0015B660(uint32_t eax, uint32_t xmm5_bits)      /* (18-nov) XMM5 = dt de entrada (oculto en el x86): sin él dt = 0 y la cámara del choque no se movía */
 {
@@ -58,7 +58,7 @@ L_15B660: ;
     /* 15B6A3: movss dword ptr [esp + 0x1c], xmm0 */
     P_U32((esp + 0x1Cu), 0) = xm0.u[0];
     /* 15B6A9: movaps xmm3, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm3, (esp + 0x10u));
+    lf_load_ps_p(&xm3, (esp + 0x10u));
     /* 15B6AE: je 0x15b755 */
     if (CC_E(fl)) goto L_15B755;
     /* 15B6B4: movss xmm0, dword ptr [eax + 0x1a0] */
@@ -117,7 +117,7 @@ L_15B712: ;
     /* 15B748: movss dword ptr [esp + 0x1c], xmm0 */
     P_U32((esp + 0x1Cu), 0) = xm0.u[0];
     /* 15B74E: movaps xmm4, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm4, (esp + 0x10u));
+    lf_load_ps_p(&xm4, (esp + 0x10u));
     /* 15B753: jmp 0x15b758 */
     goto L_15B758;
 L_15B755: ;
@@ -252,7 +252,7 @@ L_15B758: ;
     xm4.f[2] = xm4.f[2] + xm1.f[2];
     xm4.f[3] = xm4.f[3] + xm1.f[3];
     /* 15B830: movaps xmmword ptr [esp + 0x10], xmm4 */
-    lf_store_ps((esp + 0x10u), &xm4);
+    lf_store_ps_p((esp + 0x10u), &xm4);
     /* 15B835: movss xmm0, dword ptr [esp + 0x10] */
     xm0.u[0] = P_U32((esp + 0x10u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 15B83B: mulps xmm3, xmm2 */

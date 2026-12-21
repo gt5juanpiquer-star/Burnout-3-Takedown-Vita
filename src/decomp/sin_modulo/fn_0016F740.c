@@ -37,18 +37,24 @@ uint32_t fn_0016F740(uint32_t eax, uint32_t edx, uint32_t ebx, uint32_t a_s0, ui
     if (fin < 0) fin = 0;
     if (ini >= 0x100) ini = 0xFF;
     if (fin > ini) return eax;
-    eax = ebx + (uint32_t)fin * 2u + 0x240u;
-    for (; fin <= ini; fin++, eax += 2u) {
-        float v = (float)(int32_t)U8(ebx + (uint32_t)fin, 0x140) * F32(0x003B1ADCu, 0), lim;
-        if (v > xb_u2f(a_s1)) {
-            uint64_t q = x87_ftol64(x87_mul(x87_mul(x87_ld(xb_u2f(a_s1)), x87_ld(xb_u2f(U32(0x003B1A84u, 0)))), x87_ld(xb_u2f(U32(0x003B1AE8u, 0)))));
-            U8(ebx + (uint32_t)fin, 0x140) = (uint8_t)q;
-            U8(ebx + (uint32_t)fin, 0x40) = (uint8_t)a_s0;
-        }
-        lim = (float)(int32_t)(int16_t)U16(eax, 0) * F32(0x003B1AE4u, 0);
-        if (lim > xb_u2f(a_s2)) {
-            float c = lf_minss(lf_maxss(xb_u2f(a_s2), F32(0x003B1C0Cu, 0)), F32(0x003A2BC8u, 0));
-            U16(eax, 0) = (uint16_t)x86_cvtt(c * F32(0x003B1C08u, 0) * F32(0x003B1BF4u, 0));
+    eax = ebx + (uint32_t)ini * 2u + 0x242u;      /* EAX del x86 al salir del bucle */
+    {   /* (17-dic) los valores que se escriben solo dependen de a_s1 y a_s2: se calculan una vez (mismas operaciones x87/SSE) y el
+         * bucle va con punteros directos (antes cada franja repetía el producto x87 emulado, tres traducciones y un punto de cesión) */
+        uint8_t *vel = (uint8_t *)xb_ea(ebx + 0x140u), *quien = (uint8_t *)xb_ea(ebx + 0x40u); uint8_t *lim8 = (uint8_t *)xb_ea(ebx + 0x240u);
+        const float kv = F32(0x003B1ADCu, 0), kl = F32(0x003B1AE4u, 0), s1 = xb_u2f(a_s1), s2 = xb_u2f(a_s2);
+        int qv = 0, ql = 0; uint8_t q8 = 0; uint16_t l16 = 0;
+        for (; fin <= ini; fin++) {
+            float v = (float)(int32_t)vel[fin] * kv, lim; int16_t l_;
+            if (v > s1) {
+                if (!qv) { q8 = (uint8_t)x87_ftol64(x87_mul(x87_mul(x87_ld(s1), x87_ld(xb_u2f(U32(0x003B1A84u, 0)))), x87_ld(xb_u2f(U32(0x003B1AE8u, 0))))); qv = 1; }
+                vel[fin] = q8; quien[fin] = (uint8_t)a_s0;
+            }
+            __builtin_memcpy(&l_, lim8 + fin * 2, 2);
+            lim = (float)(int32_t)l_ * kl;
+            if (lim > s2) {
+                if (!ql) { float c = lf_minss(lf_maxss(s2, F32(0x003B1C0Cu, 0)), F32(0x003A2BC8u, 0)); l16 = (uint16_t)x86_cvtt(c * F32(0x003B1C08u, 0) * F32(0x003B1BF4u, 0)); ql = 1; }
+                __builtin_memcpy(lim8 + fin * 2, &l16, 2);
+            }
         }
         XB_PUNTO();
     }

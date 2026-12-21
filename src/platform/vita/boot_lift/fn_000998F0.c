@@ -213,9 +213,9 @@ L_999A0: ;
     U32((ebp + 0x6FCu), 0) = (uint32_t)(edx);
     /* 99A14: call 0x9af40 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edx; xb_ho_edx = edx; }
+    {  xb_ho_edx = edx; }
     eax = ((lfs_uint32_t_v)fn_0009AF40)();
-    { extern uint32_t xb_ho_edx; edx = xb_ho_edx; } /*HIDOUT*/
+    {  edx = xb_ho_edx; } /*HIDOUT*/
     /* 99A19: mov dword ptr [ebp + 0x120], eax */
     U32((ebp + 0x120u), 0) = (uint32_t)(eax);
     /* 99A1F: mov dword ptr [ebp + 0x124], edx */
@@ -423,9 +423,9 @@ L_99B33: ;
 L_99B5B: ;
     /* 99B5B: call 0x9af40 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edx; xb_ho_edx = edx; }
+    {  xb_ho_edx = edx; }
     eax = ((lfs_uint32_t_v)fn_0009AF40)();
-    { extern uint32_t xb_ho_edx; edx = xb_ho_edx; } /*HIDOUT*/
+    {  edx = xb_ho_edx; } /*HIDOUT*/
     /* 99B60: mov dword ptr [ebp + 0x120], eax */
     U32((ebp + 0x120u), 0) = (uint32_t)(eax);
     /* 99B66: mov eax, dword ptr [ebp + 0x6ec] */
@@ -575,9 +575,9 @@ L_99C2F: ;
     if (CC_E(fl)) goto L_99CFF;
     /* 99C47: call 0x9af40 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edx; xb_ho_edx = edx; }
+    {  xb_ho_edx = edx; }
     eax = ((lfs_uint32_t_v)fn_0009AF40)();
-    { extern uint32_t xb_ho_edx; edx = xb_ho_edx; } /*HIDOUT*/
+    {  edx = xb_ho_edx; } /*HIDOUT*/
     /* 99C4C: mov dword ptr [ebp + 0x120], eax */
     U32((ebp + 0x120u), 0) = (uint32_t)(eax);
     /* 99C52: mov dword ptr [ebp + 0x124], edx */
@@ -611,9 +611,9 @@ L_99C5D: ;
     { uint32_t lf_v = eax; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 99C81: call 0x9b0b0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_edx; xb_ho_edx = edx; }
+    {  xb_ho_edx = edx; }
     eax = ((lfs_uint32_t_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u)fn_0009B0B0)(P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8), P_U32(esp, 12), P_U32(esp, 16), P_U32(esp, 20), P_U32(esp, 24), P_U32(esp, 28), P_U32(esp, 32), P_U32(esp, 36), P_U32(esp, 40), P_U32(esp, 44), P_U32(esp, 48), P_U32(esp, 52), P_U32(esp, 56), P_U32(esp, 60), P_U32(esp, 64), P_U32(esp, 68));
-    { extern uint32_t xb_ho_edx; edx = xb_ho_edx; } /*HIDOUT*/
+    {  edx = xb_ho_edx; } /*HIDOUT*/
     esp += 4;
     /* 99C86: mov dword ptr [ebp + 0x120], eax */
     U32((ebp + 0x120u), 0) = (uint32_t)(eax);

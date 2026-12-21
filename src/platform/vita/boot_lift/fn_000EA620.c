@@ -495,7 +495,7 @@ L_EAA08: ;
     /* EAA08: mov eax, dword ptr [esi + 0xd0] */
     eax = U32((esi + 0xD0u), 0);
     /* EAA0E: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* EAA13: pop edi */
     { uint32_t lf_v = P_U32(esp, 0); esp += 4; edi = lf_v; }
     /* EAA14: pop esi */

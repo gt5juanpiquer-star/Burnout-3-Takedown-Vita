@@ -91,7 +91,7 @@ L_B9F08: ;
     /* B9F27: push edx */
     { uint32_t lf_v = edx; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* B9F28: movaps xmmword ptr [esp + 0x3c], xmm0 */
-    lf_store_ps((esp + 0x3Cu), &xm0);
+    lf_store_ps_p((esp + 0x3Cu), &xm0);
     /* B9F2D: movss xmm0, dword ptr [0x57019c] */
     xm0.u[0] = U32(0x0057019Cu, 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* B9F35: lea ecx, [esp + 0x3c] */

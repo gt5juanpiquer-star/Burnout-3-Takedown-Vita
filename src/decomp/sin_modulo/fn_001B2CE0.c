@@ -1,4 +1,5 @@
 // @difftest args=eax:ptr,s0:ptr,s1:vfn,s2:u32 ret=u32 campos=a1+0:ptr,a1+4:ptr calls=fn_001B12A0:eax,edx,s0:pop|fn_001B13F0:edi,ecx,edx,s0,s1:u8 cases=4000 min=300 mascara=fn_001B12A0.0:0,fn_001B13F0.1:0,fn_001B13F0.2:0,fn_001B13F0.3:0,fn_001B13F0.4:0 finitos=1
+extern int xk_bandera(const char *); extern int xk_bandera_consumir(const char *);
 /* 0x001B2CE0 — recorre los elementos (stride +0xD, número +0xE, datos en +0) de una malla empaquetada p.
  * Por cada elemento descomprime vértices (fn_001B12A0) en un búfer local y forma triángulos con una
  * ventana de tres; si el elemento tiene el byte +3 < 0xFF, lo procesa dos veces (segunda pasada usando
@@ -86,7 +87,7 @@ static int cmp_on_(void) { static int v = -1; if (v < 0) v = getenv("B3_CMPNAT")
 #elif defined(__vita__)
 #include <psp2/io/stat.h>
 #include <psp2/kernel/processmgr.h>
-static int cmp_on_(void) { static int v; static unsigned n; static unsigned long long t; if (!(n++ & 1023u)) { unsigned long long q = sceKernelGetProcessTimeWide(); if (q - t > 2000000ull) { SceIoStat st; t = q; v = sceIoGetstat("ux0:data/burnout3/comparar_nat.on", &st) >= 0; } } return v; }      /* (30-nov) el reloj solo cada 1024 llamadas (antes en cada una: ~0,8 us por hoja) */
+static int cmp_on_(void) { static int v; static unsigned n; static unsigned long long t; if (!(n++ & 1023u)) { unsigned long long q = sceKernelGetProcessTimeWide(); if (q - t > 2000000ull) { t = q; v = xk_bandera("ux0:data/burnout3/comparar_nat.on"); } } return v; }      /* (30-nov) el reloj solo cada 1024 llamadas (antes en cada una: ~0,8 us por hoja) */
 #else
 static int cmp_on_(void) { return 0; }
 #endif
@@ -100,7 +101,11 @@ static inline void dec_(float *v, const dec_t *d, uint32_t i)
 }
 /* (22-nov) caché de vértices descomprimidos por hoja (índice de 8 bits; generación para no vaciarla): los mismos valores sin repetir las
  * divisiones (cada vértice sale en varios triángulos vecinos) */
-static float vc_v[256][4]; static uint32_t vc_g[256], vc_c[256], vc_gen = 1u;
+static float vc_v_[4][256][4]; static uint32_t vc_g_[4][256], vc_c_[4][256], vc_gen_[4] = { 1u, 1u, 1u, 1u };      /* (13-dic) una por hilo (b3par.c) */
+#define vc_v vc_v_[xb_ctx()->trabajador]
+#define vc_g vc_g_[xb_ctx()->trabajador]
+#define vc_c vc_c_[xb_ctx()->trabajador]
+#define vc_gen vc_gen_[xb_ctx()->trabajador]
 /* clase del vértice frente a la caja de la esfera (e ± mg por eje): bit k = por encima en el eje k, bit 3+k = por debajo; un triángulo
  * cuyas tres clases comparten un bit queda fuera (el mismo criterio que mín./máx. del triángulo: la resta es monótona) */
 static inline uint32_t clase_(const float *v, const float *e, float mg)

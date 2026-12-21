@@ -1,3 +1,4 @@
+extern int xk_bandera(const char *); extern int xk_bandera_consumir(const char *);
 /*
  * boot_shims_xmv.c — HLE del reproductor de vídeo XMV (XDK). El juego usa 5 funciones de la biblioteca XMV; aquí se sustituye
  * solo GetNextFrame (0x2CCEBC: XMVDecoder::GetNextFrame(this, textura, &resultado, &fotograma)), que es donde se descodifica
@@ -106,7 +107,7 @@ uint32_t fn_002CCEBC(uint32_t dec, uint32_t tex, uint32_t pxr, uint32_t pframe)
         {   /* pruebas rápidas: con ux0:data/burnout3/saltar_tutorial.on el vídeo "Race Training" (TrD_*.xmv, ~2 min, no saltable) se da por terminado al cabo de 1 s */
             static int st_ = -1;
 #ifdef __vita__
-            if (st_ < 0) { SceIoStat sst_; st_ = sceIoGetstat("ux0:data/burnout3/saltar_tutorial.on", &sst_) >= 0; }
+            if (st_ < 0) { st_ = xk_bandera("ux0:data/burnout3/saltar_tutorial.on"); }
 #else
             if (st_ < 0) st_ = 1;                                 /* en el Mac siempre se salta */
 #endif

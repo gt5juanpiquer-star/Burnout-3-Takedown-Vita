@@ -131,7 +131,7 @@ L_F89FF: ;
     /* F8A51: mov edx, dword ptr [esp + 0xc] */
     edx = P_U32((esp + 0xCu), 0);
     /* F8A55: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* F8A5A: mov dword ptr [esi], ecx */
     U32((esi), 0) = (uint32_t)(ecx);
     /* F8A5C: mov dword ptr [esi + 4], edx */

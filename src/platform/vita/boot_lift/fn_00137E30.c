@@ -122,7 +122,7 @@ L_137E70: ;
     /* 137F12: movaps xmm1, xmmword ptr [edx + 0xb0] */
     lf_load_ps(&xm1, (edx + 0xB0u));
     /* 137F19: movaps xmmword ptr [esp + 0x10], xmm1 */
-    lf_store_ps((esp + 0x10u), &xm1);
+    lf_store_ps_p((esp + 0x10u), &xm1);
     /* 137F1E: movss xmm1, dword ptr [esp + 0x10] */
     xm1.u[0] = P_U32((esp + 0x10u), 0); xm1.u[1] = xm1.u[2] = xm1.u[3] = 0;
     /* 137F24: movss dword ptr [esp + 0x34], xmm1 */

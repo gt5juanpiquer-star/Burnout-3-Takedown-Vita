@@ -4,7 +4,7 @@
 #include <string.h>
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_esi; /*HIDOUT*/
+ /*HIDOUT*/
 extern void fn_001D4B82(void);
 extern void fn_001D5272(void);
 extern void fn_001D622F(void);

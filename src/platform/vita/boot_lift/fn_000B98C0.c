@@ -1,7 +1,7 @@
 /* 0x000B98C0 — elevado automáticamente de 1495 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_000116A0(void);
 extern void fn_00015560(void);
 extern void fn_000B9ED0(void);
@@ -388,9 +388,9 @@ L_B9ACF: ;
     edi = 0x4D43C8u;
     /* B9AF0: call 0x15560 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ebx; xb_ho_ebx = ebx; }
+    {  xb_ho_ebx = ebx; }
     eax = ((lfs_uint32_t_u)fn_00015560)(edi);
-    { extern uint32_t xb_ho_ebx; ebx = xb_ho_ebx; } /*HIDOUT*/
+    {  ebx = xb_ho_ebx; } /*HIDOUT*/
     /* B9AF5: mov dword ptr [0x4d4608], esi */
     U32(0x004D4608u, 0) = (uint32_t)(esi);
 L_B9AFB: ;

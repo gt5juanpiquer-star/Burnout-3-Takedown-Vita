@@ -807,7 +807,7 @@ L_2E629: ;
     xm2.u[2] = xm2.u[2] ^ xm2.u[2];
     xm2.u[3] = xm2.u[3] ^ xm2.u[3];
     /* 2E6A5: movaps xmmword ptr [esp + 0x40], xmm2 */
-    lf_store_ps((esp + 0x40u), &xm2);
+    lf_store_ps_p((esp + 0x40u), &xm2);
     /* 2E6AA: movss xmm2, dword ptr [ebx + 0x1c] */
     xm2.u[0] = U32((ebx + 0x1Cu), 0); xm2.u[1] = xm2.u[2] = xm2.u[3] = 0;
     /* 2E6AF: mulss xmm2, xmm1 */

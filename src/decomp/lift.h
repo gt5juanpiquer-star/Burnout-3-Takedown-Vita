@@ -13,13 +13,12 @@
 #include <math.h>
 
 typedef struct { uint32_t cf, zf, sf, of, pf; } LF;
-typedef union { float f[4]; uint32_t u[4]; } XMM;
 /* registros extra que algunas funciones de biblioteca devuelven (docs/decomp/ret_extra.json) */
-extern uint64_t xb_mmx_g[8]; extern XMM xb_xmg[8];
+ 
 /* (4-dic) floats ocultos en xmm: el llamador deja xmN en xb_xment[N] y la función elevada que lo lee al entrar lo recoge (tools/decomp/xmm_ocultos_elevadas.py) */
-extern XMM xb_xment[8]; extern int xb_xment_activo;      /* xmm_ocultos_off.on lo apaga (prueba A/B) */
+ extern int xb_xment_activo;      /* xmm_ocultos_off.on lo apaga (prueba A/B) */
 #define XB_XMENT_LEE(n) (xb_xment_activo ? xb_xment[n] : (XMM){{0}})
-extern uint32_t xb_xr_ecx, xb_xr_ebx, xb_xr_esi, xb_xr_edi;
+
 
 #if defined(XB_HOST)
 #define XB_AI __attribute__((always_inline))
@@ -199,19 +198,19 @@ static B3_INL_LF XB_AI x87_t lf_ldd(uint32_t a) { return x87_dbl(((uint64_t)U32(
 static B3_INL_LF XB_AI void lf_std(uint32_t a, x87_t v) { uint64_t u = x87_bits(v); U32(a, 0) = (uint32_t)u; U32(a, 4) = (uint32_t)(u >> 32); }
 static B3_INL_LF XB_AI void lf_fcomi(LF *f, x87_t a, x87_t b)
 {
+    /* (7-dic) sin ramas: CF = menor o desordenado, ZF = igual o desordenado, PF = desordenado. GCC lo deja en un solo vcmp + vmrs
+     * junto con el salto que lo lee (antes tres comparaciones con su vmrs cada una). Mismos resultados (banco: comparar_flags.c). */
     f->of = 0; f->sf = 0;
-    if (a != a || b != b) { f->zf = 1; f->pf = 1; f->cf = 1; }
-    else if (a > b) { f->zf = 0; f->pf = 0; f->cf = 0; }
-    else if (a < b) { f->zf = 0; f->pf = 0; f->cf = 1; }
-    else { f->zf = 1; f->pf = 0; f->cf = 0; }
+    f->pf = __builtin_isunordered(a, b);
+    f->cf = !__builtin_isgreaterequal(a, b);
+    f->zf = !__builtin_islessgreater(a, b);
 }
 
 static B3_INL_LF XB_AI uint16_t lf_fcom_sw(x87_t a, x87_t b)
 {
-    if (a != a || b != b) return 0x4500;
-    if (a > b) return 0x0000;
-    if (a < b) return 0x0100;
-    return 0x4000;
+    /* (7-dic) sin ramas, como lf_fcomi: C0 = menor o desordenado, C2 = desordenado, C3 = igual o desordenado */
+    return (uint16_t)(((uint32_t)!__builtin_isgreaterequal(a, b) << 8) | ((uint32_t)__builtin_isunordered(a, b) << 10)
+                      | ((uint32_t)!__builtin_islessgreater(a, b) << 14));
 }
 static B3_INL_LF XB_AI x87_t lf_frndint(x87_t v, uint16_t cw)
 {
@@ -226,7 +225,13 @@ static B3_INL_LM XB_AI uint64_t lf_mm_punpckhwd(uint64_t a, uint64_t b)
     return ((a >> 32) & 0xFFFFull) | (((b >> 32) & 0xFFFFull) << 16) | (((a >> 48) & 0xFFFFull) << 32) | (((b >> 48) & 0xFFFFull) << 48);
 }
 
-static B3_INL_LM XB_AI int32_t lf_rint32(float f) { return (int32_t)lrintf(f); }      /* redondeo al más cercano (par) como cvtps2pi */
+static B3_INL_LM XB_AI int32_t lf_rint32(float f)
+{
+#ifdef B3_CVT_FAST
+    if (__builtin_expect(__builtin_fabsf(f) < 0x1p30f, 1)) return b3_vcvtr_f(f);      /* (7-dic) vcvtr en vez de lrintf */
+#endif
+    return (int32_t)lrintf(f);
+}      /* redondeo al más cercano (par) como cvtps2pi */
 /* MMX: desplazamientos, empaquetados y barajado (audio del XDK) */
 static B3_INL_LM XB_AI uint64_t lf_mm_psllw(uint64_t x, uint64_t c) { uint64_t r = 0; int i; if (c > 15) return 0; for (i = 0; i < 4; i++) r |= (uint64_t)(uint16_t)(((x >> (16 * i)) & 0xFFFF) << c) << (16 * i); return r; }
 static B3_INL_LM XB_AI uint64_t lf_mm_psrlw(uint64_t x, uint64_t c) { uint64_t r = 0; int i; if (c > 15) return 0; for (i = 0; i < 4; i++) r |= (uint64_t)(uint16_t)(((x >> (16 * i)) & 0xFFFF) >> c) << (16 * i); return r; }
@@ -292,6 +297,10 @@ static B3_INL_LM XB_AI uint64_t lf_mm_sub2(uint64_t x, uint64_t y) { return (uin
 static B3_INL_LF XB_AI int32_t lf_fist32(x87_t x, uint16_t cw)
 {
     double r;
+#ifdef B3_CVT_FAST
+    /* (7-dic) |x| < 2^30: vcvtr (redondeo al par, el del FPSCR) o vcvt (truncar) en vez de nearbyint/floor/ceil de la libm */
+    if (__builtin_expect(__builtin_fabs(x) < 0x1p30, 1)) { unsigned m_ = (cw >> 10) & 3; if (m_ == 0) return b3_vcvtr_d(x); if (m_ == 3) return (int32_t)x; }
+#endif
     switch ((cw >> 10) & 3) { case 1: r = floor(x); break; case 2: r = ceil(x); break; case 3: r = trunc(x); break; default: r = nearbyint(x); }
     if (!(r >= -2147483648.0 && r < 2147483648.0)) return (int32_t)0x80000000;
     return (int32_t)r;
@@ -299,6 +308,9 @@ static B3_INL_LF XB_AI int32_t lf_fist32(x87_t x, uint16_t cw)
 static B3_INL_LF XB_AI int64_t lf_fist64(x87_t x, uint16_t cw)
 {
     double r;
+#ifdef B3_CVT_FAST
+    if (__builtin_expect(__builtin_fabs(x) < 0x1p30, 1)) { unsigned m_ = (cw >> 10) & 3; if (m_ == 0) return b3_vcvtr_d(x); if (m_ == 3) return (int32_t)x; }
+#endif
     switch ((cw >> 10) & 3) { case 1: r = floor(x); break; case 2: r = ceil(x); break; case 3: r = trunc(x); break; default: r = nearbyint(x); }
     if (!(r >= -9223372036854775808.0 && r < 9223372036854775808.0)) return (int64_t)0x8000000000000000ull;
     return (int64_t)r;
@@ -308,17 +320,21 @@ extern uint64_t xb_rdtsc(void);
 /* SSE */
 static B3_INL_LS XB_AI void lf_comiss(LF *f, float a, float b)
 {
+    /* (7-dic) sin ramas: CF = menor o desordenado, ZF = igual o desordenado, PF = desordenado. GCC lo deja en un solo vcmp + vmrs
+     * junto con el salto que lo lee (antes tres comparaciones con su vmrs cada una). Mismos resultados (banco: comparar_flags.c). */
     f->of = 0; f->sf = 0;
-    if (a != a || b != b) { f->zf = 1; f->pf = 1; f->cf = 1; }
-    else if (a > b) { f->zf = 0; f->pf = 0; f->cf = 0; }
-    else if (a < b) { f->zf = 0; f->pf = 0; f->cf = 1; }
-    else { f->zf = 1; f->pf = 0; f->cf = 0; }
+    f->pf = __builtin_isunordered(a, b);
+    f->cf = !__builtin_isgreaterequal(a, b);
+    f->zf = !__builtin_islessgreater(a, b);
 }
 static B3_INL_LS XB_AI float lf_minss(float d, float s) { return (d < s) ? d : s; }
 static B3_INL_LS XB_AI float lf_maxss(float d, float s) { return (d > s) ? d : s; }
 /* una sola traducción de dirección por acceso de 128 bits (antes cuatro, cada una con su comprobación completa) */
 static B3_INL_LS XB_AI void lf_load_ps(XMM *d, uint32_t a) { const xb_u32 *p = (const xb_u32 *)xb_ea((uintptr_t)a); d->u[0] = p[0]; d->u[1] = p[1]; d->u[2] = p[2]; d->u[3] = p[3]; }
 static B3_INL_LS XB_AI void lf_store_ps(uint32_t a, const XMM *s) { xb_u32 *p = (xb_u32 *)xb_ea((uintptr_t)a); p[0] = s->u[0]; p[1] = s->u[1]; p[2] = s->u[2]; p[3] = s->u[3]; }
+/* (7-dic) las mismas sobre la pila simulada (base esp): sin la comprobación de rango de xb_ea, como P_U32 */
+static B3_INL_LS XB_AI void lf_load_ps_p(XMM *d, uint32_t a) { const xb_u32 *p = &P_U32(a, 0); d->u[0] = p[0]; d->u[1] = p[1]; d->u[2] = p[2]; d->u[3] = p[3]; }
+static B3_INL_LS XB_AI void lf_store_ps_p(uint32_t a, const XMM *s) { xb_u32 *p = &P_U32(a, 0); p[0] = s->u[0]; p[1] = s->u[1]; p[2] = s->u[2]; p[3] = s->u[3]; }
 static B3_INL_LS XB_AI void lf_shufps(XMM *d, const XMM *s, unsigned imm)
 {
     XMM t;

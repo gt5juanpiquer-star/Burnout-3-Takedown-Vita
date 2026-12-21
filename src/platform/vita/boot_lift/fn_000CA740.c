@@ -338,7 +338,7 @@ L_CA808: ;
     xm0.f[3] = xm0.f[3] + lf_s.f[3];
     }
     /* CA94A: movaps xmmword ptr [esp + 0x30], xmm0 */
-    lf_store_ps((esp + 0x30u), &xm0);
+    lf_store_ps_p((esp + 0x30u), &xm0);
     /* CA94F: mov ecx, dword ptr [esp + 0x30] */
     ecx = P_U32((esp + 0x30u), 0);
     /* CA953: movaps xmm0, xmmword ptr [0x54fde0] */
@@ -355,7 +355,7 @@ L_CA808: ;
     /* CA96B: mov ecx, dword ptr [esp + 0x40] */
     ecx = P_U32((esp + 0x40u), 0);
     /* CA96F: movaps xmmword ptr [esp + 0x44], xmm0 */
-    lf_store_ps((esp + 0x44u), &xm0);
+    lf_store_ps_p((esp + 0x44u), &xm0);
     /* CA974: movss xmm0, dword ptr [0x3b1b30] */
     xm0.u[0] = U32(0x003B1B30u, 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* CA97C: push 1 */

@@ -1,7 +1,7 @@
 /* 0x000D8800 — elevado automáticamente de 201 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_edx; /*HIDOUT*/
+ /*HIDOUT*/
 extern void fn_00157EF0(void);
 extern void fn_00158740(void);
 typedef uint32_t (*lfs_uint32_t_u_u_u)(uint32_t, uint32_t, uint32_t);

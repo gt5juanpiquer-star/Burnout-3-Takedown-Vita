@@ -13,6 +13,7 @@
  *  - Pasada 2 (si [0x45D552]): igual por cada k con su Begin/End, capas en fx+0x98+0x14·m (−4 puntos, +0 cuenta, +8 edad máxima),
  *    color V sin escalar (alfa int(V.w)) y sin la prueba de inicio.
  * Las cuentas siguen el orden de las SSE del original (resultados idénticos bit a bit). 29-nov: ~1,6 ms/fotograma elevada en carrera. */
+#include <string.h>
 #include "decomp/decomp.h"
 #include "decomp/protos.h"
 void fn_001D7400(void);
@@ -121,7 +122,7 @@ static void cuerpo_(uint32_t fx);
 void fn_000369D0(uint32_t fx)
 {
 #ifndef XB_PRUEBA
-    extern uint32_t xb_ho_edi; uint32_t e_ = xb_ho_edi;
+     uint32_t e_ = xb_ho_edi;
     cuerpo_(fx);
     xb_ho_edi = e_;
 #else
@@ -129,6 +130,126 @@ void fn_000369D0(uint32_t fx)
 #endif
 }
 
+
+#ifndef XB_PRUEBA
+/* (8-dic) DIFERIDO (nativo.h): los cuadros se calculan en el hilo de la GPU con una FOTO (historia del jugador, capas y sus puntos) y
+ * se dibujan como vértices inmediatos de transformación fija (variante 19 del renderizador propio, 28 B: posición 4F, color como la
+ * orden 0x194C, UV). Mismas cuentas y mismo orden que cuerpo_. */
+#include "../../platform/vita/nativo.h"
+typedef struct { uint32_t off, n4, skip, color; float edad; } r369_capa_t;
+typedef struct {
+    float G[4], amin, T, inv, w58, c1f, s364c;
+    int32_t N, dos;
+    uint32_t hist0;      /* dirección del registro k = 0 (la copia empieza 0x50 bytes antes) */
+    r369_capa_t c1[4], c2[4];
+    uint32_t tam;        /* bytes de la foto (cabecera + historia + puntos) */
+} r369_ctx_t;
+#define R369_HIST 0x5F0u
+static inline float rf_(const uint8_t *b, uint32_t o) { float f; memcpy(&f, b + o, 4); return f; }
+static inline v4_ xform_h_(float x, float y, float z, const uint8_t *m)
+{
+    v4_ r; int i;
+    for (i = 0; i < 4; i++) r.v[i] = ((x * rf_(m, i * 4) + rf_(m, 0x30 + i * 4)) + y * rf_(m, 0x10 + i * 4)) + z * rf_(m, 0x20 + i * 4);
+    return r;
+}
+static inline void vtx_(uint8_t *o, const float P[4], float w, uint32_t col, float u, float v)
+{
+    memcpy(o, P, 12); memcpy(o + 12, &w, 4); memcpy(o + 16, &col, 4); memcpy(o + 20, &u, 4); memcpy(o + 24, &v, 4);
+}
+static uint32_t r369_gen(const void *c, uint8_t *dst, uint32_t max)
+{
+    const r369_ctx_t *cx = (const r369_ctx_t *)c;
+    const uint8_t *H = (const uint8_t *)(cx + 1), *Pt = H + R369_HIST;
+    uint32_t nv = 0; int32_t k, m, pasada;
+    for (pasada = 0; pasada < 2; pasada++) {
+        if (pasada == 1 && !cx->dos) break;
+        for (k = 0; k < cx->N; k++) {
+            const uint8_t *rec = H + 0x50u + (uint32_t)k * 0x50u;
+            float Rk = rf_(rec, 0), Rk1 = rf_(rec, 0x50), u0 = (cx->T - Rk) * cx->inv, u1 = (cx->T - Rk1) * cx->inv;
+            for (m = 0; m < 4; m++) {
+                const r369_capa_t *ly = pasada ? &cx->c2[m] : &cx->c1[m];
+                uint32_t g, j, col = ly->color;
+                if (ly->skip) continue;
+                for (g = 0; g < ly->n4; g++) {
+                    const uint8_t *tt = Pt + ly->off + g * 0x90u;
+                    for (j = 0; j < 4; j++) {
+                        float a0 = Rk - rf_(tt, j * 4), a1, A[3], B[3], O[4], sc, l2, Cc[4], P0[4], P1[4], P2[4], P3[4]; v4_ a, b; int i; const uint8_t *pv;
+                        if (a0 >= ly->edad || cx->amin >= a0) continue;
+                        if (nv + 4u > max) return nv;
+                        a1 = Rk1 - rf_(tt, j * 4); pv = tt + 0x10u + j * 0x20u;
+                        {   float r[4]; for (i = 0; i < 4; i++) r[i] = (rf_(pv, i * 4) + rf_(pv, 0x10 + i * 4) * a0) + (cx->G[i] * a0) * a0;
+                            A[0] = r[0]; A[1] = max_(r[1], r[3]); A[2] = r[2];
+                            for (i = 0; i < 4; i++) r[i] = (rf_(pv, i * 4) + rf_(pv, 0x10 + i * 4) * a1) + (cx->G[i] * a1) * a1;
+                            B[0] = r[0]; B[1] = max_(r[1], r[3]); B[2] = r[2]; }
+                        a = xform_h_(A[0], A[1], A[2], rec - 0x40u);
+                        b = xform_h_(B[0], B[1], B[2], rec + 0x10u);
+                        {   float d[4]; for (i = 0; i < 4; i++) d[i] = b.v[i] - a.v[i];
+                            Cc[0] = a.v[1] * d[2] - a.v[2] * d[1];
+                            Cc[1] = a.v[2] * d[0] - a.v[0] * d[2];
+                            Cc[2] = a.v[0] * d[1] - a.v[1] * d[0];
+                            Cc[3] = a.v[3] * d[3] - a.v[3] * d[3]; }
+                        l2 = (Cc[0] * Cc[0] + Cc[1] * Cc[1]) + Cc[2] * Cc[2];
+                        sc = cx->s364c / __builtin_sqrtf(l2);
+                        for (i = 0; i < 4; i++) O[i] = (Cc[i] * sc) * cx->w58;
+                        for (i = 0; i < 4; i++) { P0[i] = a.v[i] + O[i]; P3[i] = b.v[i] - O[i]; P1[i] = a.v[i] - O[i]; P2[i] = b.v[i] + O[i]; }
+                        vtx_(dst + 28u * nv, P0, cx->c1f, col, u0, cx->c1f);
+                        vtx_(dst + 28u * nv + 28u, P1, cx->c1f, col, u0, 0.0f);
+                        vtx_(dst + 28u * nv + 56u, P3, cx->c1f, col, u1, 0.0f);
+                        vtx_(dst + 28u * nv + 84u, P2, cx->c1f, col, u1, cx->c1f);
+                        nv += 4u;
+                    }
+                }
+            }
+        }
+    }
+    return nv;
+}
+static inline uint32_t col194c_(uint32_t c) { return ((c >> 16) & 0xFFu) | ((c & 0xFFu) << 16) | (c & 0xFF00FF00u); }
+/* foto y anotación; 1 si el dibujo quedó diferido (el hilo principal ya no escribe vértices) */
+static int r369_diferir(uint32_t fx, const float G[4], float amin, float T, float inv, int32_t N)
+{
+    r369_ctx_t h; uint32_t q = U32(fx, 0xE8), off = 0, nmax = 0, dev; int32_t m; uint8_t *buf;
+    if (!nat_dif_on(NAT_DIF_EFECTOS) || N < 0 || N > 17) return 0;
+    memset(&h, 0, sizeof h);
+    memcpy(h.G, G, 16); h.amin = amin; h.T = T; h.inv = inv; h.N = N; h.dos = U8(0x0045D552u, 0) != 0;
+    h.w58 = F32(q, 0x58); h.c1f = F32(0x003B1A4Cu, 0); h.s364c = F32(0x0038364Cu, 0);
+    h.hist0 = 0x005496B0u + U32(0x0045D558u, 0) * 18u * 0x50u;
+    {   float ahora = F32(0x0060EDD0u, 0), c = F32(0x00395FA0u, 0), c84 = F32(0x003B1A84u, 0);
+        for (m = 0; m < 4; m++) {
+            uint32_t ly = fx + 0x4Cu + (uint32_t)m * 0x14u, vv = fx + (uint32_t)m * 0x10u, ly2 = fx + 0x98u + (uint32_t)m * 0x14u; int32_t n4, j; float cq[4], wq;
+            n4 = S32(ly, -8) / 4; if (n4 < 0 || n4 > 4096) return 0;
+            h.c1[m].skip = ahora - F32(ly, 4) >= F32(ly, 0); h.c1[m].edad = F32(ly, 0); h.c1[m].n4 = (uint32_t)n4; h.c1[m].off = off; off += (uint32_t)n4 * 0x90u;
+            for (j = 0; j < 4; j++) cq[j] = F32(vv, j * 4) / c;
+            wq = cq[3] * c;
+            for (j = 0; j < 4; j++) cq[j] = min_(cq[j] * wq, c84);
+            h.c1[m].color = col194c_(((uint32_t)cvtt_(c84) << 24) | (((uint32_t)cvtt_(cq[0]) & 0xFFu) << 16) | (((uint32_t)cvtt_(cq[1]) & 0xFFu) << 8) | ((uint32_t)cvtt_(cq[2]) & 0xFFu));
+            if (!h.c1[m].skip) nmax += (uint32_t)n4 * 16u;
+            if (h.dos) {
+                n4 = S32(ly2, 0) / 4; if (n4 < 0 || n4 > 4096) return 0;
+                h.c2[m].edad = F32(ly2, 8); h.c2[m].n4 = (uint32_t)n4; h.c2[m].off = off; off += (uint32_t)n4 * 0x90u;
+                h.c2[m].color = col194c_(((uint32_t)cvtt_(F32(vv, 0xC)) << 24) | (((uint32_t)cvtt_(F32(vv, 0)) & 0xFFu) << 16) | (((uint32_t)cvtt_(F32(vv, 4)) & 0xFFu) << 8) | ((uint32_t)cvtt_(F32(vv, 8)) & 0xFFu));
+                nmax += (uint32_t)n4 * 16u;
+            }
+        }
+    }
+    nmax *= (uint32_t)N;
+    h.tam = (uint32_t)sizeof h + R369_HIST + off;
+    dev = U32(0x0035FEE8u, 0);
+    fn_00359350();      /* como begin_: D3D vuelca el estado pendiente antes del dibujo */
+    if (nmax) {
+        if (nmax > 65532u || !(buf = (uint8_t *)nat_dif_res(h.tam))) return 0;
+        memcpy(buf, &h, sizeof h);
+        memcpy(buf + sizeof h, (const void *)xb_ea(h.hist0 - 0x50u), R369_HIST);
+        for (m = 0; m < 4; m++) {
+            if (h.c1[m].n4) memcpy(buf + sizeof h + R369_HIST + h.c1[m].off, (const void *)xb_ea(U32(fx + 0x4Cu + (uint32_t)m * 0x14u, -0xC)), h.c1[m].n4 * 0x90u);
+            if (h.dos && h.c2[m].n4) memcpy(buf + sizeof h + R369_HIST + h.c2[m].off, (const void *)xb_ea(U32(fx + 0x98u + (uint32_t)m * 0x14u, -4)), h.c2[m].n4 * 0x90u);
+        }
+        if (!nativo_up_dif(19, 8u, nmax, 28u, r369_gen, buf)) return 0;
+    }
+    {   uint32_t e = U32(dev, 8); U32(dev, 8) = e & 0xFFFFE7FFu; if (e & 0x1000u) fn_00351830(1); }      /* como end_ */
+    return 1;
+}
+#endif
 static void cuerpo_(uint32_t fx)
 {
     XB_COV(1514);
@@ -149,6 +270,9 @@ static void cuerpo_(uint32_t fx)
         if (r == F32(base + (uint32_t)N * 0x50u, 0x50)) break;
     }
     inv = F32(0x003B1A4Cu, 0) / F32(q, 0x5C);
+#ifndef XB_PRUEBA
+    if (r369_diferir(fx, G, amin, T, inv, N)) return;
+#endif
 
     /* pasada 1 */
     begin_();

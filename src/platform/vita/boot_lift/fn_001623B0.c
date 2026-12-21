@@ -99,7 +99,7 @@ L_1623B0: ;
     /* 162420: movss xmm3, dword ptr [ecx] */
     xm3.u[0] = U32((ecx), 0); xm3.u[1] = xm3.u[2] = xm3.u[3] = 0;
     /* 162424: movaps xmmword ptr [esp + 0xc], xmm4 */
-    lf_store_ps((esp + 0xCu), &xm4);
+    lf_store_ps_p((esp + 0xCu), &xm4);
     /* 162429: movss dword ptr [esp + 8], xmm3 */
     P_U32((esp + 0x8u), 0) = xm3.u[0];
     /* 16242F: movaps xmm3, xmmword ptr [edx] */
@@ -118,7 +118,7 @@ L_1623B0: ;
     xm4.f[2] = xm4.f[2] * xm7.f[2];
     xm4.f[3] = xm4.f[3] * xm7.f[3];
     /* 162444: addps xmm4, xmmword ptr [esp + 0xc] */
-    { XMM lf_s; lf_load_ps(&lf_s, (esp + 0xCu));
+    { XMM lf_s; lf_load_ps_p(&lf_s, (esp + 0xCu));
     xm4.f[0] = xm4.f[0] + lf_s.f[0];
     xm4.f[1] = xm4.f[1] + lf_s.f[1];
     xm4.f[2] = xm4.f[2] + lf_s.f[2];
@@ -135,7 +135,7 @@ L_1623B0: ;
     xm4.f[2] = xm4.f[2] + xm5.f[2];
     xm4.f[3] = xm4.f[3] + xm5.f[3];
     /* 16244F: movaps xmmword ptr [esp + 0x1c], xmm4 */
-    lf_store_ps((esp + 0x1Cu), &xm4);
+    lf_store_ps_p((esp + 0x1Cu), &xm4);
     /* 162454: movss xmm4, dword ptr [ecx + 0x1c] */
     xm4.u[0] = U32((ecx + 0x1Cu), 0); xm4.u[1] = xm4.u[2] = xm4.u[3] = 0;
     /* 162459: movss dword ptr [esp + 8], xmm4 */
@@ -192,7 +192,7 @@ L_1623B0: ;
     /* 1624B0: movss dword ptr [esp + 8], xmm4 */
     P_U32((esp + 0x8u), 0) = xm4.u[0];
     /* 1624B6: movaps xmmword ptr [esp + 0xc], xmm7 */
-    lf_store_ps((esp + 0xCu), &xm7);
+    lf_store_ps_p((esp + 0xCu), &xm7);
     /* 1624BB: lea edx, [esp + 8] */
     edx = (esp + 0x8u);
     /* 1624BF: movss xmm7, dword ptr [edx] */
@@ -207,7 +207,7 @@ L_1623B0: ;
     xm4.f[2] = xm4.f[2] * xm7.f[2];
     xm4.f[3] = xm4.f[3] * xm7.f[3];
     /* 1624CD: addps xmm4, xmmword ptr [esp + 0xc] */
-    { XMM lf_s; lf_load_ps(&lf_s, (esp + 0xCu));
+    { XMM lf_s; lf_load_ps_p(&lf_s, (esp + 0xCu));
     xm4.f[0] = xm4.f[0] + lf_s.f[0];
     xm4.f[1] = xm4.f[1] + lf_s.f[1];
     xm4.f[2] = xm4.f[2] + lf_s.f[2];
@@ -224,7 +224,7 @@ L_1623B0: ;
     xm4.f[2] = xm4.f[2] + xm5.f[2];
     xm4.f[3] = xm4.f[3] + xm5.f[3];
     /* 1624D8: movaps xmmword ptr [esp + 0x2c], xmm4 */
-    lf_store_ps((esp + 0x2Cu), &xm4);
+    lf_store_ps_p((esp + 0x2Cu), &xm4);
     /* 1624DD: movss xmm4, dword ptr [ecx + 0x2c] */
     xm4.u[0] = U32((ecx + 0x2Cu), 0); xm4.u[1] = xm4.u[2] = xm4.u[3] = 0;
     /* 1624E2: movss dword ptr [esp + 8], xmm4 */
@@ -283,7 +283,7 @@ L_1623B0: ;
     /* 16253A: movss dword ptr [esp + 0xc], xmm4 */
     P_U32((esp + 0xCu), 0) = xm4.u[0];
     /* 162540: movaps xmmword ptr [esp + 0x10], xmm7 */
-    lf_store_ps((esp + 0x10u), &xm7);
+    lf_store_ps_p((esp + 0x10u), &xm7);
     /* 162545: lea edx, [esp + 0xc] */
     edx = (esp + 0xCu);
     /* 162549: movss xmm7, dword ptr [edx] */
@@ -298,7 +298,7 @@ L_1623B0: ;
     xm4.f[2] = xm4.f[2] * xm7.f[2];
     xm4.f[3] = xm4.f[3] * xm7.f[3];
     /* 162557: addps xmm4, xmmword ptr [esp + 0x10] */
-    { XMM lf_s; lf_load_ps(&lf_s, (esp + 0x10u));
+    { XMM lf_s; lf_load_ps_p(&lf_s, (esp + 0x10u));
     xm4.f[0] = xm4.f[0] + lf_s.f[0];
     xm4.f[1] = xm4.f[1] + lf_s.f[1];
     xm4.f[2] = xm4.f[2] + lf_s.f[2];
@@ -315,7 +315,7 @@ L_1623B0: ;
     xm4.f[2] = xm4.f[2] + xm5.f[2];
     xm4.f[3] = xm4.f[3] + xm5.f[3];
     /* 162562: movaps xmmword ptr [esp + 0x40], xmm4 */
-    lf_store_ps((esp + 0x40u), &xm4);
+    lf_store_ps_p((esp + 0x40u), &xm4);
     /* 162567: movss xmm4, dword ptr [ecx + 0x3c] */
     xm4.u[0] = U32((ecx + 0x3Cu), 0); xm4.u[1] = xm4.u[2] = xm4.u[3] = 0;
     /* 16256C: movss dword ptr [esp + 0xc], xmm4 */
@@ -398,7 +398,7 @@ L_1623B0: ;
     /* 1625E1: mov edi, eax */
     edi = eax;
     /* 1625E3: movaps xmmword ptr [esp + 0x50], xmm3 */
-    lf_store_ps((esp + 0x50u), &xm3);
+    lf_store_ps_p((esp + 0x50u), &xm3);
     /* 1625E8: rep movsd dword ptr es:[edi], dword ptr [esi] */
     { extern void xb_rep_enorme(const char *, uint32_t, uint32_t, uint32_t); if (ecx > 0x100000u || (edi <= 0x4D573Cu && edi + ecx * 4u > 0x4D573Cu)) xb_rep_enorme(__func__, ecx, edi, esi); }
     if (!lf_df && ecx >= 4u && ecx < 0x400000u && (((edi) & 0x7FFFFFFFu) + (ecx) * 4 < 0x4000000u && (edi) < 0xF0000000u) && (((esi) & 0x7FFFFFFFu) + (ecx) * 4 < 0x4000000u && (esi) < 0xF0000000u)) { uint8_t *d_ = (uint8_t *)xb_ea(edi), *s_ = (uint8_t *)xb_ea(esi); uint32_t n_ = ecx * 4; if (!(d_ > s_ && d_ < s_ + n_)) { memmove(d_, s_, n_); edi += n_; esi += n_; ecx = 0; XB_PUNTO(); } }

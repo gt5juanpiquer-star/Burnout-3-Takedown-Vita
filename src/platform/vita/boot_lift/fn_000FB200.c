@@ -81,7 +81,7 @@ L_FB200: ;
     /* FB22F: mov esi, dword ptr [edx + 4] */
     esi = U32((edx + 0x4u), 0);
     /* FB232: movaps xmmword ptr [esp + 0x3c], xmm1 */
-    lf_store_ps((esp + 0x3Cu), &xm1);
+    lf_store_ps_p((esp + 0x3Cu), &xm1);
     /* FB237: movaps xmm1, xmmword ptr [0x557d60] */
     lf_load_ps(&xm1, 0x00557D60u);
     /* FB23E: mulps xmm1, xmm0 */
@@ -96,7 +96,7 @@ L_FB200: ;
     /* FB248: mov edx, dword ptr [edx + 0xc] */
     edx = U32((edx + 0xCu), 0);
     /* FB24B: movaps xmmword ptr [esp + 0x4c], xmm1 */
-    lf_store_ps((esp + 0x4Cu), &xm1);
+    lf_store_ps_p((esp + 0x4Cu), &xm1);
     /* FB250: movaps xmm1, xmmword ptr [0x557d90] */
     lf_load_ps(&xm1, 0x00557D90u);
     /* FB257: movaps xmm2, xmm1 */
@@ -120,9 +120,9 @@ L_FB200: ;
     /* FB269: je 0xfb275 */
     if (CC_E(fl)) goto L_FB275;
     /* FB26B: movaps xmmword ptr [esp + 0x40], xmm2 */
-    lf_store_ps((esp + 0x40u), &xm2);
+    lf_store_ps_p((esp + 0x40u), &xm2);
     /* FB270: movaps xmmword ptr [esp + 0x50], xmm1 */
-    lf_store_ps((esp + 0x50u), &xm1);
+    lf_store_ps_p((esp + 0x50u), &xm1);
 L_FB275: ;
     /* FB275: movss xmm4, dword ptr [0x3b1a44] */
     xm4.u[0] = U32(0x003B1A44u, 0); xm4.u[1] = xm4.u[2] = xm4.u[3] = 0;
@@ -166,7 +166,7 @@ L_FB275: ;
     xm0.f[3] = xm0.f[3] + lf_s.f[3];
     }
     /* FB2B1: movaps xmmword ptr [esp + 0x70], xmm0 */
-    lf_store_ps((esp + 0x70u), &xm0);
+    lf_store_ps_p((esp + 0x70u), &xm0);
     /* FB2B6: movss xmm0, dword ptr [eax + 8] */
     xm0.u[0] = U32((eax + 0x8u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* FB2BB: mulss xmm0, dword ptr [ebx] */
@@ -451,7 +451,7 @@ L_FB507: ;
     /* FB50E: movaps xmm0, xmmword ptr [0x557d40] */
     lf_load_ps(&xm0, 0x00557D40u);
     /* FB515: movaps xmmword ptr [esp + 0x40], xmm0 */
-    lf_store_ps((esp + 0x40u), &xm0);
+    lf_store_ps_p((esp + 0x40u), &xm0);
     /* FB51A: jmp 0xfb526 */
     goto L_FB526;
 L_FB51C: ;
@@ -461,10 +461,10 @@ L_FB51C: ;
     if (CC_E(fl)) goto L_FB52B;
 L_FB521: ;
     /* FB521: movaps xmm0, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm0, (esp + 0x40u));
+    lf_load_ps_p(&xm0, (esp + 0x40u));
 L_FB526: ;
     /* FB526: movaps xmmword ptr [esp + 0x60], xmm0 */
-    lf_store_ps((esp + 0x60u), &xm0);
+    lf_store_ps_p((esp + 0x60u), &xm0);
 L_FB52B: ;
     /* FB52B: test byte ptr [ebx + 8], 1 */
     (void)lf_logic(&fl, U8((ebx + 0x8u), 0) & 0x1u, 0xFFu, 0x80u);
@@ -802,7 +802,7 @@ L_FB8BA: ;
     /* FB8D6: movss dword ptr [0x49ff38], xmm0 */
     U32(0x0049FF38u, 0) = xm0.u[0];
     /* FB8DE: movaps xmm0, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm0, (esp + 0x40u));
+    lf_load_ps_p(&xm0, (esp + 0x40u));
     /* FB8E3: push 0x49ff50 */
     esp -= 4;
     P_U32(esp, 0) = 0x49FF50u;
@@ -813,7 +813,7 @@ L_FB8BA: ;
     /* FB8F3: movaps xmmword ptr [0x49ff70], xmm0 */
     lf_store_ps(0x0049FF70u, &xm0);
     /* FB8FA: movaps xmm0, xmmword ptr [esp + 0x54] */
-    lf_load_ps(&xm0, (esp + 0x54u));
+    lf_load_ps_p(&xm0, (esp + 0x54u));
     /* FB8FF: push 4 */
     esp -= 4;
     P_U32(esp, 0) = 0x4u;
@@ -884,7 +884,7 @@ L_FB9AB: ;
     /* FB9B4: addss xmm1, xmm0 */
     xm1.f[0] = xm1.f[0] + xm0.f[0];
     /* FB9B8: movaps xmm0, xmmword ptr [esp + 0x50] */
-    lf_load_ps(&xm0, (esp + 0x50u));
+    lf_load_ps_p(&xm0, (esp + 0x50u));
     /* FB9BD: push 0x49ff50 */
     esp -= 4;
     P_U32(esp, 0) = 0x49FF50u;
@@ -895,7 +895,7 @@ L_FB9AB: ;
     /* FB9CD: movaps xmmword ptr [0x49ff70], xmm0 */
     lf_store_ps(0x0049FF70u, &xm0);
     /* FB9D4: movaps xmm0, xmmword ptr [esp + 0x44] */
-    lf_load_ps(&xm0, (esp + 0x44u));
+    lf_load_ps_p(&xm0, (esp + 0x44u));
     /* FB9D9: push 4 */
     esp -= 4;
     P_U32(esp, 0) = 0x4u;
@@ -969,31 +969,31 @@ L_FBA69: ;
     /* FBAA3: je 0xfbabf */
     if (CC_E(fl)) goto L_FBABF;
     /* FBAA5: movaps xmm0, xmmword ptr [esp + 0x50] */
-    lf_load_ps(&xm0, (esp + 0x50u));
+    lf_load_ps_p(&xm0, (esp + 0x50u));
     /* FBAAA: movaps xmmword ptr [0x49ff50], xmm0 */
     lf_store_ps(0x0049FF50u, &xm0);
     /* FBAB1: movaps xmmword ptr [0x49ff70], xmm0 */
     lf_store_ps(0x0049FF70u, &xm0);
     /* FBAB8: movaps xmm0, xmmword ptr [esp + 0x70] */
-    lf_load_ps(&xm0, (esp + 0x70u));
+    lf_load_ps_p(&xm0, (esp + 0x70u));
     /* FBABD: jmp 0xfbae0 */
     goto L_FBAE0;
 L_FBABF: ;
     /* FBABF: test al, 0x40 */
     (void)lf_logic(&fl, LO8(eax) & 0x40u, 0xFFu, 0x80u);
     /* FBAC1: movaps xmm0, xmmword ptr [esp + 0x70] */
-    lf_load_ps(&xm0, (esp + 0x70u));
+    lf_load_ps_p(&xm0, (esp + 0x70u));
     /* FBAC6: jne 0xfbacd */
     if (CC_NE(fl)) goto L_FBACD;
     /* FBAC8: movaps xmm0, xmmword ptr [esp + 0x50] */
-    lf_load_ps(&xm0, (esp + 0x50u));
+    lf_load_ps_p(&xm0, (esp + 0x50u));
 L_FBACD: ;
     /* FBACD: movaps xmmword ptr [0x49ff70], xmm0 */
     lf_store_ps(0x0049FF70u, &xm0);
     /* FBAD4: movaps xmmword ptr [0x49ff50], xmm0 */
     lf_store_ps(0x0049FF50u, &xm0);
     /* FBADB: movaps xmm0, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm0, (esp + 0x40u));
+    lf_load_ps_p(&xm0, (esp + 0x40u));
 L_FBAE0: ;
     /* FBAE0: push 0x49ff50 */
     esp -= 4;
@@ -1069,31 +1069,31 @@ L_FBB36: ;
     /* FBB9A: je 0xfbbb6 */
     if (CC_E(fl)) goto L_FBBB6;
     /* FBB9C: movaps xmm0, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm0, (esp + 0x40u));
+    lf_load_ps_p(&xm0, (esp + 0x40u));
     /* FBBA1: movaps xmmword ptr [0x49ff50], xmm0 */
     lf_store_ps(0x0049FF50u, &xm0);
     /* FBBA8: movaps xmmword ptr [0x49ff70], xmm0 */
     lf_store_ps(0x0049FF70u, &xm0);
     /* FBBAF: movaps xmm0, xmmword ptr [esp + 0x70] */
-    lf_load_ps(&xm0, (esp + 0x70u));
+    lf_load_ps_p(&xm0, (esp + 0x70u));
     /* FBBB4: jmp 0xfbbd8 */
     goto L_FBBD8;
 L_FBBB6: ;
     /* FBBB6: test bl, 0x40 */
     (void)lf_logic(&fl, LO8(ebx) & 0x40u, 0xFFu, 0x80u);
     /* FBBB9: movaps xmm0, xmmword ptr [esp + 0x70] */
-    lf_load_ps(&xm0, (esp + 0x70u));
+    lf_load_ps_p(&xm0, (esp + 0x70u));
     /* FBBBE: jne 0xfbbc5 */
     if (CC_NE(fl)) goto L_FBBC5;
     /* FBBC0: movaps xmm0, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm0, (esp + 0x40u));
+    lf_load_ps_p(&xm0, (esp + 0x40u));
 L_FBBC5: ;
     /* FBBC5: movaps xmmword ptr [0x49ff70], xmm0 */
     lf_store_ps(0x0049FF70u, &xm0);
     /* FBBCC: movaps xmmword ptr [0x49ff50], xmm0 */
     lf_store_ps(0x0049FF50u, &xm0);
     /* FBBD3: movaps xmm0, xmmword ptr [esp + 0x50] */
-    lf_load_ps(&xm0, (esp + 0x50u));
+    lf_load_ps_p(&xm0, (esp + 0x50u));
 L_FBBD8: ;
     /* FBBD8: push 0x49ff50 */
     esp -= 4;

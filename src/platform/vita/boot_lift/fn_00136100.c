@@ -123,7 +123,7 @@ L_1361CA: ;
     /* 1361D7: cmp eax, ecx */
     (void)lf_sub(&fl, eax, ecx, 0xFFFFFFFFu, 0x80000000u);
     /* 1361D9: movaps xmmword ptr [esp + 0x20], xmm1 */
-    lf_store_ps((esp + 0x20u), &xm1);
+    lf_store_ps_p((esp + 0x20u), &xm1);
     /* 1361DE: movss xmm1, dword ptr [esp + 0x20] */
     xm1.u[0] = P_U32((esp + 0x20u), 0); xm1.u[1] = xm1.u[2] = xm1.u[3] = 0;
     /* 1361E4: movss dword ptr [esp + 0x44], xmm1 */

@@ -82,7 +82,7 @@ L_EDCA0: ;
     /* EDCFF: mov eax, dword ptr [ecx + 0x34] */
     eax = U32((ecx + 0x34u), 0);
     /* EDD02: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* EDD07: movaps xmmword ptr [eax + 0x10], xmm0 */
     lf_store_ps((eax + 0x10u), &xm0);
     /* EDD0B: mov ecx, dword ptr [ecx + 0x38] */
@@ -107,7 +107,7 @@ L_EDD1C: ;
     /* EDD27: mov eax, dword ptr [ecx + 0x38] */
     eax = U32((ecx + 0x38u), 0);
     /* EDD2A: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* EDD2F: movaps xmmword ptr [eax + 0x10], xmm0 */
     lf_store_ps((eax + 0x10u), &xm0);
     /* EDD33: mov esp, ebp */

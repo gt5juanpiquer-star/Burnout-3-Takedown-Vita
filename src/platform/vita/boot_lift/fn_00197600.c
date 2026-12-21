@@ -70,9 +70,9 @@ L_197600: ;
     eax = ebx;
     /* 197634: call 0x1930c0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ecx; xb_ho_ecx = ecx; }
+    {  xb_ho_ecx = ecx; }
     eax = ((lfs_uint32_t_u_f)fn_001930C0)(eax, xm0.f[0]);
-    { extern uint32_t xb_ho_ecx; ecx = xb_ho_ecx; } /*HIDOUT*/
+    {  ecx = xb_ho_ecx; } /*HIDOUT*/
     /* 197639: movss xmm0, dword ptr [0x60edcc] */
     xm0.u[0] = U32(0x0060EDCCu, 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 197641: mulss xmm0, dword ptr [0x3f799c] */
@@ -151,7 +151,7 @@ L_197600: ;
     /* 1976E3: lea ecx, [esp + 0x10] */
     ecx = (esp + 0x10u);
     /* 1976E7: movaps xmmword ptr [esp + 0x10], xmm1 */
-    lf_store_ps((esp + 0x10u), &xm1);
+    lf_store_ps_p((esp + 0x10u), &xm1);
     /* 1976EC: call 0x13d20 */
     xb_pila_sp = esp - 16;
     xm0.f[0] = ((lfs_float_u_u)fn_00013D20)(eax, ecx);

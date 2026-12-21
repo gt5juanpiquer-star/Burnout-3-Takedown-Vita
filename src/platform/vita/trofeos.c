@@ -22,7 +22,7 @@
 #include <psp2/apputil.h>
 #include <string.h>
 #include <stdint.h>
-#include <vitaGL.h>
+#include "b3gl.h"
 #include "decomp/decomp.h"
 
 extern void boot_log(const char *, ...);
@@ -100,7 +100,7 @@ static void tr_al_sistema(uint32_t m)
     __atomic_or_fetch(&tr_pendiente, m, __ATOMIC_SEQ_CST); sceKernelSignalSema(tr_sema, 1);
 }
 
-/* tras iniciar vitaGL (el diálogo de instalación de la primera vez necesita la GPU) */
+/* tras iniciar la GPU (el diálogo de instalación de la primera vez necesita la GPU) */
 void trofeos_iniciar(void)
 {
     SceIoStat st; SceUID fd; int r, h = 0; uint32_t n = 0, falta = 0; int id;
@@ -121,7 +121,7 @@ void trofeos_iniciar(void)
         _sceCommonDialogSetMagicNumber(&p.commonParam); p.sdkVersion = PSP2_SDK_VERSION; p.context = tr_ctx;
         r = sceNpTrophySetupDialogInit(&p);
         if (r < 0) { tr_log0("TROFEOS: SetupDialogInit 0x%08X", r); return; }
-        while (sceNpTrophySetupDialogGetStatus() != SCE_COMMON_DIALOG_STATUS_FINISHED) vglSwapBuffers(GL_TRUE);
+        while (sceNpTrophySetupDialogGetStatus() != SCE_COMMON_DIALOG_STATUS_FINISHED) b3g_presentar(1);
         {   SceNpTrophySetupDialogResult res; memset(&res, 0, sizeof res); sceNpTrophySetupDialogGetResult(&res);
             sceNpTrophySetupDialogTerm();
             if (res.result != SCE_COMMON_DIALOG_RESULT_OK) { tr_log0("TROFEOS: el diálogo de instalación acabó con resultado %d", res.result); return; } } }

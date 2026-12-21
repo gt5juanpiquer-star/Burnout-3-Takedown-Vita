@@ -191,7 +191,7 @@ L_8C9D2: ;
     /* 8CABD: mov edx, dword ptr [esp + 0xd8] */
     edx = P_U32((esp + 0xD8u), 0);
     /* 8CAC4: movaps xmm0, xmmword ptr [esp + 0xe0] */
-    lf_load_ps(&xm0, (esp + 0xE0u));
+    lf_load_ps_p(&xm0, (esp + 0xE0u));
     /* 8CACC: mov dword ptr [esp + 0x10], eax */
     P_U32((esp + 0x10u), 0) = (uint32_t)(eax);
     /* 8CAD0: mulss xmm1, dword ptr [esp + 0x10] */
@@ -245,7 +245,7 @@ L_8C9D2: ;
     /* 8CB4B: movss xmm1, dword ptr [ebx + 0x2c] */
     xm1.u[0] = U32((ebx + 0x2Cu), 0); xm1.u[1] = xm1.u[2] = xm1.u[3] = 0;
     /* 8CB50: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* 8CB55: mov dword ptr [esp + 0x10], eax */
     P_U32((esp + 0x10u), 0) = (uint32_t)(eax);
     /* 8CB59: mov dword ptr [esp + 0x14], ecx */
@@ -270,7 +270,7 @@ L_8C9D2: ;
     /* 8CB7C: mov dword ptr [esp + 0x1c], eax */
     P_U32((esp + 0x1Cu), 0) = (uint32_t)(eax);
     /* 8CB80: movaps xmmword ptr [esp + 0xc0], xmm0 */
-    lf_store_ps((esp + 0xC0u), &xm0);
+    lf_store_ps_p((esp + 0xC0u), &xm0);
     /* 8CB88: mov esi, dword ptr [esp + 0x6c] */
     esi = P_U32((esp + 0x6Cu), 0);
     /* 8CB8C: mov edi, dword ptr [esp + 0x8c] */
@@ -285,7 +285,7 @@ L_8C9D2: ;
     xm0.f[3] = lf_minss(xm0.f[3], lf_s.f[3]);
     }
     /* 8CB99: movaps xmmword ptr [esp + 0xb0], xmm0 */
-    lf_store_ps((esp + 0xB0u), &xm0);
+    lf_store_ps_p((esp + 0xB0u), &xm0);
     /* 8CBA1: mov edx, dword ptr [esp + 0xb4] */
     edx = P_U32((esp + 0xB4u), 0);
     /* 8CBA8: mov eax, dword ptr [esp + 0xb8] */

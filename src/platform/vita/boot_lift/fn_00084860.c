@@ -352,7 +352,7 @@ L_84A43: ;
     /* 84A48: movaps xmm0, xmmword ptr [0x557d50] */
     lf_load_ps(&xm0, 0x00557D50u);
     /* 84A4F: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* 84A54: jmp 0x84ab9 */
     goto L_84AB9;
 L_84A56: ;
@@ -450,7 +450,7 @@ L_84AB9: ;
     /* 84B08: je 0x84b5c */
     if (CC_E(fl)) goto L_84B5C;
     /* 84B0A: movaps xmm0, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm0, (esp + 0x30u));
+    lf_load_ps_p(&xm0, (esp + 0x30u));
     /* 84B0F: jmp 0x84b58 */
     goto L_84B58;
 L_84B11: ;
@@ -485,13 +485,13 @@ L_84B11: ;
     /* 84B4D: movss dword ptr [esp + 0x4c], xmm0 */
     P_U32((esp + 0x4Cu), 0) = xm0.u[0];
     /* 84B53: movaps xmm0, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm0, (esp + 0x40u));
+    lf_load_ps_p(&xm0, (esp + 0x40u));
 L_84B58: ;
     /* 84B58: movaps xmmword ptr [eax + 0x10], xmm0 */
     lf_store_ps((eax + 0x10u), &xm0);
 L_84B5C: ;
     /* 84B5C: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* 84B61: lea ecx, [edi + 0x13] */
     ecx = (edi + 0x13u);
     /* 84B64: mov edx, edi */

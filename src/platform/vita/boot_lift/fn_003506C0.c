@@ -1,3 +1,4 @@
+extern int xk_bandera(const char *); extern int xk_bandera_consumir(const char *);
 /* 0x003506C0 — elevado automáticamente de 74 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
@@ -12,9 +13,17 @@ typedef uint32_t (*lfs_uint32_t_u_u)(uint32_t, uint32_t);
 
 int xk_d3d_nat_fn(uint32_t a);
 void fn_003506C0_nat(void);
-uint32_t fn_003506C0(void)
+static uint32_t fn_003506C0_cuerpo(void);
+uint32_t fn_003506C0(void)      /* (12-dic) envoltorio: al salir del End, el bloque inmediato escrito a mano pasa al renderizador propio */
 {
-    { extern uint32_t nat_vs_hash(void); extern void nat_censo_emu(int, uint32_t, uint32_t, uint32_t); static int ce_ = -1; if (ce_ < 0) { SceIoStat st_; ce_ = sceIoGetstat("ux0:data/burnout3/censo_emu.on", &st_) >= 0; } if (ce_ && U32(0x567534u, 0) == 0x567560u) nat_censo_emu(3, nat_vs_hash(), 1, 0x003506C0U); }      /* (18-nov) censo: quién escribe dibujos a mano (paso = esta función) */
+    extern void nat_im_end(void);
+    uint32_t r_ = fn_003506C0_cuerpo();
+    nat_im_end();
+    return r_;
+}
+static uint32_t fn_003506C0_cuerpo(void)
+{
+    { extern uint32_t nat_vs_hash(void); extern void nat_censo_emu(int, uint32_t, uint32_t, uint32_t); static int ce_ = -1; if (ce_ < 0) { ce_ = xk_bandera("ux0:data/burnout3/censo_emu.on"); } if (ce_ && U32(0x567534u, 0) == 0x567560u) nat_censo_emu(3, nat_vs_hash(), 1, 0x003506C0U); }      /* (18-nov) censo: quién escribe dibujos a mano (paso = esta función) */
     if (__builtin_expect(xk_diagp, 0)) { extern void nat_censo(uint32_t, uint32_t); nat_censo(2, 0); }      /* CENSO de dibujo (diag.on) */
     /* D3DNAT */ if (__builtin_expect(xk_d3d_nat_fn(0x003506C0U), 0)) { fn_003506C0_nat(); return 0; }
     XB_COV(8484);

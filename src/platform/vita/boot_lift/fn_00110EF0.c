@@ -1,3 +1,4 @@
+#include "platform/vita/efectos_carrera.h"
 /* 0x00110EF0 — elevado automáticamente de 1585 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 /* NOMBRE: (sin nombre) — re-arms the byte every frame in `FUN_00110AF0` @0x00110E20/E46/E70/EA2, || manager `FUN_00110AF0` drives one update per frame per allocated body through */
 #include "decomp/decomp.h"
@@ -23,6 +24,23 @@ typedef void (*lfs_void_u_f)(uint32_t, float);
 typedef void (*lfs_void_u_u_u_u_u_u_u_u_u_u_u_f_u)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, float, uint32_t);
 
 static unsigned long long bv_t0, bv_t1; static uint32_t bv_n, bv_p[256][2]; static int bv_pend;
+/* (13-dic) una llamada del bucle repartido: método +0x10 del objeto (b3par.c la ejecuta en cualquier núcleo, con la pila del hilo) */
+/* (17-dic) ablación riv_fisica: ¿es o el cuerpo físico del coche del jugador? (un puntero dentro del coche, o el coche mismo / un trozo suyo) */
+int xb_cuerpo_jugador(uint32_t o)
+{
+    extern uint32_t xb_coche_jugador; static uint32_t car_, cuerpo_; uint32_t c = xb_coche_jugador, q;
+    if (!c) return 1;
+    if (c != car_) { car_ = c; cuerpo_ = 0; }
+    if (cuerpo_) return o == cuerpo_;
+    if (o >= c && o < c + 0x3000u) { cuerpo_ = o; return 1; }
+    for (q = 0; q < 0x3000u; q += 4u) if (U32(c, q) == o) { extern void boot_log(const char *, ...); boot_log("RIV_FISICA: cuerpo del jugador %X en coche %X +%X", o, c, q); cuerpo_ = o; return 1; }
+    return 0;
+}
+static void par_m10_110EF0(uint32_t o)
+{
+    typedef uint32_t (*m10_t)(uint32_t);
+    XFNV(m10_t, U32(U32(o, 0) + 0x10u, 0))(o);
+}
 void fn_00110EF0(uint32_t a_s0, uint32_t a_s1)
 {
     XB_COV(3060);
@@ -506,89 +524,38 @@ L_11117D: ;
         bv_pend = 0; sn_ += bv_t1 - bv_t0; se_ += t_ - bv_t1; np_ += n_;
         if (n_ != bv_n) nd_++; else for (j_ = 0; j_ < n_ && j_ < 256; j_++) if (bv_p[j_][0] != U32(ebp + j_ * 0x30u + 0xE6CB4u, 0) || bv_p[j_][1] != U32(ebp + j_ * 0x30u + 0xE6CB8u, 0)) { nd_++; break; }
         if ((++nc_ % 500) == 0) { boot_log("BARRIDO verifica: %u pasos, nativo=%llu us/paso elevado=%llu us/paso, pares/paso=%u, extremos=%d, DIFERENTES=%u", nc_, sn_ / 500, se_ / 500, np_ / 500, S32(ebp + 0x1CB74u, 0), nd_); sn_ = se_ = 0; np_ = 0; } }
-    /* 11117D: mov eax, dword ptr [ebp + 0x1cb70] */
-    eax = U32((ebp + 0x1CB70u), 0);
-    /* 111183: xor edi, edi */
-    edi = lf_logic(&fl, edi ^ edi, 0xFFFFFFFFu, 0x80000000u);
-    /* 111185: test eax, eax */
-    (void)lf_logic(&fl, eax & eax, 0xFFFFFFFFu, 0x80000000u);
-    /* 111187: jle 0x1111df */
-    if (CC_LE(fl)) goto L_1111DF;
-    /* 111189: lea esi, [ebp + 0x70] */
-    esi = (ebp + 0x70u);
-    /* 11118C: lea esp, [esp] */
-    esp = (esp);
-L_111190: ;
-    /* 111190: mov al, byte ptr [esi] */
-    SET_LO8(eax, U8((esi), 0));
-    /* 111192: cmp al, 2 */
-    (void)lf_sub(&fl, LO8(eax), 0x2u, 0xFFu, 0x80u);
-    /* 111194: je 0x1111aa */
-    if (CC_E(fl)) goto L_1111AA;
-    /* 111196: test al, al */
-    (void)lf_logic(&fl, LO8(eax) & LO8(eax), 0xFFu, 0x80u);
-    /* 111198: je 0x1111aa */
-    if (CC_E(fl)) goto L_1111AA;
-    /* 11119A: cmp al, 1 */
-    (void)lf_sub(&fl, LO8(eax), 0x1u, 0xFFu, 0x80u);
-    /* 11119C: je 0x1111aa */
-    if (CC_E(fl)) goto L_1111AA;
-    /* 11119E: cmp al, 4 */
-    (void)lf_sub(&fl, LO8(eax), 0x4u, 0xFFu, 0x80u);
-    /* 1111A0: je 0x1111aa */
-    if (CC_E(fl)) goto L_1111AA;
-    /* 1111A2: cmp al, 6 */
-    (void)lf_sub(&fl, LO8(eax), 0x6u, 0xFFu, 0x80u);
-    /* 1111A4: je 0x1111aa */
-    if (CC_E(fl)) goto L_1111AA;
-    /* 1111A6: cmp al, 7 */
-    (void)lf_sub(&fl, LO8(eax), 0x7u, 0xFFu, 0x80u);
-    /* 1111A8: jne 0x1111d1 */
-    if (CC_NE(fl)) goto L_1111D1;
-L_1111AA: ;
-    /* 1111AA: mov ecx, dword ptr [esi + 0xc] */
-    ecx = U32((esi + 0xCu), 0);
-    /* 1111AD: mov dl, byte ptr [ecx + 0x20e] */
-    SET_LO8(edx, U8((ecx + 0x20Eu), 0));
-    /* 1111B3: test dl, dl */
-    (void)lf_logic(&fl, LO8(edx) & LO8(edx), 0xFFu, 0x80u);
-    /* 1111B5: je 0x1111bb */
-    if (CC_E(fl)) goto L_1111BB;
-    /* 1111B7: cmp al, 7 */
-    (void)lf_sub(&fl, LO8(eax), 0x7u, 0xFFu, 0x80u);
-    /* 1111B9: jne 0x1111c7 */
-    if (CC_NE(fl)) goto L_1111C7;
-L_1111BB: ;
-    /* 1111BB: mov al, byte ptr [esi + 1] */
-    SET_LO8(eax, U8((esi + 0x1u), 0));
-    /* 1111BE: test al, al */
-    (void)lf_logic(&fl, LO8(eax) & LO8(eax), 0xFFu, 0x80u);
-    /* 1111C0: jne 0x1111c7 */
-    if (CC_NE(fl)) goto L_1111C7;
-    /* 1111C2: mov edx, dword ptr [ecx] */
-    edx = U32((ecx), 0);
-    /* 1111C4: call dword ptr [edx + 0x10] */
-    xb_pila_sp = esp - 16;
-/*DIAG*/ { uint32_t _p=U32((edx + 0x10u), 0); if(_p<0x1000) fprintf(stderr,"DIAG110EF0 linea 514 p=%X ecx=%X\n",_p,ecx); }
-    eax = XFNV(lfv1, U32((edx + 0x10u), 0))(ecx);
-L_1111C7: ;
-    /* 1111C7: mov eax, dword ptr [esi + 0xc] */
-    eax = U32((esi + 0xCu), 0);
-    /* 1111CA: mov byte ptr [eax + 0x211], 0 */
-    U8((eax + 0x211u), 0) = (uint8_t)(0x0u);
-L_1111D1: ;
-    /* 1111D1: mov eax, dword ptr [ebp + 0x1cb70] */
-    eax = U32((ebp + 0x1CB70u), 0);
-    /* 1111D7: inc edi */
-    { uint32_t lf_c = fl.cf;
-      edi = lf_inc(&fl, edi, 0xFFFFFFFFu, 0x80000000u);
-      fl.cf = lf_c; }
-    /* 1111D8: add esi, 0x30 */
-    esi = lf_add(&fl, esi, 0x30u, 0xFFFFFFFFu, 0x80000000u);
-    /* 1111DB: cmp edi, eax */
-    (void)lf_sub(&fl, edi, eax, 0xFFFFFFFFu, 0x80000000u);
-    /* 1111DD: jl 0x111190 */
-    if (CC_L(fl)) { XB_PUNTO(); goto L_111190; }
+    /* MULTINÚCLEO (13-dic): bucle 11117D..1111DD (método +0x10 de cada objeto de la física: coches y tráfico, 123100 ≈ 470 us cada uno)
+     * repartido entre núcleos (b3par.c; plan_multinucleo.md §5-6). Comprobado (diagnóstico por objeto, par_dg_*) que cada llamada solo toca lo de su objeto.
+     * Mismo orden de efectos que el original: 1) qué objetos se llaman (las condiciones no dependen de las llamadas), 2) las llamadas,
+     * 3) el byte +0x211 a 0 de cada objeto de los tipos 0,1,2,4,6,7 (lo escribe el bucle tras su llamada y ninguna llamada lo lee de otro). */
+    {   extern void par_ejecutar(void (*)(uint32_t), const uint32_t *, int);
+        uint32_t lista_[64], e_ = ebp + 0x70u; int nl_ = 0, k_, n_ = S32(ebp + 0x1CB70u, 0);
+        int traff_ = xb_int(INT_TRAF_FISICA), ncoch_ = S32(ebp - 0x3C910u + 0x12B79Cu, 0);
+        int rivf_ = xb_int(INT_RIV_FISICA) ? 0 : S32(ebp - 0x3C910u + 0x12B79Cu, 0); extern uint32_t xb_coche_jugador;      /* (17-dic) ablación: los primeros objetos son los coches */
+        for (k_ = 0; k_ < n_; k_++, e_ += 0x30u) {
+            uint8_t t_ = U8(e_, 0); uint32_t o_;
+            if (!(t_ == 0 || t_ == 1 || t_ == 2 || t_ == 4 || t_ == 6 || t_ == 7)) continue;
+            o_ = U32(e_, 0xCu); ecx = o_; SET_LO8(edx, U8(o_, 0x20Eu));
+            if (U8(o_, 0x20Eu) != 0 && t_ != 7) continue;
+            if (U8(e_, 1) != 0) continue;
+            if (k_ < rivf_ && !xb_cuerpo_jugador(o_)) continue;
+            if (!traff_ && k_ >= ncoch_) continue;      /* (17-dic) ablación traf_fisica: los cuerpos tras los coches de la carrera (tráfico y sueltos) */
+            edx = U32(o_, 0);
+            if (nl_ < 64) lista_[nl_++] = o_; else { xb_pila_sp = esp - 16; XFNV(lfv1, U32(edx + 0x10u, 0))(o_); }
+        }
+        xb_pila_sp = esp - 16;
+        if (nl_ > 0) {      /* el último en el hilo del juego, después: deja la tabla 0x5A3E50 y el contexto 0x5A6680 como el bucle original */
+            par_ejecutar(par_m10_110EF0, lista_, nl_ - 1);
+            xb_pila_sp = esp - 16; par_m10_110EF0(lista_[nl_ - 1]);
+        }
+        {   extern uint32_t par_tabla_5A3E50[];      /* tabla de contactos de un trabajador en +0x200 (la pone 123100): la original, como en serie */
+            for (k_ = 0; k_ < nl_ - 1; k_++) { uint32_t t2_ = U32(lista_[k_], 0x200u); if (t2_ == par_tabla_5A3E50[1] || t2_ == par_tabla_5A3E50[2] || t2_ == par_tabla_5A3E50[3]) U32(lista_[k_], 0x200u) = 0x5A3E50u; } }
+        for (k_ = 0, e_ = ebp + 0x70u; k_ < n_; k_++, e_ += 0x30u) {
+            uint8_t t_ = U8(e_, 0);
+            if (t_ == 0 || t_ == 1 || t_ == 2 || t_ == 4 || t_ == 6 || t_ == 7) U8(U32(e_, 0xCu), 0x211u) = 0;
+        }
+        edi = (uint32_t)(n_ > 0 ? n_ : 0); esi = ebp + 0x70u + edi * 0x30u;
+    }
 L_1111DF: ;
     /* 1111DF: mov eax, dword ptr [ebp + 0xe9c90] */
     eax = U32((ebp + 0xE9C90u), 0);

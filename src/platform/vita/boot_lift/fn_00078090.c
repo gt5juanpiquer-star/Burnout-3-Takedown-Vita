@@ -215,7 +215,7 @@ L_780BC: ;
     /* 781BA: push ebx */
     { uint32_t lf_v = ebx; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 781BB: push ecx */
-    { uint32_t lf_v = ecx; esp -= 4; P_U32(esp, 0) = lf_v; }
+    { extern uint32_t mg_elementos(uint32_t, uint32_t); uint32_t lf_v = mg_elementos(eax, ecx); esp -= 4; P_U32(esp, 0) = lf_v; }      /* (18-dic) PERSONALIZADO: 9 elementos en tabla propia */
     /* 781BC: mov dword ptr [eax + 0x4c], edx */
     U32((eax + 0x4Cu), 0) = (uint32_t)(edx);
     /* 781BF: mov edx, dword ptr [0x4d56ec] */
@@ -251,7 +251,7 @@ L_780BC: ;
     /* 781F4: mov word ptr [edi], ax */
     U16((edi), 0) = (uint16_t)(LO16(eax));
     /* 781F7: mov word ptr [edi + 2], 5 */
-    U16((edi + 0x2u), 0) = (uint16_t)(0x5u);
+    { extern uint16_t mg_preparar(uint32_t); U16((edi + 0x2u), 0) = (edi == 0x559764u) ? mg_preparar(edi - 0x14u) : (uint16_t)5u; }      /* (18-dic) OPCIONES GRÁFICAS: sexta entrada o sublista de modos (boot_shims_menu_graficos.c) */
     /* 781FD: call 0xf12a0 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u_u_u_u_u_u_u_u_u)fn_000F12A0)(ecx, esi, P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8), P_U32(esp, 12), P_U32(esp, 16), P_U32(esp, 20), P_U32(esp, 24), P_U32(esp, 28));
@@ -288,6 +288,7 @@ L_780BC: ;
     { uint32_t lf_v = ebx; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 78236: mov ebx, dword ptr [esp + 0x10] */
     ebx = P_U32((esp + 0x10u), 0);
+    { extern uint32_t mg_descripciones(uint32_t, uint32_t); ebx = mg_descripciones(edi - 0x14u, ebx); }      /* (18-dic) descripciones en tabla propia (6) */
     /* 7823A: push edi */
     { uint32_t lf_v = edi; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 7823B: mov eax, 0x550ff8 */

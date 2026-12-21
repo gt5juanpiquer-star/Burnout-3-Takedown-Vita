@@ -138,9 +138,9 @@ L_14A453: ;
     edi = ebp;
     /* 14A497: call 0x1495b0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ebx; xb_ho_ebx = ebx; }
+    {  xb_ho_ebx = ebx; }
     eax = ((lfs_uint32_t_u_u_u_u_u_u_u_u_u)fn_001495B0)(eax, ebx, edi, P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8), P_U32(esp, 12), P_U32(esp, 16), P_U32(esp, 20));
-    { extern uint32_t xb_ho_ebx; ebx = xb_ho_ebx; } /*HIDOUT*/
+    {  ebx = xb_ho_ebx; } /*HIDOUT*/
     /* 14A49C: mov eax, dword ptr [ebp + 0x34] */
     eax = U32((ebp + 0x34u), 0);
     /* 14A49F: lea ecx, [esp + 0x38] */

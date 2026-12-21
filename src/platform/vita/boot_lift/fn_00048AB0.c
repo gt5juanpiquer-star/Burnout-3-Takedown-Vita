@@ -141,7 +141,7 @@ L_48B4C: ;
     /* 48BA8: movss dword ptr [esp + 0x38], xmm5 */
     P_U32((esp + 0x38u), 0) = xm5.u[0];
     /* 48BAE: movaps xmmword ptr [esp + 0x1c], xmm1 */
-    lf_store_ps((esp + 0x1Cu), &xm1);
+    lf_store_ps_p((esp + 0x1Cu), &xm1);
     /* 48BB3: call 0x1c77f0 */
     xb_pila_sp = esp - 16;
     ((lfs_void_u_u_u_u_u)fn_001C77F0)(eax, ecx, P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8));

@@ -397,9 +397,9 @@ L_1E73EE: ;
     P_U32(esp, 0) = 0x2u;
     /* 1E742B: call 0x1dab20 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ebp; xb_ho_ebp = ebp; }
+    {  xb_ho_ebp = ebp; }
     eax = ((lfs_uint32_t_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u_u)fn_001DAB20)(ebx, edi, ebp, P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8), P_U32(esp, 12), P_U32(esp, 16), P_U32(esp, 20), P_U32(esp, 24), P_U32(esp, 28), P_U32(esp, 32), P_U32(esp, 36), P_U32(esp, 40), P_U32(esp, 44), P_U32(esp, 48), P_U32(esp, 52), P_U32(esp, 56), P_U32(esp, 60), P_U32(esp, 64), P_U32(esp, 68), P_U32(esp, 72), P_U32(esp, 76), P_U32(esp, 80), P_U32(esp, 84), P_U32(esp, 88), P_U32(esp, 92), P_U32(esp, 96), P_U32(esp, 100), P_U32(esp, 104), P_U32(esp, 108), P_U32(esp, 112));
-    { extern uint32_t xb_ho_ebp; ebp = xb_ho_ebp; } /*HIDOUT*/
+    {  ebp = xb_ho_ebp; } /*HIDOUT*/
     /* 1E7430: push ebp */
     { uint32_t lf_v = ebp; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 1E7431: call 0x1da500 */

@@ -4,11 +4,21 @@
  * ret 8) y copia sus resultados; si no, calcula posición y escala con la x87. Devuelve el puntero de
  * salida avanzado. Convención: eax = salida, esi = objeto oculto, retorno en EAX. */
 #include "decomp/decomp.h"
+extern volatile uint32_t d3d_kgen, d3d_k_otros;
+extern uint32_t d3d_r[0x800];
+#ifndef D3R_SUCIO
+extern uint8_t d3d_r_sucio[256]; extern uint32_t d3d_r_algo;
+extern uint8_t d3d_r_lista[256]; extern uint32_t d3d_r_nl;
+static inline void d3r_sucio_(uint32_t b) { b &= 255u; if (!d3d_r_sucio[b]) { d3d_r_sucio[b] = 1u; d3d_r_lista[d3d_r_nl++ & 255u] = (uint8_t)b; } d3d_r_algo++; }
+#define D3R_SUCIO(i) d3r_sucio_((uint32_t)(i) >> 3)      /* (14-dic) bloque de 8 registros escrito (nativo.c nat_pr_tomar) */
+#endif
+
 #include "decomp/protos.h"
 #include "decomp/x87.h"
 
 uint32_t fn_00355C40_nat(uint32_t eax, uint32_t esi)
 {
+    d3d_kgen++; d3d_k_otros = 1u;      /* (12-dic) constantes propias: hay que volver a tomarlas (d3d_propio.c) */
     uint32_t edi = eax;
     uint32_t sp = xb_pila_sp, l = xb_local(0x28);
     x87_t a, b, x;
@@ -45,6 +55,7 @@ uint32_t fn_00355C40_nat(uint32_t eax, uint32_t esi)
             F32(edi, 4) = p;
             U32(edi, 0) = 0x80394;
             F32(edi, 8) = q;
+            d3d_r[0xE5u] = U32(esi, 0x1C10); D3R_SUCIO(0xE5u); d3d_r[0xE6u] = U32(esi, 0x1C14); D3R_SUCIO(0xE6u); /* d3d_r: estado propio */
         }
         xb_local_fin(sp);
         return edi + 0xC;
@@ -91,6 +102,7 @@ uint32_t fn_00355C40_nat(uint32_t eax, uint32_t esi)
         F32(edi, 4) = p;
         U32(edi, 0) = 0x80394;
         F32(edi, 8) = q;
+        d3d_r[0xE5u] = U32(esi, 0x1C08); D3R_SUCIO(0xE5u); d3d_r[0xE6u] = U32(esi, 0x1C0C); D3R_SUCIO(0xE6u); /* d3d_r: estado propio */
     }
     xb_local_fin(sp);
     return edi + 0xC;

@@ -129,7 +129,7 @@ L_4FCA5: ;
     /* 4FCBC: movaps xmm0, xmmword ptr [0x54fdd0] */
     lf_load_ps(&xm0, 0x0054FDD0u);
     /* 4FCC3: movaps xmmword ptr [esp + 0x30], xmm0 */
-    lf_store_ps((esp + 0x30u), &xm0);
+    lf_store_ps_p((esp + 0x30u), &xm0);
     /* 4FCC8: jg 0x4fdfe */
     if (CC_G(fl)) goto L_4FDFE;
     /* 4FCCE: cmp esi, 1 */

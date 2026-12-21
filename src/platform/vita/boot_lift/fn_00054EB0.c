@@ -1,7 +1,7 @@
 /* 0x00054EB0 — elevado automáticamente de 212 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_00054EB0(uint32_t eax, uint32_t ecx, uint32_t esi, uint32_t a_s0, uint32_t a_s1)
 {
@@ -110,7 +110,7 @@ L_54EF2: ;
     /* 54F5D: mov edx, dword ptr [esp + 0xc] */
     edx = P_U32((esp + 0xCu), 0);
     /* 54F61: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* 54F66: mov dword ptr [eax + 4], edx */
     U32((eax + 0x4u), 0) = (uint32_t)(edx);
     /* 54F69: mov edx, dword ptr [esp + 0x18] */

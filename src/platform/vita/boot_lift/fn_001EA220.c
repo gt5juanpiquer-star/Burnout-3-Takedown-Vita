@@ -1,7 +1,7 @@
 /* 0x001EA220 — elevado automáticamente de 1209 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_001E9880(void);
 extern void fn_001E99E0(void);
 extern void fn_001E9E20(void);

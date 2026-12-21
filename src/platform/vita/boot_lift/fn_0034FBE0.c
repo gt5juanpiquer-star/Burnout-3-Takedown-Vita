@@ -1,5 +1,6 @@
 /* 0x0034FBE0 — elevado automáticamente de 95 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
+extern volatile uint32_t d3d_kgen, d3d_k_otros; extern uint64_t d3d_k_masc;
 #include "decomp/lift.h"
 extern void fn_00351DC0(void);
 typedef uint32_t (*lfs_uint32_t_v)(void);
@@ -8,6 +9,8 @@ int xk_d3d_nat_fn(uint32_t a);
 void fn_0034FBE0_nat(uint32_t ecx, uint32_t edx);
 uint32_t fn_0034FBE0(uint32_t ecx, uint32_t edx)
 {
+    d3d_kgen++; d3d_k_otros = 1u; d3d_k_masc |= ecx < 192u ? 1ull << (ecx >> 2) : ~0ull;      /* (14-dic) bloque de 4 constantes escrito */
+         /* (12-dic) constantes propias: hay que volver a tomarlas (d3d_propio.c) */
     /* D3DNAT */ if (__builtin_expect(xk_d3d_nat_fn(0x0034FBE0U), 0)) { fn_0034FBE0_nat(ecx, edx); return U32(U32(0x0035FEE8u, 0), 0); }      /* (21-nov) el x86 deja en EAX el cursor nuevo del búfer de órdenes ([dev+0]) y hay llamadores que siguen escribiendo en él: con 0 escribían en memoria baja (congelado en carrera con d3d_nativo.on) */
     XB_COV(8468);
     if (ecx == 0x63u) { extern uint32_t nat_c99x; nat_c99x = U32(edx, 0) & 0x7FFFFFFFu; }      /* (17-nov) renderizador propio: c99.x de la 2.ª pasada de la pista */

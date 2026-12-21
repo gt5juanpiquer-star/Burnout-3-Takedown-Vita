@@ -92,7 +92,7 @@ L_1ADA90: ;
     xm0.u[2] = xm0.u[2] ^ xm0.u[2];
     xm0.u[3] = xm0.u[3] ^ xm0.u[3];
     /* 1ADAA9: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* 1ADAAE: movss xmm0, dword ptr [eax + 0x1c] */
     xm0.u[0] = U32((eax + 0x1Cu), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 1ADAB3: movss dword ptr [esp + 0x14], xmm0 */
@@ -100,19 +100,19 @@ L_1ADA90: ;
     /* 1ADAB9: movaps xmm0, xmmword ptr [eax + 0x10] */
     lf_load_ps(&xm0, (eax + 0x10u));
     /* 1ADABD: movaps xmm4, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm4, (esp + 0x10u));
+    lf_load_ps_p(&xm4, (esp + 0x10u));
     /* 1ADAC2: lea eax, [esp + 0x20] */
     eax = (esp + 0x20u);
     /* 1ADAC6: push eax */
     { uint32_t lf_v = eax; esp -= 4; P_U32(esp, 0) = lf_v; }
     /* 1ADAC7: movaps xmmword ptr [esp + 0x24], xmm0 */
-    lf_store_ps((esp + 0x24u), &xm0);
+    lf_store_ps_p((esp + 0x24u), &xm0);
     /* 1ADACC: movaps xmmword ptr [esp + 0x34], xmm1 */
-    lf_store_ps((esp + 0x34u), &xm1);
+    lf_store_ps_p((esp + 0x34u), &xm1);
     /* 1ADAD1: movaps xmmword ptr [esp + 0x44], xmm2 */
-    lf_store_ps((esp + 0x44u), &xm2);
+    lf_store_ps_p((esp + 0x44u), &xm2);
     /* 1ADAD6: movaps xmmword ptr [esp + 0x54], xmm3 */
-    lf_store_ps((esp + 0x54u), &xm3);
+    lf_store_ps_p((esp + 0x54u), &xm3);
     /* 1ADADB: addps xmm0, xmm4 */
     xm0.f[0] = xm0.f[0] + xm4.f[0];
     xm0.f[1] = xm0.f[1] + xm4.f[1];
@@ -137,13 +137,13 @@ L_1ADA90: ;
     esp -= 4;
     P_U32(esp, 0) = 0x4D6BB0u;
     /* 1ADAEC: movaps xmmword ptr [esp + 0x68], xmm0 */
-    lf_store_ps((esp + 0x68u), &xm0);
+    lf_store_ps_p((esp + 0x68u), &xm0);
     /* 1ADAF1: movaps xmmword ptr [esp + 0x78], xmm1 */
-    lf_store_ps((esp + 0x78u), &xm1);
+    lf_store_ps_p((esp + 0x78u), &xm1);
     /* 1ADAF6: movaps xmmword ptr [esp + 0x88], xmm2 */
-    lf_store_ps((esp + 0x88u), &xm2);
+    lf_store_ps_p((esp + 0x88u), &xm2);
     /* 1ADAFE: movaps xmmword ptr [esp + 0x98], xmm3 */
-    lf_store_ps((esp + 0x98u), &xm3);
+    lf_store_ps_p((esp + 0x98u), &xm3);
     /* 1ADB06: call 0x1b2790 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u)fn_001B2790)(P_U32(esp, 0), P_U32(esp, 4));

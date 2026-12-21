@@ -1,7 +1,7 @@
 /* 0x00163FD0 — elevado automáticamente de 195 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern uint32_t xb_ho_ecx; /*HIDOUT*/
+ /*HIDOUT*/
 extern void fn_00163970(void);
 typedef uint32_t (*lfs_uint32_t_u_u_u_u_u_u)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 
@@ -124,7 +124,7 @@ L_164018: ;
     /* 164059: divss xmm0, dword ptr [esi + 0x20] */
     xm0.f[0] = xm0.f[0] / F32((esi + 0x20u), 0);
     /* 16405E: movaps xmmword ptr [esp + 0x14], xmm3 */
-    lf_store_ps((esp + 0x14u), &xm3);
+    lf_store_ps_p((esp + 0x14u), &xm3);
     /* 164063: movaps xmm3, xmmword ptr [esi + 0x40] */
     lf_load_ps(&xm3, (esi + 0x40u));
     /* 164067: lea eax, [esp + 0x14] */
@@ -145,7 +145,7 @@ L_164018: ;
     /* 16407B: lea eax, [esp + 0x28] */
     eax = (esp + 0x28u);
     /* 16407F: movaps xmmword ptr [esp + 0x28], xmm3 */
-    lf_store_ps((esp + 0x28u), &xm3);
+    lf_store_ps_p((esp + 0x28u), &xm3);
     /* 164084: call 0x163970 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u_u_u_u_u)fn_00163970)(eax, ecx, esi, edi, P_U32(esp, 0), P_U32(esp, 4));

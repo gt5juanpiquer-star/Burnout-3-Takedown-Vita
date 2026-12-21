@@ -151,9 +151,9 @@ L_1498E1: ;
     ebx = 0x40BC14u;
     /* 1498E6: call 0x1cdbc0 */
     xb_pila_sp = esp - 16;
-    { extern uint32_t xb_ho_ecx; xb_ho_ecx = ecx; }
+    {  xb_ho_ecx = ecx; }
     eax = ((lfs_uint32_t_u_u_u_u_u_u_u)fn_001CDBC0)(ebx, P_U32(esp, 0), P_U32(esp, 4), P_U32(esp, 8), P_U32(esp, 12), P_U32(esp, 16), P_U32(esp, 20));
-    { extern uint32_t xb_ho_ecx; ecx = xb_ho_ecx; } /*HIDOUT*/
+    {  ecx = xb_ho_ecx; } /*HIDOUT*/
     /* 1498EB: mov dword ptr [ebp], eax */
     U32((ebp), 0) = (uint32_t)(eax);
     /* 1498EE: mov ebx, dword ptr [eax + 0x18] */

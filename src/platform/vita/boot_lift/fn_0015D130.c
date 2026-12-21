@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — > `FUN_0015D170` / `FUN_0015D340` / `FUN_0015CDF0`)**. Ported 1:1 in || | 12 takedown director | **`FUN_0015EF20`, `FUN_0015F0A0`, `FUN_0015F270`, `FUN_0015CDF0`, `FUN_0015D340` executed** + image bytes | `DAT_004CFB20` listener wiring (`0x */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_0015D130(uint32_t eax, uint32_t a_s0, uint32_t a_s1, uint32_t a_s2)
 {

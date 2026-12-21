@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — * Calls `FUN_001754B0` (`0x0015EFF3`) for the victim's lateral road */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_00011640(void);
 extern void fn_00174630(void);
 extern void fn_00174A80(void);
@@ -69,7 +69,7 @@ L_1757F0: ;
     eax = ((lfs_uint32_t_u_u_u)fn_00174A80)(eax, P_U32(esp, 0), P_U32(esp, 4));
     esp += 8;
     /* 175815: movaps xmm0, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm0, (esp + 0x10u));
+    lf_load_ps_p(&xm0, (esp + 0x10u));
     /* 17581A: movaps xmm1, xmmword ptr [0x40ac90] */
     lf_load_ps(&xm1, 0x0040AC90u);
     /* 175821: shufps xmm0, xmm0, 0xc9 */
@@ -100,7 +100,7 @@ L_1757F0: ;
     xm0.f[2] = xm0.f[2] - xm3.f[2];
     xm0.f[3] = xm0.f[3] - xm3.f[3];
     /* 175840: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* 175845: xorps xmm0, xmm0 */
     xm0.u[0] = xm0.u[0] ^ xm0.u[0];
     xm0.u[1] = xm0.u[1] ^ xm0.u[1];
@@ -131,11 +131,11 @@ L_1757F0: ;
     /* 175867: mov edx, dword ptr [ebp + 8] */
     edx = U32((ebp + 0x8u), 0);
     /* 17586A: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* 17586F: movaps xmm2, xmmword ptr [edx] */
     lf_load_ps(&xm2, (edx));
     /* 175872: movaps xmm1, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm1, (esp + 0x10u));
+    lf_load_ps_p(&xm1, (esp + 0x10u));
     /* 175877: subps xmm2, xmm0 */
     xm2.f[0] = xm2.f[0] - xm0.f[0];
     xm2.f[1] = xm2.f[1] - xm0.f[1];

@@ -1,5 +1,13 @@
 /* 0x00355FD0 — elevado automáticamente de 795 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
+extern uint32_t d3d_r[0x800];
+#ifndef D3R_SUCIO
+extern uint8_t d3d_r_sucio[256]; extern uint32_t d3d_r_algo;
+extern uint8_t d3d_r_lista[256]; extern uint32_t d3d_r_nl;
+static inline void d3r_sucio_(uint32_t b) { b &= 255u; if (!d3d_r_sucio[b]) { d3d_r_sucio[b] = 1u; d3d_r_lista[d3d_r_nl++ & 255u] = (uint8_t)b; } d3d_r_algo++; }
+#define D3R_SUCIO(i) d3r_sucio_((uint32_t)(i) >> 3)      /* (14-dic) bloque de 8 registros escrito (nativo.c nat_pr_tomar) */
+#endif
+
 #include "decomp/lift.h"
 extern void fn_0034D8D0(void);
 extern void fn_0034F950(void);
@@ -460,6 +468,7 @@ L_356229: ;
     U32((eax), 0) = (uint32_t)(0x40208u);
     /* 356233: mov dword ptr [eax + 4], ebx */
     U32((eax + 0x4u), 0) = (uint32_t)(ebx);
+    d3d_r[0x82u] = (uint32_t)(ebx); D3R_SUCIO(0x82u); /* d3d_r: estado propio */
     /* 356236: fld dword ptr [esi + 0x964] */
     fp[1] = x87_ld(xb_u2f(U32((esi + 0x964u), 0)));
     /* 35623C: fucompp  */
@@ -531,6 +540,7 @@ L_3562B9: ;
     U32((ecx), 0) = (uint32_t)(0x40380u);
     /* 3562BF: mov dword ptr [ecx + 4], eax */
     U32((ecx + 0x4u), 0) = (uint32_t)(eax);
+    d3d_r[0xE0u] = (uint32_t)(eax); D3R_SUCIO(0xE0u); /* d3d_r: estado propio */
     /* 3562C2: add ecx, 8 */
     ecx = lf_add(&fl, ecx, 0x8u, 0xFFFFFFFFu, 0x80000000u);
 L_3562C5: ;

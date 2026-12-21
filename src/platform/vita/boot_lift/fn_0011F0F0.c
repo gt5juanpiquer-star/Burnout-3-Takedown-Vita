@@ -353,7 +353,7 @@ L_11F394: ;
     /* 11F3C0: lea ecx, [esp + 0x20] */
     ecx = (esp + 0x20u);
     /* 11F3C4: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* 11F3C9: call 0x13d20 */
     xb_pila_sp = esp - 16;
     xm0.f[0] = ((lfs_float_u_u)fn_00013D20)(eax, ecx);

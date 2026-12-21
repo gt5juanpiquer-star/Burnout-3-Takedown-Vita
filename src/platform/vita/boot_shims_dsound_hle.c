@@ -1,3 +1,4 @@
+extern int xk_bandera(const char *); extern int xk_bandera_consumir(const char *);
 /*
  * boot_shims_dsound_hle.c — DirectSound del XDK sobre el mezclador propio (src/platform/xbox/xdsound.c).
  * La biblioteca DSOUND original habla con la APU de la Xbox; aquí cada punto de entrada que llama el juego (0x2F0000-0x300000,
@@ -290,7 +291,7 @@ void xds_tick(void)
     static int hecho = -1, tono_hecho; static IDirectSoundBuffer *tb; static unsigned long long t_tono;
     if (tb && sceKernelGetProcessTimeWide() > t_tono + 3000000ull) { IDirectSoundBuffer_Stop(tb); tb = 0; }
     if (hecho == 1) return;
-    if (hecho < 0) { SceIoStat st; hecho = sceIoGetstat("ux0:data/burnout3/musica.on", &st) >= 0 ? 0 : 1; if (hecho == 1) return; }
+    if (hecho < 0) { hecho = xk_bandera("ux0:data/burnout3/musica.on") ? 0 : 1; if (hecho == 1) return; }
     if (sceKernelGetProcessTimeWide() < 20000000ull) return;
     if (!tono_hecho) {   tono_hecho = 1; /* tono de prueba de 3 s (La 440 Hz, mono 48 kHz) por un buffer propio: valida mezclador + sceAudioOut sin pasar por el juego */
         static int16_t tono[48000]; int i; WAVEFORMATEX f; DSBUFFERDESC d;

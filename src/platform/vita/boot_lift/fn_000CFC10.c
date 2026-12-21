@@ -171,7 +171,7 @@ L_CFC7C: ;
     /* CFCF3: mov dword ptr [esp + 0x64], ecx */
     P_U32((esp + 0x64u), 0) = (uint32_t)(ecx);
     /* CFCF7: movaps xmmword ptr [esp + 0x40], xmm1 */
-    lf_store_ps((esp + 0x40u), &xm1);
+    lf_store_ps_p((esp + 0x40u), &xm1);
     /* CFCFC: mov dword ptr [esp + 0x18], edx */
     P_U32((esp + 0x18u), 0) = (uint32_t)(edx);
     /* CFD00: mov esi, dword ptr [esp + 0x18] */
@@ -188,7 +188,7 @@ L_CFC7C: ;
     xm0.f[3] = lf_minss(xm0.f[3], lf_s.f[3]);
     }
     /* CFD0E: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* CFD13: movss xmm0, dword ptr [ebx + 0x18] */
     xm0.u[0] = U32((ebx + 0x18u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* CFD18: mulss xmm0, dword ptr [ebx + 0x30] */

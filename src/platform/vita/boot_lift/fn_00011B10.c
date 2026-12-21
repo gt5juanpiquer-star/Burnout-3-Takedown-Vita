@@ -2,7 +2,7 @@
 /* NOMBRE: (sin nombre) — without moving the eye. `FUN_00011B10` is matrix → quaternion. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 
 uint32_t fn_00011B10(uint32_t eax, uint32_t ecx)
 {

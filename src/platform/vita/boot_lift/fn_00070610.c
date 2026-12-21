@@ -1,7 +1,7 @@
 /* 0x00070610 — elevado automáticamente de 959 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_000147A0(void);
 extern void fn_00021DE0(void);
 extern void fn_000CA2B0(void);

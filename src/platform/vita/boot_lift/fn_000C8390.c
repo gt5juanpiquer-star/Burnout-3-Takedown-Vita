@@ -1,7 +1,7 @@
 /* 0x000C8390 — elevado automáticamente de 1810 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_001C6D80(void);
 extern void fn_001C7AD0(void);
 extern void fn_001C8050(void);
@@ -81,7 +81,7 @@ L_C8390: ;
     xm0.f[2] = xm0.f[2] * xm1.f[2];
     xm0.f[3] = xm0.f[3] * xm1.f[3];
     /* C83BC: movaps xmmword ptr [esp + 0x3c], xmm0 */
-    lf_store_ps((esp + 0x3Cu), &xm0);
+    lf_store_ps_p((esp + 0x3Cu), &xm0);
     /* C83C1: movss xmm0, dword ptr [esi + 8] */
     xm0.u[0] = U32((esi + 0x8u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* C83C6: mulss xmm0, dword ptr [eax] */

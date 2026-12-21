@@ -1,7 +1,7 @@
 /* 0x00159FD0 — elevado automáticamente de 207 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_00013D60(void);
 typedef void (*lfs_void_u_u_u)(uint32_t, uint32_t, uint32_t);
 typedef uint32_t (*lfs_uint32_t_u_u_u)(uint32_t, uint32_t, uint32_t);
@@ -71,7 +71,7 @@ L_159FD0: ;
     /* 15A018: movss dword ptr [esp + 0x24], xmm1 */
     P_U32((esp + 0x24u), 0) = xm1.u[0];
     /* 15A01E: movaps xmm1, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm1, (esp + 0x20u));
+    lf_load_ps_p(&xm1, (esp + 0x20u));
     /* 15A023: lea edx, [esp + 0xc] */
     edx = (esp + 0xCu);
     /* 15A027: movss xmm0, dword ptr [edx] */
@@ -84,7 +84,7 @@ L_159FD0: ;
     xm1.f[2] = xm1.f[2] * xm0.f[2];
     xm1.f[3] = xm1.f[3] * xm0.f[3];
     /* 15A032: movaps xmmword ptr [esp + 0x20], xmm1 */
-    lf_store_ps((esp + 0x20u), &xm1);
+    lf_store_ps_p((esp + 0x20u), &xm1);
     /* 15A037: movss xmm0, dword ptr [esp + 0x20] */
     xm0.u[0] = P_U32((esp + 0x20u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 15A03D: movss dword ptr [esp + 0x10], xmm0 */
@@ -100,15 +100,15 @@ L_159FD0: ;
     /* 15A05A: movaps xmm0, xmmword ptr [eax] */
     lf_load_ps(&xm0, (eax));
     /* 15A05D: movaps xmmword ptr [esp + 0x30], xmm0 */
-    lf_store_ps((esp + 0x30u), &xm0);
+    lf_store_ps_p((esp + 0x30u), &xm0);
     /* 15A062: movaps xmm0, xmmword ptr [eax + 0x10] */
     lf_load_ps(&xm0, (eax + 0x10u));
     /* 15A066: movaps xmmword ptr [esp + 0x40], xmm0 */
-    lf_store_ps((esp + 0x40u), &xm0);
+    lf_store_ps_p((esp + 0x40u), &xm0);
     /* 15A06B: movaps xmm0, xmmword ptr [eax + 0x20] */
     lf_load_ps(&xm0, (eax + 0x20u));
     /* 15A06F: movaps xmmword ptr [esp + 0x50], xmm0 */
-    lf_store_ps((esp + 0x50u), &xm0);
+    lf_store_ps_p((esp + 0x50u), &xm0);
     /* 15A074: movaps xmm0, xmmword ptr [ecx] */
     lf_load_ps(&xm0, (ecx));
     /* 15A077: lea eax, [esp + 0x10] */
@@ -122,7 +122,7 @@ L_159FD0: ;
     /* 15A081: lea eax, [esp + 0x28] */
     eax = (esp + 0x28u);
     /* 15A085: movaps xmmword ptr [esp + 0x68], xmm0 */
-    lf_store_ps((esp + 0x68u), &xm0);
+    lf_store_ps_p((esp + 0x68u), &xm0);
     /* 15A08A: call 0x13d60 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u_u)fn_00013D60)(eax, P_U32(esp, 0), P_U32(esp, 4));

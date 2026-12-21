@@ -1,7 +1,7 @@
 /* 0x000F2DB0 — elevado automáticamente de 1193 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_001C2070(void);
 extern void fn_001C6D80(void);
 extern void fn_001C7AD0(void);
@@ -370,7 +370,7 @@ L_F2F20: ;
     /* F300F: movss dword ptr [esp + 0x6c], xmm0 */
     P_U32((esp + 0x6Cu), 0) = xm0.u[0];
     /* F3015: movaps xmm0, xmmword ptr [esp + 0x60] */
-    lf_load_ps(&xm0, (esp + 0x60u));
+    lf_load_ps_p(&xm0, (esp + 0x60u));
     /* F301A: mulps xmm2, xmm0 */
     xm2.f[0] = xm2.f[0] * xm0.f[0];
     xm2.f[1] = xm2.f[1] * xm0.f[1];
@@ -379,7 +379,7 @@ L_F2F20: ;
     /* F301D: movss xmm0, dword ptr [ebx + 0xc] */
     xm0.u[0] = U32((ebx + 0xCu), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* F3022: movaps xmmword ptr [esp + 0x60], xmm2 */
-    lf_store_ps((esp + 0x60u), &xm2);
+    lf_store_ps_p((esp + 0x60u), &xm2);
     /* F3027: movss xmm2, dword ptr [edi + 8] */
     xm2.u[0] = U32((edi + 0x8u), 0); xm2.u[1] = xm2.u[2] = xm2.u[3] = 0;
     /* F302C: mulss xmm2, xmm0 */
@@ -526,7 +526,7 @@ L_F30C2: ;
     xm0.f[2] = xm0.f[2] * xm1.f[2];
     xm0.f[3] = xm0.f[3] * xm1.f[3];
     /* F313C: movaps xmmword ptr [esp + 0x60], xmm0 */
-    lf_store_ps((esp + 0x60u), &xm0);
+    lf_store_ps_p((esp + 0x60u), &xm0);
     /* F3141: mov edx, dword ptr [esp + 0x60] */
     edx = P_U32((esp + 0x60u), 0);
     /* F3145: mov dword ptr [esp + 0x50], edx */
@@ -643,9 +643,9 @@ L_F3180: ;
     /* F323B: movss dword ptr [esp + 0x30], xmm0 */
     P_U32((esp + 0x30u), 0) = xm0.u[0];
     /* F3241: movaps xmm0, xmmword ptr [esp + 0x5c] */
-    lf_load_ps(&xm0, (esp + 0x5Cu));
+    lf_load_ps_p(&xm0, (esp + 0x5Cu));
     /* F3246: addps xmm0, xmmword ptr [esp + 0x6c] */
-    { XMM lf_s; lf_load_ps(&lf_s, (esp + 0x6Cu));
+    { XMM lf_s; lf_load_ps_p(&lf_s, (esp + 0x6Cu));
     xm0.f[0] = xm0.f[0] + lf_s.f[0];
     xm0.f[1] = xm0.f[1] + lf_s.f[1];
     xm0.f[2] = xm0.f[2] + lf_s.f[2];
@@ -658,7 +658,7 @@ L_F3180: ;
       edi = lf_dec(&fl, edi, 0xFFFFFFFFu, 0x80000000u);
       fl.cf = lf_c; }
     /* F324F: movaps xmmword ptr [esp + 0x50], xmm0 */
-    lf_store_ps((esp + 0x50u), &xm0);
+    lf_store_ps_p((esp + 0x50u), &xm0);
     /* F3254: jne 0xf3180 */
     if (CC_NE(fl)) { XB_PUNTO(); goto L_F3180; }
 L_F325A: ;

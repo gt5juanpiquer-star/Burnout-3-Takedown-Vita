@@ -1,7 +1,7 @@
 /* 0x0019AE60 — elevado automáticamente de 833 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_00011F10(void);
 extern void fn_00043B30(void);
 extern void fn_00043D90(void);
@@ -68,7 +68,7 @@ L_19AE60: ;
     /* 19AE8E: movss dword ptr [esp + 0x18], xmm0 */
     P_U32((esp + 0x18u), 0) = xm0.u[0];
     /* 19AE94: movaps xmm3, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm3, (esp + 0x10u));
+    lf_load_ps_p(&xm3, (esp + 0x10u));
     /* 19AE99: movss dword ptr [esp + 0x34], xmm1 */
     P_U32((esp + 0x34u), 0) = xm1.u[0];
     /* 19AE9F: movaps xmm1, xmmword ptr [eax + 0x10] */
@@ -128,15 +128,15 @@ L_19AE60: ;
     /* 19AEF1: addss xmm1, xmm4 */
     xm1.f[0] = xm1.f[0] + xm4.f[0];
     /* 19AEF5: movaps xmm4, xmmword ptr [esp + 0x30] */
-    lf_load_ps(&xm4, (esp + 0x30u));
+    lf_load_ps_p(&xm4, (esp + 0x30u));
     /* 19AEFA: movaps xmmword ptr [esp + 0x20], xmm1 */
-    lf_store_ps((esp + 0x20u), &xm1);
+    lf_store_ps_p((esp + 0x20u), &xm1);
     /* 19AEFF: rsqrtss xmm1, xmm1 */
     xm1.f[0] = 1.0f / sse_sqrt(xm1.f[0]);
     /* 19AF03: movss dword ptr [esp + 0x20], xmm1 */
     P_U32((esp + 0x20u), 0) = xm1.u[0];
     /* 19AF09: movaps xmm1, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm1, (esp + 0x20u));
+    lf_load_ps_p(&xm1, (esp + 0x20u));
     /* 19AF0E: shufps xmm1, xmm1, 0 */
     lf_shufps(&xm1, &xm1, 0x0);
     /* 19AF12: movss dword ptr [esp + 8], xmm2 */
@@ -172,7 +172,7 @@ L_19AE60: ;
     /* 19AF47: movss xmm2, dword ptr [edx] */
     xm2.u[0] = U32((edx), 0); xm2.u[1] = xm2.u[2] = xm2.u[3] = 0;
     /* 19AF4B: movaps xmmword ptr [esp + 0x10], xmm3 */
-    lf_store_ps((esp + 0x10u), &xm3);
+    lf_store_ps_p((esp + 0x10u), &xm3);
     /* 19AF50: shufps xmm2, xmm2, 0 */
     lf_shufps(&xm2, &xm2, 0x0);
     /* 19AF54: mulps xmm1, xmm2 */
@@ -221,9 +221,9 @@ L_19AE60: ;
     xm3.f[2] = xm3.f[2] + xm4.f[2];
     xm3.f[3] = xm3.f[3] + xm4.f[3];
     /* 19AF7C: movaps xmmword ptr [esp + 0x40], xmm0 */
-    lf_store_ps((esp + 0x40u), &xm0);
+    lf_store_ps_p((esp + 0x40u), &xm0);
     /* 19AF81: movaps xmmword ptr [esp + 0x50], xmm3 */
-    lf_store_ps((esp + 0x50u), &xm3);
+    lf_store_ps_p((esp + 0x50u), &xm3);
     /* 19AF86: mov dword ptr [esp + 8], eax */
     P_U32((esp + 0x8u), 0) = (uint32_t)(eax);
     /* 19AF8A: mov esi, dword ptr [esp + 0xc] */
@@ -240,9 +240,9 @@ L_19AE60: ;
     xm0.u[3] = xm0.u[3] ^ lf_s.u[3];
     }
     /* 19AF9B: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* 19AFA0: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* 19AFA5: mov ecx, dword ptr [ecx] */
     ecx = U32((ecx), 0);
     /* 19AFA7: addps xmm0, xmm1 */
@@ -265,7 +265,7 @@ L_19AE60: ;
     xm0.f[2] = xm0.f[2] + xm4.f[2];
     xm0.f[3] = xm0.f[3] + xm4.f[3];
     /* 19AFB7: movaps xmmword ptr [esp + 0x60], xmm0 */
-    lf_store_ps((esp + 0x60u), &xm0);
+    lf_store_ps_p((esp + 0x60u), &xm0);
     /* 19AFBC: mov dword ptr [esp + 8], edx */
     P_U32((esp + 0x8u), 0) = (uint32_t)(edx);
     /* 19AFC0: mov dword ptr [esp + 0xc], eax */
@@ -284,9 +284,9 @@ L_19AE60: ;
     xm0.u[3] = xm0.u[3] ^ lf_s.u[3];
     }
     /* 19AFD5: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* 19AFDA: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* 19AFDF: subps xmm0, xmm1 */
     xm0.f[0] = xm0.f[0] - xm1.f[0];
     xm0.f[1] = xm0.f[1] - xm1.f[1];
@@ -303,7 +303,7 @@ L_19AE60: ;
     xm0.f[2] = xm0.f[2] + xm4.f[2];
     xm0.f[3] = xm0.f[3] + xm4.f[3];
     /* 19AFE8: movaps xmmword ptr [esp + 0x70], xmm0 */
-    lf_store_ps((esp + 0x70u), &xm0);
+    lf_store_ps_p((esp + 0x70u), &xm0);
     /* 19AFED: movss xmm0, dword ptr [esp + 0x40] */
     xm0.u[0] = P_U32((esp + 0x40u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 19AFF3: movss dword ptr [esp + 0x80], xmm0 */

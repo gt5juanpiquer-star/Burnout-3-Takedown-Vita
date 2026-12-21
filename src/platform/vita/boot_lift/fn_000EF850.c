@@ -1,7 +1,7 @@
 /* 0x000EF850 — elevado automáticamente de 418 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_001C1310(void);
 extern void fn_001C1EE0(void);
 typedef float (*lfs_float_u_u)(uint32_t, uint32_t);

@@ -169,17 +169,17 @@ L_116EF3: ;
     /* 116EFF: mov ebx, dword ptr [0x4a2164] */
     ebx = U32(0x004A2164u, 0);
     /* 116F05: movaps xmmword ptr [esp + 0x20], xmm0 */
-    lf_store_ps((esp + 0x20u), &xm0);
+    lf_store_ps_p((esp + 0x20u), &xm0);
     /* 116F0A: movaps xmm0, xmmword ptr [edx + 0x30] */
     lf_load_ps(&xm0, (edx + 0x30u));
     /* 116F0E: movaps xmmword ptr [esp + 0x30], xmm0 */
-    lf_store_ps((esp + 0x30u), &xm0);
+    lf_store_ps_p((esp + 0x30u), &xm0);
     /* 116F13: movaps xmm0, xmmword ptr [edx + 0x40] */
     lf_load_ps(&xm0, (edx + 0x40u));
     /* 116F17: movss xmm1, dword ptr [esp + 0x34] */
     xm1.u[0] = P_U32((esp + 0x34u), 0); xm1.u[1] = xm1.u[2] = xm1.u[3] = 0;
     /* 116F1D: movaps xmmword ptr [esp + 0x40], xmm0 */
-    lf_store_ps((esp + 0x40u), &xm0);
+    lf_store_ps_p((esp + 0x40u), &xm0);
     /* 116F22: movss xmm0, dword ptr [esp + 0x24] */
     xm0.u[0] = P_U32((esp + 0x24u), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
     /* 116F28: movss xmm2, dword ptr [esp + 0x44] */
@@ -246,7 +246,7 @@ L_116EF3: ;
     /* 116FD1: movss dword ptr [edi + 0x5a7b64], xmm2 */
     U32((edi + 0x5A7B64u), 0) = xm2.u[0];
     /* 116FD9: movaps xmmword ptr [esp + 0x10], xmm1 */
-    lf_store_ps((esp + 0x10u), &xm1);
+    lf_store_ps_p((esp + 0x10u), &xm1);
     /* 116FDE: call 0x11f10 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u)fn_00011F10)(ecx, esi);
@@ -272,7 +272,7 @@ L_116EF3: ;
     /* 11700D: lea ecx, [esp + 0x10] */
     ecx = (esp + 0x10u);
     /* 117011: movaps xmmword ptr [esp + 0x10], xmm1 */
-    lf_store_ps((esp + 0x10u), &xm1);
+    lf_store_ps_p((esp + 0x10u), &xm1);
     /* 117016: call 0x11f10 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u)fn_00011F10)(ecx, esi);
@@ -298,7 +298,7 @@ L_116EF3: ;
     /* 117045: lea ecx, [esp + 0x10] */
     ecx = (esp + 0x10u);
     /* 117049: movaps xmmword ptr [esp + 0x10], xmm1 */
-    lf_store_ps((esp + 0x10u), &xm1);
+    lf_store_ps_p((esp + 0x10u), &xm1);
     /* 11704E: call 0x11f10 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u_u)fn_00011F10)(ecx, esi);

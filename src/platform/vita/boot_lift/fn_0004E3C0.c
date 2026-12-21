@@ -1,7 +1,7 @@
 /* 0x0004E3C0 — elevado automáticamente de 310 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_0004E510(void);
 extern void fn_00053DE0(void);
 typedef uint32_t (*lfs_uint32_t_u_u)(uint32_t, uint32_t);
@@ -201,7 +201,7 @@ L_4E4C6: ;
     /* 4E4DF: movss dword ptr [esp + 0x2c], xmm1 */
     P_U32((esp + 0x2Cu), 0) = xm1.u[0];
     /* 4E4E5: movaps xmm0, xmmword ptr [esp + 0x20] */
-    lf_load_ps(&xm0, (esp + 0x20u));
+    lf_load_ps_p(&xm0, (esp + 0x20u));
     /* 4E4EA: pop edi */
     { uint32_t lf_v = P_U32(esp, 0); esp += 4; edi = lf_v; }
     /* 4E4EB: movaps xmmword ptr [eax + 0x10], xmm0 */

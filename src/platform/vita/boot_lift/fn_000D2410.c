@@ -104,7 +104,7 @@ L_D244E: ;
     /* D2468: cmp eax, 0x55af28 */
     (void)lf_sub(&fl, eax, 0x55AF28u, 0xFFFFFFFFu, 0x80000000u);
     /* D246D: movaps xmmword ptr [esp + 0x40], xmm0 */
-    lf_store_ps((esp + 0x40u), &xm0);
+    lf_store_ps_p((esp + 0x40u), &xm0);
     /* D2472: jne 0xd2548 */
     if (CC_NE(fl)) goto L_D2548;
     /* D2478: mov al, byte ptr [ebx + 0x49b] */
@@ -877,7 +877,7 @@ L_D2A20: ;
     /* D2A20: mov ebx, dword ptr [0x408050] */
     ebx = U32(0x00408050u, 0);
     /* D2A26: movaps xmm1, xmmword ptr [esp + 0x40] */
-    lf_load_ps(&xm1, (esp + 0x40u));
+    lf_load_ps_p(&xm1, (esp + 0x40u));
     /* D2A2B: mov dword ptr [eax + 0x10], ebx */
     U32((eax + 0x10u), 0) = (uint32_t)(ebx);
     /* D2A2E: mov ebx, dword ptr [0x408054] */

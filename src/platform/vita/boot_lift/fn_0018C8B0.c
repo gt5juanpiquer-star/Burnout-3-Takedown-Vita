@@ -1,3 +1,4 @@
+extern int xk_bandera(const char *); extern int xk_bandera_consumir(const char *);
 #include <stdio.h>
 /* 0x0018C8B0 — elevado automáticamente de 431 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 /* NOMBRE: (sin nombre) — The *flag* semantics are `[C]` (`racecar+0x27D8`, `FUN_0018C510` @0x0018C53A → || `FUN_0018C510` calls `FUN_00170820`, which unconditionally calls */
@@ -24,21 +25,26 @@ typedef uint32_t (*lfs_uint32_t_u)(uint32_t);
 typedef uint32_t (*lfs_uint32_t_u_u)(uint32_t, uint32_t);
 typedef uint32_t (*lfs_uint32_t_u_u_u_u_u_u_u)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 
+uint32_t xb_coche_jugador;      /* (17-dic) último coche actualizado como el del jugador (ablación riv_*) */
 uint32_t fn_0018C8B0(uint32_t ecx)
 {
     XB_COV(3632);
+    xb_coche_jugador = ecx;
     {   /* PILOTO IA (16-nov): con ux0:data/burnout3/piloto_ia.on el coche del jugador lo conduce la IA del juego durante la carrera. Esta es la
          * actualización del coche del jugador (ecx = coche); el juego mira el byte "controlado por la IA" +0x27D8 (lo pone él mismo en la salida
          * lanzada) y, si vale 1, usa el camino de los rivales (fn_00170820 -> IA) y su física en vez del mando. Referencia: Takedawn (MIT), autopilot. */
+        {   /* (18-dic) pruebas del turbo: con ux0:data/burnout3/turbo_lleno.on la barra de turbo del jugador está siempre llena (registro del turbo en coche+0x119C: +0x34 tope, +0x38 depósito) */
+            static int tl_ = -1; if (tl_ < 0) { tl_ = xk_bandera("ux0:data/burnout3/turbo_lleno.on"); }
+            if (tl_ && U32(0x567534u, 0) == 0x567560u && ecx >= 0x10000u && ecx < 0x4000000u) U32(ecx, 0x119Cu + 0x38u) = U32(ecx, 0x119Cu + 0x34u); }
         static int pia_ = -1; static unsigned npia_;
-        if (pia_ < 0) { SceIoStat st_; pia_ = sceIoGetstat("ux0:data/burnout3/piloto_ia.on", &st_) >= 0; { extern void boot_log(const char *, ...); boot_log("PILOTO IA: %s", pia_ ? "activado (piloto_ia.on)" : "apagado"); } }
+        if (pia_ < 0) { pia_ = xk_bandera("ux0:data/burnout3/piloto_ia.on"); { extern void boot_log(const char *, ...); boot_log("PILOTO IA: %s", pia_ ? "activado (piloto_ia.on)" : "apagado"); } }
         if (pia_ && U32(0x567534u, 0) == 0x567560u && ecx >= 0x10000u && ecx < 0x4000000u) {
             if (!U8(ecx, 0x27D8u)) { extern void boot_log(const char *, ...); if (npia_++ < 10) boot_log("PILOTO IA: coche %X pasa a la IA (+0x27D8 = 1)", ecx); }
             U8(ecx, 0x27D8u) = 1;
             {   /* DIAG (16-nov): la IA se queda girando en un punto: volcado periódico de su estado de dirección (+0x2380..+0x23FF) y posición */
                 extern void boot_log(const char *, ...); static unsigned nf_; static int ocu_ = -1; char b_[700]; int o_ = 0, q_;
                 if (ocu_ < 0) { for (q_ = 0; q_ < 0x3000; q_ += 4) if (U32(ecx, q_) >= 0x660000u && U32(ecx, q_) < 0x680000u && U32(U32(ecx, q_), 0x204) >= 0x10000u && U32(U32(ecx, q_), 0x204) < 0x4000000u) { ocu_ = q_; break; } if (ocu_ < 0) ocu_ = 0; boot_log("PIADIAG cuerpo en racecar+%X", ocu_); }
-                static int pdg_ = -1; if (pdg_ < 0) { SceIoStat sp_; pdg_ = sceIoGetstat("ux0:data/burnout3/piadiag.on", &sp_) >= 0; } /* 18-nov: volcado solo con piadiag.on */
+                static int pdg_ = -1; if (pdg_ < 0) { pdg_ = xk_bandera("ux0:data/burnout3/piadiag.on"); } /* 18-nov: volcado solo con piadiag.on */
                 if (pdg_ && (++nf_ % 60u) == 0) {
                     uint32_t cu_ = ocu_ ? U32(ecx, ocu_) : 0, m_ = cu_ ? U32(cu_, 0x204) : 0;
                     o_ += snprintf(b_ + o_, sizeof b_ - o_, "PIADIAG f=%u pos=%.1f,%.1f,%.1f |", nf_, m_ ? (double)F32(m_, 0x30) : 0.0, m_ ? (double)F32(m_, 0x34) : 0.0, m_ ? (double)F32(m_, 0x38) : 0.0);

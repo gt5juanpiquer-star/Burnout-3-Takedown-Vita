@@ -312,15 +312,15 @@ L_33340: ;
     /* 335D9: movaps xmm0, xmmword ptr [0x4d6b50] */
     lf_load_ps(&xm0, 0x004D6B50u);
     /* 335E0: movaps xmmword ptr [esp + 0x80], xmm0 */
-    lf_store_ps((esp + 0x80u), &xm0);
+    lf_store_ps_p((esp + 0x80u), &xm0);
     /* 335E8: movaps xmm0, xmmword ptr [0x4d6b60] */
     lf_load_ps(&xm0, 0x004D6B60u);
     /* 335EF: movaps xmmword ptr [esp + 0x90], xmm0 */
-    lf_store_ps((esp + 0x90u), &xm0);
+    lf_store_ps_p((esp + 0x90u), &xm0);
     /* 335F7: movaps xmm0, xmmword ptr [0x4d6b70] */
     lf_load_ps(&xm0, 0x004D6B70u);
     /* 335FE: movaps xmmword ptr [esp + 0xa0], xmm0 */
-    lf_store_ps((esp + 0xA0u), &xm0);
+    lf_store_ps_p((esp + 0xA0u), &xm0);
     /* 33606: movaps xmm0, xmmword ptr [0x4d6b80] */
     lf_load_ps(&xm0, 0x004D6B80u);
     /* 3360D: lea eax, [esp + 0x80] */
@@ -332,7 +332,7 @@ L_33340: ;
     /* 33620: movss dword ptr [esp + 0x68], xmm2 */
     P_U32((esp + 0x68u), 0) = xm2.u[0];
     /* 33626: movaps xmmword ptr [esp + 0xb0], xmm0 */
-    lf_store_ps((esp + 0xB0u), &xm0);
+    lf_store_ps_p((esp + 0xB0u), &xm0);
     /* 3362E: call 0x32b40 */
     xb_pila_sp = esp - 16;
     eax = ((lfs_uint32_t_u)fn_00032B40)(eax);

@@ -1,7 +1,7 @@
 /* 0x00105E70 — elevado automáticamente de 297 bytes de x86 (tools/decomp/lift.py). Sin nombres ni estructuras: a nivel de registro. */
 #include "decomp/decomp.h"
 #include "decomp/lift.h"
-extern float xb_xm0_ret;
+
 extern void fn_00011640(void);
 extern void fn_00120870(void);
 extern void fn_00121F50(void);
@@ -68,7 +68,7 @@ L_105E70: ;
     /* 105EA2: movaps xmm0, xmmword ptr [esi + 0xb0] */
     lf_load_ps(&xm0, (esi + 0xB0u));
     /* 105EA9: movaps xmmword ptr [esp + 0x10], xmm0 */
-    lf_store_ps((esp + 0x10u), &xm0);
+    lf_store_ps_p((esp + 0x10u), &xm0);
     /* 105EAE: mulps xmm0, xmm0 */
     xm0.f[0] = xm0.f[0] * xm0.f[0];
     xm0.f[1] = xm0.f[1] * xm0.f[1];
@@ -109,7 +109,7 @@ L_105EEA: ;
     xb_pila_sp = esp - 16;
     ((lfs_void_u)fn_00011640)(eax);
     /* 105EF3: movaps xmm1, xmmword ptr [esp + 0x10] */
-    lf_load_ps(&xm1, (esp + 0x10u));
+    lf_load_ps_p(&xm1, (esp + 0x10u));
 L_105EF8: ;
     /* 105EF8: movss xmm0, dword ptr [esp + 0xc] */
     xm0.u[0] = P_U32((esp + 0xCu), 0); xm0.u[1] = xm0.u[2] = xm0.u[3] = 0;
@@ -131,7 +131,7 @@ L_105EF8: ;
     /* 105F17: mov ecx, esi */
     ecx = esi;
     /* 105F19: movaps xmmword ptr [esp + 0x10], xmm1 */
-    lf_store_ps((esp + 0x10u), &xm1);
+    lf_store_ps_p((esp + 0x10u), &xm1);
     /* 105F1E: call 0x120870 */
     xb_pila_sp = esp - 16;
     ((lfs_void_u_u)fn_00120870)(ecx, eax);
