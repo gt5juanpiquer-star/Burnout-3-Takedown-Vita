@@ -7,6 +7,8 @@ Unofficial PS Vita port of **Burnout 3: Takedown** (Xbox PAL), built from a deco
 
 Descarga: [Releases](../../releases) — versión **0.9.5**.
 
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support%20%2F%20Ap%C3%B3yame-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/gt5juanpiqu) [![YouTube](https://img.shields.io/badge/YouTube-@Paikercito-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@Paikercito)
+
 <p><img src="screenshots/carrera_tunel.jpg" width="32%"> <img src="screenshots/carrera_montana.jpg" width="32%"> <img src="screenshots/pausa.jpg" width="32%"></p>
 
 *Capturas de una PS Vita real (captura del sistema). / Screenshots taken on a real PS Vita (system screenshot).*
@@ -84,6 +86,12 @@ The full source of the port is in this repository (`src/`, `CMakeLists.txt`, `sc
 
 ### Status
 Preview release: main modes work. Races run at a steady 30 fps in Fidelity mode and 45-55 fps in Performance mode (GRAPHICS OPTIONS menu). No Xbox Live.
+
+### Support / Apoya el proyecto
+If you enjoy this port and want to support ongoing development, feel free to buy me a coffee!  
+*Si disfrutas de este port y quieres apoyar su desarrollo, ¡puedes invitarme a un café!*
+
+<a href="https://buymeacoffee.com/gt5juanpiqu"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="44"></a>
 
 ---
 *Burnout and Burnout 3: Takedown are trademarks of Electronic Arts Inc. No game data is distributed here.*
