@@ -7,7 +7,7 @@ Unofficial PS Vita port of **Burnout 3: Takedown** (Xbox PAL), built from a deco
 
 Descarga: [Releases](../../releases) — versión **0.9.5**.
 
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support%20%2F%20Ap%C3%B3yame-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/paikercito) [![YouTube](https://img.shields.io/badge/YouTube-@Paikercito-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@Paikercito)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20%2F%20Ap%C3%B3yame-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/paikercito) [![YouTube](https://img.shields.io/badge/YouTube-@Paikercito-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@Paikercito)
 
 <p><img src="screenshots/carrera_tunel.jpg" width="32%"> <img src="screenshots/carrera_montana.jpg" width="32%"> <img src="screenshots/pausa.jpg" width="32%"></p>
 
@@ -91,7 +91,7 @@ Preview release: main modes work. Races run at a steady 30 fps in Fidelity mode 
 If you enjoy this port and want to support ongoing development, feel free to buy me a coffee!  
 *Si disfrutas de este port y quieres apoyar su desarrollo, ¡puedes invitarme a un café!*
 
-<a href="https://buymeacoffee.com/paikercito"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="44"></a>
+<a href="https://ko-fi.com/paikercito"><img src="https://storage.ko-fi.com/cdn/kofi3.png?v=3" alt="Support me on Ko-fi" height="40"></a>
 
 ---
 *Burnout and Burnout 3: Takedown are trademarks of Electronic Arts Inc. No game data is distributed here.*
